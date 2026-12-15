@@ -26,7 +26,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
 .sprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.spgo{background:#1ed760!important;color:#06140b!important;border-color:#1ed760!important;text-decoration:none}.spf{width:100%;height:152px;border:0;border-radius:12px;margin:4px 0}
 .igbox{max-width:420px}.igcard{margin:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5);color:#fff;text-align:center}.igcard b{display:block;font:700 22px "Pixelify Sans"}.igcard a.btn{display:inline-block;margin-top:12px;background:#fff;color:#1a1020;text-decoration:none}.igbox form{display:flex;gap:6px;margin:0 14px 14px}.igbox input{flex:1;font-size:16px}
 .prbox{max-width:460px}.prw{padding:14px;display:grid;gap:10px}.prbar{height:16px;border-radius:8px;background:#141a24;border:1px solid #2a3344;overflow:hidden}.prbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#5fe3a1 0 8px,#3fbf83 8px 16px);transition:width .6s}.prst{font:700 18px "Pixelify Sans"}.prst.error{color:#ff6a4d}.prst.done{color:#5fe3a1}.prgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.prgrid div{background:#141a24;border-radius:8px;padding:6px 8px;font-size:13px}.prgrid b{display:block;font-size:16px}
-.chatp{position:absolute;left:10px;bottom:44px;z-index:6;width:300px;max-height:60%;display:flex;flex-direction:column;background:rgba(8,10,16,.94);border:1px solid #2e3646;border-radius:12px;padding:8px}.chatp h3{margin:2px 4px 6px;font:700 13px "Pixelify Sans";color:#9fb3c8}.chatp small{font:500 11px system-ui;color:#5fe3a1}
+.chatp{position:absolute;left:10px;bottom:44px;z-index:6;width:300px;max-height:60%;display:flex;flex-direction:column;background:rgba(8,10,16,.94);border:1px solid #2e3646;border-radius:12px;padding:8px}.chatp[hidden]{display:none}.chatmin{float:right;background:#1a2130;border:1px solid #2e3646;color:#eef1f5;border-radius:6px;width:28px;height:24px;line-height:1;font-size:16px;cursor:pointer}.chatp h3{margin:2px 4px 6px;font:700 13px "Pixelify Sans";color:#9fb3c8}.chatp small{font:500 11px system-ui;color:#5fe3a1}
 .chatl{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;font-size:13px;min-height:60px}.chatl p{margin:0;padding:3px 6px;border-radius:6px;background:#141a24}.chatl b{color:#ffc547;margin-right:4px}.chatl .g b{color:#6cc6ff}.chatl .me{background:#1d2a24}
 .chatp form{display:flex;gap:6px;margin-top:6px}.chatp input{flex:1;min-width:0;font-size:16px}#chatb .badge{margin-left:4px;background:#ff6a4d;color:#fff;border-radius:8px;padding:0 5px;font-size:11px}
 .nt.guest{background:rgba(20,40,70,.9)}.nt.guest i{background:#6cc6ff}
@@ -318,7 +318,7 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build da328e0</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 9e309a2</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro">▶ Intro</button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)">Archive</button>
   <div class="stats" id="stats"></div>
   <claude-people></claude-people><claude-share></claude-share>
@@ -328,7 +328,7 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
     <div class="stage" id="stage">
       <canvas id="cv" width="960" height="540" tabindex="0" role="application" aria-label="Ship map. Arrow keys or W A S D walk your captain, E uses a terminal, M toggles the overview. Walking into a venture opens it. Click a spot to walk there."></canvas>
       <div id="tags" aria-hidden="true"></div>
-      <div class="ov"><button id="cineb" type="button" aria-pressed="true" title="Cinematic look on/off (C)">🎬 Cinematic</button><button id="biome" type="button" title="Change the biome the ship flies over (B)">Space</button><button id="chatb" type="button" hidden aria-expanded="false" aria-controls="chatp">💬 Chat<span class="badge" id="chatn" hidden></span></button><button id="lgdb" type="button" aria-expanded="false" aria-controls="lgd">Legend</button><button id="zoom" type="button">Follow me</button></div><div class="lgd" id="lgd" hidden></div><div class="chatp" id="chatp" hidden><h3>Ship chat <small id="chatwho"></small></h3><div class="chatl" id="chatl" aria-live="polite"></div><form id="chatf"><label class="sr" for="chati">Message</label><input id="chati" maxlength="300" placeholder="Say something to everyone aboard" autocomplete="off"><button class="btn sm go">Send</button></form></div>
+      <div class="ov"><button id="cineb" type="button" aria-pressed="true" title="Cinematic look on/off (C)">🎬 Cinematic</button><button id="biome" type="button" title="Change the biome the ship flies over (B)">Space</button><button id="chatb" type="button" hidden aria-expanded="false" aria-controls="chatp">💬 Chat<span class="badge" id="chatn" hidden></span></button><button id="lgdb" type="button" aria-expanded="false" aria-controls="lgd">Legend</button><button id="zoom" type="button">Follow me</button></div><div class="lgd" id="lgd" hidden></div><div class="chatp" id="chatp" hidden><h3>Ship chat <small id="chatwho"></small><button type="button" class="chatmin" id="chatmin" aria-label="Minimize chat" title="Minimize">–</button></h3><div class="chatl" id="chatl" aria-live="polite"></div><form id="chatf"><label class="sr" for="chati">Message</label><input id="chati" maxlength="300" placeholder="Say something to everyone aboard" autocomplete="off"><button class="btn sm go">Send</button></form></div>
       <div class="hint" id="hint">Arrows / WASD to walk · Shift to run · click or drag to move · M for overview</div>
       <button class="prompt" id="useT" type="button" hidden>Press E · open Notion terminal</button>
       <div class="pad" id="pad" aria-label="Touch controls"><button type="button" data-d="up" aria-label="Walk up">▲</button><button type="button" data-d="left" aria-label="Walk left">◀</button><button type="button" data-d="right" aria-label="Walk right">▶</button><button type="button" data-d="down" aria-label="Walk down">▼</button></div>
@@ -2305,7 +2305,7 @@ document.getElementById("idm").addEventListener("click",async e=>{if(e.target.id
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&IDM.open)closeIdeas()});
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"da328e0",at:"2026-12-15T19:37:02Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"9e309a2",at:"2026-12-15T19:58:51Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -2366,9 +2366,13 @@ function chatIn(d){if(d.id&&RW.hello&&d.id===RW.hello.id)d.mine=1;CHAT.list.push
 function chatRender(){const b=document.getElementById("chatb");b.hidden=!RUN;const n=document.getElementById("chatn");n.hidden=!CHAT.unread;n.textContent=CHAT.unread;if(!CHAT.open)return;
   const l=document.getElementById("chatl");l.innerHTML=CHAT.list.map(m=>m.sys?`<p class="note">${esc(m.text)}</p>`:`<p class="${m.mine?"me":m.role==="guest"?"g":""}"><b>${esc(m.name||"?")}</b>${esc(m.text)}</p>`).join("")||'<p class="note">No messages yet. Say hi.</p>';l.scrollTop=l.scrollHeight;
   document.getElementById("chatwho").textContent=`${Object.keys(PPL).length+1} aboard`}
-document.getElementById("chatb").onclick=()=>{CHAT.open=!CHAT.open;document.getElementById("chatp").hidden=!CHAT.open;document.getElementById("chatb").setAttribute("aria-expanded",CHAT.open);if(CHAT.open){CHAT.unread=0;chatRender();document.getElementById("chati").focus()}else chatRender()};
+function chatToggle(v){CHAT.open=v;try{localStorage.setItem("trib3-chat-open",v?"1":"0")}catch(e){}document.getElementById("chatp").hidden=!v;document.getElementById("chatb").setAttribute("aria-expanded",v);if(v){CHAT.unread=0;chatRender();document.getElementById("chati").focus({preventScroll:true})}else{chatRender();document.getElementById("chatb").focus({preventScroll:true})}}
+document.getElementById("chatmin").onclick=()=>chatToggle(false);
+document.getElementById("chatb").onclick=()=>chatToggle(!CHAT.open);
+if(false)document.getElementById("chatb").onclick=()=>{CHAT.open=!CHAT.open;document.getElementById("chatp").hidden=!CHAT.open;document.getElementById("chatb").setAttribute("aria-expanded",CHAT.open);if(CHAT.open){CHAT.unread=0;chatRender();document.getElementById("chati").focus()}else chatRender()};
 document.getElementById("chatf").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("chati"),v=i.value.trim().slice(0,300);if(!v||!RW.ok)return;const now=Date.now();if(now-CHAT.lastSent<800)return;CHAT.lastSent=now;rsend({type:"chat",text:v});i.value=""});
-setTimeout(chatRender,500);
+setTimeout(()=>{chatRender();let o=null;try{o=localStorage.getItem("trib3-chat-open")}catch(e){}if(RUN&&o==="1")chatToggle(true)},500);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CHAT.open&&document.activeElement&&document.activeElement.closest("#chatp"))chatToggle(false)});
 setTimeout(()=>playIntro(false),120);
 
 setTimeout(()=>{S.wkKey=weekKey();wkFreeze();renderTicker()},2500);
