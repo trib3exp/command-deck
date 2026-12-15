@@ -84,7 +84,14 @@ canvas#cv{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering
 .sw{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 11px/1 "Pixelify Sans";color:#0b0d10}
 .lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:700px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lane{background:var(--p1);border-radius:var(--r);padding:10px;min-height:120px}
+.lane{background:var(--p1);border-radius:var(--r);padding:8px;min-height:0}
+.lhd{display:flex;align-items:center;gap:8px;width:100%;background:var(--p1);border:0;border-radius:var(--r);padding:6px 10px;min-height:40px;color:var(--ink);text-align:start;box-shadow:0 0 0 1px var(--line)}
+.lhd b{font:600 15px "Pixelify Sans";flex:none}.lhd .lct{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.lhd .lct::-webkit-scrollbar{display:none}
+.lchip{flex:none;font-size:12px;color:var(--dim);background:var(--p2);border-radius:99px;padding:2px 8px;white-space:nowrap}.lchip i{font-style:normal;font-weight:700;color:var(--ink);margin-inline-end:3px}.lchip.hot{background:rgba(255,120,90,.18);color:var(--ink)}
+.lhd .chev{flex:none;transition:transform .2s;color:var(--dim)}#lanesec.open .lhd .chev{transform:rotate(180deg)}
+#lanesec .lanes{margin-top:8px}#lanesec:not(.open) .lanes{display:none}
+.lane .mc{min-height:34px;padding:5px 8px;margin-bottom:4px}.lane .mc b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lane .mc span{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lane .more{font-size:12px;color:var(--dim);margin:2px 0 0}
+.lane h3{font-size:14px;margin:0 0 6px}
 .lane h3{margin:0 0 8px;display:flex;justify-content:space-between}.lane h3 span{color:var(--ink)}
 .mc{display:block;width:100%;text-align:start;background:var(--p2);border:0;border-inline-start:4px solid;border-radius:8px;padding:8px 10px;margin-bottom:6px;min-height:44px}
 .mc b{display:block;font-weight:500;font-size:14px;line-height:1.3}.mc span{font-size:13px;color:var(--dim)}
@@ -93,6 +100,9 @@ canvas#cv{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering
 .tabs{display:flex;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;min-height:48px;background:none;border:0;border-bottom:3px solid transparent;font:600 16px "Pixelify Sans";color:var(--dim)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--coral)}
+.tabs .smin{flex:none;width:44px;font:700 20px system-ui;color:var(--dim);border-bottom-color:transparent!important}.tabs .smin:hover{color:var(--ink)}
+.side.min{min-height:0;max-height:none}.side.min>[role=tabpanel]{display:none!important}.side.min .tabs{border-bottom:0}.side.min .tabs button[aria-selected=true]{border-bottom-color:transparent}
+@media(min-width:1081px){.app.smin{grid-template-columns:minmax(0,1fr) 60px}.side.min .tabs{flex-direction:column}.side.min .tabs button{min-height:56px;font-size:12px;writing-mode:vertical-rl;padding:8px 0}.side.min .tabs .smin{writing-mode:horizontal-tb;width:auto;min-height:44px;order:-1}}
 .badge{background:var(--sun);color:#000;border-radius:99px;padding:1px 7px;font-size:12px;margin-inline-start:6px}
 .pane{padding:16px;overflow:auto;flex:1}
 .rh{display:flex;gap:12px;align-items:center}.rh .sw{width:44px;height:44px;font-size:20px;border-radius:12px}
@@ -234,7 +244,7 @@ html{-webkit-text-size-adjust:100%}button,a{touch-action:manipulation;-webkit-ta
  .stats{width:100%;flex-wrap:nowrap;overflow-x:auto}.stat{flex:none;padding:4px 8px;font-size:12px}.stat b{font-size:15px}
  .app{padding:10px max(10px,env(safe-area-inset-left)) 10px max(10px,env(safe-area-inset-right));gap:12px}
  .stage{border-radius:10px;margin:0 -2px}
- .lanes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.lane{scroll-snap-align:start;min-height:96px}
+ .lanes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.lane{scroll-snap-align:start}.lhd{min-height:36px;padding:4px 8px}.lhd b{font-size:14px}
  .side{min-height:0}.side .pane{max-height:none}
  h2{font-size:26px}
  .mnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(22,26,33,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))}
@@ -318,7 +328,7 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 9e309a2</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 25e8677</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro">▶ Intro</button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)">Archive</button>
   <div class="stats" id="stats"></div>
   <claude-people></claude-people><claude-share></claude-share>
@@ -335,12 +345,13 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
       <button type="button" class="abtn" id="abtn" aria-label="Use what's in front of you">A</button>
     </div>
     <nav class="rail" id="rail" aria-label="Ventures"></nav>
-    <section aria-labelledby="lh" id="lanesec"><h3 id="lh" style="margin-top:4px">Assembly line</h3><div class="lanes" id="lanes"></div></section>
+    <section aria-labelledby="lh" id="lanesec"><button type="button" class="lhd" id="lhd" aria-expanded="false" aria-controls="lanes"><b id="lh">Assembly line</b><span class="lct" id="lct"></span><span class="chev" aria-hidden="true">▾</span></button><div class="lanes" id="lanes"></div></section>
   </div>
   <aside class="side" aria-label="Control panel">
     <div class="tabs" role="tablist">
       <button role="tab" id="t-room" aria-selected="true" aria-controls="p-room">Venture</button>
       <button role="tab" id="t-comms" aria-selected="false" aria-controls="p-comms">Jarvis<span class="badge" id="cbadge" hidden></span></button>
+      <button type="button" class="smin" id="sidemin" aria-expanded="true" aria-label="Minimize panel" title="Minimize panel (\\ key)">–</button>
     </div>
     <div class="pane" id="p-room" role="tabpanel" aria-labelledby="t-room"></div>
     <div id="p-comms" role="tabpanel" aria-labelledby="t-comms" hidden style="display:none;flex-direction:column;flex:1;min-height:0">
@@ -1001,6 +1012,8 @@ addEventListener("keydown",e=>{const tg=e.target;if(tg.closest&&tg.closest("inpu
   if(e.key==="l"||e.key==="L")openLibrary(S.sel==="trib3"?"all":S.sel);});
 addEventListener("keyup",e=>{const m=KEYS[e.key];if(m)held.delete(m);if(e.key==="Shift")RUNKEY=false});
 addEventListener("keydown",e=>{if(e.key==="Shift")RUNKEY=true});
+addEventListener("keydown",e=>{if(e.key!=="\\"||e.metaKey||e.ctrlKey)return;const tg=e.target;if(tg.closest&&tg.closest("input,textarea,select,[contenteditable]"))return;e.preventDefault();sideToggle(document.querySelector(".side").classList.contains("min"))});
+try{const lo=localStorage.getItem("trib3-lanes-open");if(lo==="1")document.getElementById("lanesec").classList.add("open");document.getElementById("lhd").setAttribute("aria-expanded",lo==="1");if(localStorage.getItem("trib3-side-open")==="0")queueMicrotask(()=>sideToggle(false))}catch(e){}
 addEventListener("blur",()=>{held.clear();RUNKEY=false;JOY.on=false});
 function useNear(){if(nearTerm())openTerm(nearTerm());else if(nearFun())useFun(nearFun());else if(nearArch())openLibrary(nearArch(),true);else if(nearScribe())openLibrary(S.sel==="trib3"?"all":S.sel);else{live("Nothing to use here. Walk up to a terminal, the Scribe, the arcade or the jukebox.")}}
 const JOY={on:false,dirs:[],run:false};let RUNKEY=false;
@@ -1458,8 +1471,12 @@ function renderStats(){const T=Object.values(S.tasks),busy=Object.keys(ST).filte
 function renderRail(){document.getElementById("rail").innerHTML=IDS.map(id=>`<button data-room="${id}" aria-pressed="${id===S.sel}" class="${on(id)?"":"dorm"}">${swatch(id)}${esc(id==="trib3"?"Nucleus":P[id].name)}</button>`).join("")}
 const inLane=(t,k)=>k==="active"?["planning","working"].includes(t.status):k==="done"?["done","failed"].includes(t.status):t.status===k;
 function renderLanes(){const T=Object.values(S.tasks).sort((a,b)=>b.created-a.created);
-  document.getElementById("lanes").innerHTML=LANES.map(([k,l])=>{const all=T.filter(t=>inLane(t,k)),list=all.slice(0,k==="done"?6:10);
-    return `<div class="lane"><h3>${l}<span>${all.length}</span></h3>${list.map(t=>`<button class="mc" data-room="${esc(t.room)}" style="border-color:${esc(P[t.room]?.color||"#888")}"><b>${esc(t.title)}</b><span>${esc(LEADN[t.room]?.[0]||"")} · ${esc(P[t.room]?.name||"")}${t.plan?.length?` · ${t.plan.filter(s=>s.status==="done").length}/${t.plan.length} steps`:""}${t.status==="failed"?" · stalled":""}</span></button>`).join("")||'<p class="note">Empty</p>'}</div>`}).join("")}
+  document.getElementById("lct").innerHTML=LANES.map(([k,l])=>{const n=T.filter(t=>inLane(t,k)).length;return `<span class="lchip${k==="approval"&&n?" hot":""}"><i>${n}</i>${l}</span>`}).join("");
+  if(!document.getElementById("lanesec").classList.contains("open"))return;
+  document.getElementById("lanes").innerHTML=LANES.map(([k,l])=>{const all=T.filter(t=>inLane(t,k)),cap=MOB()?3:5,list=all.slice(0,cap);
+    return `<div class="lane"><h3>${l}<span>${all.length}</span></h3>${list.map(t=>`<button class="mc" data-room="${esc(t.room)}" style="border-color:${esc(P[t.room]?.color||"#888")}" title="${esc(t.title)}"><b>${esc(t.title)}</b><span>${esc(LEADN[t.room]?.[0]||"")} · ${esc(P[t.room]?.name||"")}${t.plan?.length?` · ${t.plan.filter(s=>s.status==="done").length}/${t.plan.length}`:""}${t.status==="failed"?" · stalled":""}</span></button>`).join("")||'<p class="note">Empty</p>'}${all.length>cap?`<p class="more">+${all.length-cap} more</p>`:""}</div>`}).join("")}
+function lanesToggle(v){const sec=document.getElementById("lanesec");sec.classList.toggle("open",v);document.getElementById("lhd").setAttribute("aria-expanded",v);try{localStorage.setItem("trib3-lanes-open",v?"1":"0")}catch(e){}renderLanes()}
+function sideToggle(v){const sd=document.querySelector(".side");sd.classList.toggle("min",!v);document.querySelector(".app").classList.toggle("smin",!v);const b=document.getElementById("sidemin");b.textContent=v?"–":"+";b.setAttribute("aria-expanded",v);b.setAttribute("aria-label",v?"Minimize panel":"Expand panel");b.title=(v?"Minimize":"Expand")+" panel (\\ key)";try{localStorage.setItem("trib3-side-open",v?"1":"0")}catch(e){}setTimeout(()=>{try{fitView()}catch(e){}},60)}
 function renderRoom(){
   const id=S.sel,p=P[id],isN=id==="trib3";
   const ppl=(p.people||[]).map(x=>`<li><span>${esc(x.name)}</span><span class="d">${esc(x.role||"")}</span></li>`).join("");
@@ -1538,7 +1555,9 @@ setInterval(()=>{if(S.tab==="room")renderRoomDyn();renderStats()},2000);
 
 /* ================= events ================= */
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.id==="t-room")return setTab("room");if(b.id==="t-comms")return setTab("comms");
+  if(b.id==="lhd")return lanesToggle(!document.getElementById("lanesec").classList.contains("open"));
+  if(b.id==="sidemin")return sideToggle(document.querySelector(".side").classList.contains("min"));
+  if(b.id==="t-room"||b.id==="t-comms"){if(document.querySelector(".side").classList.contains("min"))sideToggle(true);return setTab(b.id==="t-room"?"room":"comms")}
   if(b.dataset.room)return select(b.dataset.room);
   if(b.dataset.tab)return setTab(b.dataset.tab);
   if(b.dataset.term)return openTerm(b.dataset.term);
@@ -1881,9 +1900,9 @@ function budgetLine(){const b=S.budget;if(!b||typeof b!=="object")return "";cons
   const nav=document.getElementById("mnav"),mark=k=>nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.go===k));
   nav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.go;mark(k);
     if(k==="map")document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"start"});
-    else if(k==="lanes")document.getElementById("lanesec").scrollIntoView({behavior:"smooth",block:"start"});
+    else if(k==="lanes"){lanesToggle(true);document.getElementById("lanesec").scrollIntoView({behavior:"smooth",block:"start"})}
     else if(k==="lib")openLibrary(S.sel==="trib3"?"all":S.sel);
-    else{setTab(k);document.querySelector(".side").scrollIntoView({behavior:"smooth",block:"start"})}});
+    else{if(document.querySelector(".side").classList.contains("min"))sideToggle(true);setTab(k);document.querySelector(".side").scrollIntoView({behavior:"smooth",block:"start"})}});
   let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitView,150)});
   fitView();if(MOB())setCam("follow");
   if(matchMedia("(pointer:coarse)").matches){document.getElementById("hint").textContent="Tap to walk · drag to steer, drag far to run · A to use";cv.setAttribute("aria-label","Ship map. Tap a spot to walk there, use the arrow pad to walk, and A to use a terminal, the Scribe, the arcade or the jukebox.")}
@@ -2305,7 +2324,7 @@ document.getElementById("idm").addEventListener("click",async e=>{if(e.target.id
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&IDM.open)closeIdeas()});
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"9e309a2",at:"2026-12-15T19:58:51Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"25e8677",at:"2026-12-15T20:01:35Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
