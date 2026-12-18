@@ -370,11 +370,14 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
 #shb .oxq li{grid-template-columns:78px minmax(0,1fr) auto}#shb .oxq .who{white-space:normal}#shb .oxq .who span{color:var(--dim)}
 @media (max-width:760px){#shb .wkg{grid-template-columns:1fr}#shiftbtn{max-width:none}}
 </style>
+<style>/* Captain lock fix (v18a) */
+#lockm{z-index:60}#lockm .pwrow{display:flex;gap:6px;align-items:stretch}#lockm .pwrow input{flex:1;min-width:0}#lockm .pwrow .btn{margin:0;flex:none;min-width:64px}
+</style>
 </head>
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 578530c</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d679ead</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button>
   <div class="stats" id="stats"></div>
@@ -411,7 +414,7 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
 <div class="modal" id="lockm" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="lkh">
   <h2 id="lkh" style="font-size:26px">Captain lock</h2>
   <p class="d">Enter your passcode to take command. Until then you're watching as a spectator.</p>
-  <form id="lkf"><label class="sr" for="lkp">Passcode</label><input id="lkp" type="password" autocomplete="current-password" placeholder="Passcode" required><div class="row"><button class="btn go">Unlock</button><button class="btn" type="button" id="lkc">Keep watching</button></div><p class="note" id="lke" role="alert"></p></form>
+  <form id="lkf"><label class="sr" for="lkp">Passcode</label><div class="pwrow"><input id="lkp" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Passcode" required><button class="btn" type="button" id="lks" aria-pressed="false" aria-controls="lkp">Show</button></div><div class="row"><button class="btn go">Unlock</button><button class="btn" type="button" id="lkc">Keep watching</button></div><p class="note" id="lke" role="alert"></p></form>
 </div></div>
 <div class="modal" id="termm" hidden><div class="term" role="dialog" aria-modal="true" aria-labelledby="tmh">
   <header><b id="tmh">Notion terminal</b><a id="tmo" href="#" target="_blank" rel="noopener">Open in Notion</a><button class="btn sm" id="tmb" type="button">Back</button><button class="btn sm" id="tmx" type="button">Close</button></header>
@@ -1859,7 +1862,10 @@ document.addEventListener("submit",async e=>{const f=e.target;if(f.id==="tsf")re
     if(db)await db.doc("lock/captain").set({salt,hash}).catch(()=>{});lastSig="";renderAll();live("Passcode saved")}
 });
 document.getElementById("lkc").onclick=()=>{document.getElementById("lockm").hidden=true};
-function openLock(){document.getElementById("lockm").hidden=false;document.getElementById("lkp").focus()}
+function openLock(){const m=document.getElementById("lockm"),i=document.getElementById("lkp"),was=!m.hidden;m.hidden=false;if(!was||document.activeElement!==i)i.focus({preventScroll:true})}
+document.getElementById("lks").onclick=e=>{const i=document.getElementById("lkp"),on=i.type==="password";i.type=on?"text":"password";e.currentTarget.textContent=on?"Hide":"Show";e.currentTarget.setAttribute("aria-pressed",on);i.focus({preventScroll:true})};
+/* Focus the map only when nothing else wants the keyboard (a typed passcode must never end up moving the captain) */
+function cvFocus(){const a=document.activeElement;if(a&&a!==document.body&&a!==cv&&a.closest&&a.closest("input,textarea,select,[contenteditable],.modal"))return;if(document.querySelector(".modal:not([hidden])"))return;cv.focus({preventScroll:true})}
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(!document.getElementById("termm").hidden)closeTerm();if(!document.getElementById("arcm").hidden)closeArcade();if(!document.getElementById("jbm").hidden)closeJuke();if(!document.getElementById("libm").hidden)closeLibrary();document.getElementById("lockm").hidden=true}});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(P[h]&&h!==S.sel)select(h)});
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -2494,8 +2500,8 @@ function playIntro(force){if(INTRO.on)return;if(!force){try{if(sessionStorage.ge
   let w=0,h=0,dpr=1;const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;cvs.width=w*dpr|0;cvs.height=h*dpr|0;cvs.style.width=w+"px";cvs.style.height=h+"px"};fit();addEventListener("resize",fit);
   const st=Array.from({length:500},()=>({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()}));
   const DUR=reduce?2600:11000,t0=performance.now();let raf=0,done=false;
-  const end=()=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener("resize",fit);ov.classList.add("out");setTimeout(()=>{ov.remove();INTRO.on=false;cv.focus({preventScroll:true})},450)};
-  ov.addEventListener("click",end);addEventListener("keydown",function k(e){removeEventListener("keydown",k);end()});
+  const end=()=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener("resize",fit);ov.classList.add("out");setTimeout(()=>{ov.remove();INTRO.on=false;cvFocus()},450)};
+  ov.addEventListener("click",end);addEventListener("keydown",function k(e){if(e.target&&e.target.closest&&e.target.closest("input,textarea,select,.modal"))return;removeEventListener("keydown",k);end()});
   const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
   function warp(u,a){const cx=w/2,cy=h*.45,sp=.004+u*u*.05;x.fillStyle=`rgba(2,3,8,${.35+.4*(1-u)})`;x.fillRect(0,0,w,h);
     st.forEach(s=>{const z0=s.z;s.z-=sp;if(s.z<=.02){s.z=1;s.x=(Math.random()-.5)*2;s.y=(Math.random()-.5)*2}const k0=1/z0,k1=1/s.z,x0=cx+s.x*k0*w*.12,y0=cy+s.y*k0*h*.12,x1=cx+s.x*k1*w*.12,y1=cy+s.y*k1*h*.12;
@@ -2588,9 +2594,9 @@ function playIntroGL(force){
   const CAPS=[[0.6,""],[3.2,"Diving into the ship"],[5.0,"Nucleus · Jarvis runs the fleet"],[7.4,"Scribe archive · every playbook + Notion page"],[9.6,"War room · teams swarm here"],[11.4,`Venture floors · ${Object.keys(AG).length} agents on shift`],[20.0,"Live Notion sync · approvals on your phone"]];
   const END=21.6;let t0=performance.now(),raf=0,done=false,ended=false;const tt=ov.querySelector(".itx"),cap=ov.querySelector(".icap"),endc=ov.querySelector(".iend");
   const cnt=v2=>(TEAM[v2]||[]).length;endc.querySelector(".igrid").innerHTML=VEN.map(v2=>`<button type="button" class="ivc" data-ie="${esc(v2)}" style="--vc:${esc(P[v2]?.color||"#888")}"><span class="ie">${esc(P[v2]?.emoji||"")}</span><span class="in">${esc(P[v2]?.name||v2)}</span><span class="ia">${cnt(v2)} crew</span></button>`).join("");
-  const end=v2=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener("resize",fit);removeEventListener("pointermove",mv);removeEventListener("pointerup",up);ov.classList.add("out");if(v2&&P[v2]&&v2!=="trib3")select(v2);setTimeout(()=>{ov.remove();INTRO.on=false;try{gl.getExtension("WEBGL_lose_context")?.loseContext()}catch(e){}cv.focus({preventScroll:true})},500)};
+  const end=v2=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener("resize",fit);removeEventListener("pointermove",mv);removeEventListener("pointerup",up);ov.classList.add("out");if(v2&&P[v2]&&v2!=="trib3")select(v2);setTimeout(()=>{ov.remove();INTRO.on=false;try{gl.getExtension("WEBGL_lose_context")?.loseContext()}catch(e){}cvFocus()},500)};
   ov.addEventListener("click",e=>{const b=e.target.closest("[data-ie]");if(b)return end(b.dataset.ie);if(e.target.id==="iskip")return end()});
-  addEventListener("keydown",function kd(e){if(ended&&e.key!=="Escape")return;removeEventListener("keydown",kd);end()});
+  addEventListener("keydown",function kd(e){if(e.target&&e.target.closest&&e.target.closest("input,textarea,select,.modal"))return;if(ended&&e.key!=="Escape")return;removeEventListener("keydown",kd);end()});
   const A=(p,n)=>gl.getAttribLocation(p,n),U_=(p,n)=>gl.getUniformLocation(p,n),bindA=(p,spec,stride)=>{let off=0;spec.forEach(([n,sz])=>{const l=A(p,n);if(l>=0){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,stride*4,off*4)}off+=sz})};
   const nAttr=gl.getParameter(gl.MAX_VERTEX_ATTRIBS),off=()=>{for(let i=0;i<Math.min(8,nAttr);i++)gl.disableVertexAttribArray(i)};
   gl.enable(gl.DEPTH_TEST);gl.clearColor(.01,.01,.03,1);
@@ -2724,7 +2730,7 @@ document.getElementById("idm").addEventListener("click",async e=>{if(e.target.id
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&IDM.open)closeIdeas()});
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"578530c",at:"2026-12-18T03:44:03Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"d679ead",at:"2026-12-18T03:51:46Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
