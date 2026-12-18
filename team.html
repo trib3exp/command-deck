@@ -756,7 +756,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 7419541</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build db7e725</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -1142,7 +1142,7 @@ function paintHD(){const W2=W*2,H2=H*2,q=bgHD.getContext("2d");q.setTransform(1,
     else if(v===7||(v===1&&D4.some(([dc,dr])=>!G[K(c+dc,r+dr)]))){if(c%2===0&&r%2===0){R(x+5.5,y+1.5,.5,.5,"rgba(255,255,255,.35)");R(x+6,y+2,.5,.5,"rgba(0,0,0,.35)")}R(x,y+.5,TS,.5,"rgba(255,255,255,.06)")}
     else if(v===1){const dn=G[K(c,r+1)];if(dn&&dn!==1&&dn!==7)R(x,y+TS-.5,TS,.5,"rgba(255,230,190,.10)")}}
   VEN.forEach(v=>{const M=MOD[v],tx=M.x*TS,ty=M.ty*TS;DESKS.forEach(([dx,dy],i)=>{if(i>=TEAM[v].length-1)return;const x=tx+dx*TS,y=ty+dy*TS;R(x+6,y-2,.5,.5,"rgba(255,255,255,.45)");R(x+6.5,y-2,1.5,.5,"rgba(255,255,255,.16)");R(x+6,y-1.5,.5,1,"rgba(255,255,255,.12)")})});
-  q.setTransform(1,0,0,1,0,0);fxBakeAO(q)}
+  q.setTransform(1,0,0,1,0,0);fxGlossBake(q);fxBakeAO(q)}
 const FLOORC={3:"#2a2f38",4:"#16202b",6:"#1a1d23",10:"#2a2530",11:"#2a2119",12:"#1c2230"};
 function paintBG(){
   const g=bg.getContext("2d"),R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
@@ -1472,6 +1472,31 @@ function fxLive(g,t){/* called at the end of fxWorld with "lighter" already set 
   if(!reduce){FX.pl.forEach((l,i)=>{if(!l.fl)return;const x=l.p[0],y=l.p[1],r=l.r;if(x+r<v[0]||x-r>v[1]||y+r<v[2]||y-r>v[3])return;const k=Math.sin(t/(150+i*37%90)+i*1.7)*Math.sin(t/(640+i*11%200)+i);if(k<.12)return;g.globalAlpha=l.a*.13*k;g.drawImage(FX.spr[l.c],x-r,y-r,r*2,r*2)});
     g.imageSmoothingEnabled=false;FX.mo.forEach(m=>{const x=m[0]+Math.sin(t/2600+m[2])*5+Math.sin(t/900+m[2]*3)*1.5,y=m[1]+Math.cos(t/3400+m[2]*2)*4;if(x<v[0]||x>v[1]||y<v[2]||y>v[3])return;g.globalAlpha=.16+.3*(.5+.5*Math.sin(t/700+m[2]*5));g.fillStyle=m[3]?"#e6f6ff":"#bff6ff";g.fillRect(Math.round(x*2)/2,Math.round(y*2)/2,1,1)})}
   g.imageSmoothingEnabled=false;g.globalAlpha=1}
+/* gfx G04 glossy floors: the polished floors (nucleus 4, lounge 10, war room 12) mirror what stands on them. Props are mirrored once into the 2x map (fxGlossBake, from paintHD); crew get one cached, flipped, squashed sprite with a fresnel-style fade (strong at the feet, gone ~12px out), masked to open glossy floor. Per frame: one drawImage per visible crew member on those floors, none when zoomed out. */
+const FXG={m:null,s:null,sx:null,rc:new WeakMap(),K:.62};
+function fxGlossOK(c,r){const v=G[K(c,r)];return (v===4||v===10||v===12)&&!BLK[K(c,r)]}
+function fxGlossBake(q){FXG.m=null;const T2=TS*2,sn=document.createElement("canvas");sn.width=W*2;sn.height=H*2;sn.getContext("2d").drawImage(bgHD,0,0);
+  q.save();q.setTransform(1,0,0,1,0,0);q.imageSmoothingEnabled=false;const N=14;
+  for(let r=2;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!fxGlossOK(c,r)||!BLK[K(c,r-1)])continue;const kv=G[K(c,r-1)];if(kv!==4&&kv!==10&&kv!==12)continue;
+    const x=c*T2,y=r*T2+0;for(let i=0;i<N;i++){q.globalAlpha=.46*Math.pow(1-i/N,1.3);q.drawImage(sn,x,y-1-Math.round(i*1.6),T2,1,x,y+i,T2,1)}}
+  q.restore()}
+function fxGlossSpr(src){let c=FXG.rc.get(src);if(c)return c;const w=src.width,h=Math.round(src.height*FXG.K);c=document.createElement("canvas");c.width=w;c.height=h;const q=c.getContext("2d");q.imageSmoothingEnabled=true;
+  q.translate(0,h);q.scale(1,-1);q.drawImage(src,0,0,w,h);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="destination-in";
+  const gr=q.createLinearGradient(0,0,0,h);gr.addColorStop(0,"rgba(0,0,0,.62)");gr.addColorStop(.45,"rgba(0,0,0,.28)");gr.addColorStop(.92,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=gr;q.fillRect(0,0,w,h);FXG.rc.set(src,c);return c}
+function fxGloss(g,all,x0,x1,y0,y1,ps){if(ps<1.5)return;
+  if(!FXG.m){const m=document.createElement("canvas");m.width=W;m.height=H;const q=m.getContext("2d");q.fillStyle="#fff";for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(fxGlossOK(c,r))q.fillRect(c*TS,r*TS,TS,TS);
+    FXG.m=m;FXG.s=document.createElement("canvas");FXG.s.width=32;FXG.s.height=28;FXG.sx=FXG.s.getContext("2d");FXG.sx.imageSmoothingEnabled=false}
+  const hh=24*FXG.K;
+  for(const e of all){if(!e.L||!e.L.hd||e.x<x0||e.x>x1||e.y<y0||e.y>y1)continue;
+    const r0=Math.floor((e.y+1)/TS);if(!fxGlossOK(Math.floor(e.x/TS),r0))continue;
+    const c0=Math.floor((e.x-5)/TS),c1=Math.floor((e.x+5)/TS),r1=Math.floor((e.y+11)/TS);let full=1;for(let r=r0;r<=r1&&full;r++)for(let c=c0;c<=c1;c++)if(!fxGlossOK(c,r)){full=0;break}
+    const fc=e.dir==="left"||e.dir==="right"?"down":e.dir,f=e.path&&e.path.length>0?Math.floor(e.walk/110)%4:0,src=ps<3?hdCanvas(e.L,fc,f,false):hdCanvas2(e.L,fc,f,false),rc=fxGlossSpr(src),
+      X=Math.round((e.x-8)*ps)/ps,Y=Math.round((e.y+1)*ps)/ps,lf=e.dir==="left";
+    g.globalAlpha=e.state==="off"?.4:e.state==="standby"?.6:1;g.imageSmoothingEnabled=true;
+    if(full){if(lf){g.save();g.translate(2*X+16,0);g.scale(-1,1);g.drawImage(rc,X,Y,16,hh);g.restore()}else g.drawImage(rc,X,Y,16,hh)}
+    else{const q=FXG.sx;q.globalCompositeOperation="source-over";q.clearRect(0,0,32,28);if(lf){q.save();q.translate(32,0);q.scale(-1,1);q.drawImage(rc,0,0,32,28);q.restore()}else q.drawImage(rc,0,0,32,28);
+      q.globalCompositeOperation="destination-in";q.drawImage(FXG.m,X,Y,16,hh,0,0,32,28);g.drawImage(FXG.s,X,Y,16,hh)}}
+  g.imageSmoothingEnabled=false;g.globalAlpha=1}
 const FLASH={};let last=0;
 function frame(t){
   const dt=Math.min(50,t-last||16);last=t;
@@ -1495,7 +1520,7 @@ function frame(t){
   Object.values(E).forEach(e=>{agentAI(e,dt,t);stepEnt(e,dt)});
   keyStep();stepEnt(ME,dt);
   if(DEST){if(!ME.path.length&&ME.c===DEST.c&&ME.r===DEST.r)DEST=null;else{const k=(t-DEST.t)%900/900,x=DEST.c*TS,y=DEST.r*TS;g.strokeStyle=rgba("#ffd56b",0.9-k*0.6);g.lineWidth=1;const m=Math.round(k*3);g.strokeRect(x+1.5-m,y+1.5-m,TS-3+m*2,TS-3+m*2);g.fillStyle="#ffd56b";g.fillRect(x+TS/2-1,y+TS/2-1,2,2)}}
-  const all=[...Object.values(E),ME,...rtcGhosts(t),...pplEnts(t)].sort((a,b)=>a.y-b.y);
+  const all=[...Object.values(E),ME,...rtcGhosts(t),...pplEnts(t)].sort((a,b)=>a.y-b.y);fxGloss(g,all,VX0,VX1,VY0,VY1,PS);
   all.forEach(e=>{if(e.x<VX0||e.x>VX1||e.y<VY0||e.y>VY1)return;if(e.state==="off")g.globalAlpha=0.4;else if(e.state==="standby")g.globalAlpha=0.6;
     {const ex=Math.round(e.x),ey=Math.round(e.y);g.fillStyle="rgba(0,0,0,0.35)";g.fillRect(ex-4,ey,9,2);g.fillRect(ex-3,ey+2,7,1);
      if(e.L.ring&&e.state!=="off"){g.fillStyle=rgba(e.L.ring,0.75);g.fillRect(ex-5,ey,1,2);g.fillRect(ex+5,ey,1,2);g.fillRect(ex-4,ey-1,9,1);g.fillRect(ex-4,ey+2,1,1);g.fillRect(ex+4,ey+2,1,1);g.fillRect(ex-3,ey+3,7,1)}}
@@ -3377,7 +3402,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"7419541",at:"2026-12-18T10:22:23Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"db7e725",at:"2026-12-18T10:31:17Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
