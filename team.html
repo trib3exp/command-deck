@@ -60,7 +60,7 @@ claude-share,claude-people{display:inline-flex}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:16px;padding:16px;max-width:1700px;margin:0 auto}
 @media(max-width:1080px){.app{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;border-radius:var(--r);overflow:hidden;background:#04060a;box-shadow:0 0 0 1px var(--line)}
-canvas#cv{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
+canvas#cv{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}/* gfx G01 */canvas#cv.drs{image-rendering:auto}#fbov{position:fixed;left:8px;bottom:8px;z-index:90;pointer-events:none;font:600 12px/1.3 ui-monospace,Menlo,monospace;color:#e8f6ff;background:rgba(4,8,14,.82);border:1px solid rgba(127,240,255,.35);border-radius:6px;padding:4px 8px;white-space:nowrap}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .nt{position:absolute;transform:translate(-50%,-100%);font:600 12px/1 "Pixelify Sans",monospace;background:rgba(10,12,16,.84);color:#fff;padding:3px 6px 4px;border-radius:6px;white-space:nowrap;display:flex;align-items:center;gap:5px}
 .nt i{width:7px;height:7px;border-radius:50%;background:var(--mint);display:inline-block;flex:none}
@@ -756,7 +756,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build bbc3c92</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d0714a8</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -1142,7 +1142,7 @@ function paintHD(){const W2=W*2,H2=H*2,q=bgHD.getContext("2d");q.setTransform(1,
     else if(v===7||(v===1&&D4.some(([dc,dr])=>!G[K(c+dc,r+dr)]))){if(c%2===0&&r%2===0){R(x+5.5,y+1.5,.5,.5,"rgba(255,255,255,.35)");R(x+6,y+2,.5,.5,"rgba(0,0,0,.35)")}R(x,y+.5,TS,.5,"rgba(255,255,255,.06)")}
     else if(v===1){const dn=G[K(c,r+1)];if(dn&&dn!==1&&dn!==7)R(x,y+TS-.5,TS,.5,"rgba(255,230,190,.10)")}}
   VEN.forEach(v=>{const M=MOD[v],tx=M.x*TS,ty=M.ty*TS;DESKS.forEach(([dx,dy],i)=>{if(i>=TEAM[v].length-1)return;const x=tx+dx*TS,y=ty+dy*TS;R(x+6,y-2,.5,.5,"rgba(255,255,255,.45)");R(x+6.5,y-2,1.5,.5,"rgba(255,255,255,.16)");R(x+6,y-1.5,.5,1,"rgba(255,255,255,.12)")})});
-  q.setTransform(1,0,0,1,0,0);fxGlossBake(q);fxBakeAO(q)}
+  q.setTransform(1,0,0,1,0,0);fxWear(q);fxGlossBake(q);fxBakeAO(q)}
 const FLOORC={3:"#2a2f38",4:"#16202b",6:"#1a1d23",10:"#2a2530",11:"#2a2119",12:"#1c2230"};
 function paintBG(){
   const g=bg.getContext("2d"),R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
@@ -1255,13 +1255,21 @@ function propStatic(g,id,x,y,col,dorm){const R=(a,b,w,h,c)=>{g.fillStyle=c;g.fil
 /* ================= entities ================= */
 const cv=document.getElementById("cv"),g=cv.getContext("2d");g.imageSmoothingEnabled=false;
 let VW=960,VH=540,RSC=1;const MOB=()=>innerWidth<=760;
+/* gfx G01 frame budget: frame-time average, `?fps` overlay, one dynamic-resolution step on slow phones/tablets */
+const FB={ema:16,slow:0,lvl:0,f:.7,coarse:matchMedia("(pointer:coarse)").matches,no:/[?&]nodrs/.test(location.search),
+  on:/[?&#]fps\b/.test(location.search+location.hash)||(()=>{try{return localStorage.getItem("trib3-fps")==="1"}catch(e){return false}})(),el:null,n:0,t0:0,fps:0};
+function fbTick(t,raw){if(!(raw>0)||raw>250||document.hidden)return;FB.ema=FB.ema*.95+raw*.05;
+  if(FB.coarse&&!FB.no&&FB.lvl===0&&t>8000&&!INTRO.on){if(FB.ema>22){FB.slow+=raw;if(FB.slow>3000){FB.lvl=1;FB.slow=0;FB.ema=16;cv.classList.add("drs");fitView()}}else FB.slow=Math.max(0,FB.slow-raw*.5)}
+  if(!FB.on)return;FB.n++;if(!FB.t0)FB.t0=t;if(t-FB.t0<500)return;FB.fps=FB.n*1000/(t-FB.t0);FB.n=0;FB.t0=t;
+  if(!FB.el){FB.el=document.createElement("div");FB.el.id="fbov";FB.el.setAttribute("aria-hidden","true");document.body.appendChild(FB.el)}
+  FB.el.textContent=`${FB.fps.toFixed(0)} fps · ${FB.ema.toFixed(1)} ms · ${cv.width}×${cv.height} · res ${FB.lvl?Math.round(FB.f*100)+"%":"100%"} · ${CINE.on?(CINE.lite?"cine lite":"cine full"):"flat"}`}
 /* Fit the map to the screen in both directions: the stage takes the room left between the header and the bottom nav, so walking never needs page scroll */
 function fitView(){const st=document.getElementById("stage"),cw=Math.max(260,st.clientWidth||innerWidth),vh=(window.visualViewport?.height||innerHeight),m=MOB(),
     short=vh<520&&innerWidth>vh,top=Math.max(0,st.getBoundingClientRect().top+scrollY),avail=short?vh-40:vh-Math.min(top,vh*.45)-(m?72:24),
     ch=Math.round(Math.max(220,Math.min(avail,cw*(m?1.7:innerWidth<=1080?1.25:.75)))),r=ch/cw;
   if(short&&!fitView.sc){fitView.sc=1;setTimeout(()=>scrollTo({top:st.getBoundingClientRect().top+scrollY-34}),300)}
   let w,h;if(r<=1){h=540;w=Math.round(Math.min(1600,540/Math.max(r,.34)))}else{w=540;h=Math.round(540*r)}/* v18 HD: the backing store matches the screen's device pixels, so the browser never resamples the art (capped on phones/tablets) */
-  const dpr=Math.max(1,window.devicePixelRatio||1),cssW=cv.getBoundingClientRect().width||cw;let dw=Math.round(cssW*dpr),dh=Math.round(dw*h/w);
+  const dpr=Math.max(1,window.devicePixelRatio||1),cssW=cv.getBoundingClientRect().width||cw;let dw=Math.round(cssW*dpr*(FB.lvl?FB.f:1)),dh=Math.round(dw*h/w);
   const cap=matchMedia("(pointer:coarse)").matches?3.4e6:5.2e6;if(dw*dh>cap){const f=Math.sqrt(cap/(dw*dh));dw=Math.round(dw*f);dh=Math.round(dw*h/w)}
   if(w===VW&&h===VH&&cv.width===dw&&cv.height===dh)return;VW=w;VH=h;RSC=dw/w;cv.width=dw;cv.height=dh;cv.style.aspectRatio=`${dw}/${dh}`;g.imageSmoothingEnabled=false}
 if(window.ResizeObserver){let rot=0,row=0;new ResizeObserver(en=>{const wv=Math.round(en[0].contentRect.width);if(wv===row)return;row=wv;clearTimeout(rot);rot=setTimeout(fitView,80)}).observe(cv)}
@@ -1352,6 +1360,9 @@ const STARS=Array.from({length:220},()=>({x:rnd()*VW,y:rnd()*VH,z:1+Math.floor(r
 const CINE={on:(()=>{try{return localStorage.getItem("trib3-cine")!=="0"}catch(e){return true}})(),grain:null,bl:null,sil:new WeakMap()};
 function hdSil(c){let s=CINE.sil.get(c);if(s)return s;s=document.createElement("canvas");s.width=c.width;s.height=c.height;const q=s.getContext("2d");q.drawImage(c,0,0);q.globalCompositeOperation="source-in";q.fillStyle="#020308";q.fillRect(0,0,s.width,s.height);CINE.sil.set(c,s);return s}
 function cineSkew(g,x,y){/* shadow falls down-right from the nucleus light and lies flat on the floor */const T=g.getTransform().translate(x+6,y+16).multiply(new DOMMatrix([1,0,-.9,-.42,0,0])).translate(-8,-24);return [T.a,T.b,T.c,T.d,T.e,T.f]}
+/* gfx G01: grade + vignette gradients built once per canvas size */
+function cineGV(W2,H2){const c=CINE.gv;if(c&&c.w===W2&&c.h===H2)return c;const tg=g.createLinearGradient(0,0,W2,H2);tg.addColorStop(0,"#1a6f8f");tg.addColorStop(.55,"#5a5a7a");tg.addColorStop(1,"#d9853b");
+  const vg=g.createRadialGradient(W2/2,H2/2,Math.min(W2,H2)*.32,W2/2,H2/2,Math.hypot(W2,H2)*.58);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(2,3,10,.62)");return CINE.gv={w:W2,h:H2,tg,vg}}
 function cinePass(t,z,ox,oy){const W2=cv.width,H2=cv.height,now=performance.now();CINE.ft=CINE.ft==null?16:CINE.ft*.97+Math.min(100,now-(CINE.lt||now))*.03;CINE.lt=now;if(!CINE.lite&&CINE.ft>30&&t>8000)CINE.lite=1;/* slow device: keep the grade, drop the heavy passes */
   g.save();g.setTransform(1,0,0,1,0,0);if(!CINE.lite){
   if(!CINE.bl){CINE.bl=document.createElement("canvas")}const b=CINE.bl,bw=Math.max(60,W2>>3),bh=Math.max(40,H2>>3);if(b.width!==bw||b.height!==bh){b.width=bw;b.height=bh}
@@ -1359,8 +1370,8 @@ function cinePass(t,z,ox,oy){const W2=cv.width,H2=cv.height,now=performance.now(
   g.imageSmoothingEnabled=true;g.globalCompositeOperation="overlay";g.globalAlpha=.28;g.drawImage(cv,0,0);g.globalCompositeOperation="lighter";g.globalAlpha=.3;g.drawImage(b,0,0,W2,H2);g.globalAlpha=.1;g.drawImage(b,-W2*.02,0,W2*1.04,H2)}
   /* anamorphic streak across the nucleus */
   const J=E["trib3.lead"];if(J){const X=(J.x*z+ox)*RSC,Y=((J.y-10)*z+oy)*RSC,k=.55+.15*Math.sin(t/700),gr=g.createLinearGradient(X-W2*.45,0,X+W2*.45,0);gr.addColorStop(0,"rgba(80,200,255,0)");gr.addColorStop(.5,`rgba(120,230,255,${.28*k})`);gr.addColorStop(1,"rgba(80,200,255,0)");g.globalAlpha=1;g.fillStyle=gr;g.fillRect(X-W2*.45,Y-1.5*RSC,W2*.9,3*RSC)}
-  g.globalCompositeOperation="soft-light";g.globalAlpha=.45;const tg=g.createLinearGradient(0,0,W2,H2);tg.addColorStop(0,"#1a6f8f");tg.addColorStop(.55,"#5a5a7a");tg.addColorStop(1,"#d9853b");g.fillStyle=tg;g.fillRect(0,0,W2,H2);
-  g.globalCompositeOperation="source-over";g.globalAlpha=1;const vg=g.createRadialGradient(W2/2,H2/2,Math.min(W2,H2)*.32,W2/2,H2/2,Math.hypot(W2,H2)*.58);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(2,3,10,.62)");g.fillStyle=vg;g.fillRect(0,0,W2,H2);
+  g.globalCompositeOperation="soft-light";g.globalAlpha=.45;const GV=cineGV(W2,H2);g.fillStyle=GV.tg;g.fillRect(0,0,W2,H2);
+  g.globalCompositeOperation="source-over";g.globalAlpha=1;g.fillStyle=GV.vg;g.fillRect(0,0,W2,H2);
   if(!CINE.grain){const n=document.createElement("canvas");n.width=n.height=128;const x=n.getContext("2d"),im=x.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=13}x.putImageData(im,0,0);CINE.grain=g.createPattern(n,"repeat")}
   g.globalCompositeOperation="overlay";g.fillStyle=CINE.grain;const gx=reduce?0:(Math.random()*128)|0,gy=reduce?0:(Math.random()*128)|0;g.translate(-gx,-gy);g.fillRect(gx,gy,W2,H2);
   g.restore();g.globalCompositeOperation="source-over";g.globalAlpha=1;g.imageSmoothingEnabled=false}
@@ -1457,6 +1468,55 @@ function fxBakeLights(a,b,PL){/* a: darkness map ctx (destination-out), b: half-
     q.globalCompositeOperation="destination-in";const g2=q.createRadialGradient(64,64,0,64,64,64);g2.addColorStop(0,"rgba(0,0,0,0)");g2.addColorStop(.14,"rgba(0,0,0,0)");g2.addColorStop(.34,"rgba(0,0,0,1)");g2.addColorStop(.7,"rgba(0,0,0,.35)");g2.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g2;q.fillRect(0,0,128,128);FX.ray=c;
     FX.mo=[];for(let i=0;i<28;i++){const an=rnd(i,1)*6.283,d=14+rnd(i,2)*48;FX.mo.push([48*TS+Math.cos(an)*d,31*TS+Math.sin(an)*d*.9,rnd(i,3)*6.283,0])}
     for(let i=0;i<16;i++)FX.mo.push([92*TS-6-rnd(i,4)*84,25*TS+4+rnd(i,5)*104,rnd(i,6)*6.283,1])}}
+/* gfx G09 wear + decals: baked once into the 2x map (1 tile = 16px) before the gloss and AO bakes. Deterministic (tile hash), open floor only (never props, walls, hull), nothing per frame. */
+function fxWear(q){q.save();q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over";q.imageSmoothingEnabled=false;
+  const T=TS*2,F=(x,y,w,h,c)=>{q.fillStyle=c;q.fillRect(x,y,w,h)},
+    gk=(c,r)=>c<0||r<0||c>=COLS||r>=ROWS?0:G[K(c,r)],wl=(c,r)=>{const v=gk(c,r);return v===1||v===7},
+    fl=(c,r)=>{const v=gk(c,r);return v>1&&v!==7&&!BLK[K(c,r)]},
+    AMB0="rgba(228,172,60,.42)",DRK0="rgba(12,14,18,.42)",MARKC="rgba(236,180,62,.24)",GR="rgba(10,8,6,.16)";
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!fl(c,r))continue;const v=G[K(c,r)],x=c*T,y=r*T,h=(c*73856093^r*19349663)>>>0;
+    if(v===5){/* hazard stripes on both thresholds of a door; 25% softer where the door doesn't open onto a warm venture floor (Fable review) */
+      const wv=D4.some(([dc,dr])=>{const k=gk(c+dc,r+dr);return k===2||k===9}),AMB=wv?AMB0:"rgba(228,172,60,.32)",DRK=wv?DRK0:"rgba(12,14,18,.32)";
+      if(fl(c,r-1)&&fl(c,r+1)){for(let j=0;j<3;j++)for(let i=0;i<T;i++){const a=((x+i+j)>>2)&1?AMB:DRK;F(x+i,y+j,1,1,a);F(x+i,y+T-1-j,1,1,a)}}
+      else{for(let j=0;j<3;j++)for(let i=0;i<T;i++){const a=((y+i+j)>>2)&1?AMB:DRK;F(x+j,y+i,1,1,a);F(x+T-1-j,y+i,1,1,a)}}
+      continue}
+    const U=wl(c,r-1),D=wl(c,r+1),L=wl(c-1,r),Rr=wl(c+1,r),dU=gk(c,r-1)===5,dD=gk(c,r+1)===5,dL=gk(c-1,r)===5,dR=gk(c+1,r)===5,nd=dU||dD||dL||dR;
+    /* anti-tiling: a few plates sit a shade darker / lighter */
+    if(v!==3){const k=(h>>>12)%7;if(k===0)F(x,y,T,T,"rgba(0,0,0,.05)");else if(k===1)F(x,y,T,T,"rgba(255,255,255,.022)")}
+    if(v===3){/* corridor paint: keep-clear corner brackets facing each door, lane dashes down the middle */
+      const opp=k=>[1,2,3].some(n=>k(n)===5);
+      if((dU&&opp(n=>gk(c,r+n)))||(dD&&opp(n=>gk(c,r-n)))||(dL&&opp(n=>gk(c+n,r)))||(dR&&opp(n=>gk(c-n,r)))){}
+      else if(dU||dD){const yy=dU?y+12:y+2,lf=gk(c-1,dU?r-1:r+1)!==5,xx=lf?x+1:x+T-3;F(xx,dU?y+7:y+2,2,7,MARKC);F(lf?x+1:x+T-8,yy,7,2,MARKC)}
+      else if(dL||dR){const xx=dL?x+12:x+2,tp=gk(dL?c-1:c+1,r-1)!==5,yy=tp?y+1:y+T-3;F(dL?x+7:x+2,yy,7,2,MARKC);F(xx,tp?y+1:y+T-8,2,7,MARKC)}
+      if(gk(c,r+1)===3&&gk(c,r-1)!==3&&c%2===0)F(x+4,y+T-3,8,1,"rgba(255,255,255,.07)");
+      else if(gk(c+1,r)===3&&gk(c-1,r)!==3&&gk(c,r-1)===3&&gk(c,r+1)===3&&r%2===0)F(x+T-2,y+4,1,8,"rgba(255,255,255,.07)");
+      if(h%19===0)F(x+3+(h>>>6)%7,y+5+(h>>>10)%6,5,1,"rgba(255,255,255,.06)")}
+    else{/* traffic wear: polished streaks where people step through a door */
+      if(dU||dD){F(x+3,y+2,1,10,"rgba(255,255,255,.07)");F(x+8,y+4,1,9,"rgba(255,255,255,.07)");F(x+12,y+1,1,11,"rgba(255,255,255,.07)")}
+      else if(dL||dR){F(x+2,y+4,10,1,"rgba(255,255,255,.07)");F(x+4,y+9,9,1,"rgba(255,255,255,.07)");F(x+1,y+12,11,1,"rgba(255,255,255,.07)")}
+      /* scuffs: a short dark drag mark or a light scratch on the odd plate */
+      if(v!==11&&!nd){if(h%13===0){const sx=x+3+(h>>>6)%6,sy=y+6+(h>>>10)%5;for(let i=0;i<3;i++)F(sx+i*2,sy+i,2,1,"rgba(0,0,0,.15)")}
+        else if(h%17===0)F(x+2+(h>>>6)%7,y+7+(h>>>10)%6,5,1,"rgba(255,255,255,.07)")}
+      /* floor vent under the wall on the odd plate */
+      if(U&&!L&&!Rr&&gk(c,r-1)===1&&h%9===4&&fl(c-1,r)&&fl(c+1,r)){F(x+2,y+7,12,7,"rgba(6,8,11,.62)");for(let i=0;i<3;i++)F(x+3,y+8+i*2,10,1,"rgba(150,165,185,.24)");F(x+2,y+14,12,1,"rgba(255,255,255,.09)")}}
+    /* grime: stepped wedge in wall corners, thin dust line along the odd wall base */
+    if(U&&L){F(x,y,6,2,GR);F(x,y+2,4,2,GR);F(x,y+4,2,2,GR)}if(U&&Rr){F(x+T-6,y,6,2,GR);F(x+T-4,y+2,4,2,GR);F(x+T-2,y+4,2,2,GR)}
+    if(D&&L){F(x,y+T-2,6,2,GR);F(x,y+T-4,4,2,GR);F(x,y+T-6,2,2,GR)}if(D&&Rr){F(x+T-6,y+T-2,6,2,GR);F(x+T-4,y+T-4,4,2,GR);F(x+T-2,y+T-6,2,2,GR)}
+    if(D&&h%3===0)F(x+(h>>>5)%9,y+T-2,3+(h>>>9)%4,2,"rgba(10,8,6,.13)");
+    if(L&&(h>>>3)%3===0)F(x,y+(h>>>7)%9,2,3+(h>>>11)%4,"rgba(10,8,6,.12)");
+    if(Rr&&(h>>>4)%3===0)F(x+T-2,y+(h>>>8)%9,2,3+(h>>>13)%4,"rgba(10,8,6,.12)")}
+  /* cable conduits: a clipped floor conduit from a junction box to each team-room archive terminal; twin feeds between the engine-room reactors */
+  VEN.forEach(v=>{const M=MOD[v],r=M.ty+9,y=r*T+10;let first=1;for(let ix=8;ix<=13;ix++){const c=M.x+ix;if(!fl(c,r)||G[K(c,r)]!==2)continue;const x=c*T;
+      F(x,y,T,1,"rgba(84,94,110,.5)");F(x,y+1,T,1,"rgba(6,7,10,.6)");if(first){F(x,y-2,5,5,"rgba(20,23,29,.75)");F(x+1,y-1,3,1,"rgba(150,165,185,.35)");first=0}else if(ix%2)F(x+7,y-1,2,4,"rgba(128,140,158,.45)")}});
+  for(let r=30;r<=33;r++){const c=9;if(!fl(c,r))continue;const x=c*T,y=r*T;[4,10].forEach(o=>{F(x+o,y,1,T,"rgba(84,94,110,.5)");F(x+o+1,y,1,T,"rgba(6,7,10,.6)")});F(x+3,y+7,10,2,"rgba(128,140,158,.4)")}
+  /* venture emblems: a faint geometric mark in the venture colour on the open floor between the desk rows (active ventures only) */
+  VEN.forEach((v,vi)=>{if(!on(v))return;const M=MOD[v],cx=Math.round((M.x+7.5)*T),cy=(M.ty+5)*T,col=P[v].color,cells=new Set(),
+      poly=(n,rot,rad)=>{for(let e=0;e<n;e++){const a0=rot+e*2*Math.PI/n,a1=rot+(e+1)*2*Math.PI/n,x0=Math.cos(a0)*rad,y0=Math.sin(a0)*rad,x1=Math.cos(a1)*rad,y1=Math.sin(a1)*rad;
+        for(let t=0;t<=40;t++){const px=Math.floor((x0+(x1-x0)*t/40)/2),py=Math.floor((y0+(y1-y0)*t/40)/2);cells.add(px+","+py)}}},
+      SH=[[4,0],[6,Math.PI/6],[3,-Math.PI/2],[8,Math.PI/8],[5,-Math.PI/2],[4,Math.PI/4]][vi%6];
+    poly(SH[0],SH[1],13);if(vi%2)poly(SH[0],SH[1]+Math.PI,6);else{cells.add("-1,-1");cells.add("0,-1");cells.add("-1,0");cells.add("0,0")}
+    const fc=rgba(mix(col,"#ffffff",.25),.20);cells.forEach(k=>{const p=k.split(","),X=cx+p[0]*2,Y=cy+p[1]*2,c=Math.floor(X/T),r=Math.floor(Y/T);if(G[K(c,r)]===2&&RM[K(c,r)]===v&&!BLK[K(c,r)])F(X,Y,2,2,fc)})});
+  q.restore();q.imageSmoothingEnabled=false}
 function fxBakeAO(q){/* soft darkening where floor meets walls, in room corners and under furniture; drawn once into the 2x map */
   const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c},m=mk(W,H),a=m.getContext("2d"),f=mk(W,H),b=f.getContext("2d");a.fillStyle="#000";b.fillStyle="#000";
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const v=G[K(c,r)];if(!v)continue;const x=c*TS,y=r*TS;if(v===1||v===7)a.fillRect(x,y,TS,TS);else if(BLK[K(c,r)])a.fillRect(x+1,y+4,TS-2,TS-1);else b.fillRect(x,y,TS,TS)}
@@ -1499,7 +1559,7 @@ function fxGloss(g,all,x0,x1,y0,y1,ps){if(ps<1.5)return;
   g.imageSmoothingEnabled=false;g.globalAlpha=1}
 const FLASH={};let last=0;
 function frame(t){
-  const dt=Math.min(50,t-last||16);last=t;
+  const dt=Math.min(50,t-last||16);fbTick(t,t-last);last=t;
   const zt=zTarget();cam.z+=(zt-cam.z)*(reduce?1:0.12);if(Math.abs(cam.z-zt)<.004)cam.z=zt;
   let tx=cam.mode==="follow"?ME.x:W/2,ty=cam.mode==="follow"?ME.y:H/2;const hw=VW/2/cam.z,hh=VH/2/cam.z;
   tx=W<=hw*2?W/2:Math.max(hw,Math.min(W-hw,tx));ty=H<=hh*2?H/2:Math.max(hh,Math.min(H-hh,ty));
@@ -3402,7 +3462,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"bbc3c92",at:"2026-12-18T18:20:54Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"d0714a8",at:"2026-12-18T18:57:31Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
