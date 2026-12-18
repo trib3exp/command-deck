@@ -410,6 +410,29 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
 .idnote{display:flex;flex-wrap:wrap;gap:8px}.idnote input{flex:1 1 200px;min-height:42px;border-radius:8px;border:1px solid #3a5a48;background:#0b1a12;color:inherit;padding:6px 10px;font-size:16px}
 .idpend{color:#ffe066;font-size:14px}.idship summary{cursor:pointer;color:#8fd3ff;font-size:14px;min-height:32px;display:flex;align-items:center}.idship ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#cfe9da}
 .idempty{text-align:center;color:#9fb5a9;padding:20px 0;margin:0;font-size:15px}
+
+/* v21 Team view (Notion "Team access") + Funnels board */
+body.tm #inbtn,body.tm #idbtn,body.tm #libbtn,body.tm #shiftbtn,body.tm #gjb,body.tm #needs,body.tm #lanesec,body.tm #t-comms,body.tm #p-comms,body.tm #tick,body.tm #useT,body.tm #mnav [data-go=comms],body.tm #mnav [data-go=lanes],body.tm #mnav [data-go=lib]{display:none!important}
+body:not(.tm) .tmonly{display:none!important}
+.mode.tmb{background:#13283a;color:#bfe6ff;border-color:#2c5677}
+.wkbox.fnbox{max-width:980px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f141b;border-color:#6cc6ff;box-shadow:0 0 0 3px #0f141b,0 0 0 6px #23477a;color:#eef1f5}
+.wkbox.fnbox header{border-bottom-color:#2a3140}.wkbox.fnbox header b{color:#bfe6ff}
+.fnbox .vtiles b,.fnbox .vgl b{font-family:inherit;font-weight:700;letter-spacing:0}.fnbox .vtiles span{font-size:13px}.fnbox .vgl{font-size:15px}
+#fnb{overflow:auto;padding:12px 14px 18px;-webkit-overflow-scrolling:touch}
+.fnin{margin:0 0 12px;font-size:16px;line-height:1.5;color:#d6dde6}.fnin a{color:#9fd8ff}.fnlive{color:var(--mint);white-space:nowrap}
+.fngrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.fncard{margin-top:0}.fnhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fnhd h3{margin:0;font:700 19px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);letter-spacing:0;text-transform:none}
+.fn .vsub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.fnk{font-size:12.5px;color:var(--dim);text-transform:none;letter-spacing:0;font-weight:400}
+.fnl0{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}
+.fnl0 li{display:grid;grid-template-columns:minmax(7.2em,9em) 1fr 3.2em 3.4em;gap:4px 8px;align-items:center;font-size:15px}
+.fnl0 .fnl{color:#e8edf3;line-height:1.2}.fnl0 .fnl small{display:block;color:var(--dim);font-size:12.5px}
+.fnb{height:16px;background:#232a35;border-radius:5px;overflow:hidden}.fnb i{display:block;height:100%;border-radius:5px;min-width:0}
+.fnn{text-align:right;font-size:16px;color:#fff}.fnp{text-align:right;color:#bfe6ff;font-size:14px}
+.fnnm{grid-column:1/-1;font-size:13.5px;color:#c9d2dd;line-height:1.45;padding-left:.2em}
+.fnfoot{margin:14px 0 0;font-size:13.5px;color:var(--dim);line-height:1.5}
+#tmm .box p{font-size:16px;line-height:1.5}#tmc{font-size:18px;letter-spacing:.02em}
+.tmhi{font-size:16px;line-height:1.5;color:#d6dde6}
+@media (max-width:760px){.fnl0 li{grid-template-columns:minmax(6.4em,7.6em) 1fr 2.8em 3em;font-size:15px}.wkbox.fnbox{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;border-width:0;box-shadow:none}}
 </style>
 <style>/* Crew 24/7 (v16) */
 #shiftbtn{display:inline-flex;align-items:center;gap:6px;max-width:300px}#shiftbtn .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -431,8 +454,8 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 207e770</button></div>
-  <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build c4f11f6</button></div>
+  <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button>
   <div class="stats" id="stats"></div>
   <claude-people></claude-people><claude-share></claude-share>
@@ -520,11 +543,15 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
   <div class="lgrid"><nav id="libven" aria-label="Ventures"></nav><section class="lmain"><div id="libtabs" role="tablist" aria-label="Time"></div><div id="libbody"></div></section></div>
   <div class="lhelp">↑↓ move · ←→ switch tab · Enter open · / search · Esc close</div>
 </div></div>
-<nav class="mnav" id="mnav" aria-label="Sections"><button type="button" data-go="map">Map</button><button type="button" data-go="room">Venture</button><button type="button" data-go="comms">Jarvis<span class="badge" id="mbadge" hidden></span></button><button type="button" data-go="lanes">Missions</button><button type="button" data-go="lib">Archive</button></nav>
+<div class="modal" id="fnm" hidden><div class="wkbox fnbox" role="dialog" aria-modal="true" aria-labelledby="fnh"><header><b id="fnh">📊 Funnels</b><button class="btn sm" id="fnx" type="button">Close</button></header><div id="fnb"></div></div></div>
+<div class="modal" id="tmm" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="tmh"><h2 id="tmh" style="font-size:22px">Team view</h2>
+  <p class="d">Open the personal link TRIB3 sent you, or paste your team code. This view is read only: funnel progress for the ventures shared with you, and the crew at work.</p>
+  <form id="tmf"><label for="tmc">Team code</label><input id="tmc" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="abcd-word-word-word-word-12" required><div class="row"><button class="btn go">Open the ship</button></div><p class="note" id="tme" role="alert"></p></form></div></div>
+<nav class="mnav" id="mnav" aria-label="Sections"><button type="button" data-go="map">Map</button><button type="button" data-go="room">Venture</button><button type="button" data-go="funnels" class="tmonly">Funnels</button><button type="button" data-go="comms">Jarvis<span class="badge" id="mbadge" hidden></span></button><button type="button" data-go="lanes">Missions</button><button type="button" data-go="lib">Archive</button></nav>
 <p class="sr" id="live" aria-live="polite"></p>
 <script>
 {
-const REG={"version": 2, "generatedAt": "2026-12-14", "syncedAt": "2026-12-18T04:20:08Z", "statusLegend": {"priority": "top focus", "active": "running", "building": "setting up", "concept": "designed, not built", "pipeline": "ideas", "finished": "close-out only", "dormant": "not activated"}, "hub": {}, "timeline": [], "projects": [{"id": "trib3", "name": "Trib3", "emoji": "🔵", "color": "#3B82F6", "status": "active", "statusLabel": "Active", "kind": "umbrella", "priority": 2, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "trib3-os", "name": "Trib3 OS", "emoji": "📱", "color": "#6366F1", "status": "concept", "statusLabel": "Concept", "kind": "product", "priority": 6, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "trib3-media", "name": "Trib3 Media", "emoji": "📸", "color": "#EC4899", "status": "active", "statusLabel": "Active", "kind": "media", "priority": 7, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "house-bl3nd", "name": "House Bl3nd", "emoji": "🏠", "color": "#EF4444", "status": "active", "statusLabel": "Active · REDEYE", "kind": "events", "priority": 1, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "run-club", "name": "Run Club", "emoji": "🏃", "color": "#22C55E", "status": "finished", "statusLabel": "Finished · close-out", "kind": "community", "priority": 8, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "acorp", "name": "Acorp", "emoji": "🟠", "color": "#F97316", "status": "priority", "statusLabel": "Priority", "kind": "real-estate", "priority": 0, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "s3ssions", "name": "S3ssions", "emoji": "🎧", "color": "#A855F7", "status": "building", "statusLabel": "Building", "kind": "studio", "priority": 3, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "sandbox", "name": "Sandbox", "emoji": "🧰", "color": "#06B6D4", "status": "active", "statusLabel": "Early stage", "kind": "vendors", "priority": 4, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "noi", "name": "NOI", "emoji": "🏝️", "color": "#14B8A6", "status": "dormant", "statusLabel": "Not activated", "kind": "syndication", "priority": 9, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "wecare", "name": "WeCare", "emoji": "🏥", "color": "#64748B", "status": "dormant", "statusLabel": "Not activated", "kind": "health", "priority": 10, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "new-initiatives", "name": "New Initiatives", "emoji": "💡", "color": "#EAB308", "status": "pipeline", "statusLabel": "20 in pipeline", "kind": "pipeline", "priority": 5, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}]};
+const REG={"version": 2, "generatedAt": "2026-12-14", "syncedAt": "2026-12-18T04:21:35Z", "statusLegend": {"priority": "top focus", "active": "running", "building": "setting up", "concept": "designed, not built", "pipeline": "ideas", "finished": "close-out only", "dormant": "not activated"}, "hub": {}, "timeline": [], "projects": [{"id": "trib3", "name": "Trib3", "emoji": "🔵", "color": "#3B82F6", "status": "active", "statusLabel": "Active", "kind": "umbrella", "priority": 2, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "trib3-os", "name": "Trib3 OS", "emoji": "📱", "color": "#6366F1", "status": "concept", "statusLabel": "Concept", "kind": "product", "priority": 6, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "trib3-media", "name": "Trib3 Media", "emoji": "📸", "color": "#EC4899", "status": "active", "statusLabel": "Active", "kind": "media", "priority": 7, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "house-bl3nd", "name": "House Bl3nd", "emoji": "🏠", "color": "#EF4444", "status": "active", "statusLabel": "Active · REDEYE", "kind": "events", "priority": 1, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "run-club", "name": "Run Club", "emoji": "🏃", "color": "#22C55E", "status": "finished", "statusLabel": "Finished · close-out", "kind": "community", "priority": 8, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "acorp", "name": "Acorp", "emoji": "🟠", "color": "#F97316", "status": "priority", "statusLabel": "Priority", "kind": "real-estate", "priority": 0, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "s3ssions", "name": "S3ssions", "emoji": "🎧", "color": "#A855F7", "status": "building", "statusLabel": "Building", "kind": "studio", "priority": 3, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "sandbox", "name": "Sandbox", "emoji": "🧰", "color": "#06B6D4", "status": "active", "statusLabel": "Early stage", "kind": "vendors", "priority": 4, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "noi", "name": "NOI", "emoji": "🏝️", "color": "#14B8A6", "status": "dormant", "statusLabel": "Not activated", "kind": "syndication", "priority": 9, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "wecare", "name": "WeCare", "emoji": "🏥", "color": "#64748B", "status": "dormant", "statusLabel": "Not activated", "kind": "health", "priority": 10, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "new-initiatives", "name": "New Initiatives", "emoji": "💡", "color": "#EAB308", "status": "pipeline", "statusLabel": "20 in pipeline", "kind": "pipeline", "priority": 5, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}]};
 /* Crew 24/7 (v16) data + helpers: declared right after REG so renderRoom()/deriveStates() can use them at startup. */
 const CREW=REG.crew||null;
 const CKC={night:"#b48cff",crew:"#6cc6ff",research:"#5fe3a1",optimize:"#ffc547",intake:"#ff9f43",outreach:"#ff7ac8",briefing:"#7ff0ff",sync:"#55606f",jarvis:"#ffd56b",apollo:"#a6afbc",content:"#ff4fd8",manual:"#8fa3b8"};
@@ -569,7 +596,8 @@ const aName=id=>AG[id]?(AG[id].v==="trib3"||AG[id].role==="lead"?AG[id].name:`${
 /* ================= state ================= */
 const S={sel:IDS.includes(location.hash.slice(1))?location.hash.slice(1):"trib3",tab:"room",mode:"spectator",tasks:{},comms:{},notion:{},nerr:{},settings:{autopilot:false,shift:0,lastShift:0},lock:null,running:{},unread:0,owner:false,jbusy:0,scribeUntil:0};
 let db=null,mcp=null,sample=null,user=null;
-const RUN=window.TRIB3_RUNNER||(()=>{if(/claude/.test(location.hostname))return null;try{const r=JSON.parse(localStorage.getItem("deck-runner")||"null");return r&&/^(wss:\/\/|ws:\/\/localhost[:/])/.test(r.ws)?(r.mode==="guest"?{ws:r.ws,mode:"guest",remote:1,guest:{name:String(r.name||"Guest").slice(0,24)}}:{ws:r.ws,mode:"owner",remote:1}):null}catch(e){return null}})();
+const TMV={sig:"",code:"",join:"",d:null,name:"",ven:null,ext:[],liveAt:0,liveHello:false,revoked:false,stop:false,busy:false};
+const RUN=window.TRIB3_TEAM?tmRun():window.TRIB3_RUNNER||(()=>{if(/claude/.test(location.hostname))return null;try{const r=JSON.parse(localStorage.getItem("deck-runner")||"null");return r&&/^(wss:\/\/|ws:\/\/localhost[:/])/.test(r.ws)?(r.mode==="guest"?{ws:r.ws,mode:"guest",remote:1,guest:{name:String(r.name||"Guest").slice(0,24)}}:{ws:r.ws,mode:"owner",remote:1}):null}catch(e){return null}})();
 const RAPI=()=>RUN&&/^wss?:/.test(RUN.ws||"")?RUN.ws.replace(/^ws/,"http").replace(/\/ws\/?$/,"")+"/api/state":"/api/state";
 const can=()=>S.mode==="captain";
 const live=m=>{document.getElementById("live").textContent=m};
@@ -1648,9 +1676,9 @@ function setTab(t){S.tab=t;document.getElementById("t-room").setAttribute("aria-
   document.getElementById("p-room").hidden=t!=="room";const pc=document.getElementById("p-comms");pc.hidden=t!=="comms";pc.style.display=t==="comms"?"flex":"none";
   if(t==="comms"){S.unread=0;renderBadge();scrollFeed()}}
 const swatch=(id,cls="sw")=>`<span class="${cls}" style="background:${esc(P[id].color)}">${esc(P[id].name[0])}</span>`;
-function renderMode(){const el=document.getElementById("mode");el.className="mode"+(can()?" cap":"");el.textContent=can()?"Captain":S.mode==="locked"?"Locked · spectating":"Spectator · read only"}
+function renderMode(){if(window.TRIB3_TEAM){const el=document.getElementById("mode");el.hidden=false;el.className="mode tmb";el.textContent=TMV.revoked?"Team view · off":TMV.name?`Team · ${TMV.name} · view only`:"Team view · read only";return}const el=document.getElementById("mode");el.className="mode"+(can()?" cap":"");el.textContent=can()?"Captain":S.mode==="locked"?"Locked · spectating":"Spectator · read only"}
 function renderStats(){const T=Object.values(S.tasks),busy=Object.keys(ST).filter(k=>k!=="_war"&&["working","planning","standup","meeting"].includes(ST[k].s)).length,dn=T.filter(t=>t.status==="done"&&t.finished&&Date.now()-t.finished<864e5).length;
-  document.getElementById("stats").innerHTML=[[Object.keys(AG).filter(a=>on(AG[a].v)).length,"agents aboard"],[busy,"busy now"],[needYou(),"need you"],[dn,"done today"]].map(([b,s])=>`<span class="stat"><b>${b}</b>${s}</span>`).join("")}
+  document.getElementById("stats").innerHTML=[[Object.keys(AG).filter(a=>on(AG[a].v)).length,"agents aboard"],[busy,"busy now"],...(window.TRIB3_TEAM?[]:[[needYou(),"need you"]]),[dn,"done today"]].map(([b,s])=>`<span class="stat"><b>${b}</b>${s}</span>`).join("")}
 function renderRail(){document.getElementById("rail").innerHTML=IDS.map(id=>vCard(id)).join("");renderNeeds()}
 const inLane=(t,k)=>k==="active"?["planning","working"].includes(t.status):k==="done"?["done","failed"].includes(t.status):t.status===k;
 /* Assembly line (v12, Dec 18): tabs instead of four columns, grouped by venture, repeats merged (xN), routine + practice runs folded away, Done = last 24 h. */
@@ -1798,7 +1826,8 @@ const asArr=x=>Array.isArray(x)?x:Object.values(x||{});
 const vDays=d=>Math.round((new Date(d+"T12:00")-new Date(today()+"T12:00"))/864e5);
 const vWhen=n=>n==null||n<0?"":n===0?"Today":n===1?"Tomorrow":`In ${n} days`;
 function vNext(id){const d=(P[id].deals||[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.date||"")&&x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date))[0];return d?{l:String(d.name).split(/ \(|; /)[0].slice(0,56),d:d.date,n:vDays(d.date)}:null}
-function vData(id){const p=P[id]||{},tr=p.tracker||{},o={mix:null,goal:null,pipe:null,tiles:[],needs:[],next:vNext(id),live:false,asOf:""},need=(t,n,x)=>o.needs.push({t,n,...(x||{})});
+function vData(id){if(window.TRIB3_TEAM&&id!=="trib3"&&!tmOk(id))return {mix:null,goal:null,pipe:null,tiles:[],needs:[],next:null,live:false,asOf:"",locked:true};return tmVD(id,vData0(id))}
+function vData0(id){const p=P[id]||{},tr=p.tracker||{},o={mix:null,goal:null,pipe:null,tiles:[],needs:[],next:vNext(id),live:false,asOf:""},need=(t,n,x)=>o.needs.push({t,n,...(x||{})});
   if(id==="acorp"){const LV=Object.values(S.leads).filter(l=>l.verified&&!l.rejected),live=!!(RUN&&LV.length),c=tr.crm||{};o.live=live;o.asOf=live?"":c.asOf||"";
     const cnt=(f)=>LV.reduce((a,l)=>{const k=f(l);a[k]=(a[k]||0)+1;return a},{});
     const st=live?cnt(l=>l.leadStatus||"No status"):(c.status||{}),sg=live?cnt(stg):(c.stage||{}),total=live?LV.length:(c.leads||0);
@@ -1820,7 +1849,7 @@ function vData(id){const p=P[id]||{},tr=p.tracker||{},o={mix:null,goal:null,pipe
     o.mix={label:"Ideas by status",parts:Object.entries(by).map(([k,n])=>({l:k,n,c:/progress/i.test(k)?"#ffc547":/done|launch/i.test(k)?"#5fe3a1":"#6b7380"}))};
     o.tiles=[{l:"Ideas",v:I.length},{l:"In progress",v:by["In progress"]||0}]}
   else{(tr.tiles||[]).forEach(t=>o.tiles.push(t));(tr.needs||[]).forEach(x=>need(x.t,x.n,{by:x.by}))}
-  if(id!=="acorp"&&id!=="house-bl3nd")o.tiles.push({l:"Open tasks",v:(p.openTasks||[]).length});
+  if(id!=="acorp"&&id!=="house-bl3nd")o.tiles.push({l:"Open tasks",v:(p.openTasks||[]).length||p.openTaskCount||0});
   return o}
 function vMix(m,big){if(!m||!m.parts.length)return "";
   return `<div class="vmix${big?" big":""}" role="img" aria-label="${esc(m.label+": "+m.parts.map(x=>x.n+" "+x.l).join(", "))}">${m.parts.map(x=>`<i style="flex:${x.n};background:${x.c}"></i>`).join("")}</div>${big?`<div class="vleg">${m.parts.map(x=>`<span><i style="background:${x.c}"></i>${x.n} ${esc(x.l)}</span>`).join("")}</div>`:""}`}
@@ -1831,7 +1860,7 @@ function vTiles(t){return t.length?`<div class="vtiles">${t.map(x=>`<div class="
 function vNeedChips(o){return o.needs.length?`<div><div class="vsub">Needs you</div><div class="vneeds">${o.needs.map(x=>`<span class="nchip"><i></i>${x.n!=null?`<b>${esc(x.n)}</b>`:""}<span>${esc(x.t)}${x.by?` · ${esc(vWhen(vDays(x.by)).toLowerCase())}`:""}</span></span>`).join("")}</div></div>`:""}
 function vHero(id){const p=P[id],o=vData(id),nx=o.next;
   return `<div class="vhero" style="--vc:${esc(p.color)}">${vNeedChips(o)}${vGoal(o.goal)}${o.mix&&id!=="house-bl3nd"?`<div><div class="vsub">${esc(o.mix.label)}</div>${vMix(o.mix,true)}</div>`:""}${vPipe(o.pipe)}${vTiles(o.tiles)}${nx?`<div class="vnext"><b>${esc(vWhen(nx.n))}</b> · ${esc(nx.l)} · ${esc(fmtD(nx.d))}</div>`:""}${o.live?'<p class="vasof" style="margin:0">Live from the runner</p>':o.asOf?`<p class="vasof" style="margin:0">Numbers as of ${esc(vAsOf(o.asOf)||o.asOf)} · live when the runner is connected</p>`:""}</div>${id==="acorp"&&RUN?outreachView()+linkedinPanel():""}`}
-function vKey(id,o){if(id==="trib3"){const n=VEN.reduce((a,v)=>a+vData(v).needs.length,0);return `${VEN.filter(on).length} ventures live${n?` · ${n} asks for you`:""}`}
+function vKey(id,o){if(o&&o.locked)return "🔒 Not shared with you";if(window.TRIB3_TEAM&&id==="trib3")return `${VEN.filter(tmOk).length} shared with you · view only`;if(window.TRIB3_TEAM&&id==="acorp"){const t=k=>(o.tiles.find(x=>x.l===k)||{}).v??0;return `${t("Leads in CRM")} leads · ${t("Hot")} hot · ${t("Emails sent")} emails sent`}if(id==="trib3"){const n=VEN.reduce((a,v)=>a+vData(v).needs.length,0);return `${VEN.filter(on).length} ventures live${n?` · ${n} asks for you`:""}`}
   if(id==="acorp")return `${o.tiles[0].v} leads · ${o.tiles[1].v} hot · ${o.tiles[3].v} emails to OK`;
   if(id==="house-bl3nd")return `${o.tiles[0].v} sponsors · ${o.tiles[1].v} signed`;
   if(o.next&&o.next.n<=45)return `${o.next.l.split(" · ")[0].split(" (")[0]}: ${vWhen(o.next.n).toLowerCase()}`;
@@ -1857,7 +1886,7 @@ function taskList(p,id,isN){const T=p.openTasks||[];if(!T.length)return "";
   const used=new Set(G.flatMap(g=>g.ix)),rest=T.map((t,i)=>i).filter(i=>!used.has(i));if(rest.length)G.push({label:"Other",ix:rest});
   return `<h3>Open tasks <span class="d">${T.length}</span></h3>${G.map(g=>grp(id+"|"+g.label,g.label,g.ix)).join("")}`}
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.tg)(window.__tgo||(window.__tgo={}))[d.dataset.tg]=d.open},true);
-function renderRoom(){
+function renderRoom(){if(window.TRIB3_TEAM)return tmRoom();
   const id=S.sel,p=P[id],isN=id==="trib3";
   const ppl=(p.people||[]).map(x=>`<li><span>${esc(x.name)}</span><span class="d">${esc(x.role||"")}</span></li>`).join("");
   const links=(p.links||[]).filter(l=>/^https:\/\//.test(l.url||"")).map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("");
@@ -1891,7 +1920,7 @@ function renderRoom(){
   renderRoomDyn();
 }
 const STX={idle:"Idle",working:"Working",approval:"Waiting for your OK",visiting:"Visiting another venture",off:"Offline",planning:"Running the standup",standup:"In standup",meeting:"In the war room",assigned:"Up next",standby:"On standby"};
-function renderRoomDyn(){
+function renderRoomDyn(){if(window.TRIB3_TEAM)return tmRoomDyn();
   const id=S.sel,box=document.getElementById("rm-dyn");if(!box)return;vDyn(id);
   if(box.contains(document.activeElement)&&(document.activeElement.tagName==="SUMMARY"||document.activeElement.matches("textarea,input[data-se],input[data-be]")))return;
   const team=(TEAM[id]||[]).map(a=>{const s=stateOf(a);return `<div class="mate ${AG[a].role==="lead"?"lead":""}" data-ag="${a}" role="button" tabindex="0" aria-label="${esc(aName(a))} profile"><img alt="" src="${spriteURL(a)}"><div><b>${esc(AG[a].role==="lead"?`${AG[a].name} · lead`:AG[a].name)}</b><span>${esc(AG[a].job)}</span><span>${esc(STX[s.s]||s.s)}${s.info?": "+esc(s.info):""}</span></div></div>`}).join("");
@@ -2334,19 +2363,19 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("cvm");if(m&&!m.hidden)closeConvo()}});
 function rsend(o){if(RW.ws&&RW.ws.readyState===1){RW.ws.send(JSON.stringify(o));return true}live("The ship isn't connected to the runner right now");event("Not sent: the runner connection is down. It will reconnect on its own.",null,true);return false}
 function rurl(){const u=RUN.ws||"/ws";return /^wss?:/.test(u)?u:(location.protocol==="https:"?"wss://":"ws://")+location.host+(u.startsWith("/")?u:"/"+u)}
-function rbadge(){const b=document.getElementById("rbadge");if(!b)return;b.hidden=false;b.textContent=RW.ok?"Runner live":"Runner offline · retrying";b.className="mode rb"+(RW.ok?" ok":"")}
+function rbadge(){const b=document.getElementById("rbadge");if(!b)return;b.hidden=false;b.textContent=window.TRIB3_TEAM?(RW.ok?"● Live":"Offline · last numbers"):RW.ok?"Runner live":"Runner offline · retrying";b.className="mode rb"+(RW.ok?" ok":"")}
 function rconnect(){if(RW.ws)return;let ws;try{ws=new WebSocket(rurl())}catch(e){return rretry()}
   RW.ws=ws;JB.ws=ws;
-  ws.onopen=()=>{RW.ok=true;RW.tries=0;clearInterval(RW.poll);RW.poll=0;rbadge();let pc=null;try{pc=sessionStorage.getItem("runner-pass")}catch(e){}if(RUN.guest){let gc="";try{gc=sessionStorage.getItem("guest-code")||""}catch(e){}ws.send(JSON.stringify({type:"auth",guest:{name:RUN.guest.name,code:gc}}))}else if(pc)ws.send(JSON.stringify({type:"auth",passcode:pc}));ws.send(JSON.stringify({type:"jukebox",cmd:"state"}))};
+  ws.onopen=()=>{RW.ok=true;RW.tries=0;clearInterval(RW.poll);RW.poll=0;rbadge();let pc=null;try{pc=sessionStorage.getItem("runner-pass")}catch(e){}if(RUN.team){ws.send(JSON.stringify({type:"auth",team:{code:TMV.code}}))}else if(RUN.guest){let gc="";try{gc=sessionStorage.getItem("guest-code")||""}catch(e){}ws.send(JSON.stringify({type:"auth",guest:{name:RUN.guest.name,code:gc}}))}else if(pc)ws.send(JSON.stringify({type:"auth",passcode:pc}));ws.send(JSON.stringify({type:"jukebox",cmd:"state"}))};
   ws.onclose=()=>{RW.ws=null;JB.ws=null;RW.ok=false;rbadge();rretry();if(JB.open)jbRender()};ws.onerror=()=>{};
   ws.onmessage=m=>{let d;try{d=JSON.parse(m.data)}catch(e){return}try{rmsg(d)}catch(e){console.warn("runner message",e)}}}
-function rretry(){RW.tries++;setTimeout(rconnect,Math.min(30000,1000*2**Math.min(RW.tries,5)));
-  if(!RW.poll)RW.poll=setInterval(async()=>{try{let pc="";try{pc=sessionStorage.getItem("runner-pass")||""}catch(x){}const r=await fetch(RAPI(),{cache:"no-store",headers:pc?{"x-passcode":pc}:{}});if(r.ok){const d=await r.json();rsnap(d.data||d)}}catch(e){}},3000)}
-function rmode(){const h=RW.hello||{};S.owner=RUN.mode==="owner";S.guest=!!(RUN.guest&&h.guest);
+function rretry(){if(RUN&&RUN.team&&TMV.stop)return;RW.tries++;setTimeout(rconnect,Math.min(30000,1000*2**Math.min(RW.tries,5)));
+  if(!RW.poll&&!RUN.team)RW.poll=setInterval(async()=>{try{let pc="";try{pc=sessionStorage.getItem("runner-pass")||""}catch(x){}const r=await fetch(RAPI(),{cache:"no-store",headers:pc?{"x-passcode":pc}:{}});if(r.ok){const d=await r.json();rsnap(d.data||d)}}catch(e){}},3000)}
+function rmode(){const h=RW.hello||{};if(RUN.team)return tmMode(h);S.owner=RUN.mode==="owner";S.guest=!!(RUN.guest&&h.guest);
   S.mode=h.owner?"captain":RUN.guest?"spectator":((RUN.mode==="owner"&&h.passcode)||h.needAuth)?"locked":"spectator";if(RUN.guest&&h.authFailed){try{sessionStorage.removeItem("guest-code")}catch(e){}gsOpen("That guest code didn't match. Ask the captain for the current one.")}
   if(h.needAuth&&!h.owner){const d0=document.querySelector("#lockm .d");if(d0)d0.textContent="This ship is private. Enter your passcode to open it."}
   ME.L=look(S.mode==="captain"?"captain":"guest");ME.tag.querySelector("span").textContent=S.mode==="captain"?"TRIB3":"You";lastSig="";renderAll()}
-function rsnap(d){if(!d)return;if(Array.isArray(d.people))d.people.forEach(x=>{if(x&&x.id&&x.x!=null)pplIn(x)});if(Array.isArray(d.chat)&&!CHAT.list.length){d.chat.slice(-30).forEach(m=>chatIn(m));CHAT.unread=0;chatRender()}if(d.printer){PRN.p=d.printer;prnRender()}if(d.week)S.rweek={...d.week,source:"runner"};
+function rsnap(d){if(!d)return;if(d.team&&typeof d.team==="object")setTimeout(()=>tmLive(d.team),0);if(Array.isArray(d.people))d.people.forEach(x=>{if(x&&x.id&&x.x!=null)pplIn(x)});if(Array.isArray(d.chat)&&!CHAT.list.length){d.chat.slice(-30).forEach(m=>chatIn(m));CHAT.unread=0;chatRender()}if(d.printer){PRN.p=d.printer;prnRender()}if(d.week)S.rweek={...d.week,source:"runner"};
   S.ra={};(d.agents||[]).forEach(a=>S.ra[rid(a.id)]=a);
   S.rt={};(d.tasks||[]).forEach(t=>S.rt[t.id]=t);
   S.rap={};(d.approvals||[]).forEach(a=>S.rap[a.id]=a);
@@ -2379,7 +2408,7 @@ function rbuild(){const T=Object.values(S.rt),tasks={};
     const p=a.payload||{};m.actions.push({id:a.id,kind:RAK[a.kind]||"comment",title:p.title||a.summary||"Notion page",text:a.summary||p.text||p.content||p.markdown||"",state:RAS[a.state]||a.state,by:rid(a.agentId),err:a.state==="failed"?String(a.result?.error||a.result||""):""})});
   Object.values(tasks).forEach(m=>{if(m.actions.some(x=>x.state==="pending"))m.status="approval"});
   for(const k in S.tasks)delete S.tasks[k];Object.assign(S.tasks,tasks)}
-function rmsg(d){const t=d.type;if(t==="printer_note"){event(String(d.text||"Printer update"),"trib3");return}if(t==="presence")return pplIn(d);if(t==="left"){pplDrop(d.id);return}if(t==="chat")return chatIn(d);if(t==="printer"){const was=PRN.p&&PRN.p.state;PRN.p=d.printer;prnRender();if(d.printer&&was!==d.printer.state&&(d.printer.state==="done"||d.printer.state==="error"))event(d.printer.state==="done"?`3D print finished: ${d.printer.file||"plate"}.`:`3D printer error: ${d.printer.error||"check the printer"}.`,"trib3");return}if(t==="ideas"&&IDM.busy&&!d.ideas){clearTimeout(IDM.wait);IDM.busy=false;IDM.items=(d.items||[]).slice(0,6);IDM.src="Jarvis + New Initiatives crew";idmRender();return}if(typeof t==="string"&&t.startsWith("rtc_"))return rtcMsg(d);if(t==="week"&&d.week){S.rweek={...d.week,source:"runner"};WK.busy=false;WK.sig="";renderTicker();if(d.week.brief)event("Jarvis filed this week's brief. Open it from the ticker.");return}
+function rmsg(d){const t=d.type;if(t==="team_funnels"){tmLive(d.data||{});return}if(t==="printer_note"){event(String(d.text||"Printer update"),"trib3");return}if(t==="presence")return pplIn(d);if(t==="left"){pplDrop(d.id);return}if(t==="chat")return chatIn(d);if(t==="printer"){const was=PRN.p&&PRN.p.state;PRN.p=d.printer;prnRender();if(d.printer&&was!==d.printer.state&&(d.printer.state==="done"||d.printer.state==="error"))event(d.printer.state==="done"?`3D print finished: ${d.printer.file||"plate"}.`:`3D printer error: ${d.printer.error||"check the printer"}.`,"trib3");return}if(t==="ideas"&&IDM.busy&&!d.ideas){clearTimeout(IDM.wait);IDM.busy=false;IDM.items=(d.items||[]).slice(0,6);IDM.src="Jarvis + New Initiatives crew";idmRender();return}if(typeof t==="string"&&t.startsWith("rtc_"))return rtcMsg(d);if(t==="week"&&d.week){S.rweek={...d.week,source:"runner"};WK.busy=false;WK.sig="";renderTicker();if(d.week.brief)event("Jarvis filed this week's brief. Open it from the ticker.");return}
   if(t==="hello"){RW.hello=d;if(d.locked){const el=document.getElementById("lke");if(el)el.textContent="Too many wrong tries. Locked for 15 minutes.";}if(d.authFailed){RW.authErr="That passcode didn't match.";try{sessionStorage.removeItem("runner-pass")}catch(e){}const el=document.getElementById("lke");if(el)el.textContent=RW.authErr}
     else if(d.owner){document.getElementById("lockm").hidden=true}rmode();if(S.mode==="locked")openLock();return}
   if(t==="snapshot")return rsnap(d.data||d);
@@ -2819,7 +2848,7 @@ function playIntroGL(force){
 /* ================= war room calls (v7): WebRTC mesh via runner /rtc signaling, spatial audio by distance ================= */
 const RTC={on:false,self:null,ice:[{urls:"stun:stun.l.google.com:19302"}],peers:{},local:null,cam:null,muted:false,ac:null,ghosts:{},lastPos:0,name:(()=>{try{return localStorage.getItem("rtc-name")||"Captain"}catch(e){return "Captain"}})()};
 const inWar=()=>ME.c>=78&&ME.c<=90&&ME.r>=26&&ME.r<=37;
-const rtcOK=()=>!!(RUN&&(can()||S.guest)&&window.RTCPeerConnection&&navigator.mediaDevices?.getUserMedia);
+const rtcOK=()=>!!(RUN&&(can()||S.guest||(S.team&&tmX("chat")))&&window.RTCPeerConnection&&navigator.mediaDevices?.getUserMedia);
 function rtcPanel(){let p=document.getElementById("rtcp");if(!p){p=document.createElement("div");p.id="rtcp";p.setAttribute("role","region");p.setAttribute("aria-label","War room call");document.getElementById("stage").appendChild(p);
     p.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;if(k==="join")rtcJoin();else if(k==="leave")rtcLeave();else if(k==="mute")rtcMute();else if(k==="cam")rtcCam()});
     p.addEventListener("change",e=>{if(e.target.id==="rtcn"){RTC.name=e.target.value.slice(0,24)||"Captain";try{localStorage.setItem("rtc-name",RTC.name)}catch(x){}}})}
@@ -2977,7 +3006,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"207e770",at:"2026-12-18T04:20:33Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"c4f11f6",at:"2026-12-18T06:57:23Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -3035,7 +3064,7 @@ function pplEnts(t){const out=[];for(const id in PPL){const p=PPL[id];if(t-p.see
   if(RW.ok&&t-(PPS.t||0)>200){PPS.t=t;const sig=[Math.round(ME.x),Math.round(ME.y),ME.dir].join();if(sig!==PPS.s||t-(PPS.k||0)>3000){PPS.s=sig;PPS.k=t;rsend({type:"presence",x:Math.round(ME.x),y:Math.round(ME.y),dir:ME.dir,room:RM[K(ME.c,ME.r)]||"",look:{arch:ME.L.arch}})}}
   return out}
 function chatIn(d){if(d.id&&RW.hello&&d.id===RW.hello.id)d.mine=1;CHAT.list.push(d);if(CHAT.list.length>60)CHAT.list.shift();if(!CHAT.open&&!d.sys){CHAT.unread++;}const p=Object.values(PPL).find(x=>x.name===d.name);if(p&&!d.sys)BUB[p.id]={k:"talk",until:performance.now()+4000};chatRender()}
-function chatRender(){const b=document.getElementById("chatb");b.hidden=!RUN;const n=document.getElementById("chatn");n.hidden=!CHAT.unread;n.textContent=CHAT.unread;if(!CHAT.open)return;
+function chatRender(){const b=document.getElementById("chatb");b.hidden=!RUN||(!!window.TRIB3_TEAM&&!tmX("chat"));const n=document.getElementById("chatn");n.hidden=!CHAT.unread;n.textContent=CHAT.unread;if(!CHAT.open)return;
   const l=document.getElementById("chatl");l.innerHTML=CHAT.list.map(m=>m.sys?`<p class="note">${esc(m.text)}</p>`:`<p class="${m.mine?"me":m.role==="guest"?"g":""}"><b>${esc(m.name||"?")}</b>${esc(m.text)}</p>`).join("")||'<p class="note">No messages yet. Say hi.</p>';l.scrollTop=l.scrollHeight;
   document.getElementById("chatwho").textContent=`${Object.keys(PPL).length+1} aboard`}
 function chatToggle(v){CHAT.open=v;try{localStorage.setItem("trib3-chat-open",v?"1":"0")}catch(e){}document.getElementById("chatp").hidden=!v;document.getElementById("chatb").setAttribute("aria-expanded",v);if(v){CHAT.unread=0;chatRender();document.getElementById("chati").focus({preventScroll:true})}else{chatRender();document.getElementById("chatb").focus({preventScroll:true})}}
@@ -3049,6 +3078,106 @@ setTimeout(()=>playIntro(false),120);
 
 setTimeout(()=>{S.wkKey=weekKey();wkFreeze();renderTicker()},2500);
 setInterval(()=>{if(S.wkKey!==weekKey()){S.wkKey=weekKey();WK.sig="";wkFreeze()}renderTicker()},60000);
+
+/* v21 Team view (TRIB3 Dec 18): personal view-only links managed in Notion "Team access" + 📊 Funnels board for everyone.
+   team.html = this page with window.TRIB3_TEAM (build-static.py). Static numbers: team-data.json (spaceship/team/team.py,
+   one AES-GCM envelope per member, key = PBKDF2(code)). Live: runner auth {type:"auth",team:{code}} -> hello{team,name,
+   ventures,extras} + snapshot.team + {type:"team_funnels",data} (agent-runner src/team.mjs). Team = funnels + presence;
+   chat/calls only with the "Ship chat & calls" extra; never contacts, $, approvals, Jarvis, Notion edits. */
+function tmNorm(s){return String(s||"").toLowerCase().trim().replace(/[\s_]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"")}
+function tmLs(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return ""}
+function tmRun(){try{document.body.classList.add("tm")}catch(e){}
+  let c="",j="";try{const h=new URLSearchParams(location.hash.slice(1));c=h.get("t")||"";j=h.get("j")||"";if(c||j)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(c){TMV.code=tmNorm(c);tmLs("team-code",TMV.code)}else TMV.code=tmNorm(tmLs("team-code"));
+  if(j&&tmHost(j)){TMV.join=j.toLowerCase();tmLs("team-join",TMV.join)}else TMV.join=tmLs("team-join");
+  return TMV.code&&tmHost(TMV.join)?{ws:(/^localhost(:\d+)?$/.test(TMV.join)?"ws://":"wss://")+TMV.join+"/ws",mode:"team",remote:1,team:{}}:null}
+function tmHost(j){return /^([a-z0-9.-]+\.[a-z]{2,}|localhost)(:\d+)?$/i.test(String(j||""))}
+function tmX(k){return !window.TRIB3_TEAM||(TMV.ext||[]).includes(k)}
+function tmOk(id){return !window.TRIB3_TEAM||(!TMV.revoked&&!!TMV.ven&&TMV.ven.includes(id))}
+function tmVD(id,o){if(!window.TRIB3_TEAM)return o;o.needs=[];o.tiles=o.tiles.filter(t=>!/approve|on you|follow-ups|pitches ready/i.test(t.l));return o}
+async function tmDec(e,code,it){const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b(e.s),iterations:it,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(e.i)},k,b(e.c))))}
+function tmSign(err){if(!window.TRIB3_TEAM)return;const m=document.getElementById("tmm");m.hidden=false;document.getElementById("tme").textContent=err||"";const i=document.getElementById("tmc");if(!i.value)i.value=TMV.code||"";setTimeout(()=>{try{i.focus({preventScroll:true})}catch(_){}},60)}
+async function tmLoad(){if(!window.TRIB3_TEAM)return;if(!TMV.code){tmSign("");return}if(TMV.busy)return;TMV.busy=true;
+  try{const r=await fetch("team-data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("offline "+r.status);
+    const j=await r.json(),e=(j.m||{})[TMV.code.split("-")[0]];if(!e)throw new Error("nomember");
+    const d=await tmDec(e,TMV.code,j.it||200000);TMV.d=d;
+    if(!TMV.liveHello){TMV.name=d.name||"";TMV.ven=d.ventures||[];TMV.ext=d.extras||[]}
+    if(!TMV.join&&d.join&&tmHost(d.join)){TMV.join=d.join;tmLs("team-join",d.join);
+      if(!RUN){let once="";try{once=sessionStorage.getItem("tm-rl")||""}catch(_){}if(!once){try{sessionStorage.setItem("tm-rl","1")}catch(_){}location.reload();return}}}
+    if(!TMV.revoked)document.getElementById("tmm").hidden=true;
+    if(!TMV.liveAt||Date.now()-TMV.liveAt>300000)tmApply(d.P||{});else tmRefresh();
+  }catch(err){const n=String(err&&(err.name+" "+err.message));
+    if(!TMV.liveHello&&!TMV.d&&!RUN)tmSign(/nomember|OperationError/i.test(n)?"That team code isn't active. Open the newest link TRIB3 sent you, or ask for a fresh one.":"Couldn't load the numbers right now. Check your connection, then reload.")}
+  finally{TMV.busy=false}}
+function tmApply(PP){for(const id in PP){if(!P[id]||id==="trib3")continue;const v=PP[id],prev=P[id].tracker||{};Object.assign(P[id],v);if(v.tracker)P[id].tracker={...prev,...v.tracker}}tmRefresh();
+  if((TMV.ven||[]).length&&!tmLs("tm-seen")){tmLs("tm-seen","1");setTimeout(()=>fnOpen(),400)}}
+function tmRefresh(){const g=JSON.stringify([TMV.name,TMV.ven,TMV.ext,TMV.revoked]);if(g!==TMV.sig){TMV.sig=g;lastSig=""}try{renderAll()}catch(e){console.warn("team render",e)}fnRender()}
+function tmLive(d){if(!window.TRIB3_TEAM||!d||!d.P)return;TMV.liveAt=Date.now();if(d.name)TMV.name=d.name;if(Array.isArray(d.ventures))TMV.ven=d.ventures;if(Array.isArray(d.extras))TMV.ext=d.extras;document.getElementById("tmm").hidden=true;tmApply(d.P)}
+function tmMode(h){S.owner=false;S.guest=false;S.mode="spectator";
+  if(h.team){S.team=true;TMV.liveHello=true;TMV.revoked=false;TMV.stop=false;TMV.name=h.name||TMV.name;TMV.ven=h.ventures||[];TMV.ext=h.extras||[];document.getElementById("tmm").hidden=true}
+  else if(h.authFailed&&h.team===false){S.team=false;TMV.stop=true;try{RW.ws&&RW.ws.close()}catch(_){}
+    if(h.revoked){TMV.revoked=true;TMV.ven=[];tmSign(h.text||"Your team access changed. Ask TRIB3 for a fresh link.")}else if(!TMV.d)tmSign(h.text||"That team link isn't active. Ask TRIB3 for a fresh one.")}
+  ME.L=look("guest");ME.tag.querySelector("span").textContent=TMV.name||"You";lastSig="";tmRefresh()}
+function tmHello(){const v=(TMV.ven||[]).filter(id=>P[id]);return TMV.revoked?"Your team access is off right now.":`${TMV.name?`Welcome aboard, ${esc(TMV.name)}. `:""}You're in team view: read only. ${v.length?`TRIB3 shared ${v.length===1?"one venture":v.length+" ventures"} with you: ${v.map(id=>esc(P[id].name)).join(", ")}.`:"Nothing is shared with you yet."} Walk the ship, watch the crew work, and open the funnels board for progress.`}
+function tmRoom(){const id=S.sel,p=P[id],el=document.getElementById("p-room");if(!el)return;
+  if(id==="trib3"){const mine=VEN.filter(tmOk);el.innerHTML=`<div class="rh">${swatch(id)}<div><h2>Nucleus</h2><span class="vbadge vb-act">Team view · read only</span></div></div><p class="tmhi">${tmHello()}</p><button class="btn go" type="button" data-fn="1" style="width:100%;margin-top:8px">📊 Open the funnels board</button>${mine.length?`<h3>Your ventures</h3><div class="vfleet" id="tmfleet"></div>`:""}<div id="rm-dyn"></div><p class="note" style="margin-top:14px">${tmX("chat")&&RUN?"Ship chat and war room calls are on for you. ":""}TRIB3 controls who sees what. <button type="button" class="btn sm" id="tmout">Sign out on this device</button></p>`;
+    const o=document.getElementById("tmout");if(o)o.onclick=()=>{["team-code","team-join","tm-seen"].forEach(k=>tmLs(k,null));try{sessionStorage.removeItem("tm-rl")}catch(_){}location.href=location.pathname};return tmRoomDyn()}
+  if(!tmOk(id)){el.innerHTML=`<div class="rh">${swatch(id)}<div><h2>${esc(p.name)}</h2>${vBadge(id)}</div></div><p class="tmhi">🔒 This venture isn't shared with you. TRIB3 controls who sees what, so ask if you need it.</p>`;return}
+  el.innerHTML=`<div class="rh">${swatch(id)}<div><h2>${esc(p.name)}</h2>${vBadge(id)}</div></div>${tmX("updates")&&vAbout(p)?`<p class="sum">${esc(vAbout(p))}</p>`:""}
+   <div id="vhero"></div><button class="btn" type="button" data-fn="${esc(id)}" style="width:100%;margin-top:10px">📊 All funnels</button>
+   ${tmX("updates")&&p.now?.length?`<h3>Where it stands</h3><ul class="vnow">${p.now.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${p.nowAsOf?`<p class="vasof">As of ${esc(vAsOf(p.nowAsOf))}</p>`:""}`:""}
+   ${tmX("dates")?(()=>{const up=(p.deals||[]).filter(d=>d.date&&d.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);return up.length?`<h3>Coming up</h3><ul class="l">${up.map(d=>`<li><span>${esc(d.name)}</span><span class="d">${esc(fmtD(d.date))}</span></li>`).join("")}</ul>`:""})():""}
+   <div id="rm-dyn"></div>`;tmRoomDyn()}
+function tmRoomDyn(){const id=S.sel,h=document.getElementById("vhero"),fl=document.getElementById("tmfleet");
+  if(fl){const x=VEN.filter(tmOk).sort((a,b)=>(P[a].priority??9)-(P[b].priority??9)).map(v=>vCard(v,true)).join("");if(fl.dataset.h!==x){fl.innerHTML=x;fl.dataset.h=x}}
+  if(h&&id!=="trib3"&&tmOk(id)){const x=fnCard(id,true);if(h.dataset.h!==x){h.innerHTML=x;h.dataset.h=x}}
+  const box=document.getElementById("rm-dyn");if(!box||(id!=="trib3"&&!tmOk(id)))return;
+  const team=(TEAM[id]||[]).map(a=>{const s=stateOf(a);return `<div class="mate ${AG[a].role==="lead"?"lead":""}" data-ag="${a}" role="button" tabindex="0" aria-label="${esc(aName(a))} profile"><img alt="" src="${spriteURL(a)}"><div><b>${esc(AG[a].role==="lead"?`${AG[a].name} · lead`:AG[a].name)}</b><span>${esc(AG[a].job)}</span><span>${esc(STX[s.s]||s.s)}</span></div></div>`}).join("");
+  const x=team?`<h3>${id==="trib3"?"Command":"Crew"}</h3><div class="team">${team}</div>`:"";if(box.dataset.h!==x){box.innerHTML=x;box.dataset.h=x}}
+/* Funnels board: one card per venture. A pipeline stage counts everyone who reached it or went further; % = share that
+   moved on from the step before. Email outreach counts are already cumulative. */
+function fnNames(id){if(!tmX("names"))return null;const N={},add=(k,v)=>{if(!v)return;(N[k]=N[k]||[]).push(String(v))};
+  if(id==="house-bl3nd")spData().rows.forEach(r=>add(r.status,r.company));
+  else if(id==="acorp"){const c=(P.acorp.tracker||{}).crm||{};if(c.names)return c.names;Object.values(S.leads||{}).filter(l=>l.verified&&!l.rejected).sort((a,b)=>(b.score||0)-(a.score||0)).forEach(l=>add(stg(l),l.company))}
+  return Object.keys(N).length?N:null}
+function fnStages(id,o){const F=[];if(o.pipe)F.push({label:o.pipe.label,stages:o.pipe.stages,names:fnNames(id)});
+  if(id==="acorp"){const c=(P.acorp.tracker||{}).crm||{},oc=c.outreach||{};let so=oc.sequences!=null?{q:oc.sequences,s:oc.sent,r:oc.replied}:null;
+    if(!window.TRIB3_TEAM&&RUN&&S.outreach){const q=asArr(S.outreach.sequences);if(q.length)so={q:q.length,s:q.filter(x=>asArr(x.sent).length).length,r:new Set(asArr(S.outreach.replies).map(x=>x.leadKey).filter(Boolean)).size}}
+    if(so)F.push({label:"Email outreach",cum:true,stages:[{l:"Sequences written",n:so.q||0,c:"#6cc6ff"},{l:"Sent",n:so.s||0,c:"#ffc547"},{l:"Replied",n:so.r||0,c:"#5fe3a1"}]})}
+  return F}
+function fnFunnel(f){const st=f.stages,R=st.map((x,i)=>f.cum?(+x.n||0):st.slice(i).reduce((a,y)=>a+(+y.n||0),0)),top=Math.max(1,R[0]);
+  const rows=st.map((x,i)=>{const r=R[i],pc=i&&R[i-1]?Math.round(r/R[i-1]*100):null,w=r?Math.max(3,Math.round(r/top*100)):0,nm=f.names&&f.names[x.l];
+    return `<li><span class="fnl">${esc(x.l)}${!f.cum&&x.n!==r?`<small>${esc(x.n)} here now</small>`:""}</span><span class="fnb" role="img" aria-label="${esc(x.l)}: ${r}${f.cum?"":" reached"}${pc!=null?`, ${pc}% of the step before`:""}"><i style="width:${w}%;background:${x.c}"></i></span><b class="fnn">${r}</b><span class="fnp">${pc==null?"":pc+"%"}</span>${nm&&nm.length?`<span class="fnnm">${nm.slice(0,10).map(esc).join(" · ")}${nm.length>10?` · +${nm.length-10} more`:""}</span>`:""}</li>`}).join("");
+  return `<div class="fn"><div class="vsub">${esc(f.label)} <span class="fnk">${f.cum?"running totals":"reached this stage or further"}</span></div><ol class="fnl0">${rows}</ol></div>`}
+function fnAsOf(id,o){if(window.TRIB3_TEAM)return TMV.liveAt&&Date.now()-TMV.liveAt<300000?'<p class="vasof" style="margin:0">● Live from the ship</p>':o.asOf?`<p class="vasof" style="margin:0">Numbers as of ${esc(vAsOf(o.asOf)||o.asOf)}</p>`:"";
+  return o.live?'<p class="vasof" style="margin:0">Live from the runner</p>':o.asOf?`<p class="vasof" style="margin:0">Numbers as of ${esc(vAsOf(o.asOf)||o.asOf)}</p>`:""}
+function fnCard(id,inPanel){const p=P[id];if(!p)return "";const o=vData(id);if(o.locked)return "";const F=fnStages(id,o);
+  const mix=o.mix&&o.mix.parts.length&&id!=="house-bl3nd"?`<div><div class="vsub">${esc(o.mix.label)}</div>${vMix(o.mix,true)}</div>`:"";
+  const nx=o.next&&tmX("dates")?`<div class="vnext"><b>${esc(vWhen(o.next.n))}</b> · ${esc(o.next.l)} · ${esc(fmtD(o.next.d))}</div>`:"";
+  return `<section class="vhero fncard" style="--vc:${esc(p.color)}"${inPanel?"":` aria-label="${esc(p.name)} funnel"`}>${inPanel?"":`<div class="fnhd">${swatch(id)}<h3>${esc(p.name)}</h3>${vBadge(id)}</div>`}${vGoal(o.goal)}${F.map(fnFunnel).join("")}${mix}${vTiles(o.tiles)}${nx}${fnAsOf(id,o)}</section>`}
+function fnRender(){const m=document.getElementById("fnm"),b=document.getElementById("fnb");if(!m||m.hidden||!b)return;const T=!!window.TRIB3_TEAM;
+  const ids=[...VEN].filter(id=>T?tmOk(id):on(id)).sort((a,c)=>(P[a].priority??9)-(P[c].priority??9)),cards=ids.map(id=>fnCard(id,false)).filter(Boolean);
+  const live=T?(TMV.liveAt&&Date.now()-TMV.liveAt<300000):!!(RUN&&RW.ok);
+  const head=T?`<p class="fnin">${TMV.name?`Hi ${esc(TMV.name)}. `:""}Read-only progress for the ventures TRIB3 shared with you. ${live?'<b class="fnlive">● Live from the ship</b>':TMV.d?`Numbers as of ${esc(vAsOf(TMV.d.builtAt)||"the last sync")}; they go live when the ship is online.`:""}</p>`
+    :`<p class="fnin">Progress across the ventures. ${live?'<b class="fnlive">● Live from the runner</b>':"Numbers from the last squad sync."}</p>`;
+  const foot=T?`<p class="fnfoot">Counts only: no contact details, prices or private notes. A stage counts everyone who reached it or went further; the % is the share that moved on from the step before.</p>`
+    :`<p class="fnfoot">Share a view-only copy: add a person in <a href="https://app.notion.com/p/43a8aa5376aa812b8ba4ce7892102b02" target="_blank" rel="noopener">Team access</a> in Notion (name, ventures, extras, Access On). Their personal link appears in the row within a few minutes. Pause or remove them there anytime.</p>`;
+  const x=head+(cards.length?`<div class="fngrid">${cards.join("")}</div>`:`<p class="fnin">${T?"No ventures are shared with you yet. Ask TRIB3 to add some in Team access.":"No funnels yet."}</p>`)+foot;
+  if(b.dataset.h!==x){b.innerHTML=x;b.dataset.h=x}}
+function fnOpen(){const m=document.getElementById("fnm");if(!m)return;m.hidden=false;fnRender();if(window.TRIB3_TEAM&&RW.ok&&S.team)rsend({type:"team_refresh"});setTimeout(()=>{try{document.getElementById("fnx").focus({preventScroll:true})}catch(_){}},30)}
+function fnClose(){const m=document.getElementById("fnm");if(!m||m.hidden)return;m.hidden=true;try{document.getElementById("fnbtn").focus({preventScroll:true})}catch(_){}}
+{const fb=document.getElementById("fnbtn");if(fb){fb.onclick=fnOpen;if(window.TRIB3_GUEST)fb.hidden=true}
+  document.getElementById("fnx").onclick=fnClose;document.getElementById("fnm").addEventListener("click",e=>{if(e.target.id==="fnm")fnClose()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")fnClose()});
+  document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-fn]");if(t){e.preventDefault();fnOpen()}});
+  const nv=document.getElementById("mnav");if(nv)nv.addEventListener("click",e=>{const b=e.target.closest("button[data-go=funnels]");if(b){e.stopImmediatePropagation();fnOpen()}},true);
+  document.getElementById("tmf").addEventListener("submit",e=>{e.preventDefault();const v=tmNorm(document.getElementById("tmc").value);
+    if(!/^[a-z2-9]{4}(-[a-z]+){4}-\d{2}$/.test(v)){document.getElementById("tme").textContent="That doesn't look like a team code. It's 4 letters, 4 words and 2 digits, like abcd-nova-pilot-ember-drift-42.";return}
+    tmLs("team-code",v);try{sessionStorage.removeItem("tm-rl")}catch(_){}location.href=location.pathname});
+  setInterval(()=>{const m=document.getElementById("fnm");if(m&&!m.hidden)fnRender()},30000);
+  if(window.TRIB3_TEAM){setTimeout(tmLoad,300);setInterval(()=>{if(!TMV.liveAt||Date.now()-TMV.liveAt>300000)tmLoad()},300000)}}
 
 }
 </script>
