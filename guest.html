@@ -331,6 +331,31 @@ html{-webkit-text-size-adjust:100%}button,a{touch-action:manipulation;-webkit-ta
 #joy i{position:absolute;left:30px;top:30px;width:36px;height:36px;border-radius:50%;background:rgba(255,213,107,.85);box-shadow:0 0 0 2px #190704}#joy.run{border-color:#ff6a4d}#joy.run i{background:#ff6a4d}
 html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{touch-action:none}
 #cv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.oxq li.oxaw{opacity:.55}
+
+/* Needs-you inbox (v17) */
+#inbtn{display:inline-flex;align-items:center;gap:6px}#inbtn .ib{font-size:15px;line-height:1}#inbtn .inct{font:700 12px/1 ui-monospace,monospace;background:#2a3140;color:#a9b4c2;border-radius:99px;padding:4px 7px;min-width:22px;text-align:center}#inbtn.hot .inct{background:#ffd56b;color:#1a1300}
+.wkbox.inbox{max-width:760px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f141b;border-color:#ffd56b;box-shadow:0 0 0 3px #0f141b,0 0 0 6px #8a6a1a;color:#e8edf3}
+.wkbox.inbox header{border-bottom-color:#2a3140}
+#inb{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px 18px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}#inb>*{flex:none}
+.nbsub{margin:0;font-size:13px;color:#9aa4b2;line-height:1.45}.nbsub a{color:#ffd56b}
+.nbtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nbtabs::-webkit-scrollbar{display:none}
+.nbtabs button{flex:none;min-height:36px;border-radius:99px;border:1px solid #2f3846;background:#161b23;color:#e8edf3;padding:4px 12px;font-size:13px;cursor:pointer}.nbtabs button b{color:var(--kc)}.nbtabs button[aria-selected=true]{background:color-mix(in srgb,var(--kc) 22%,#161b23);border-color:var(--kc)}
+.nbl{display:grid;gap:10px}
+.nbi{background:#161b23;border:1px solid #232b37;border-left:4px solid var(--kc);border-radius:12px;padding:10px 12px;display:grid;gap:7px}
+.nbh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px;color:#9aa4b2}.nbk{font:700 11px/1 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--kc)}
+.nbv{display:flex;align-items:center;gap:5px}.nbv i{width:9px;height:9px;border-radius:50%;background:var(--vc)}.nbt{margin-left:auto}
+.nbso{font:700 10px/1 ui-monospace,monospace;padding:3px 6px;border-radius:99px;background:#2e2350;color:#c9b3ff;text-transform:uppercase}
+.nbtl{font-size:16px;line-height:1.3}.nbw{margin:0;font-size:14px;color:#d5dbe3;line-height:1.4}
+.nbwarn{margin:0;font-size:13px;color:#ffb27a;background:#3a2412;border-radius:8px;padding:6px 8px;line-height:1.35}.nbw2{color:#ffb27a;font-size:12px}
+.nbd summary{cursor:pointer;font-size:13px;color:#8fd3ff;min-height:28px;display:flex;align-items:center}.nbd pre,.nbp pre{white-space:pre-wrap;font:13px/1.45 system-ui,sans-serif;background:#0f141b;border-radius:8px;padding:8px;max-height:16em;overflow:auto;margin:6px 0 0;color:#d5dbe3}
+.nbp{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.nbp li{background:#0f141b;border-radius:8px;padding:6px 8px;display:grid;gap:4px;font-size:13px}
+.nbx,.nbact,.nbnote{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nbx .btn{margin:0}.nbact .btn{flex:1 1 140px;justify-content:center;min-height:44px;margin:0}
+.nbnote input,.nbprice input{flex:1 1 180px;min-height:42px;border-radius:8px;border:1px solid #3a4250;background:#0f141b;color:inherit;padding:6px 10px;font-size:16px}
+.nbprice{display:flex;align-items:center;gap:8px;font-size:14px;color:#ffd56b}.nbprice input{max-width:150px;flex:0 1 150px}
+.nbpend{font-size:14px;color:#ffd56b;display:flex;gap:10px;align-items:center;min-height:44px}.nbempty{text-align:center;color:#9aa4b2;padding:30px 0;font-size:16px;margin:0}
+.nchip.nopen{background:rgba(255,213,107,.2);border-color:#ffd56b;font-weight:600}
+@media(max-width:760px){.wkbox.inbox{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;border-width:0;box-shadow:none}.nbtl{font-size:15px}}
 </style>
 <style>/* Crew 24/7 (v16) */
 #shiftbtn{display:inline-flex;align-items:center;gap:6px;max-width:300px}#shiftbtn .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -349,8 +374,9 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 4ea5011</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 6d13f7c</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
+  <button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button>
   <div class="stats" id="stats"></div>
   <claude-people></claude-people><claude-share></claude-share>
 </header>
@@ -427,6 +453,7 @@ html,body{overscroll-behavior:none}.stage,.stage #cv,.stage .pad,.stage .abtn{to
   <p class="d">Walk the ship, chat with the crew and drop into war room calls. Guests can't change anything. Ask the captain for the ship link and today's guest code.</p>
   <form id="gsf"><label for="gsu">Ship link</label><input id="gsu" type="url" inputmode="url" autocapitalize="none" placeholder="https://….ts.net" required><label for="gsn">Your name</label><input id="gsn" maxlength="24" required autocomplete="nickname"><label for="gsc">Guest code</label><input id="gsc" type="password" autocomplete="off" required><div class="row"><button class="btn go">Join</button><button class="btn" type="button" id="gsx">Cancel</button><button class="btn" type="button" id="gso" hidden>Leave</button></div><p class="note" id="gse" role="alert"></p></form></div></div>
 <div class="modal" id="pfm" hidden><div class="wkbox pfbox" role="dialog" aria-modal="true" aria-labelledby="pfh"><header><b id="pfh">Crew</b><button class="btn sm" id="pfx" type="button">Close</button></header><div id="pfb"></div><div id="pfa"></div></div></div>
+<div class="modal" id="inm" hidden><div class="wkbox inbox" role="dialog" aria-modal="true" aria-labelledby="inh"><header><b id="inh">🔔 Needs you</b><button class="btn sm" id="inx" type="button">Close</button></header><div id="inb" aria-live="polite"></div></div></div>
 <div class="modal" id="shm" hidden><div class="wkbox" role="dialog" aria-modal="true" aria-labelledby="shh"><header><b id="shh">Crew shifts · 24/7</b><button class="btn sm" id="shx" type="button">Close</button></header><div id="shb"></div></div></div>
 <div class="modal" id="wkm" hidden><div class="wkbox" role="dialog" aria-modal="true" aria-labelledby="wkh"><header><b id="wkh">Jarvis · week brief</b><button class="btn sm" id="wkx" type="button">Close</button></header><div id="wkb"></div><div id="wka"></div></div></div>
 <div class="modal" id="libm" hidden><div class="lib" role="dialog" aria-modal="true" aria-labelledby="libh">
@@ -1543,8 +1570,8 @@ function sideToggle(v){const sd=document.querySelector(".side");sd.classList.tog
 /* Outreach tracker (v15, Dec 18): the Acorp email batch as TRIB3 sees it in Notion (Acorp > Outreach Status Tracker),
    same status colors. Data = runner snapshot.outreachStats / live "outreach_stats" (batchstats.mjs); spectators get counts
    only (no queue names). LinkedIn "To send" rows come from S.outreach.linkedin (linkedinq.mjs), Done/Skip = linkedin_done. */
-const OXC={"On deck":"#ffd56b",Scheduled:"#6cc6ff",Sent:"#b48cff",Delivered:"#5fe3a1",Replied:"#ff7ac8",Bounced:"#ff5d5d","Opted out":"#b8865a",Stopped:"#ff9f43",Waiting:"#a6afbc",Held:"#6b7380","No reply":"#6b7380",Sending:"#b48cff",Final:"#5fe3a1",Paused:"#ff5d5d"};
-const OXORD=["On deck","Scheduled","Sent","Delivered","Replied","Bounced","Opted out","Stopped","Waiting","Held","No reply"];
+const OXC={"Awaiting OK":"#6cc6ff","On deck":"#ffd56b",Scheduled:"#6cc6ff",Sent:"#b48cff",Delivered:"#5fe3a1",Replied:"#ff7ac8",Bounced:"#ff5d5d","Opted out":"#b8865a",Stopped:"#ff9f43",Waiting:"#a6afbc",Held:"#6b7380","No reply":"#6b7380",Sending:"#b48cff",Final:"#5fe3a1",Paused:"#ff5d5d"};
+const OXORD=["Awaiting OK","On deck","Sent","Delivered","Replied","Bounced","Opted out","Stopped","Waiting","Held","No reply","Scheduled"];
 S.ostats=null;
 const oxT=ms=>ms?new Date(ms).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}):"";
 const oxChip=(k,n)=>`<span class="oxc${n?"":" z"}" style="--oc:${OXC[k]||"#6b7380"}"><i></i><b>${esc(n)}</b>${esc(k)}</span>`;
@@ -1560,11 +1587,11 @@ function outreachView(){const X=S.ostats;if(!X)return "";const b=X.batch||{},td=
   const row=(t,co,who,stt,extra)=>{const c=OXC[stt]||"#6b7380";return `<li style="--oc:${c}"><span class="t">${esc(t)}</span><span class="who"><b>${esc(co||"")}</b> <span>· ${esc(who||"")}${extra||""}</span></span><span class="oxp" style="--oc:${c}">${esc(stt)}</span></li>`};
   const days=(X.days||[]).map(d=>{const plan=(d.onDeck||0)+(d.sent||0),c=d.final?health:OXC[d.status]||"#6cc6ff",R=Array.isArray(d.recipients)?d.recipients:[],k="acorp|oxd|"+d.date;
     return `<div class="oxd" style="--oc:${c}"><div class="oxt"><b>${esc(d.label||d.date)}</b><span class="oxp" style="--oc:${c}">${esc(d.final?"Final":d.status||"")}</span></div><div><span class="big">${+d.sent||0}</span><span class="sm"> / ${plan} sent</span></div><div class="vbar"><i style="width:${plan?Math.round((d.sent||0)/plan*100):0}%;background:${OXC.Sent}"></i></div><div class="sm">${[["Delivered",d.delivered],["Replied",d.replies],["Bounced",d.bounced],["Opted out",d.optouts]].filter(x=>x[1]).map(x=>`<span style="color:${OXC[x[0]]}">${x[1]} ${x[0].toLowerCase()}</span>`).join(" · ")||(d.final?"Final":"Nothing sent yet")}</div>${R.length?`<details class="vtg" data-tg="${esc(k)}"${vOpen(k)?" open":""}><summary><span>Recipients</span><i>${R.length}</i></summary><ul class="oxq">${R.map(r=>row(r.sentAt?oxT(r.sentAt):"#"+(r.slot||""),r.company,r.person,r.result||"Sent",r.touch>1?` · touch ${+r.touch}`:"")).join("")}</ul></details>`:""}</div>`}).join("");
-  let lists="";if(Q){const dk=r=>(r.day||"9")+String(r.slot||0).padStart(4,"0");
-    const on=Q.filter(r=>["On deck","Scheduled"].includes(r.status||"On deck")).sort((x,y)=>dk(x).localeCompare(dk(y)));
+  let lists="";if(Q){const dk=r=>(r.day||"9")+(r.status==="Awaiting OK"?"1":"0")+String(r.slot||0).padStart(4,"0");
+    const on=Q.filter(r=>["On deck","Scheduled","Awaiting OK"].includes(r.status||"On deck")).sort((x,y)=>dk(x).localeCompare(dk(y)));
     const sent=Q.filter(r=>["Sent","Delivered","Replied","Bounced","Opted out"].includes(r.status)).sort((x,y)=>(y.lastSent||0)-(x.lastSent||0));
     const grp=(k,label,rs,fn)=>`<details class="vtg" data-tg="${k}"${vOpen(k)?" open":""}><summary><span>${label}</span><i>${rs.length}</i></summary>${rs.length?fn(rs):'<p class="note">None yet.</p>'}</details>`;
-    lists=grp("acorp|oxon","On deck",on,rs=>{const by={};rs.forEach(r=>(by[r.day||""]=by[r.day||""]||[]).push(r));return Object.entries(by).map(([day,g])=>`<div class="oxday">${esc(day?fmtD(day):"Unscheduled")} · ${g.length}</div><ul class="oxq">${g.map(r=>row(r.est?oxT(r.est):"#"+(r.slot||""),r.company,r.person,r.status||"On deck")).join("")}</ul>`).join("")})
+    lists=grp("acorp|oxon","On deck",on,rs=>{const by={};rs.forEach(r=>(by[r.day||""]=by[r.day||""]||[]).push(r));return Object.entries(by).map(([day,g])=>`<div class="oxday">${esc(day?fmtD(day):"Unscheduled")} · ${g.length}</div><ul class="oxq">${g.map(r=>{const h=row(r.est?oxT(r.est):"#"+(r.slot||""),r.company,r.person,r.status||"On deck");return r.status==="Awaiting OK"?h.replace("<li ","<li class=\"oxaw\" "):h}).join("")}</ul>`).join("")})
       +grp("acorp|oxsent","Confirmed sent",sent,rs=>`<ul class="oxq">${rs.map(r=>row(r.lastSent?oxT(r.lastSent):"",r.company,r.person,r.status,`${r.touchesSent>1?` · ${+r.touchesSent} emails`:""}${r.intent?` · ${esc(r.intent)}`:""}`)).join("")}</ul>`)}
   return `<h3>Outreach tracker <span class="note">${esc(b.name||"Email batch")} · same colors as Notion · <a href="${esc(/^https:\/\//.test(X.notionUrl||"")?X.notionUrl:"https://app.notion.com/p/43a8aa5376aa81e380b7e11484a7a282")}" target="_blank" rel="noopener">Open tracker</a></span></h3><div class="ox">${head}${tile}${bar}<div class="oxleg">${[...new Set([...OXORD.slice(0,8),...keys])].map(k=>oxChip(k,cnt[k]||0)).join("")}</div>${days?`<div class="oxdays">${days}</div>`:""}${lists}</div>`}
 function linkedinPanel(){const L=Object.values((S.outreach&&S.outreach.linkedin)||{}).filter(x=>x&&x.state==="queued");if(!L.length)return "";const cp=can();
@@ -1576,6 +1603,72 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>live(b.dataset.f==="note"?"Connection note copied":"Message copied"),()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");live("Copied")}catch(_){}a.remove()})}
   else if(b.dataset.lqd||b.dataset.lqs){const id=b.dataset.lqd||b.dataset.lqs,sk=!!b.dataset.lqs;b.disabled=true;if(rsend({type:"linkedin_done",id,skipped:sk})){const x=Object.values((S.outreach&&S.outreach.linkedin)||{}).find(y=>y.id===id);if(x)x.state=sk?"skipped":"done";live(sk?"Skipped":"Marked as sent");renderRoomDyn()}}});
 const JCHAT=()=>{const u=(S.settings&&S.settings.jarvisChatUrl)||(REG.hub&&REG.hub.jarvisChat)||"https://claude.ai";return /^https:\/\/claude\.ai(\/|$)/.test(u)?u:"https://claude.ai"};
+/* Needs-you inbox (v17, Dec 18): one list of everything waiting on TRIB3 (runner snapshot.needs / WS needs, built by
+   agent-runner src/needs.mjs), approve or reject in one tap. A tap sends {type:"needs_act", id, decision, note?, price?}
+   after a 4 s Undo window; the runner routes it to the gate that owns the item (email approvals, Sponsor Tracker, Facebook
+   Listings, Content Calendar, LinkedIn/calls, Crew Queue answers). Offline or spectator: the registry asks + Notion links. */
+const NKC={emails:"#6cc6ff",reply:"#6cc6ff",invite:"#6cc6ff",intro:"#6cc6ff",broker:"#6cc6ff",outbound:"#6cc6ff",crew:"#ff9f43",sponsor:"#ff7ac8",listing:"#ffd56b",social:"#b48cff",linkedin:"#4aa3ff",call:"#5fe3a1",decision:"#a6afbc",notion:"#a6afbc",improve:"#a6afbc"};
+const NB={f:"all",pend:{},open:{},iv:0};
+const NEEDS_NOTION="https://app.notion.com/p/3c18aa5376aa81d7a056ebada734aa60";
+function nbLive(){const n=S.needs;return !!(n&&Array.isArray(n.items)&&can()&&RW.ws&&RW.ws.readyState===1)}
+function nbItems(){return nbLive()?S.needs.items.filter(x=>!(NB.pend[x.id]&&NB.pend[x.id].state==="sent")):null}
+function nbOffline(){const L=[];VEN.filter(on).forEach(id=>vData(id).needs.forEach(x=>L.push({id:"off:"+id+":"+x.t,kind:"decision",venture:id,icon:"🧭",title:(x.n!=null?x.n+" · ":"")+x.t,why:"",url:((P[id].links||[])[0]||{}).url||""})));return L}
+function nbCount(){const n=S.needs;if(n&&RW.ws&&RW.ws.readyState===1){if(Array.isArray(n.items)&&n.items.length)return n.items.filter(x=>!(NB.pend[x.id]&&NB.pend[x.id].state==="sent")).reduce((a,x)=>a+(x.count||1),0);if(n.counts)return n.counts.total||0}return nbOffline().length}
+function nbNotionUrl(){const u=S.needs&&S.needs.notionUrl;return /^https:\/\//.test(u||"")?u:NEEDS_NOTION}
+function nbCard(x,act){const vc=(P[x.venture]&&P[x.venture].color)||"#ffd56b",kc=NKC[x.kind]||"#ffd56b",pd=NB.pend[x.id],K=((S.needs&&S.needs.kinds)||{})[x.kind]||{},vn=(P[x.venture]&&P[x.venture].name)||x.venture||"",E=esc(x.id);
+  const warn=x.warn&&x.warn.length?`<p class="nbwarn">⚠ Check before approving: ${esc(x.warn.join(", "))}. The fact-check rules keep these out of outreach.</p>`:"";
+  const unc=x.unchecked?`<p class="nbwarn">⚠ ${+x.unchecked} of these have no fact-check stamp.</p>`:"";
+  const parts=x.parts&&x.parts.length?`<details class="nbd"><summary>See all ${x.parts.length}</summary><ul class="nbp">${x.parts.map(q=>`<li><div><b>${esc(q.company||"")}</b>${q.to?` · ${esc(q.to)}`:""}${q.warn&&q.warn.length?` <span class="nbw2">⚠ ${esc(q.warn.join(", "))}</span>`:""}${q.factCheck?"":` <span class="nbw2">no fact-check stamp</span>`}</div><details class="nbd"><summary>Read the emails</summary><pre>${esc(q.preview||"")}</pre></details>${act&&!(NB.pend[q.id])?`<div><button type="button" class="btn sm" data-na="reject" data-nid="${esc(q.id)}" data-part="1">Drop this one</button></div>`:NB.pend[q.id]?`<div class="nbpend">Dropping…</div>`:""}</li>`).join("")}</ul></details>`:"";
+  const prev=x.preview&&!x.parts?`<details class="nbd"><summary>${x.kind==="sponsor"?"Read the draft":x.kind==="crew"?"Full question":"Preview"}</summary><pre>${esc(x.preview)}</pre></details>`:"";
+  const copy=act?(x.copy||[]).filter(c=>c&&c.t).map((c,i)=>`<button type="button" class="btn sm" data-nbc="${E}" data-i="${i}">${esc(c.l)}</button>`).join(""):"";
+  const links=[x.open&&/^https:\/\//.test(x.open)?`<a class="btn sm" href="${esc(x.open)}" target="_blank" rel="noopener">Open profile ↗</a>`:"",x.tel&&act?`<a class="btn sm" href="tel:${esc(String(x.tel).replace(/[^\d+]/g,""))}">📞 Call</a>`:"",x.email&&act?`<a class="btn sm" href="mailto:${esc(x.email)}">✉️ Email</a>`:"",x.url&&/^https:\/\//.test(x.url)?`<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">Open ↗</a>`:""].join("");
+  const price=x.price&&act?`<label class="nbprice">Monthly price $<input type="text" inputmode="decimal" data-nbp="${E}" placeholder="e.g. 600" value="${esc((NB.open[x.id]||{}).price||"")}"></label>${x.priceNote?`<span class="nbw">${esc(x.priceNote)}</span>`:""}`:"";
+  let acts="";
+  if(act){
+    if(pd&&pd.state==="wait")acts=`<div class="nbpend">${pd.decision==="approve"?"Approving":"Sending back"} in <b data-nbcd="${E}">${Math.max(1,Math.ceil((pd.at-Date.now())/1000))}</b>s <button type="button" class="btn sm" data-nbu="${E}">Undo</button></div>`;
+    else if((NB.open[x.id]||{}).note){const m=NB.open[x.id].note;acts=`<div class="nbnote"><input type="text" maxlength="400" data-nbn="${E}" placeholder="${x.kind==="crew"?(m==="approve"?"Your answer to the crew":"Why not (optional)"):"Why, or what to change (optional)"}" aria-label="Note"><button type="button" class="btn sm go" data-na="${m}" data-nid="${E}">${esc(m==="approve"?(x.approve||"Approve"):(x.reject||"Send back"))}</button><button type="button" class="btn sm" data-nbx="${E}">Cancel</button></div>`}
+    else acts=`<div class="nbact"><button type="button" class="btn go" data-na="approve" data-nid="${E}">✓ ${esc(x.approve||"Approve")}</button>${x.reject?`<button type="button" class="btn" data-na="${x.note?"note-reject":"reject"}" data-nid="${E}">✕ ${esc(x.reject)}</button>`:""}${x.kind==="crew"?`<button type="button" class="btn sm" data-na="note-approve" data-nid="${E}">Answer…</button>`:""}</div>`;
+    if(pd&&pd.err)acts=`<p class="nbwarn">Didn't go through: ${esc(pd.err)}</p>`+acts}
+  return `<article class="nbi" style="--kc:${kc};--vc:${esc(vc)}" data-nb="${E}"><div class="nbh"><span class="nbk">${x.icon||""} ${esc(K.label||x.label||x.kind||"")}</span>${vn?`<span class="nbv"><i></i>${esc(vn)}</span>`:""}${x.shipOnly?`<span class="nbso" title="Emails to people outside are approved here, behind your passcode">ship only</span>`:""}${x.at?`<span class="nbt">${esc(ago(x.at))}</span>`:""}</div><b class="nbtl">${esc(x.title||"")}</b>${x.why?`<p class="nbw">${esc(x.why)}</p>`:""}${warn}${unc}${price}${parts}${prev}${copy||links?`<div class="nbx">${copy}${links}</div>`:""}${acts}</article>`}
+function renderInbox(){const b=document.getElementById("inb");if(!b)return;const lv=nbLive(),items=nbItems()||nbOffline(),kinds={};
+  items.forEach(x=>{kinds[x.kind]=(kinds[x.kind]||0)+(x.count||1)});if(NB.f!=="all"&&!kinds[NB.f])NB.f="all";
+  const K=(S.needs&&S.needs.kinds)||{},tot=items.reduce((a,x)=>a+(x.count||1),0),nv=new Set(items.map(x=>x.venture)).size;
+  const tabs=Object.keys(kinds).length>1?`<div class="nbtabs" role="tablist" aria-label="Filter">${[["all","All",tot],...Object.entries(kinds).map(([k,n])=>[k,(K[k]&&K[k].label)||k,n])].map(([k,l,n])=>`<button type="button" role="tab" aria-selected="${NB.f===k}" data-nbf="${esc(k)}" style="--kc:${NKC[k]||"#ffd56b"}">${esc(l)} <b>${n}</b></button>`).join("")}</div>`:"";
+  const head=lv?`<p class="nbsub"><b>${tot}</b> waiting across ${nv} venture${nv===1?"":"s"}. Approve goes out after 4 seconds (Undo until then). Every gate still applies. <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Same list in Notion ↗</a></p>`
+    :`<p class="nbsub">${can()?"The ship isn't connected to your Mac right now, so this is the list from Notion. Approve here once it reconnects, or in the Needs You table in Notion.":"Captain only: sign in as captain to approve. Here is what's waiting."} <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Open in Notion ↗</a></p>`;
+  const L=items.filter(x=>NB.f==="all"||x.kind===NB.f);
+  b.innerHTML=head+tabs+(L.length?`<div class="nbl">${L.map(x=>nbCard(x,lv)).join("")}</div>`:`<p class="nbempty">Nothing waiting on you. 🎉</p>`)}
+function inboxBell(){const b=document.getElementById("inbtn"),c=document.getElementById("inct");if(!b||!c)return;const n=nbCount();c.textContent=n>99?"99+":String(n);b.classList.toggle("hot",n>0);b.title=`Needs you: ${n} waiting`}
+function inboxUpd(){inboxBell();const m=document.getElementById("inm");if(m&&!m.hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#inb input")))renderInbox()}
+function nbTick(){const m=document.getElementById("inm");const now=Date.now();
+  for(const [id,pd] of Object.entries(NB.pend)){if(pd.state==="wait"){const el=document.querySelector(`[data-nbcd="${CSS.escape(id)}"]`);if(el)el.textContent=Math.max(1,Math.ceil((pd.at-now)/1000))}
+    else if(pd.state==="sent"&&now-pd.sentAt>25000){delete NB.pend[id];inboxUpd()}}
+  if(m&&m.hidden&&!Object.keys(NB.pend).length){clearInterval(NB.iv);NB.iv=0}}
+function nbSend(id,decision,note,price,part){const pd=NB.pend[id]={state:"wait",decision,note,price,part:!!part,at:Date.now()+4000};
+  pd.t=setTimeout(()=>{if(NB.pend[id]!==pd)return;if(rsend({type:"needs_act",id,decision,note:note||"",price:price||undefined})){pd.state="sent";pd.sentAt=Date.now()}else delete NB.pend[id];renderInbox();inboxBell()},4000);
+  if(!NB.iv)NB.iv=setInterval(nbTick,1000);renderInbox()}
+function inboxDone(d){const id=String(d.id||""),pd=NB.pend[id];
+  if(d.error){NB.pend[id]={state:"err",err:String(d.error)};live("Didn't go through: "+d.error)}
+  else{delete NB.pend[id];if(S.needs&&Array.isArray(S.needs.items)&&!(pd&&pd.part)){S.needs.items=S.needs.items.filter(x=>x.id!==id)}live(d.text||"Done")}
+  renderInbox();inboxBell()}
+function openInbox(){const m=document.getElementById("inm");if(!m)return;m.hidden=false;renderInbox();inboxBell();const x=document.getElementById("inx");x&&x.focus();if(!NB.iv)NB.iv=setInterval(nbTick,1000)}
+function closeInbox(){const m=document.getElementById("inm");if(m)m.hidden=true;const b=document.getElementById("inbtn");b&&b.focus()}
+function nbCopy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>live(msg),()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");live(msg)}catch(_){}a.remove()})}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#inbtn,[data-inbox],[data-nbf],[data-nbu],[data-nbx],[data-nbc],[data-na]");if(!t)return;
+  if(t.id==="inbtn"||t.dataset.inbox){e.preventDefault();openInbox();return}
+  if(t.dataset.nbf){NB.f=t.dataset.nbf;renderInbox();return}
+  if(!can()||!nbLive())return;
+  if(t.dataset.nbu){const pd=NB.pend[t.dataset.nbu];if(pd)clearTimeout(pd.t);delete NB.pend[t.dataset.nbu];renderInbox();live("Undone");return}
+  if(t.dataset.nbx){delete (NB.open[t.dataset.nbx]||{}).note;renderInbox();return}
+  if(t.dataset.nbc){const x=S.needs.items.find(y=>y.id===t.dataset.nbc),c=x&&x.copy&&x.copy[+t.dataset.i];if(c)nbCopy(c.t,c.l.replace(/^Copy /,"").replace(/^./,m=>m.toUpperCase())+" copied");return}
+  const id=t.dataset.nid,a=t.dataset.na;if(!id||!a)return;const x=S.needs.items.find(y=>y.id===id)||{id};
+  if(a==="note-reject"||a==="note-approve"){(NB.open[id]=NB.open[id]||{}).note=a.slice(5);renderInbox();setTimeout(()=>{const i=document.querySelector(`[data-nbn="${CSS.escape(id)}"]`);i&&i.focus()},30);return}
+  const ni=document.querySelector(`[data-nbn="${CSS.escape(id)}"]`),pi=document.querySelector(`[data-nbp="${CSS.escape(id)}"]`),note=ni?ni.value.trim():"",price=pi?pi.value.trim():"";
+  if(a==="approve"&&x.price&&!/\d/.test(price)){live("Add the monthly price first");pi&&pi.focus();return}
+  if(NB.open[id])delete NB.open[id].note;nbSend(id,a==="approve"?"approve":"reject",note,price,!!t.dataset.part)});
+document.addEventListener("input",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.nbp;if(k)(NB.open[k]=NB.open[k]||{}).price=e.target.value});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("inm");if(m&&!m.hidden)closeInbox()}});
+setTimeout(()=>{const x=document.getElementById("inx"),m=document.getElementById("inm");x&&x.addEventListener("click",closeInbox);m&&m.addEventListener("click",e=>{if(e.target.id==="inm")closeInbox()});try{inboxBell()}catch(_){}},0);
 /* Venture cards (v14, Dec 18): one card per venture with a status badge, a stacked mix bar and a key line; the venture panel
    opens with a hero card (needs-you asks, goal bars, stage pipeline, key numbers, next date). Live runner data wins; the
    registry `tracker` (registry-build.py TRACKERS) is the offline fallback. */
@@ -1626,8 +1719,8 @@ function vKey(id,o){if(id==="trib3"){const n=VEN.reduce((a,v)=>a+vData(v).needs.
   const t=o.tiles[0];return t?`${t.v} ${t.l.toLowerCase()}`:""}
 function vCard(id,wide){const p=P[id],o=id==="trib3"?{needs:[],mix:null}:vData(id),nn=o.needs.length;
   return `<button type="button" data-room="${id}" class="vcard${wide?" wide":""}${on(id)?"":" dorm"}" aria-pressed="${id===S.sel}" style="--vc:${esc(p.color)}"><span class="vh">${swatch(id)}<b>${esc(id==="trib3"?"Nucleus":p.name)}</b>${nn?`<span class="vdot" aria-label="${nn} need you">${nn}</span>`:""}</span>${id==="trib3"?'<span class="vbadge vb-act">Jarvis · command</span>':vBadge(id)}${wide?`<span class="vab">${esc(vAbout(p).split(/(?<=\.)\s/)[0])}</span>`:""}${vMix(o.mix)}<span class="vk">${esc(vKey(id,o))}</span></button>`}
-function renderNeeds(){const el=document.getElementById("needs");if(!el)return;const L=[];VEN.filter(on).forEach(id=>vData(id).needs.forEach(x=>L.push({id,...x})));
-  el.hidden=!L.length;el.innerHTML=L.length?`<b>Needs you</b>${L.map(x=>`<button type="button" class="nchip" data-room="${x.id}" style="--vc:${esc(P[x.id].color)}"><i></i>${x.n!=null?`<b>${esc(x.n)}</b>`:""}${esc(x.t)} · ${esc(P[x.id].name)}</button>`).join("")}`:""}
+function renderNeeds(){setTimeout(()=>{try{inboxBell()}catch(_){}},0);const el=document.getElementById("needs");if(!el)return;const L=[];VEN.filter(on).forEach(id=>vData(id).needs.forEach(x=>L.push({id,...x})));
+  const NBc=nbCount();el.hidden=!L.length&&!NBc;el.innerHTML=(L.length||NBc)?`<b>Needs you</b><button type="button" class="nchip nopen" data-inbox="1">📥 Inbox <b>${NBc}</b></button>${L.map(x=>`<button type="button" class="nchip" data-room="${x.id}" style="--vc:${esc(P[x.id].color)}"><i></i>${x.n!=null?`<b>${esc(x.n)}</b>`:""}${esc(x.t)} · ${esc(P[x.id].name)}</button>`).join("")}`:""}
 function vDyn(id){const h=document.getElementById("vhero");if(h){const x=id==="trib3"?`<h3>Ventures</h3><div class="vfleet">${[...VEN].sort((a,b)=>(P[a].priority??9)-(P[b].priority??9)).map(v=>vCard(v,true)).join("")}</div>`:vHero(id);if(h.dataset.h!==x){h.innerHTML=x;h.dataset.h=x}}}
 /* Venture descriptions (v13, Dec 18): registry `about` + `now` ("Where it stands") lead the panel; open tasks sit in
    collapsible groups (`taskGroups`); the running `summary` folds into a collapsed update log, newest first. */
@@ -2069,7 +2162,7 @@ function rsnap(d){if(!d)return;if(Array.isArray(d.people))d.people.forEach(x=>{i
   if(d.sponsors)S.sponsors=d.sponsors;
   if(d.social)S.social=d.social;
   if(d.jukebox){JB.remote=d.jukebox;if(JB.open)jbRender()}
-  if(Array.isArray(d.knowledge))S.knowledge=d.knowledge;if(d.pipeline)S.pipeline=d.pipeline;if(d.outreach)S.outreach=d.outreach;if(d.outreachStats)S.ostats=d.outreachStats;if(d.division)S.division=d.division;S.mock=!!d.mock;rbuild();deriveStates();schedule()}
+  if(Array.isArray(d.knowledge))S.knowledge=d.knowledge;if(d.pipeline)S.pipeline=d.pipeline;if(d.outreach)S.outreach=d.outreach;if(d.outreachStats)S.ostats=d.outreachStats;if(d.needs){S.needs=d.needs;setTimeout(inboxUpd,0)}if(d.division)S.division=d.division;S.mock=!!d.mock;rbuild();deriveStates();schedule()}
 function rcomm(c){const chat=c.kind==="chat";
   if(chat&&c.from==="scribe"&&(c.to==="captain"||!c.to)&&!S.comms[c.id]&&LIB.busy){LIB.busy=false;LIB.chat.push({who:"scribe",text:String(c.text||"")});if(LIB.open&&LIB.tab==="ask")libRender()}S.comms[c.id]={id:c.id,t:c.t||Date.now(),kind:chat?"chat":"event",role:chat?(c.from==="captain"?"captain":"jarvis"):undefined,room:c.venture||"",err:!!c.err||c.kind==="blocked",
   text:chat?String(c.text||""):`${c.from&&c.from!=="system"?aName(rid(c.from))+": ":""}${c.text||""}`.slice(0,400)};
@@ -2110,7 +2203,7 @@ function rmsg(d){const t=d.type;if(t==="printer_note"){event(String(d.text||"Pri
   else if(t==="social"){const was=S.social;S.social=d.social||d;if(was)FLASH.acorp=performance.now()}
   else if(t==="sponsors"){const was=S.sponsors;S.sponsors=d.sponsors||d;if(was)FLASH["house-bl3nd"]=performance.now()}
   else if(t==="outreach"){S.outreach=d.outreach||d}
-  else if(t==="outreach_stats"){S.ostats=d.stats||d}
+  else if(t==="outreach_stats"){S.ostats=d.stats||d}else if(t==="needs"){S.needs=d.needs||d;inboxUpd();try{renderNeeds()}catch(_){}}else if(t==="needs_done"){inboxDone(d)}
   else if(t==="division"){S.division=d.division||d}
   else if(t==="scribe_results"){LIB.results=(d.results||[]).map(r=>({title:r.title,url:r.url})).filter(r=>r.url);LIB.searching=false;if(LIB.open&&LIB.tab!=="ask")libRender();return}
   else if(t==="knowledge"&&Array.isArray(d.items)){S.knowledge=d.items;if(LIB.open)libRender();return}
@@ -2631,7 +2724,7 @@ document.getElementById("idm").addEventListener("click",async e=>{if(e.target.id
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&IDM.open)closeIdeas()});
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"4ea5011",at:"2026-12-18T03:25:38Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"6d13f7c",at:"2026-12-18T03:35:52Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
