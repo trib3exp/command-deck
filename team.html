@@ -773,7 +773,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 8fc693c</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build a740a50</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -1428,16 +1428,58 @@ document.getElementById("biome").onclick=bioNext;document.getElementById("cineb"
 const FX={parts:[],shoot:null,lm:null,gl:null,neb:null,night:0,nt:0};
 function fxHour(){try{return +new Intl.DateTimeFormat("en-US",{hour:"numeric",hour12:false,timeZone:"America/Detroit"}).format(new Date())%24}catch(e){return new Date().getHours()}}
 function fxLights(){const L=[],C=(c,r)=>[c*TS,r*TS];
-  VEN.forEach(v=>{const M=MOD[v],y0=Math.min(M.ty,M.ly),col=on(v)?P[v].color:"#555a66";L.push({p:C(M.x+7.5,y0+8.5),r:70,c:col,a:on(v)?.55:.15});
+  VEN.forEach(v=>{const M=MOD[v],y0=Math.min(M.ty,M.ly),col=on(v)?P[v].color:"#555a66";/* gfx G03: team light stays by the divider (same team-room light as before), new lead-room light, door pool when active */L.push({p:C(M.x+7.5,y0+8.5),r:70,c:col,a:on(v)?.55:.15});L.push({p:C(M.x+7.5,M.ly+3),r:54,c:col,a:on(v)?.15:.05,dk:.43});if(on(v))L.push({p:[(M.x+7)*TS,M.top?(M.ly+7)*TS+4:(M.ly-1)*TS-4],r:18,c:col,a:.3,dk:.2});
     L.push({p:C(M.term[0]+.5,M.term[1]+.5),r:16,c:"#7ff0ff",a:.9,fl:1});L.push({p:C(M.arch[0]+.5,M.arch[1]+.5),r:16,c:"#ffc547",a:.9,fl:1})});
   [["trib3",48,31,95,"#7ff0ff",.8],["archive",67,30,60,"#ffc547",.6],["war",84,30,60,"#ff6a4d",.5],["lounge",28,30,60,"#ff4fd8",.6],["engine",13,30,60,"#5fe3a1",.45]].forEach(([k,c,r,rad,col,a])=>L.push({p:C(c,r),r:rad,c:col,a}));
   FUN.forEach(f=>L.push({p:C(f.c+.5,f.r+.2),r:18,c:f.k==="jukebox"?"#ffc547":"#ff4fd8",a:.95,fl:1}));
+  {/* gfx G03 door pools: room colour spilling onto the corridor floor */const RC={4:"#7ff0ff",10:"#ff4fd8",11:"#ffc547",12:"#ff6a4d",6:"#5fe3a1"},gk=(c,r)=>c<0||r<0||c>=COLS||r>=ROWS?0:G[K(c,r)],seen=new Set();
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(gk(c,r)!==5||seen.has(K(c,r)))continue;const h=gk(c+1,r)===5;if(!h&&gk(c,r+1)!==5)continue;seen.add(K(c,r));seen.add(h?K(c+1,r):K(c,r+1));
+      const ka=h?gk(c,r-1):gk(c-1,r),kb=h?gk(c,r+1):gk(c+1,r);let rm,dir;if(ka===3&&RC[kb]){rm=kb;dir=-1}else if(kb===3&&RC[ka]){rm=ka;dir=1}else continue;
+      L.push({p:h?[(c+1)*TS,dir<0?r*TS-4:(r+1)*TS+4]:[dir<0?c*TS-4:(c+1)*TS+4,(r+1)*TS],r:16,c:RC[rm],a:rm===4?.18:.24,dk:.16})}}
   return L}
+/* gfx G03 walls block light: each light's darkness punch (FX.lm) and glow (FX.gl) goes through a baked visibility mask (2 px grid, tile DDA from 4 jittered origins, rays reach 5 px into the first wall tile, 3x3 blur for room lights), so light stops at walls and spills through doors. Masks cached per light; baked in fxBuild only, nothing per frame. */
+const G3={m:new Map(),op:null,q:null,ms:0};
+function g3Mask(l,R){if(l.sm||l.r<14)return null;
+  if(!G3.op){G3.op=new Uint8Array(COLS*ROWS);for(let i=0;i<COLS*ROWS;i++)G3.op[i]=G[i]===1||G[i]===7?1:0}
+  const OP=G3.op,iT=1/TS,opq=(c,r)=>c>=0&&r>=0&&c<COLS&&r<ROWS&&OP[r*COLS+c]===1;
+  let ox=l.p[0],oy=l.p[1];const sc=Math.floor(ox*iT),sr=Math.floor(oy*iT);
+  if(sc<0||sr<0||sc>=COLS||sr>=ROWS||G[K(sc,sr)]===0)return null;/* outside the hull (engine flames): unmasked */
+  if(opq(sc,sr)){/* wall-mounted: start just inside the open tile next to it, down first */
+    const nb=[[0,1],[0,-1],[1,0],[-1,0]].find(([dc,dr])=>!opq(sc+dc,sr+dr)&&G[K(sc+dc,sr+dr)]!==0);if(!nb)return null;
+    if(nb[0])ox=nb[0]>0?(sc+1)*TS+1:sc*TS-1;if(nb[1])oy=nb[1]>0?(sr+1)*TS+1:sr*TS-1}
+  const key=ox+","+oy+","+R;if(G3.m.has(key))return G3.m.get(key);const t0=performance.now();
+  const x0=Math.floor(ox-R),y0=Math.floor(oy-R),n=Math.ceil(R)+1;
+  let any=0;for(let r=Math.max(0,Math.floor(y0*iT));r<=Math.min(ROWS-1,Math.floor((y0+2*n)*iT))&&!any;r++)for(let c=Math.max(0,Math.floor(x0*iT));c<=Math.min(COLS-1,Math.floor((x0+2*n)*iT));c++)if(OP[r*COLS+c]){any=1;break}
+  if(!any){G3.m.set(key,null);return null}
+  const O=[[-2,-2],[2,-2],[-2,2],[2,2]].map(([dx,dy])=>opq(Math.floor((ox+dx)*iT),Math.floor((oy+dy)*iT))?[ox,oy]:[ox+dx,oy+dy]);
+  const ray=(sx,sy,px,py)=>{/* px of wall crossed on the way from (sx,sy) to (px,py); 9 = blocked */
+    const dx=px-sx,dy=py-sy,d=Math.sqrt(dx*dx+dy*dy);if(d<1e-6)return 0;let c=Math.floor(sx*iT),r=Math.floor(sy*iT);
+    const stc=dx>0?1:-1,str=dy>0?1:-1,adx=Math.abs(dx),ady=Math.abs(dy),tdx=adx>0?TS/adx:1e9,tdy=ady>0?TS/ady:1e9;
+    let tmx=adx>0?(dx>0?(c+1)*TS-sx:sx-c*TS)/adx:1e9,tmy=ady>0?(dy>0?(r+1)*TS-sy:sy-r*TS)/ady:1e9,t=0,dep=0;
+    for(let it=0;it<64;it++){const tn=Math.min(tmx,tmy,1);if(opq(c,r)){dep+=(tn-t)*d;if(dep>5)return 9}if(tn>=1)break;t=tn;if(tmx<tmy){c+=stc;tmx+=tdx}else{r+=str;tmy+=tdy}}
+    return dep};
+  let V=new Float32Array(n*n);const RR=R*R;
+  for(let j=0;j<n;j++){const py=y0+2*j+1;for(let i=0;i<n;i++){const px=x0+2*i+1,ex=px-ox,ey=py-oy;if(ex*ex+ey*ey>RR+4*R)continue;let v=0;
+    for(let k=0;k<4;k++){const dep=ray(O[k][0],O[k][1],px,py);v+=dep<=3?1:dep>=5?0:(5-dep)/2}V[j*n+i]=v/4}}
+  if(l.r>=54){/* room lights: one 3x3 box blur -> ~4 px soft edge */const T2=new Float32Array(n*n);
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const o=j*n+i;T2[o]=(V[o]+(i>0?V[o-1]:V[o])+(i<n-1?V[o+1]:V[o]))/3}
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const o=j*n+i;V[o]=(T2[o]+(j>0?T2[o-n]:T2[o])+(j<n-1?T2[o+n]:T2[o]))/3}}
+  const mk=fl=>{const c=document.createElement("canvas");c.width=c.height=n;const q=c.getContext("2d"),im=q.createImageData(n,n),D=im.data;
+    for(let o=0;o<n*n;o++)D[o*4+3]=Math.round(255*Math.max(fl,V[o]));q.putImageData(im,0,0);return c};
+  const M={c0:mk(.12),c1:mk(0),x:x0,y:y0,n};G3.m.set(key,M);G3.ms+=performance.now()-t0;return M}
+function g3Lit(dst,s,l,R,draw){/* draw(q) paints one light in dst's coordinates; it reaches dst through the light's mask (s: 1 = FX.lm, .5 = FX.gl) */
+  const M=g3Mask(l,R);if(!M){draw(dst);return}
+  const bx=Math.floor(M.x*s)-1,by=Math.floor(M.y*s)-1,bw=Math.ceil(2*M.n*s)+3;let c=G3.q;
+  if(!c||c.width<bw){c=G3.q=document.createElement("canvas");c.width=c.height=Math.max(bw,256)}
+  const q=c.getContext("2d");q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over";q.clearRect(0,0,bw,bw);
+  q.globalCompositeOperation=dst.globalCompositeOperation==="lighter"?"lighter":"source-over";q.setTransform(1,0,0,1,-bx,-by);draw(q);
+  q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="destination-in";q.imageSmoothingEnabled=true;q.drawImage(s===1?M.c0:M.c1,M.x*s-bx,M.y*s-by,2*M.n*s,2*M.n*s);
+  q.globalCompositeOperation="source-over";dst.drawImage(c,0,0,bw,bw,bx,by,bw,bw)}
 function fxBuild(){const L=fxLights(),PL=fxPrac();
   const lm=document.createElement("canvas");lm.width=W;lm.height=H;const a=lm.getContext("2d");a.fillStyle="#02030a";a.fillRect(0,0,W,H);a.globalCompositeOperation="destination-out";
-  L.forEach(l=>{const g2=a.createRadialGradient(l.p[0],l.p[1],0,l.p[0],l.p[1],l.r);g2.addColorStop(0,"rgba(0,0,0,1)");g2.addColorStop(.55,"rgba(0,0,0,.7)");g2.addColorStop(1,"rgba(0,0,0,0)");a.fillStyle=g2;a.fillRect(l.p[0]-l.r,l.p[1]-l.r,l.r*2,l.r*2)});
+  L.forEach(l=>g3Lit(a,1,l,l.r*(l.fl?1.4:1),q=>{const k=l.dk==null?1:l.dk,g2=q.createRadialGradient(l.p[0],l.p[1],0,l.p[0],l.p[1],l.r);g2.addColorStop(0,"rgba(0,0,0,"+k+")");g2.addColorStop(.55,"rgba(0,0,0,"+(.7*k)+")");g2.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g2;q.fillRect(l.p[0]-l.r,l.p[1]-l.r,l.r*2,l.r*2)}));
   const gl=document.createElement("canvas");gl.width=W>>1;gl.height=H>>1;const b=gl.getContext("2d");b.globalCompositeOperation="lighter";
-  L.forEach(l=>{const x=l.p[0]/2,y=l.p[1]/2,r=l.r/2*(l.fl?1.4:.9),g2=b.createRadialGradient(x,y,0,x,y,r);g2.addColorStop(0,rgba(l.c,.35*l.a));g2.addColorStop(1,rgba(l.c,0));b.fillStyle=g2;b.fillRect(x-r,y-r,r*2,r*2)});
+  L.forEach(l=>g3Lit(b,.5,l,l.r*(l.fl?1.4:1),q=>{const x=l.p[0]/2,y=l.p[1]/2,r=l.r/2*(l.fl?1.4:.9),g2=q.createRadialGradient(x,y,0,x,y,r);g2.addColorStop(0,rgba(l.c,.35*l.a));g2.addColorStop(1,rgba(l.c,0));q.fillStyle=g2;q.fillRect(x-r,y-r,r*2,r*2)}));
   const nb=document.createElement("canvas");nb.width=240;nb.height=140;const n=nb.getContext("2d");n.globalCompositeOperation="lighter";
   [[40,30,70,"#3b2a7a"],[190,100,80,"#0e4a6b"],[120,70,55,"#5a1f4f"],[210,20,40,"#1f3b6b"],[20,120,50,"#2a1550"]].forEach(([x,y,r,c])=>{const g2=n.createRadialGradient(x,y,0,x,y,r);g2.addColorStop(0,rgba(c,.55));g2.addColorStop(1,rgba(c,0));n.fillStyle=g2;n.fillRect(0,0,240,140)});
   fxBakeLights(a,b,PL);FX.pl=PL;FX.lm=lm;FX.gl=gl;FX.neb=nb;FX.lsig=VEN.map(on).join()}
@@ -1470,10 +1512,10 @@ function fxPrac(){const L=[],C=(c,r)=>[c*TS,r*TS],A=(p,r,c,a,o)=>L.push(Object.a
   [22,41].forEach(r=>{for(let c=0;c<COLS;c++)if(G[K(c,r)]===3&&c%4===0)A([c*TS+4,r===22?r*TS+1.5:r*TS+6.5],9,"#ffc547",.55,{sm:1})});
   return L}
 function fxBakeLights(a,b,PL){/* a: darkness map ctx (destination-out), b: half-res glow map ctx (lighter) */
-  PL.forEach(l=>{const x=l.p[0],y=l.p[1],hx=x/2,hy=y/2,r=l.r/2;let g2;
-    if(!l.sm){const R2=l.r*1.5;g2=a.createRadialGradient(x,y,0,x,y,R2);g2.addColorStop(0,"rgba(0,0,0,.85)");g2.addColorStop(1,"rgba(0,0,0,0)");a.fillStyle=g2;a.fillRect(x-R2,y-R2,R2*2,R2*2)}
-    g2=b.createRadialGradient(hx,hy,0,hx,hy,r);g2.addColorStop(0,rgba(l.c,.36*l.a));g2.addColorStop(.35,rgba(l.c,.15*l.a));g2.addColorStop(1,rgba(l.c,0));b.fillStyle=g2;b.fillRect(hx-r,hy-r,r*2,r*2);
-    if(!l.sm&&!l.np){/* glossy floor spill: a tall soft streak below the source */b.save();b.translate(hx,hy+r*.55);b.scale(.75,1.7);g2=b.createRadialGradient(0,0,0,0,0,r);g2.addColorStop(0,rgba(l.c,.2*l.a));g2.addColorStop(1,rgba(l.c,0));b.fillStyle=g2;b.fillRect(-r,-r,r*2,r*2);b.restore()}});
+  PL.forEach(l=>{const x=l.p[0],y=l.p[1],hx=x/2,hy=y/2,r=l.r/2,RR=l.r*1.5;/* gfx G03: through the light's wall mask */
+    if(!l.sm)g3Lit(a,1,l,RR,q=>{const g2=q.createRadialGradient(x,y,0,x,y,RR);g2.addColorStop(0,"rgba(0,0,0,.85)");g2.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g2;q.fillRect(x-RR,y-RR,RR*2,RR*2)});
+    g3Lit(b,.5,l,RR,q=>{let g2=q.createRadialGradient(hx,hy,0,hx,hy,r);g2.addColorStop(0,rgba(l.c,.36*l.a));g2.addColorStop(.35,rgba(l.c,.15*l.a));g2.addColorStop(1,rgba(l.c,0));q.fillStyle=g2;q.fillRect(hx-r,hy-r,r*2,r*2);
+    if(!l.sm&&!l.np){/* glossy floor spill: a tall soft streak below the source */q.save();q.translate(hx,hy+r*.55);q.scale(.75,1.7);g2=q.createRadialGradient(0,0,0,0,0,r);g2.addColorStop(0,rgba(l.c,.2*l.a));g2.addColorStop(1,rgba(l.c,0));q.fillStyle=g2;q.fillRect(-r,-r,r*2,r*2);q.restore()}})});
   /* bridge window (war room, col 92): five soft shafts falling west across the floor */
   {const x0=92*TS/2,len=48;for(let i=0;i<5;i++){const y0=(25+i*3)*TS/2,y1=y0+TS,g2=b.createLinearGradient(x0,0,x0-len,0);g2.addColorStop(0,"rgba(191,234,255,.2)");g2.addColorStop(.5,"rgba(191,234,255,.07)");g2.addColorStop(1,"rgba(191,234,255,0)");b.fillStyle=g2;
     b.beginPath();b.moveTo(x0,y0);b.lineTo(x0,y1);b.lineTo(x0-len,y1+4);b.lineTo(x0-len,y0+1);b.closePath();b.fill()}}
@@ -3500,7 +3542,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"8fc693c",at:"2026-12-19T02:20:17Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"a740a50",at:"2026-12-19T02:54:26Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
