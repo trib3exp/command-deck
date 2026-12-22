@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 8cfb780</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 02e863f</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3276,7 +3276,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","8cfb780"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","02e863f"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -4492,7 +4492,7 @@ function w8Post(t,dt){
     q.save();q.beginPath();q.rect(0,Y0,dw,Y1-Y0+.6);q.clip();
     q.setTransform(k*cs,-ky*sn,k*sn,ky*cs,dw/2-2*k*(cs*ax+sn*ay),Ym+2*ky*(sn*ax-cs*ay-ryi));
     q.drawImage(W8.FL,0,0);q.restore()}
-  q.setTransform(1,0,0,1,0,0);
+  q.setTransform(1,0,0,1,0,0);wngA(q,C,dw,dh,t);
   /* solids and crew, far to near */
   P3.ensure();const hm=w8Hm(),items=[],R=Math.min(120,Math.ceil(Math.max(dw,dh)/PS/TS*.95)),cc=Math.floor(cam.x/TS),rc=Math.floor(cam.y/TS),nf=1;
   for(let r=Math.max(0,rc-R);r<=Math.min(ROWS-1,rc+R);r++)for(let c=Math.max(0,cc-R);c<=Math.min(COLS-1,cc+R);c++){
@@ -4533,12 +4533,87 @@ function w8Post(t,dt){
     if(kk){const bx=p[0]-5*ps,by=p[1]-36*ps;q.fillStyle="#141218";q.fillRect(bx-ps,by-ps,11*ps,8*ps);q.fillStyle="#fff";q.fillRect(bx,by,9*ps,6*ps);q.fillStyle=kk==="bang"?"#e08a00":kk==="talk"?"#7a4fd0":"#223";
       if(kk==="dots"){const d=Math.floor(t/250)%3;for(let i=0;i<3;i++){q.fillStyle=i===d?"#111":"#9aa";q.fillRect(bx+2*ps+i*3*ps,by+2*ps,ps,2*ps)}}else q.fillRect(bx+3*ps,by+1.5*ps,2*ps,3*ps)}
     hits.push({x0:p[0]-8*ps,x1:p[0]+8*ps,y0:p[1]-31*ps,y1:p[1]+2*ps,wx:e.x,wy:e.y-6})}
-  W8.hits=hits;
+  wngB(q,C,dw,dh,t);W8.hits=hits;
   /* vignette (cached) */
   if(!W8.vig){const c=document.createElement("canvas");c.width=256;c.height=Math.max(64,Math.round(256*dh/dw));const v=c.getContext("2d"),g=v.createRadialGradient(128,c.height/2,c.height*.45,128,c.height/2,Math.hypot(128,c.height/2));g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.5)");v.fillStyle=g;v.fillRect(0,0,256,c.height);W8.vig=c}
   /* name tags follow the 3D positions */
   for(const e of W8.all){if(!e.tag)continue;const h=BUB[e.id]&&BUB[e.id].until>t||["working","approval","planning","meeting"].includes(e.state)?40:31,p=w8P(C,e.x,e.y,h);e.tag.style.left=(p[0]/dw*100)+"%";e.tag.style.top=(p[1]/dh*100)+"%"}
 }
+/* wwings: swept delta wings (Dec 22). World px; nose = +x. North wing mirrored to south about y=H/2. */
+const WNG={on:!/[?&]nowings(&|=|$)/.test(location.search),S:2,x0:120,x1:580,y0:-300,y1:26,c:null,occ:null,
+ P:[[560,22],[330,-272],[250,-264],[204,-84],[140,22]],/* north wing outline */
+ POD:[138,-44,284,-12],/* north nacelle x0,y0,x1,y1 */
+ FIN:[[330,-272],[250,-264],[308,-298],[254,-288]],/* fin base lead, base trail, top lead, top trail (north) */
+ NAV:[326,-284],err:null};
+const wngY=(y,s)=>s?H-y:y;
+function wngBake(){const S=WNG.S,c=document.createElement("canvas");c.width=(WNG.x1-WNG.x0)*S;c.height=(WNG.y1-WNG.y0)*S;const q=c.getContext("2d");q.scale(S,S);q.translate(-WNG.x0,-WNG.y0);
+ const P=WNG.P,path=()=>{q.beginPath();q.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)q.lineTo(P[i][0],P[i][1]);q.closePath()};
+ /* hull plating gradient: lit from the leading edge */
+ let g=q.createLinearGradient(200,22,330,-200);g.addColorStop(0,"#6a7587");g.addColorStop(.55,"#8794a8");g.addColorStop(1,"#a3afc2");path();q.fillStyle=g;q.fill();
+ q.save();path();q.clip();
+ /* panel seams: spanwise ribs fanning from the root, chordwise seams */
+ q.lineWidth=.8;q.strokeStyle="rgba(30,36,48,.55)";
+ for(let i=1;i<6;i++){const u=i/6,ax=P[0][0]+(P[1][0]-P[0][0])*u,ay=P[0][1]+(P[1][1]-P[0][1])*u,bx=P[4][0]+(P[3][0]-P[4][0])*u,by=P[4][1]+(P[3][1]-P[4][1])*u;q.beginPath();q.moveTo(ax,ay);q.lineTo(bx,by);q.stroke()}
+ q.strokeStyle="rgba(30,36,48,.4)";for(let i=1;i<4;i++){const u=i/4;q.beginPath();q.moveTo(P[4][0]+(P[0][0]-P[4][0])*u*.9,P[4][1]);q.lineTo(P[3][0]+(P[1][0]-P[3][0])*u*.55,P[3][1]+(P[1][1]-P[3][1])*u*.55);q.stroke()}
+ /* highlighted light panels */
+ q.fillStyle="rgba(255,255,255,.1)";for(let i=0;i<3;i++){const u=.18+i*.27;q.beginPath();q.moveTo(P[0][0]+(P[1][0]-P[0][0])*u,P[0][1]+(P[1][1]-P[0][1])*u);q.lineTo(P[0][0]+(P[1][0]-P[0][0])*(u+.1),P[0][1]+(P[1][1]-P[0][1])*(u+.1));q.lineTo(P[0][0]+(P[4][0]-P[0][0])*.55+(P[1][0]-P[0][0])*(u+.1)*.5,P[0][1]+(P[4][1]-P[0][1])*.55+(P[1][1]-P[0][1])*(u+.1)*.5-0);q.lineTo(P[0][0]+(P[4][0]-P[0][0])*.55+(P[1][0]-P[0][0])*u*.5,P[0][1]+(P[4][1]-P[0][1])*.55+(P[1][1]-P[0][1])*u*.5);q.closePath();q.fill()}
+ /* orange accent stripe, same as the hull strip */
+ q.strokeStyle="#ff6a4d";q.lineWidth=2;q.beginPath();q.moveTo(470,16);q.lineTo(306,-246);q.stroke();q.strokeStyle="rgba(255,255,255,.18)";q.lineWidth=.6;q.beginPath();q.moveTo(470,15);q.lineTo(306,-247);q.stroke();
+ /* trailing edge shadow */
+ q.strokeStyle="rgba(20,24,34,.7)";q.lineWidth=5;q.beginPath();q.moveTo(P[3][0],P[3][1]);q.lineTo(P[4][0],P[4][1]);q.moveTo(P[2][0],P[2][1]);q.lineTo(P[3][0],P[3][1]);q.stroke();
+ q.restore();
+ /* leading edge highlight + outline */
+ path();q.strokeStyle="#2c3340";q.lineWidth=1.4;q.stroke();q.strokeStyle="#cfd8e6";q.lineWidth=1.2;q.beginPath();q.moveTo(P[0][0]-6,P[0][1]-2);q.lineTo(P[1][0],P[1][1]);q.stroke();
+ /* tip fin seen from above: thin raked plate */
+ const F=WNG.FIN;q.fillStyle="#5d6879";q.beginPath();q.moveTo(F[0][0],F[0][1]);q.lineTo(F[1][0],F[1][1]);q.lineTo(F[3][0],F[3][1]);q.lineTo(F[2][0],F[2][1]);q.closePath();q.fill();q.strokeStyle="#cfd8e6";q.lineWidth=.8;q.beginPath();q.moveTo(F[0][0],F[0][1]);q.lineTo(F[2][0],F[2][1]);q.stroke();
+ /* engine nacelle (top view): capsule with intake band and nozzle ring */
+ const N=WNG.POD,nx0=N[0],ny0=N[1],nx1=N[2],ny1=N[3],mid=(ny0+ny1)/2;
+ g=q.createLinearGradient(0,ny0,0,ny1);g.addColorStop(0,"#d3dbe8");g.addColorStop(.5,"#8c97aa");g.addColorStop(1,"#4b5465");q.fillStyle=g;q.beginPath();q.moveTo(nx0,ny0+2);q.lineTo(nx1-8,ny0);q.quadraticCurveTo(nx1+8,mid,nx1-8,ny1);q.lineTo(nx0,ny1-2);q.closePath();q.fill();q.strokeStyle="#2c3340";q.lineWidth=1;q.stroke();
+ q.fillStyle="rgba(20,26,36,.7)";q.fillRect(nx1-34,ny0+1,5,ny1-ny0-2);q.fillRect(nx0+30,ny0+1,2,ny1-ny0-2);q.fillStyle="#2a303c";q.fillRect(nx0-4,ny0+1,6,ny1-ny0-2);q.fillStyle="#ffb066";q.fillRect(nx0-5,ny0+3,2,ny1-ny0-6);
+ /* occupancy grid for the 3D cell draw */
+ const cs=20,cw=Math.ceil((WNG.x1-WNG.x0)/cs),ch=Math.ceil((WNG.y1-WNG.y0)/cs),oc=new Uint8Array(cw*ch),d=q.getImageData(0,0,c.width,c.height).data;
+ for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){let hit=0;for(let a=0;a<cs*S&&!hit;a+=4)for(let b=0;b<cs*S;b+=4){const X=i*cs*S+a,Y=j*cs*S+b;if(X<c.width&&Y<c.height&&d[(Y*c.width+X)*4+3]>16){hit=1;break}}oc[j*cw+i]=hit}
+ WNG.c=c;WNG.occ={cs,cw,ch,oc}}
+function wngVis(){return WNG.on&&!(typeof W8!=="undefined"&&W8.hid)}
+function wngCalm(){return reduce||CALM.on}
+/* 2D: wings sit behind the hull (the hull plates cover the root) */
+function wngDraw(g,t,VX0,VX1,VY0,VY1){if(!WNG.on)return;try{
+ const topV=VY0<WNG.y1&&VY1>WNG.y0&&VX1>WNG.x0&&VX0<WNG.x1,botV=VY1>H-WNG.y1&&VY0<H-WNG.y0&&VX1>WNG.x0&&VX0<WNG.x1;if(!topV&&!botV)return;
+ if(!WNG.c)wngBake();const calm=wngCalm(),k=calm?.7:.6+.25*Math.sin(t/1700),sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality="low";
+ for(let s=0;s<2;s++){if(s?!botV:!topV)continue;g.save();if(s){g.translate(0,H);g.scale(1,-1)}
+  g.drawImage(WNG.c,WNG.x0,WNG.y0,WNG.x1-WNG.x0,WNG.y1-WNG.y0);
+  /* animated: nozzle glow, panel glow line, nav light (slow, no flashing) */
+  g.globalCompositeOperation="lighter";let rg=g.createRadialGradient(134,-28,0,134,-28,30);rg.addColorStop(0,"rgba(255,170,90,"+(.55*k).toFixed(2)+")");rg.addColorStop(1,"rgba(255,120,40,0)");g.fillStyle=rg;g.fillRect(100,-60,70,66);
+  g.strokeStyle="rgba(90,220,255,"+(.28*k).toFixed(2)+")";g.lineWidth=1.2;g.beginPath();g.moveTo(336,10);g.lineTo(282,-256);g.stroke();
+  const nc=s?"90,255,140":"255,70,70",nr=calm?7:6+2*Math.sin(t/1400);rg=g.createRadialGradient(WNG.NAV[0],WNG.NAV[1],0,WNG.NAV[0],WNG.NAV[1],nr*2);rg.addColorStop(0,"rgba("+nc+",.9)");rg.addColorStop(1,"rgba("+nc+",0)");g.fillStyle=rg;g.fillRect(WNG.NAV[0]-20,WNG.NAV[1]-20,40,40);
+  g.globalCompositeOperation="source-over";g.restore()}
+ g.imageSmoothingEnabled=sm}catch(e){WNG.err=String(e)}}
+/* 3D */
+const WNGED=[[0,1,0,-1],[1,2,1,0],[2,3,0,1],[3,0,-1,0]];
+function wngPoly(q,P,f,st){q.beginPath();q.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)q.lineTo(P[i][0],P[i][1]);q.closePath();q.fillStyle=f;q.fill();if(st){q.strokeStyle=st;q.stroke()}}
+function wngBox(q,C,x0,y0,x1,y1,h,col){const X=[x0,x1],Y=[y0,y1],cn=[[0,0],[1,0],[1,1],[0,1]],G0=[],T0=[];for(const [a,b] of cn){G0.push(w8P(C,X[a],Y[b],0));T0.push(w8P(C,X[a],Y[b],h))}
+ for(const [a,b,nx,ny] of WNGED){const nrx=nx*C.cs+ny*C.sn,nry=-nx*C.sn+ny*C.cs,fx=(x0+(cn[a][0]+cn[b][0])*(x1-x0)/2)-cam.x,fy=(y0+(cn[a][1]+cn[b][1])*(y1-y0)/2)-cam.y,frx=fx*C.cs+fy*C.sn,fry=-fx*C.sn+fy*C.cs;if(nrx*(0-frx)+nry*(150-fry)<=0)continue;
+  const L=.58+.42*(nx*W8L[0]+ny*W8L[1]);wngPoly(q,[G0[a],G0[b],T0[b],T0[a]],"rgb("+Math.round(col[0]*L)+","+Math.round(col[1]*L)+","+Math.round(col[2]*L)+")")}
+ wngPoly(q,T0,"rgb("+Math.round(col[0]*1.05)+","+Math.round(col[1]*1.05)+","+Math.round(col[2]*1.08)+")","rgba(255,255,255,.25)")}
+function wngWing(q,C,dw,dh,t,s,PS,low){/* body: flat slab with side wall and baked top, cut into 20 px cells */
+ const H3=3,P=WNG.P.map(p=>[p[0],wngY(p[1],s)]),top=P.map(p=>w8P(C,p[0],p[1],H3)),bot=P.map(p=>w8P(C,p[0],p[1],0));
+ for(let i=0;i<P.length;i++){const j=(i+1)%P.length;wngPoly(q,[bot[i],bot[j],top[j],top[i]],"#2f3644")}
+ wngPoly(q,top,"#7f8b9e");
+ if(low||!WNG.c)return;const o=WNG.occ,cs=o.cs,S=WNG.S;
+ for(let j=0;j<o.ch;j++)for(let i=0;i<o.cw;i++){if(!o.oc[j*o.cw+i])continue;
+  const wx0=WNG.x0+i*cs,wx1=wx0+cs,wy0=WNG.y0+j*cs,wy1=wy0+cs,ya=wngY(wy0,s),yb=wngY(wy1,s);
+  const A=w8P(C,wx0,ya,H3),B=w8P(C,wx1,ya,H3),D=w8P(C,wx0,yb,H3);if(A[0]<-80&&B[0]<-80||A[0]>dw+80&&B[0]>dw+80)continue;
+  q.setTransform(B[0]-A[0],B[1]-A[1],D[0]-A[0],D[1]-A[1],A[0],A[1]);q.drawImage(WNG.c,i*cs*S,j*cs*S,cs*S,cs*S,0,0,1,1)}
+ q.setTransform(1,0,0,1,0,0)}
+function wngFin(q,C,t,s,PS){const F=WNG.FIN.map(p=>[p[0],wngY(p[1],s)]),a=w8P(C,F[0][0],F[0][1],3),b=w8P(C,F[1][0],F[1][1],3),c=w8P(C,F[3][0],F[3][1],19),d=w8P(C,F[2][0],F[2][1],22);
+ wngPoly(q,[a,b,c,d],"#59647a","#cfd8e6");q.lineWidth=Math.max(1,PS*.1);
+ const calm=wngCalm(),nc=s?"90,255,140":"255,70,70",k=calm?.85:.7+.3*Math.sin(t/1400),r=Math.max(1.5,PS*(calm?1.4:1.2+.3*Math.sin(t/1400)));
+ q.globalCompositeOperation="lighter";const rg=q.createRadialGradient(d[0],d[1],0,d[0],d[1],r*3);rg.addColorStop(0,"rgba("+nc+","+k.toFixed(2)+")");rg.addColorStop(1,"rgba("+nc+",0)");q.fillStyle=rg;q.fillRect(d[0]-r*3,d[1]-r*3,r*6,r*6);q.globalCompositeOperation="source-over"}
+function wngPod(q,C,t,s,PS){const N=WNG.POD,ya=wngY(N[1],s),yb=wngY(N[3],s);wngBox(q,C,N[0],Math.min(ya,yb),N[2],Math.max(ya,yb),9,[132,144,164]);
+ const c=w8P(C,N[0]-2,(ya+yb)/2,4.5),calm=wngCalm(),k=calm?.7:.6+.25*Math.sin(t/1700),r=PS*7;q.globalCompositeOperation="lighter";const rg=q.createRadialGradient(c[0],c[1],0,c[0],c[1],r);rg.addColorStop(0,"rgba(255,170,90,"+(.6*k).toFixed(2)+")");rg.addColorStop(1,"rgba(255,120,40,0)");q.fillStyle=rg;q.fillRect(c[0]-r,c[1]-r,r*2,r*2);q.globalCompositeOperation="source-over"}
+function wngNear(C,s){const c=w8P(C,W/2,H/2,0)[3],t=w8P(C,300,wngY(-270,s),0)[3];return t>c+20}
+function wngA(q,C,dw,dh,t){if(!WNG.on)return;try{if(!WNG.c)wngBake();const PS=C.PS;q.save();for(let s=0;s<2;s++){wngWing(q,C,dw,dh,t,s,PS,W8.low);if(!wngNear(C,s)){wngFin(q,C,t,s,PS);wngPod(q,C,t,s,PS)}}q.restore();q.setTransform(1,0,0,1,0,0);q.globalAlpha=1}catch(e){WNG.err=String(e)}}
+function wngB(q,C,dw,dh,t){if(!WNG.on)return;try{const PS=C.PS;for(let s=0;s<2;s++)if(wngNear(C,s)){wngPod(q,C,t,s,PS);wngFin(q,C,t,s,PS)}q.setTransform(1,0,0,1,0,0);q.globalAlpha=1}catch(e){WNG.err=String(e)}}
 function frame(t){
   const dt=Math.min(50,t-last||16);fbTick(t,t-last);last=t;
   const zt=zTarget();{const wz=W8ZMIN<.5&&W8.zm<.5;if(wz!==!!W8.wz){W8.wz=wz;const st0=document.getElementById("stage");if(st0)st0.classList.toggle("wz",wz)}}cam.z+=(zt-cam.z)*(reduce?1:0.12);if(Math.abs(cam.z-zt)<.004)cam.z=zt;
@@ -4552,7 +4627,7 @@ function frame(t){
   let jx=0,jy=0;if(JU.sh>t&&!reduce){const a=(JU.sh-t)/220;jx=Math.round((Math.random()-.5)*5*a);jy=Math.round((Math.random()-.5)*5*a)}g.setTransform(PS,0,0,PS,oxd+jx,oyd+jy);g.imageSmoothingEnabled=false;
   fxrFlames(g,t,VY0,VY1)||ENGR.forEach(([a,b])=>{const y0=a*TS,h=(b-a)*TS,x=4*TS-13;for(let i=0;i<h;i+=2){const f=reduce||CALM.on?12+(CALM.on?Math.sin(t/800+i)*1.2:0):12+Math.sin(t/50+i)*4+Math.random()*6;g.fillStyle="#ff6a4d";g.fillRect(x-f,y0+i,f,2);g.fillStyle="#ffc547";g.fillRect(x-f*0.6,y0+i,f*0.6,2);g.fillStyle="#fff3cf";g.fillRect(x-f*0.25,y0+i,f*0.25,2)}});
   if(BIO.k!=="space"){if(!BIO.sh){BIO.sh=document.createElement("canvas");BIO.sh.width=W;BIO.sh.height=H;const q=BIO.sh.getContext("2d");q.drawImage(bg,0,0);q.globalCompositeOperation="source-in";q.fillStyle="#000";q.fillRect(0,0,W,H)}g.globalAlpha=.32;g.drawImage(BIO.sh,22,34);g.globalAlpha=1}
-  {const hp=PS/2,crisp=hp>=1&&Math.abs(hp-Math.round(hp))<.01;g.imageSmoothingEnabled=!crisp;if(!crisp)g.imageSmoothingQuality="medium";g.drawImage(bgHD,0,0,W,H);g.imageSmoothingQuality="low";g.imageSmoothingEnabled=false}
+  wngDraw(g,t,VX0,VX1,VY0,VY1);{const hp=PS/2,crisp=hp>=1&&Math.abs(hp-Math.round(hp))<.01;g.imageSmoothingEnabled=!crisp;if(!crisp)g.imageSmoothingQuality="medium";g.drawImage(bgHD,0,0,W,H);g.imageSmoothingQuality="low";g.imageSmoothingEnabled=false}
   animProps(t);st3Art2D(g,t);w7Draw(g,t,VX0,VX1,VY0,VY1);w13Draw(g,t,VX0,VX1,VY0,VY1);t1Draw(g,t,VX0,VX1,VY0,VY1);ccDraw(g,t,VX0,VX1,VY0,VY1);w15Draw(g,t,VX0,VX1,VY0,VY1);w17Draw(g,t,VX0,VX1,VY0,VY1);wneDraw(g,t,VX0,VX1,VY0,VY1);wtDraw(g,t,VX0,VX1,VY0,VY1);fxScreens(g,t,VX0,VX1,VY0,VY1,PS);holDraw(g,t,VX0,VX1,VY0,VY1);fxrBack(g,t,VX0,VX1,VY0,VY1,PS);
   for(const id in FLASH){const kk=1-(t-FLASH[id])/2500;if(kk<=0){delete FLASH[id];continue}const M=MOD[id];if(!M)continue;g.strokeStyle=rgba("#ffc547",kk);g.lineWidth=1;g.strokeRect(M.x*TS+0.5,Math.min(M.ty,M.ly)*TS+0.5,15*TS-1,17*TS-1)}
   if(RUN)VEN.forEach(v=>{if(!on(v)||!standbyV(v))return;const M=MOD[v],y0=Math.min(M.ty,M.ly);g.fillStyle="rgba(8,10,14,0.42)";g.fillRect(M.x*TS,y0*TS,15*TS,(17+(M.top?DT:DB))*TS);g.font='6px "Pixelify Sans",monospace';g.textAlign="center";g.fillStyle="rgba(255,227,163,0.8)";g.fillText("STANDBY",(M.x+7.5)*TS,(M.top?M.ly+5.6:M.ly+0.9)*TS)});
@@ -6817,7 +6892,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"8cfb780",at:"2026-12-22T21:41:22Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"02e863f",at:"2026-12-22T22:36:23Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
