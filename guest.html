@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 34e3403</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 6697909</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -4979,7 +4979,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"34e3403",at:"2026-12-22T16:44:53Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"6697909",at:"2026-12-22T17:08:47Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5460,7 +5460,37 @@ const sy=()=>{const on=typeof W8!=="undefined"&&W8.v;rl.disabled=rr.disabled=!on
 mb.addEventListener("click",()=>setTimeout(sy,0));
 pn.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&/^(zoom|lgdb|chatb|tools|w3t)$/.test(b.id))setTimeout(()=>{pn.hidden=true;mb.setAttribute("aria-expanded","false")},0)});
 /* dock: single 44px button on the map */
-const st=$("stage");if(st){const d=mk("button","⚙",()=>{if(pn.hidden)mb.click();else mb.click()},null);d.id="s2dock";d.setAttribute("aria-label","Map controls: view, zoom, sound");d.title="Map controls";st.appendChild(d)}
+/* w14 cog */
+const st=$("stage");if(st){const d=mk("button","⚙",null);d.id="s2dock";d.setAttribute("aria-label","Map controls");d.setAttribute("aria-haspopup","true");d.setAttribute("aria-expanded","false");d.title="Map controls";st.appendChild(d);
+if(/[?&]nocogmenu(&|=|$)/.test(location.search)){d.onclick=()=>mb.click()}else{
+const cs=document.createElement("style");cs.id="w14s";cs.textContent=`#s2dd{position:absolute;right:8px;top:58px;z-index:9;width:264px;max-width:calc(100% - 16px);max-height:calc(100% - 68px);overflow:auto;-webkit-overflow-scrolling:touch;background:#121826;border:1px solid #46556f;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.55);padding:6px;display:flex;flex-direction:column;gap:4px;color:#eef3fa;font:600 15px system-ui,sans-serif}
+#s2dd[hidden]{display:none}#s2dd h3{margin:6px 8px 2px;font:700 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8fa0b6}
+#s2dd button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border-radius:9px;border:1px solid transparent;background:#1b2434;color:#f2f5fa;font:600 15px system-ui,sans-serif;text-align:left;cursor:pointer}
+#s2dd button:hover{background:#243049}#s2dd button:focus-visible{outline:2px solid #ffd56b;outline-offset:1px}#s2dd button[aria-pressed=true]{border-color:#ffc547}#s2dd button:disabled{opacity:.45}
+#s2dd .r2{display:flex;gap:4px}#s2dd .r2 button{justify-content:center}#s2dd .zr{display:flex;align-items:center;gap:8px;padding:0 10px;min-height:44px}#s2dd .zr input{flex:1;min-height:44px;accent-color:#7fb9e6}
+#s2dock[aria-expanded=true]{border-color:#ffc547;background:#243049}`;document.head.appendChild(cs);
+const dd=document.createElement("div");dd.id="s2dd";dd.hidden=true;dd.setAttribute("role","group");dd.setAttribute("aria-label","Map controls");st.appendChild(dd);
+const P=[["v3btn","View: ",1],["zoomrow"],["rot"],["zoom","",1],["biome","Biome: ",0],["cineb","",0],["w4s","",0],["w4v","",0],["lgdb","Map ",1],["chatb","",1]];
+let px=0;const rows=[];let zr2=null,rl2=null,rr2=null;
+function lab(o,pre){return pre+(o.textContent||"").replace(/\s+/g," ").trim()}
+function build(){dd.textContent="";rows.length=0;
+ const h=mk("h3","Map controls");dd.appendChild(h);
+ P.forEach(([id,pre,close])=>{
+  if(id==="zoomrow"){if(typeof w8Zoom!=="function")return;const w=mk("div",null,null,"zr");w.appendChild(mk("span","Zoom",null,"m2lb"));zr2=document.createElement("input");zr2.type="range";zr2.min=.5;zr2.max=3.2;zr2.step=.01;zr2.value=1;zr2.setAttribute("aria-label","Map zoom");zr2.oninput=()=>{try{w8Zoom(+zr2.value,1)}catch(e){}};w.appendChild(zr2);dd.appendChild(w);return}
+  if(id==="rot"){if(typeof w8Turn!=="function")return;const w=mk("div",null,null,"r2");rl2=mk("button","⟲ Rotate",()=>{try{w8Turn(-1)}catch(e){}});rr2=mk("button","Rotate ⟳",()=>{try{w8Turn(1)}catch(e){}});w.appendChild(rl2);w.appendChild(rr2);dd.appendChild(w);return}
+  const o=$(id);if(!o)return;const b=mk("button","",()=>{px=1;try{o.click()}finally{px=0}if(close)shut(0);else setTimeout(sync,60)});b.dataset.o=id;b.dataset.pre=pre;dd.appendChild(b);rows.push([b,o,pre]);
+ });
+ dd.appendChild(mk("h3","More"));dd.appendChild(mk("button","☰ All menu: panels, status",()=>{shut(0);setTimeout(()=>mb.click(),0)}));
+}
+function sync(){rows.forEach(([b,o,pre])=>{b.hidden=!!o.hidden||o.style.display==="none";b.textContent=lab(o,pre);const pr=o.getAttribute("aria-pressed");if(pr!==null)b.setAttribute("aria-pressed",pr);else b.removeAttribute("aria-pressed")});
+ const on=typeof W8!=="undefined"&&W8.v;if(rl2)rl2.disabled=rr2.disabled=!on;try{if(zr2)zr2.value=W8.zm||1}catch(e){}}
+function shut(f){dd.hidden=true;d.setAttribute("aria-expanded","false");if(f)d.focus()}
+function open(){if(!pn.hidden)mb.click();build();sync();dd.hidden=false;d.setAttribute("aria-expanded","true");const f=dd.querySelector("button:not([hidden]):not(:disabled)");f&&f.focus()}
+d.onclick=e=>{e.stopPropagation();dd.hidden?open():shut(1)};
+document.addEventListener("click",e=>{if(dd.hidden)return;if(px||e.target.closest("#s2dd,#s2dock"))return;shut(0)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dd.hidden)shut(1)});
+mb.addEventListener("click",()=>{if(!dd.hidden)shut(0)});
+}}
 })();
 
 /* tb panels */
