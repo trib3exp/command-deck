@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build dd3e543</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 13e86a3</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2695,7 +2695,42 @@ function w3Pose(e,t){let z=e._z;if(!z)z=e._z={ph:Math.random()*6.283,yaw:W3.DY[e
     z.st+=(z.stT-z.st)*(1-Math.exp(-dt*3.2));z.hd+=(z.hdT-z.hd)*(1-Math.exp(-dt*7))}
   return z}
 /* draws one crew member as posed card stacks; returns false to use the old billboard */
+/* z2 droid */
+const W3D=!/[?&]nodroid3d/.test(location.search);
+function w3Droid(q,e,p,ps,t,a0){const z=w3Pose(e,t),R=!reduce,ph=z.ph,m=z.m,work=!(e.path&&e.path.length>0)&&e.state==="working",
+  rho=z.yaw+z.st+W8.yaw,sb=Math.sin(rho),cb=Math.cos(rho),yh=rho+z.hd+Math.max(-.5,Math.min(.5,z.err*.5)),
+  bob=R?Math.sin(t/480+ph)*1.1+(work?Math.sin(t/85)*.18:0):0,hov=7+bob+(R&&e.state==="approval"?Math.abs(Math.sin(t/260)):0),lean=.9*m,
+  gx=p[0],gy=p[1]+ps,bx=gx+lean*.5*sb*ps,by=gy-(hov+6.6)*ps,Rb=6.6*ps,hx=gx+(lean*sb+(R?Math.sin(t/2300+ph)*.2:0))*ps,hy=by-7.7*ps+(R&&work?(Math.floor(t/360)%2?.5:.2)*ps:0),Rh=5.2*ps;
+  q.globalAlpha=a0;q.imageSmoothingEnabled=true;
+  /* hover glow on the floor */
+  q.save();q.globalCompositeOperation="lighter";q.translate(gx,gy);q.scale(1,.4);const gl=q.createRadialGradient(0,0,0,0,0,9*ps);gl.addColorStop(0,"rgba(127,240,255,"+(.5-hov*.02)+")");gl.addColorStop(1,"rgba(127,240,255,0)");q.fillStyle=gl;q.beginPath();q.arc(0,0,9*ps,0,6.283);q.fill();q.restore();
+  const sph=(x,y,r,c0,c1,c2)=>{const g=q.createRadialGradient(x-.38*r,y-.42*r,r*.1,x,y,r);g.addColorStop(0,c0);g.addColorStop(.5,c1);g.addColorStop(1,c2);q.fillStyle=g;q.beginPath();q.arc(x,y,r,0,6.283);q.fill();q.strokeStyle="#3a3224";q.lineWidth=Math.max(1,.5*ps);q.stroke()};
+  const pod=i=>{const a=rho+(i?1.5708:-1.5708),X=Math.sin(a)*9.5,D=Math.cos(a),lift=(work&&R?Math.abs(Math.sin(t/200+i*2))*2.2:0)+(R?Math.sin(t/600+i*3)*.5:0);return{D,x:bx+X*ps,y:by+1.5*ps-lift*ps}};
+  const pods=[pod(0),pod(1)];
+  const drawPod=o=>sph(o.x,o.y,2.3*ps,"#fff6e0","#e4d3b0","#9c8c6c");
+  pods.filter(o=>o.D<0).forEach(drawPod);
+  /* body shell */
+  sph(bx,by,Rb,"#fff6e0","#e8d8b6","#a39372");
+  /* striped core belt: stripes wrap around the sphere and turn with the body */
+  q.save();q.beginPath();q.arc(bx,by,Rb-.3*ps,0,6.283);q.clip();q.fillStyle="#141c36";q.fillRect(bx-Rb,by-1.9*ps,2*Rb,3.8*ps);
+  for(let k=0;k<10;k++){const th=k*.6283-rho+(R?t/3000:0),c=Math.cos(th);if(c<=.04)continue;const x=bx+Math.sin(th)*Rb*.96,w=Math.max(.5,c*1.5)*ps;q.fillStyle=k%2?"#7ff0ff":"#e8fbff";q.globalAlpha=a0*(.55+.45*c);q.fillRect(x-w/2,by-1.9*ps,w,3.8*ps)}
+  q.globalAlpha=a0;q.fillStyle="rgba(0,0,0,.25)";q.fillRect(bx-Rb,by+1.2*ps,2*Rb,.7*ps);q.restore();
+  /* head */
+  q.fillStyle="#7a6c52";q.fillRect(hx-.6*ps,hy+Rh*.8,1.2*ps,(by-Rb*.8)-(hy+Rh*.8)+ps);/* neck */
+  sph(hx,hy,Rh,"#fff6e0","#eadcbc","#a89878");
+  const ch=Math.cos(yh),sh=Math.sin(yh);
+  if(ch>.1){const fx=hx+sh*Rh*.62,fy=hy+.1*Rh,rx=Rh*.64*Math.max(.25,ch),ry=Rh*.5;q.fillStyle="#0a1226";q.beginPath();q.ellipse(fx,fy,rx,ry,0,0,6.283);q.fill();q.strokeStyle="rgba(127,240,255,.55)";q.lineWidth=Math.max(1,.45*ps);q.stroke();
+    const bl=R&&(t%4300)<130?.15:1,ew=Rh*.17*Math.max(.35,ch),eh=Rh*.3*bl,ex=Rh*.3*ch;q.globalAlpha=a0*.35;q.fillStyle="#7ff0ff";for(const sg of[-1,1]){q.beginPath();q.ellipse(fx+sg*ex,fy,ew*1.8,eh*1.5+.3*ps,0,0,6.283);q.fill()}q.globalAlpha=a0;
+    q.fillStyle="#bffaff";for(const sg of[-1,1]){q.beginPath();q.ellipse(fx+sg*ex,fy,ew,Math.max(.4*ps,eh),0,0,6.283);q.fill()}
+    q.fillStyle="rgba(255,255,255,.18)";q.beginPath();q.ellipse(fx-rx*.25,fy-ry*.45,rx*.55,ry*.18,-.2,0,6.283);q.fill()}
+  else{q.strokeStyle="rgba(80,66,44,.7)";q.lineWidth=Math.max(1,.4*ps);for(let i=-1;i<=1;i++){q.beginPath();q.moveTo(hx-Rh*.42,hy+i*Rh*.2);q.lineTo(hx+Rh*.42,hy+i*Rh*.2);q.stroke()}q.fillStyle="#7ff0ff";q.beginPath();q.arc(hx-sh*Rh*.5,hy-Rh*.5,.5*ps,0,6.283);q.fill()}
+  /* antenna */
+  q.strokeStyle="#6a5c44";q.lineWidth=Math.max(1,.45*ps);q.beginPath();q.moveTo(hx,hy-Rh);q.lineTo(hx+(R?Math.sin(t/700+ph)*.4:0)*ps,hy-Rh-2.6*ps);q.stroke();
+  q.fillStyle=R&&(Math.floor(t/500)%2)?"#7ff0ff":"#3aa3b5";q.beginPath();q.arc(hx+(R?Math.sin(t/700+ph)*.4:0)*ps,hy-Rh-3*ps,.75*ps,0,6.283);q.fill();
+  pods.filter(o=>o.D>=0).forEach(drawPod);
+  q.globalAlpha=1;return true}
 function w3Draw(q,e,p,ps,t,a0){
+  if(W3D&&e.id==="trib3.lead")return w3Droid(q,e,p,ps*.8,t,a0);
   const L=e.L;if(!L)return false;const z=w3Pose(e,t),moving=z.m>.5||(e.path&&e.path.length>0),fr=moving?Math.floor((e.walk||0)/110)%4:0,blink=(t%4200)<120,work=!(e.path&&e.path.length>0)&&e.state==="working";
   const low=W8.low||ps<2.4,NS=low?3:5,hi=ps>=2.6&&L.hd;
   /* sources: front + back art, as (img,sx,sy,sw,sh) and the world size of the card */
@@ -2717,9 +2752,9 @@ function w3Draw(q,e,p,ps,t,a0){
   else if(R&&w5==="s"){nod+=.8;tors*=.94;lean=.3}
   if(R&&(st==="off"||st==="standby")){nod+=.3;tors*=.97}
   /* heading: body yaw + 3/4 stance; the head leads while the body is still turning */
-  const rho=z.yaw+z.st+W8.yaw,lead=Math.max(-.8,Math.min(.8,z.err*.8)),
+  const rho=z.yaw+z.st+W8.yaw,lead=Math.max(-.45,Math.min(.45,z.err*.5)),
     yT=rho+tw+torYaw,yH=rho+z.hd+lead+hdYaw+tw*.5,yL=rho-.5*tw;
-  const p0=p[0],p1=p[1]+ps;
+  const p0=p[0],p1=p[1]+ps,uf=Math.cos(rho)>=0;
   /* band = [top fraction, bottom fraction, yaw, x offset (u), y rise of top, y rise of bottom] */
   const tH=(.79-.33)*Hu*(tors-1);/* chest rise: head sits on the torso top */
   const bands=low?[[0,1,rho,sway+lean*.5*Math.sin(rho),hop+lift*.6,hop]]:[
@@ -2730,11 +2765,11 @@ function w3Draw(q,e,p,ps,t,a0){
   q.imageSmoothingEnabled=true;q.globalAlpha=a0;
   for(const [f0,f1,yw,ox,r0,r1] of bands){
     const Y0=p1+ps*(f0*Hu-Hu-r0),Y1=p1+ps*(f1*Hu-Hu-r1),lg=f0>.7&&!low,Yt=lg?Y1-(Y1-Y0)*(1-landing):Y0,
-      cB=Math.cos(yw),sB=Math.sin(yw),ac=Math.max(Math.abs(cB),.5),wide=Wu*ps*ac,D=lg?3:4.2,sY=sy+f0*sh,sH=(f1-f0)*sh,order=cB>=0?Zs:[...Zs].reverse();
+      cB=Math.cos(yw),sB=Math.sin(yw),ac=Math.max(Math.abs(cB),.5),wide=Wu*ps*ac,D=3.6,sY=sy+f0*sh,sH=(f1-f0)*sh,order=uf?Zs:[...Zs].reverse();
     for(const zi of order){
       const zf=zi===-1?-1:zi===1?1:0;
-      if(zf===1&&cB<-.25)continue;if(zf===-1&&cB>.25)continue;
-      const img=zf===0?(cB>=0?ft:bt):(zf===1?fi:bi),cx=p0+(ox+zi*D*sB)*ps;
+      if(zf===1&&!uf)continue;if(zf===-1&&uf)continue;
+      const img=zf===0?(uf?ft:bt):(zf===1?fi:bi),cx=p0+(ox+zi*D*sB)*ps;
       q.drawImage(img,sx,sY,sw,sH,cx-wide/2,Yt,wide,Y1-Yt+.6)}
   }
   q.globalAlpha=1;
@@ -5021,7 +5056,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"dd3e543",at:"2026-12-22T17:23:05Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"13e86a3",at:"2026-12-22T17:32:30Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
