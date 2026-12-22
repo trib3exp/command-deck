@@ -856,7 +856,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 41655f8</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 86c988f</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2295,7 +2295,7 @@ function pulsePos(p,d){let acc=0;for(let i=1;i<p.pts.length;i++){const a=p.pts[i
 
 /* ================= camera + frame ================= */
 const cam={x:W/2,y:H/2,z:Math.min(VW/W,VH/H),mode:"overview"};
-const zTarget=()=>{if(cam.mode!=="follow")return Math.min(VW/W,VH/H)*(typeof W8!=="undefined"?Math.max(1,W8.zm):1);const Rf=RSC/(W8Q||1),ps=Math.max(2,2*Math.round(2.6*Rf/2));return ps/Rf*(typeof W8!=="undefined"?W8.zm:1)};
+const zTarget=()=>{if(cam.mode!=="follow")return Math.min(VW/W,VH/H)*(typeof W8!=="undefined"?(W8ZMIN<.5?W8.zm:Math.max(1,W8.zm)):1);const Rf=RSC/(W8Q||1),ps=Math.max(2,2*Math.round(2.6*Rf/2));return ps/Rf*(typeof W8!=="undefined"?W8.zm:1)};
 document.getElementById("zoom").onclick=()=>setCam(cam.mode==="follow"?"overview":"follow");
 function setCam(m){cam.mode=m;document.getElementById("zoom").textContent=m==="follow"?"Overview":"Follow me"}
 function lgdRender(){const el=document.getElementById("lgd"),crew=v=>Object.keys(AG).filter(a=>AG[a].v===v).length;
@@ -3229,7 +3229,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","41655f8"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","86c988f"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3542,7 +3542,7 @@ function w8Set(on,why){
   try{live(why||(W8.v?"3D view on. Turn with the rotate buttons or [ and ]. Walking, E and taps work as before.":"2D view on."))}catch(e){}
 }
 /* w10 zoom */
-const W8ZMIN=.5,W8ZMAX=3.2;let w8zt=0;
+/* z6 widezoom */{const c=document.createElement("style");c.textContent="#stage.wz .rl,#stage.wz .tag{display:none}";document.head.appendChild(c)}const W8ZMIN=/[?&]nowidezoom/.test(location.search)?.5:.17,W8ZMAX=3.2;let w8zt=0;
 function w8Zoom(m,user){m=Math.max(W8ZMIN,Math.min(W8ZMAX,m));W8.zm=m;if(user)W8.zu=1;const b=document.getElementById("v3zoom"),r=document.getElementById("v3zr");if(b){b.textContent="🔍 ×"+(Math.round(m*10)/10);b.setAttribute("aria-pressed",String(Math.abs(m-1)>.04))}if(r&&+r.value!==m)r.value=m}
 function w8ZoomPop(open){const p=document.getElementById("v3zp"),b=document.getElementById("v3zoom");if(!p)return;p.hidden=open===undefined?!p.hidden:!open;if(b)b.setAttribute("aria-expanded",String(!p.hidden));clearTimeout(w8zt);if(!p.hidden)w8zt=setTimeout(()=>{p.hidden=true;if(b)b.setAttribute("aria-expanded","false")},5000)}
 if(W8.on){const st=document.getElementById("stage"),zb=document.getElementById("v3zoom");
@@ -3570,7 +3570,7 @@ if(W8.on){
     if(Gp&&P.size<2){if(Gp.mode==="rot")w8Snap();Gp=null;ate=performance.now()+400}};
   st.addEventListener("pointerup",up,true);st.addEventListener("pointercancel",up,true);
   st.addEventListener("click",e=>{if(performance.now()<ate){e.stopImmediatePropagation();e.preventDefault()}},true);
-  st.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();w8Zoom(W8.zm*Math.exp(-e.deltaY*.012),1)},{passive:false});
+  st.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey&&!(W8ZMIN<.5&&cam.mode==="overview"&&!e.target.closest("button,input,.modal,#v3zp")))return;e.preventDefault();w8Zoom(W8.zm*Math.exp(-e.deltaY*.012),1)},{passive:false});
   st.addEventListener("contextmenu",e=>{if(W8.v)e.preventDefault()});
 }
 if(W8.on)cv.addEventListener("click",ev=>{
@@ -3751,7 +3751,7 @@ function w8Post(t,dt){
   W8.last=t;
   if(Math.abs(W8.yawT-W8.yaw)>.0005)W8.yaw+=(W8.yawT-W8.yaw)*(reduce?1:.2);else W8.yaw=W8.yawT;
   W8.sampled=0;w8Floor(t);w8Space(dw,dh);
-  if(cam.mode!=="follow"){const c0=Math.abs(Math.cos(W8.yaw)),s0=Math.abs(Math.sin(W8.yaw)),ex=(W*c0+H*s0+16)*1.1,ey=(W*s0+H*c0+16)/.95*W8.Z,tg=Math.min(dw/ex,dh/ey)*Math.max(1,W8.zm);W8.psO=W8.psO?W8.psO+(tg-W8.psO)*(reduce?1:.15):tg}else W8.psO=0;
+  if(cam.mode!=="follow"){const c0=Math.abs(Math.cos(W8.yaw)),s0=Math.abs(Math.sin(W8.yaw)),ex=(W*c0+H*s0+16)*1.1,ey=(W*s0+H*c0+16)/.95*W8.Z,tg=Math.min(dw/ex,dh/ey)*(W8ZMIN<.5?W8.zm:Math.max(1,W8.zm));W8.psO=W8.psO?W8.psO+(tg-W8.psO)*(reduce?1:.15):tg}else W8.psO=0;
   const C=w8C(),PS=C.PS,cs=C.cs,sn=C.sn,M=W8.M,ax=M+cam.x,ay=M+cam.y,lod=PS<2.6;
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over";q.imageSmoothingEnabled=true;q.imageSmoothingQuality="low";
   q.drawImage(W8.spc,-dw*.2-W8.yaw*dw*.08,0);
@@ -3809,7 +3809,7 @@ function w8Post(t,dt){
 }
 function frame(t){
   const dt=Math.min(50,t-last||16);fbTick(t,t-last);last=t;
-  const zt=zTarget();cam.z+=(zt-cam.z)*(reduce?1:0.12);if(Math.abs(cam.z-zt)<.004)cam.z=zt;
+  const zt=zTarget();{const wz=W8ZMIN<.5&&W8.zm<.5;if(wz!==!!W8.wz){W8.wz=wz;const st0=document.getElementById("stage");if(st0)st0.classList.toggle("wz",wz)}}cam.z+=(zt-cam.z)*(reduce?1:0.12);if(Math.abs(cam.z-zt)<.004)cam.z=zt;
   let tx=cam.mode==="follow"?ME.x:W/2,ty=cam.mode==="follow"?ME.y:H/2;const hw=VW/2/cam.z,hh=VH/2/cam.z;
   tx=W<=hw*2?W/2:Math.max(hw,Math.min(W-hw,tx));ty=H<=hh*2?H/2:Math.max(hh,Math.min(H-hh,ty));
   w1Cam(tx,ty,dt,hw,hh);
@@ -6057,7 +6057,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"41655f8",at:"2026-12-22T19:01:48Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"86c988f",at:"2026-12-22T19:02:43Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
