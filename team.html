@@ -856,7 +856,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 9443740</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 41655f8</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3229,7 +3229,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","9443740"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","41655f8"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3452,6 +3452,19 @@ function w17Draw(g,t,x0,x1,y0,y1){if(!W17.on||!W15.on)return;const PD=W17.PAD;le
 function w1hash(i){const a=Math.sin(i*127.1+311.7)*43758.5453;return a-Math.floor(a)}
 window.__w17={on:W17.on,state:()=>({draws:W17.n,baked:Object.keys(W17.spr).length}),W17};
 
+/* wne neon room borders (Dec 22): thin venture-colour neon outline at the wall base of each venture's team floor and lead room, plus a fainter outer hull line, corner nodes, door gaps. Baked once per venture, drawn 'lighter' with a slow pulse. ?noneon hides. Only touches venture module rows (not the nose/cockpit). */
+const WNE={on:!/[?&]noneon(&|=|$)/.test(location.search),spr:{},n:0,PAD:8,K:3};
+function wneBake(v){const M=MOD[v],col=(P[v]&&P[v].color)||"#7ff0ff",K=WNE.K,PD=WNE.PAD,top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),Wp=15*TS,Hp=(bot-top)*TS,c=document.createElement("canvas");c.width=(Wp+PD*2)*K;c.height=(Hp+PD*2)*K;const q=c.getContext("2d");q.scale(K,K);q.translate(PD,PD);q.lineCap="round";
+  const rects=[[0,(M.ty-top)*TS,Wp,M.th*TS,M.top?"b":"t"],[0,(M.ly-top)*TS,Wp,6*TS,"both"]],gx0=6*TS,gx1=8*TS;
+  const line=(x1,y1,x2,y2)=>{q.beginPath();q.moveTo(x1,y1);q.lineTo(x2,y2);q.stroke()};
+  const hline=(x1,x2,y,gap)=>{if(!gap){line(x1,y,x2,y);return}line(x1,y,gx0,y);line(gx1,y,x2,y)};
+  const pass=(ins,lw,al,blur,gapSides)=>{q.save();q.strokeStyle=rgba(col,al);q.lineWidth=lw;q.shadowColor=col;q.shadowBlur=blur*K;for(const [x,y,w,h,g] of rects){const a=x+ins,b=y+ins,r=x+w-ins,d=y+h-ins,gt=g==="t"||g==="both",gb=g==="b"||g==="both";hline(a,r,b,gt&&gapSides);hline(a,r,d,gb&&gapSides);line(a,b,a,d);line(r,b,r,d)}q.restore()};
+  pass(.5,.7,.85,3,true);pass(.5,.35,.9,1,true);pass(-2.6,.5,.35,2,false);
+  /* corner nodes */q.fillStyle=mix(col,"#ffffff",.6);q.shadowColor=col;q.shadowBlur=3*K;for(const [x,y,w,h] of rects){for(const [px,py] of [[x+.5,y+.5],[x+w-.5,y+.5],[x+.5,y+h-.5],[x+w-.5,y+h-.5]]){q.fillRect(px-.7,py-.7,1.4,1.4)}}
+  return {c,top}}
+function wneDraw(g,t,x0,x1,y0,y1){if(!WNE.on)return;const PD=WNE.PAD;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const sp=WNE.spr[v]||(WNE.spr[v]=wneBake(v)),k=on(v)?1:.6,pu=reduce?.5:.5+.5*Math.sin(t/3100+vi*.9);WNE.n++;g.save();g.imageSmoothingEnabled=true;g.globalCompositeOperation="lighter";g.globalAlpha=(.55+.3*pu)*k;g.drawImage(sp.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);g.restore()}g.globalAlpha=1}
+window.__wne={on:WNE.on,state:()=>({draws:WNE.n,baked:Object.keys(WNE.spr).length}),WNE};
+
 function w6Keep(e){if(e.v==="run-club"&&w6Active()){if(e.tag&&e.tag.className!=="nt hide")e.tag.className="nt hide";return false}return true}
 if(w6Active()&&RLAB[W6.v]){const l=RLAB[W6.v];l.querySelector("b").textContent="TKO";l.querySelector("span").textContent="Takeoff"}/* overview plaque names the room */
 window.__w6={on:W6.on,state:()=>({active:w6Active(),draws:W6.n,baked:!!W6.base,st:W6.st}),W6};
@@ -3573,7 +3586,7 @@ function w8Col(k){let c=W8.tc.get(k);if(c)return c;if(W8.sampled>=10)return null
 function w8Hm(){if(W8.hm)return W8.hm;const h=new Uint8Array(COLS*ROWS);try{CONSOLES.forEach(([c,r])=>h[(r+CY)*COLS+c]=10);SHELVES.forEach(([c,r])=>h[(r+CY)*COLS+c]=16);VEN.forEach(v=>{const M=MOD[v];h[M.arch[1]*COLS+M.arch[0]]=13;h[M.term[1]*COLS+M.term[0]]=11})}catch(e){}return W8.hm=h}
 function w8Floor(t){if(t-W8.fl<90&&W8.fl)return;W8.fl=t;const q=W8.fq,M=W8.M;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,W8.FL.width,W8.FL.height);q.setTransform(2,0,0,2,M*2,M*2);q.imageSmoothingEnabled=false;
   try{q.drawImage(bgHD,0,0,W,H)}catch(e){}
-  try{w1LM(q)}catch(e){}try{w7Draw(q,t,0,W,0,H)}catch(e){}try{w13Draw(q,t,0,W,0,H)}catch(e){}try{w15Draw(q,t,0,W,0,H)}catch(e){}try{w17Draw(q,t,0,W,0,H)}catch(e){}try{fxScreens(q,t,0,W,0,H,2)}catch(e){}try{holDraw(q,t,0,W,0,H)}catch(e){}try{fxrBack(q,t,0,W,0,H,2)}catch(e){}
+  try{w1LM(q)}catch(e){}try{w7Draw(q,t,0,W,0,H)}catch(e){}try{w13Draw(q,t,0,W,0,H)}catch(e){}try{w15Draw(q,t,0,W,0,H)}catch(e){}try{w17Draw(q,t,0,W,0,H)}catch(e){}try{wneDraw(q,t,0,W,0,H)}catch(e){}try{fxScreens(q,t,0,W,0,H,2)}catch(e){}try{holDraw(q,t,0,W,0,H)}catch(e){}try{fxrBack(q,t,0,W,0,H,2)}catch(e){}
   q.globalAlpha=1}
 function w8Space(dw,dh){if(W8.spc)return;const c=document.createElement("canvas");c.width=Math.round(dw*1.4);c.height=dh;const q=c.getContext("2d"),g=q.createLinearGradient(0,0,0,dh);g.addColorStop(0,"#03050b");g.addColorStop(.6,"#070d1c");g.addColorStop(1,"#0a1428");q.fillStyle=g;q.fillRect(0,0,c.width,dh);
   let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647;for(let i=0;i<260;i++){q.globalAlpha=.25+r()*.6;q.fillStyle=r()<.15?"#cfe0ff":"#e8eefc";const z=r()<.12?2:1;q.fillRect(r()*c.width,r()*dh,z,z)}
@@ -3808,7 +3821,7 @@ function frame(t){
   fxrFlames(g,t,VY0,VY1)||ENGR.forEach(([a,b])=>{const y0=a*TS,h=(b-a)*TS,x=4*TS-13;for(let i=0;i<h;i+=2){const f=reduce?12:12+Math.sin(t/50+i)*4+Math.random()*6;g.fillStyle="#ff6a4d";g.fillRect(x-f,y0+i,f,2);g.fillStyle="#ffc547";g.fillRect(x-f*0.6,y0+i,f*0.6,2);g.fillStyle="#fff3cf";g.fillRect(x-f*0.25,y0+i,f*0.25,2)}});
   if(BIO.k!=="space"){if(!BIO.sh){BIO.sh=document.createElement("canvas");BIO.sh.width=W;BIO.sh.height=H;const q=BIO.sh.getContext("2d");q.drawImage(bg,0,0);q.globalCompositeOperation="source-in";q.fillStyle="#000";q.fillRect(0,0,W,H)}g.globalAlpha=.32;g.drawImage(BIO.sh,22,34);g.globalAlpha=1}
   {const hp=PS/2,crisp=hp>=1&&Math.abs(hp-Math.round(hp))<.01;g.imageSmoothingEnabled=!crisp;if(!crisp)g.imageSmoothingQuality="medium";g.drawImage(bgHD,0,0,W,H);g.imageSmoothingQuality="low";g.imageSmoothingEnabled=false}
-  animProps(t);w7Draw(g,t,VX0,VX1,VY0,VY1);w13Draw(g,t,VX0,VX1,VY0,VY1);w15Draw(g,t,VX0,VX1,VY0,VY1);w17Draw(g,t,VX0,VX1,VY0,VY1);fxScreens(g,t,VX0,VX1,VY0,VY1,PS);holDraw(g,t,VX0,VX1,VY0,VY1);fxrBack(g,t,VX0,VX1,VY0,VY1,PS);
+  animProps(t);w7Draw(g,t,VX0,VX1,VY0,VY1);w13Draw(g,t,VX0,VX1,VY0,VY1);w15Draw(g,t,VX0,VX1,VY0,VY1);w17Draw(g,t,VX0,VX1,VY0,VY1);wneDraw(g,t,VX0,VX1,VY0,VY1);fxScreens(g,t,VX0,VX1,VY0,VY1,PS);holDraw(g,t,VX0,VX1,VY0,VY1);fxrBack(g,t,VX0,VX1,VY0,VY1,PS);
   for(const id in FLASH){const kk=1-(t-FLASH[id])/2500;if(kk<=0){delete FLASH[id];continue}const M=MOD[id];if(!M)continue;g.strokeStyle=rgba("#ffc547",kk);g.lineWidth=1;g.strokeRect(M.x*TS+0.5,Math.min(M.ty,M.ly)*TS+0.5,15*TS-1,17*TS-1)}
   if(RUN)VEN.forEach(v=>{if(!on(v)||!standbyV(v))return;const M=MOD[v],y0=Math.min(M.ty,M.ly);g.fillStyle="rgba(8,10,14,0.42)";g.fillRect(M.x*TS,y0*TS,15*TS,(17+(M.top?DT:DB))*TS);g.font='6px "Pixelify Sans",monospace';g.textAlign="center";g.fillStyle="rgba(255,227,163,0.8)";g.fillText("STANDBY",(M.x+7.5)*TS,(M.top?M.ly+5.6:M.ly+0.9)*TS)});
   VEN.forEach(v=>{if(on(v))return;const M=MOD[v],y0=Math.min(M.ty,M.ly);if(w6Room(g,t,v,M,VX0,VX1,VY0,VY1))return;g.fillStyle=FXR.on.life?"rgba(4,8,18,0.3)":"rgba(0,0,0,0.5)";g.fillRect(M.x*TS,y0*TS,15*TS,(17+(M.top?DT:DB))*TS);if(P[v].status==="parked"){g.font='6px "Pixelify Sans",monospace';g.textAlign="center";g.fillStyle="rgba(214,220,232,0.9)";g.fillText("PARKED · NO OWNER",(M.x+7.5)*TS,(M.top?M.ly+5.6:M.ly+0.9)*TS)}if(Math.floor(t/800)%2){g.fillStyle="#ff3b30";g.fillRect((M.x+14)*TS+2,M.ly*TS+2,3,3)}});
@@ -6044,7 +6057,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"9443740",at:"2026-12-22T18:57:23Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"41655f8",at:"2026-12-22T19:01:48Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
