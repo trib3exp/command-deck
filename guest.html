@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build e52a469</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 1a4348a</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3276,7 +3276,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","e52a469"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","1a4348a"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -4907,7 +4907,7 @@ function spRender(force){const b=document.getElementById("spbody");if(!b)return;
 
 /* --- Jukebox: Spotify through the local runner, ship radio otherwise --- */
 const JB={open:false,ws:null,remote:null,playing:false,idx:0,vol:.6,timer:0,step:0,nextT:0,master:null,eqT:0};
-const RADIO=[{t:"Hyperlane",a:"Ship radio · original chiptune",bpm:132,key:57,prog:[0,5,3,4],seed:3},{t:"Nucleus Hum",a:"Ship radio · original chiptune",bpm:96,key:50,prog:[0,3,5,4],seed:7},{t:"Detroit Drift",a:"Ship radio · original chiptune",bpm:118,key:52,prog:[0,4,5,3],seed:11},{t:"Low Orbit Lofi",a:"Station 4 · original lofi beats",bpm:76,key:53,prog:[0,5,1,4],seed:23,lofi:1}];
+const RADIO=[{t:"Hyperlane",a:"Ship radio · original chiptune",bpm:132,key:57,prog:[0,5,3,4],seed:3},{t:"Nucleus Hum",a:"Ship radio · original chiptune",bpm:96,key:50,prog:[0,3,5,4],seed:7},{t:"Detroit Drift",a:"Ship radio · original chiptune",bpm:118,key:52,prog:[0,4,5,3],seed:11},{t:"Low Orbit Lofi",a:"Station 4 · original lofi beats",bpm:76,key:53,prog:[0,5,1,4],seed:23,lofi:1},{t:"777 Hz Tone",a:"Frequency · original pure tone",bpm:60,key:57,prog:[0,0,0,0],seed:777,tone:777}];
 function logFun(txt){if(can()&&typeof event==="function"){try{event(`Captain ${txt}.`,"trib3")}catch(e){}}}
 function jbCan(){return RUN?can():true}
 function jbSend(cmd,extra={}){if(JB.ws&&JB.ws.readyState===1)JB.ws.send(JSON.stringify({type:"jukebox",cmd,...extra}))}
@@ -4921,6 +4921,7 @@ const mtof=m=>440*Math.pow(2,(m-69)/12);
 function jbSched(){const a=AC,tr=RADIO[JB.idx],sp=60/tr.bpm/4;
   if(!JB.mel||JB.melFor!==JB.idx){const r=jrnd(tr.seed*99991);JB.mel=Array.from({length:64},(_,i)=>i%2&&r()<.45?null:SCALE[(r()*8)|0]+(r()<.2?12:0));JB.melFor=JB.idx}
   while(JB.nextT<a.currentTime+.15){const s=JB.step,bar=(s>>4)%4,root=tr.key+[0,2,4,5,7,9,11][tr.prog[bar]%7]-12,t=JB.nextT;
+    if(tr.tone){if(s%16===0){/* original 777 Hz sine pad: slow swell, soft octave + sub, overlapping bars */[[tr.tone,.16],[tr.tone/2,.05],[tr.tone*2,.025]].forEach(([f,v],j)=>{const o=a.createOscillator(),gn=a.createGain();o.type="sine";o.frequency.value=f;o.detune.value=j?0:(s>>4)%2?2:-2;gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(v,t+2);gn.gain.linearRampToValueAtTime(v,t+sp*16);gn.gain.linearRampToValueAtTime(.0001,t+sp*16+2);o.connect(gn).connect(JB.master);o.start(t);o.stop(t+sp*16+2.1)})}JB.step++;JB.nextT+=sp;continue}
     if(tr.lofi){const sw=s%2?sp*.18:0;if(s%16===0||s%16===7||s%16===10)jbNote(mtof(root-12),t,sp*3,"sine",.32);
       if(s%8===0)[0,3,7,10,14].forEach((iv,j)=>jbNote(mtof(root+12+iv),t+j*.012,sp*7,"triangle",.022));
       const m=JB.mel[s%64];if(m!=null&&s%2===0&&(s>>5)%2===1)jbNote(mtof(tr.key+12+m),t+sw,sp*2.4,"sine",.06);
@@ -6901,7 +6902,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"e52a469",at:"2026-12-22T22:56:03Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"1a4348a",at:"2026-12-22T22:59:33Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
