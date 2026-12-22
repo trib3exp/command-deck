@@ -856,7 +856,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build c6f7300</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 9443740</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -1987,7 +1987,44 @@ function look0(id){
   const A=AG[id],k=hashS(id),sk=SKIN[k%5],hr=HAIR[(k>>3)%8],col=P[A?.v]?.color||"#888888";
   return team(col,{h:hr,H:mix(hr,"#ffffff",0.35),k:mix(hr,"#000000",0.35),s:sk,S:mix(sk,"#000000",0.18),m:mix(sk,"#000000",0.4),a:DACC[A?.role]||"#ffffff",lead:A?.role==="lead",ring:col});
 }
+/* z5 jarvie2d */
+const JV_ON=!/[?&]nojarvie2d/.test(location.search),JV_ACC="#ff8a1f",JV_ACD="#b8520a",JV_C={};
+function jvBuild(dir,blink){const key=dir+(blink?"b":"");if(JV_C[key])return JV_C[key];const W=16,H=20,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const side=dir==="right"||dir==="left",back=dir==="up",P=new Array(W*H).fill(null),set=(px,py,col)=>{if(px>=0&&px<W&&py>=0&&py<H)P[py*W+px]=col},
+    hcx=side?7.4:8,hrx=side?5.5:6.3,hcy=6.4,hry=5.5,bcx=side?8:8,brx=side?3.9:4.5,bcy=14,bry=4.3;
+  const inE=(px,py,cx,cy,rx,ry)=>((px+.5-cx)/rx)**2+((py+.5-cy)/ry)**2<=1,tone=(px,py,cx,cy,rx,ry)=>{const nx=(px+.5-cx)/rx,ny=(py+.5-cy)/ry,l=-(nx*.55+ny*.75);return l>.42?"#ffffff":l>.0?"#eef1f8":l>-.42?"#cfd6e6":"#9aa5c2"};
+  const sh=(px,py)=>{if(inE(px,py,hcx,hcy,hrx,hry))return tone(px,py,hcx,hcy,hrx,hry);if(inE(px,py,bcx,bcy,brx,bry))return tone(px,py,bcx,bcy,brx,bry);return null};
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const t=sh(px,py);if(t)set(px,py,t)}
+  /* face glass */
+  if(!back){const gcx=side?(dir==="right"?10.2:5.8):8,grx=side?2.9:5,gcy=6.7,gry=3.5;
+    for(let py=0;py<H;py++)for(let px=0;px<W;px++)if(inE(px,py,gcx,gcy,grx,gry)&&inE(px,py,hcx,hcy,hrx-.4,hry-.4)){const nx=(px+.5-gcx)/grx,ny=(py+.5-gcy)/gry;set(px,py,nx*.6+ny*.8<-.35?"#27489f":"#0d1b4a")}
+    const E="#c8fbff",G="#4fc6ff";const eye=(cx)=>{if(blink){set(cx-1,6,E);set(cx,6,E);set(cx+1,6,E)}else{set(cx-1,6,E);set(cx,5,E);set(cx+1,6,E);set(cx-1,7,G);set(cx+1,7,G)}};
+    if(!side){eye(5);eye(11)}else eye(dir==="right"?11:4)}
+  else{/* back of the head: shell vents and a status light */for(let i=0;i<3;i++)for(let px=5;px<=10;px++)set(px,5+i*2,"#aab4cf");set(8,3,JV_ACC);set(7,3,JV_ACC)}
+  /* fins */
+  const fin=(fx,dx)=>{[[0,4],[0,3],[0,2],[dx,1],[dx,0]].forEach(([o,py])=>set(fx+o,py,py>=3?JV_ACD:JV_ACC))};
+  if(!side){fin(2,-1);fin(13,1)}else fin(dir==="right"?3:12,dir==="right"?-1:1);
+  /* chest plate with the 3 */
+  if(!back){const pcx=side?(dir==="right"?9.2:6.8):8;for(let py=11;py<=17;py++)for(let px=0;px<W;px++)if(inE(px,py,bcx,bcy,brx-.7,bry-.5)&&Math.abs(px+.5-pcx)<=(side?1.8:2.6)&&py>=11)set(px,py,py>=16?JV_ACD:JV_ACC);
+    if(!side){const d=["xxx","..x","xxx","..x","xxx"];d.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==="x")set(7+i,12+j,"#1a2236")}))}}
+  /* floating pods (arms) */
+  const pod=(px0,py0)=>{[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]].forEach(([a,b],k)=>set(px0+a,py0+b,k<2?"#ffffff":k<4?"#dfe5f2":"#aab4cf"))};
+  if(!side){pod(1,12);pod(13,12)}else pod(dir==="right"?6:8,12);
+  /* outline: any filled pixel next to empty */
+  const O=P.slice();for(let py=0;py<H;py++)for(let px=0;px<W;px++){if(P[py*W+px])continue;let n=false;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const qx=px+a,qy=py+b;if(qx>=0&&qx<W&&qy>=0&&qy<H&&P[qy*W+qx]){n=true}}if(n)O[py*W+px]="#172036"}
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const col=O[py*W+px];if(col){x.fillStyle=col;x.fillRect(px,py,1,1)}}
+  if(dir==="left"){const c2=document.createElement("canvas");c2.width=W;c2.height=H;const q=c2.getContext("2d");q.translate(W,0);q.scale(-1,1);q.drawImage(c,0,0);return JV_C[key]=c2}
+  return JV_C[key]=c}
+function drawJarvie(g,x,y,dir,frame,work,t){const f=dir==="left"?"left":dir,blink=(t%4300)<130,cv=jvBuild(f==="left"?"left":f,blink);
+  const bob=reduce?0:(frame>=0?((frame%2)?-1:0):Math.round(Math.sin(t/450)*.8))+(work&&!reduce&&Math.floor(t/130)%2?0:0),gx=x+6,gy=y+17;
+  g.save();
+  /* soft shadow and hover ring glow on the floor */
+  g.fillStyle="rgba(0,0,0,.28)";for(let i=-5;i<=5;i++){const hh=Math.round(1.4*Math.sqrt(1-(i/5.4)**2));g.fillRect(gx+i,gy+1,1,hh+1)}
+  const pulse=reduce?.6:.5+.25*Math.sin(t/300);g.fillStyle=rgba(JV_ACC,pulse);for(let a=0;a<6.283;a+=.4){g.fillRect(Math.round(gx+Math.cos(a)*6),Math.round(gy+Math.sin(a)*1.6),1,1)}
+  g.fillStyle=rgba("#7ff0ff",pulse*.7);for(let a=.2;a<6.283;a+=.55){g.fillRect(Math.round(gx+Math.cos(a)*4),Math.round(gy+.4+Math.sin(a)*1),1,1)}
+  g.imageSmoothingEnabled=false;g.drawImage(cv,x-2,y-4+bob);g.restore()}
 function drawSprite(g,x,y,L,dir,frame,work,t){
+  if(JV_ON&&L.bot){drawJarvie(g,x,y,dir,frame,work,t);return}
   if(L.hd){const face=dir==="left"||dir==="right"?"side":dir,f=frame<0?0:frame%4,bob=(frame>=0&&(f===1||f===3))?1:0,blink=face!=="up"&&(t%4200)<120,wk=work&&!bob?(Math.floor(t/400)%2):0;
     const cv2=hdCanvas(L,face==="side"?"down":face,f,blink);if(CINE.on&&g===window.__mapg){const sh=hdSil(cv2);g.save();g.globalAlpha*=.5;g.setTransform(...cineSkew(g,x,y));g.drawImage(sh,0,0,16,24);g.restore()}if(g===window.__mapg){/* v18: device-pixel snapped, 2x art, crisp at any zoom */const ps=PXS,X=Math.round((x-2)*ps)/ps,LV=gLive(L,frame,work,dir,t),Y=Math.round((y-8-bob*.5-wk*.5-LV.dy)*ps)/ps,src=ps<3?cv2:hdCanvas2(L,face==="side"?"down":face,f,blink);g.save();if((dir==="left")!==LV.fl){g.translate(2*X+16,0);g.scale(-1,1)}hdBlit(g,src,X,Y+24*(1-LV.sq),16,24*LV.sq);g.restore();holHat(g,X,Y+24*(1-LV.sq));return}
     g.save();if(dir==="left"){g.translate(2*x+12,0);g.scale(-1,1)}g.drawImage(cv2,x-2,y-8-bob*.5-wk*.5,16,24);g.restore();return}
@@ -3192,7 +3229,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","c6f7300"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","9443740"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3626,6 +3663,19 @@ function w3DroidGL(q,e,p,ps,t,a0){
   /* bloom: the same render, small and additive, gives the emissive eyes and rings a halo */
   q.save();q.globalCompositeOperation="lighter";q.globalAlpha=a0*.1;q.imageSmoothingQuality="high";q.drawImage(S,cx-size*.55,cyc-size*.55,size*1.1,size*1.1);q.restore();
   q.globalAlpha=1;return true}
+/* z4 profiles */
+const W4on=!/[?&]noprofile3d/.test(location.search),W4={m:new WeakMap(),px:null};
+function w3Sil(img){let c=W4.m.get(img);if(c)return c;c=document.createElement("canvas");c.width=img.width;c.height=img.height;const x=c.getContext("2d");x.drawImage(img,0,0);x.globalCompositeOperation="source-in";x.fillStyle="#06081a";x.fillRect(0,0,c.width,c.height);W4.m.set(img,c);return c}
+function w4Prof(fi,bi){let r=W4.m.get(fi);if(r)return r;const W=fi.width,H=fi.height,B=[[0,.33],[.33,.79],[.79,1]];
+  if(!W4.px){W4.px=document.createElement("canvas");W4.pq=W4.px.getContext("2d",{willReadFrequently:true})}
+  W4.px.width=W;W4.px.height=H;W4.pq.clearRect(0,0,W,H);W4.pq.drawImage(fi,0,0);const D=W4.pq.getImageData(0,0,W,H).data;
+  const cx=W/2,hw=B.map(([a,b],k)=>{let lo=W,hi=0;for(let y=Math.floor(a*H);y<Math.floor(b*H);y++)for(let x=0;x<W;x++)if(D[(y*W+x)*4+3]>40){if(x<lo)lo=x;if(x>hi)hi=x}
+    const ext=Math.max(1,hi-lo+1);return Math.max(W*.12,Math.min(W*.3,ext*[.5,.3,.36][k]))});
+  const R=document.createElement("canvas");R.width=W;R.height=H;const x=R.getContext("2d");x.imageSmoothingEnabled=false;
+  B.forEach(([a,b],k)=>{const y0=Math.floor(a*H),h=Math.floor(b*H)-y0,w=Math.round(hw[k]);x.drawImage(bi,cx,y0,w,h,cx-w,y0,w,h);x.drawImage(fi,cx-w,y0,w,h,cx,y0,w,h)});
+  x.globalCompositeOperation="source-atop";x.fillStyle="rgba(6,8,24,.14)";x.fillRect(0,0,W,H);
+  const L=document.createElement("canvas");L.width=W;L.height=H;const y=L.getContext("2d");y.translate(W,0);y.scale(-1,1);y.drawImage(R,0,0);
+  return W4.m.set(fi,r={R,L,hw,W}),r}
 function w3Draw(q,e,p,ps,t,a0){
   if(W3D&&e.id==="trib3.lead")return w3DroidGL(q,e,p,ps,t,a0)||w3Droid(q,e,p,ps*.8,t,a0);
   const L=e.L;if(!L)return false;const z=w3Pose(e,t),moving=z.m>.5||(e.path&&e.path.length>0),fr=moving?Math.floor((e.walk||0)/110)%4:0,blink=(t%4200)<120,work=!(e.path&&e.path.length>0)&&e.state==="working";
@@ -3660,6 +3710,15 @@ function w3Draw(q,e,p,ps,t,a0){
     [0,.33,yH,sway*1.2+shake+lean*Math.sin(rho),hop+lift-tH+hdUp-nod,hop+lift-tH-nod*.4]];
   const Zs=[-1,-.5,0,.5,1].filter((_,i)=>NS===5||i%2===0);
   q.imageSmoothingEnabled=true;q.globalAlpha=a0;
+  const PR=W4on&&L.hd&&!low;
+  if(PR){/* one card per band; at side angles it keeps a character-proportioned depth (head ~90%, torso ~66%, legs ~72% of the front width) instead of squashing to a sliver, and keeps the same art/colours; the near edge is shaded for depth */
+    bands.forEach(([f0,f1,yw,ox,r0,r1])=>{
+      const Y0=p1+ps*(f0*Hu-Hu-r0),Y1=p1+ps*(f1*Hu-Hu-r1),lg=f0>.7,Yt=lg?Y1-(Y1-Y0)*(1-landing):Y0,sB=Math.abs(Math.sin(yw)),cB=Math.abs(Math.cos(yw)),
+        pf=f0>.7?.72:f0>.3?.66:.9,fac=Math.max(cB,pf)*(1-.0)+0,w=Wu*ps*Math.max(fac,Math.sqrt(cB*cB+(pf*sB)*(pf*sB))),xc=p0+ox*ps,sY=sy+f0*sh,sH=(f1-f0)*sh,
+        img=uf?fi:bi;
+      q.drawImage(img,sx,sY,sw,sH,xc-w/2,Yt,w,Y1-Yt+.6);
+      if(sB>.2){q.globalAlpha=a0*.2*sB;q.drawImage(img===fi?w3Sil(fi):w3Sil(bi),sx,sY,sw,sH,xc-w/2+(Math.sin(rho)>=0?w*.55:0),Yt,w*.45,Y1-Yt+.6);q.globalAlpha=a0}})}
+  else
   for(const [f0,f1,yw,ox,r0,r1] of bands){
     const Y0=p1+ps*(f0*Hu-Hu-r0),Y1=p1+ps*(f1*Hu-Hu-r1),lg=f0>.7&&!low,Yt=lg?Y1-(Y1-Y0)*(1-landing):Y0,
       cB=Math.cos(yw),sB=Math.sin(yw),ac=Math.max(Math.abs(cB),.5),wide=Wu*ps*ac,D=3.6,sY=sy+f0*sh,sH=(f1-f0)*sh,order=uf?Zs:[...Zs].reverse();
@@ -5985,7 +6044,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"c6f7300",at:"2026-12-22T18:52:33Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"9443740",at:"2026-12-22T18:57:23Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
