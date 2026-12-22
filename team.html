@@ -797,7 +797,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 666572f</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 0663930</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2048,6 +2048,98 @@ function juiceDraw(g,t,dt){if(!JU.p.length&&!JU.r.length)return;
   for(let i=JU.p.length-1;i>=0;i--){const p=JU.p[i],k=(t-p.t0)/1100;if(k>=1){JU.p.splice(i,1);continue}p.vy+=.00012*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=Math.min(1,2*(1-k));g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
   g.globalAlpha=1}
 window.deckJuice=v=>juiceVen(v||(typeof VEN!=="undefined"&&VEN[0]),1);
+/* w4 sound */
+if(!/[?&]nosound/.test(location.search))(function(){
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const W4={on:LS("deck-sound")==="1",vol:Math.min(3,Math.max(1,+LS("deck-sound-vol")||2)),room:"",master:null,bus:null,live:new Set(),iv:0,tm:0,td:0,ver:0,lastUI:0,lastFoot:0,fx:0,lastQ:0,px:0,py:0,nbN:-1,pend:0};
+const VOLS=[0,.55,1,1.7],BASE=.126; /* -18 dB nominal */
+const MIDX={4:"nucleus",6:"engine",10:"lounge",11:"archive",12:"war",2:"venture",9:"venture",3:"hall"};
+const FLOOR={nucleus:[2200,.5,95],engine:[1500,.6,70],lounge:[420,.35,0],archive:[800,.4,110],war:[1100,.45,80],venture:[1300,.4,0],hall:[1700,.5,60]};
+const quiet=()=>{try{if(document.hidden)return true;if(ARC.open||STK.open||window.__pko)return true}catch(e){}try{if(RTC.on)return true}catch(e){}return false};
+const music=()=>{try{return !!JB.playing}catch(e){return false}};
+const reg=n=>{W4.live.add(n);return n};
+const drop=n=>{try{n.disconnect()}catch(e){}W4.live.delete(n)};
+let NBUF=null;
+function noise(a){if(NBUF&&NBUF.sampleRate===a.sampleRate)return NBUF;const n=a.sampleRate*2|0,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NBUF=b}
+function ctx(){const a=actx();return a}
+/* ---- master ---- */
+function build(){if(W4.master||!W4.on)return;const a=ctx();if(!a)return;clearTimeout(W4.td);fin();const m=reg(a.createGain());m.gain.value=0;m.connect(a.destination);m.gain.setTargetAtTime(BASE*VOLS[W4.vol],a.currentTime,.25);W4.master=m;W4.room="";W4.bus=null}
+function fin(){W4.live.forEach(drop);W4.master=null;W4.bus=null;W4.room=""}
+function teardown(fast){if(!W4.master)return;const a=AC_();try{W4.master.gain.cancelScheduledValues(a.currentTime);W4.master.gain.setTargetAtTime(0,a.currentTime,.04)}catch(e){}clearTimeout(W4.td);const go=()=>{W4.live.forEach(n=>{try{n.stop&&n.stop()}catch(e){}});fin()};if(fast)go();else W4.td=setTimeout(go,180)}
+const AC_=()=>actx();
+/* ---- ambience ---- */
+function osc(a,dest,type,f,g,det){const o=reg(a.createOscillator()),v=reg(a.createGain());o.type=type;o.frequency.value=f;if(det)o.detune.value=det;v.gain.value=g;o.connect(v);v.connect(dest);o.start();return {o,v}}
+function lfo(a,param,rate,depth){const o=reg(a.createOscillator()),v=reg(a.createGain());o.frequency.value=rate;v.gain.value=depth;o.connect(v);v.connect(param);o.start()}
+function nz(a,dest,type,f,q,g){const s=reg(a.createBufferSource()),fl=reg(a.createBiquadFilter()),v=reg(a.createGain());s.buffer=noise(a);s.loop=true;fl.type=type;fl.frequency.value=f;fl.Q.value=q;v.gain.value=g;s.connect(fl);fl.connect(v);v.connect(dest);s.start();return {s,fl,v}}
+function lp(a,dest,f){const fl=reg(a.createBiquadFilter());fl.type="lowpass";fl.frequency.value=f;fl.connect(dest);return fl}
+function recipe(a,k,out){
+  if(k==="engine"){const f=lp(a,out,200);osc(a,f,"sawtooth",55,.5);osc(a,f,"sawtooth",55,.4,9);const p=osc(a,out,"sine",110,.0);lfo(a,p.v.gain,.9,.12);osc(a,f,"sine",41,.6)}
+  else if(k==="lounge"){const f=lp(a,out,1100);[220,277.2,329.6,440].forEach((fr,i)=>{const o=osc(a,f,"sine",fr,.16,i*3-4);lfo(a,o.v.gain,.08+i*.03,.05)})}
+  else if(k==="archive"){const n=nz(a,out,"bandpass",2600,.4,.16);lfo(a,n.v.gain,.11,.06);osc(a,lp(a,out,500),"sine",147,.1)}
+  else if(k==="nucleus"){const f=lp(a,out,2400);[392,587.3,880].forEach((fr,i)=>{const o=osc(a,f,"sine",fr,.0,0);lfo(a,o.v.gain,.17+i*.07,.1);lfo(a,o.o.detune,.3+i*.1,9)});osc(a,f,"sine",196,.18)}
+  else if(k==="war"){const f=lp(a,out,260);osc(a,f,"triangle",65,.5);osc(a,f,"sine",98,.25,6);const n=nz(a,out,"lowpass",420,.3,.08);lfo(a,n.v.gain,.3,.03)}
+  else{const n=nz(a,out,"bandpass",900,.3,.07);lfo(a,n.v.gain,.07,.03);osc(a,lp(a,out,300),"sine",110,.07)}}
+function setRoom(k){if(!W4.master||k===W4.room)return;const a=AC_(),t=a.currentTime;const old=W4.bus;W4.room=k;
+  if(old){old.g.gain.cancelScheduledValues(t);old.g.gain.setTargetAtTime(0,t,.5);setTimeout(()=>old.nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}drop(n)}),2600)}
+  if(!k||!want()){W4.bus=null;W4.room=k;return}
+  const before=new Set(W4.live),g=reg(a.createGain());g.gain.value=0;g.connect(W4.master);recipe(a,k,g);g.gain.setTargetAtTime(1,t,.6);
+  const nodes=[...W4.live].filter(n=>!before.has(n));W4.bus={g,nodes}}
+const want=()=>!music();
+function roomNow(){try{const m=MIDX[G[K(ME.c|0,ME.r|0)]];return m||null}catch(e){return null}}
+/* ---- one-shots ---- */
+function out(){if(!W4.master||quiet())return null;return W4.master}
+function tone(f,t0,d,type,v,slide){const m=out();if(!m)return;const a=AC_(),t=a.currentTime+t0,o=reg(a.createOscillator()),g=reg(a.createGain());o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(m);o.start(t);o.stop(t+d+.05);setTimeout(()=>{drop(g);drop(o)},(t0+d)*1000+250)}
+function puff(f,q,d,v,sweep,pan){const m=out();if(!m)return;const a=AC_(),t=a.currentTime,s=reg(a.createBufferSource()),fl=reg(a.createBiquadFilter()),g=reg(a.createGain());s.buffer=noise(a);fl.type="bandpass";fl.Q.value=q;fl.frequency.setValueAtTime(f,t);if(sweep)fl.frequency.exponentialRampToValueAtTime(sweep,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(m);s.start(t,Math.random());s.stop(t+d+.05);setTimeout(()=>{drop(g);drop(fl);drop(s)},d*1000+250)}
+const hol=()=>{const d=new Date(),m=d.getMonth(),n=d.getDate();return (m===11&&n>=20)||(m===0&&n<=2)};
+function bells(t0){if(!hol())return;[2637,3136,3520,3136].forEach((f,i)=>tone(f,t0+i*.07,.5,"sine",.1))}
+const SND={
+ tap(){tone(1300,0,.05,"triangle",.1,-300)},
+ open(){tone(700,0,.07,"triangle",.1,260);tone(1050,.05,.08,"sine",.07)},
+ close(){tone(900,0,.07,"triangle",.09,-340)},
+ door(){puff(350,.8,.38,.6,1700)},
+ chime(){[523.3,659.3,784].forEach((f,i)=>{tone(f,i*.09,.55,"sine",.34);tone(f*2,i*.09,.3,"triangle",.07)});bells(.3)},
+ approval(){tone(784,0,.4,"sine",.34);tone(1046.5,.1,.6,"sine",.34);tone(2093,.1,.25,"triangle",.05);bells(.25)},
+ needs(){tone(880,0,.45,"sine",.3);tone(660,.14,.55,"sine",.2)},
+ error(){tone(196,0,.6,"sine",.34,-30);tone(147,.12,.7,"sine",.24,-20)},
+ foot(k){const f=FLOOR[k||"hall"]||FLOOR.hall;puff(f[0]*(.9+Math.random()*.2),1.2,.05,f[1]*.5);if(f[2])tone(f[2],0,.06,"sine",.12)},
+ bells(){bells(0)}};
+const gate=(n,ms)=>{const t=performance.now();if(t-(W4.gt||(W4.gt={}))[n]<ms)return false;W4.gt[n]=t;return true};
+function play(n,arg){if(!W4.master)return;if((n==="chime"||n==="approval"||n==="needs"||n==="error")&&!gate(n,700))return;if((n==="tap"||n==="open"||n==="close")){const t=performance.now();if(t-W4.lastUI<90)return;W4.lastUI=t}try{SND[n](arg)}catch(e){}}
+/* ---- loop ---- */
+function tick(){if(!W4.on||!W4.master&&quiet())return;
+  if(quiet()){if(W4.master)teardown(true);return}
+  if(!W4.master){build();if(!W4.master)return}
+  W4.fx++;
+  if(W4.fx%3===0){const k=roomNow();if(k&&k!==W4.room||(!want()&&W4.bus)||(want()&&!W4.bus&&W4.room))setRoom(want()?(k||W4.room):W4.room)}
+  const x=ME.x,y=ME.y,mv=Math.hypot(x-W4.px,y-W4.py);W4.px=x;W4.py=y;const now=performance.now();
+  const g=G[K(ME.c|0,ME.r|0)];
+  if(g===5&&!W4.indoor){W4.indoor=1;play("door")}else if(g!==5)W4.indoor=0;
+  if(mv>.25&&g!==5){const run=mv>1.4;if(now-W4.lastFoot>(run?190:300)){W4.lastFoot=now;play("foot",MIDX[g]||"hall")}}}
+function arm(){clearInterval(W4.iv);W4.iv=0;if(W4.on&&!document.hidden)W4.iv=setInterval(tick,110)}
+function enable(){W4.on=true;LS("deck-sound","1");build();arm();tick();syncBtn();play("open")}
+function disable(){W4.on=false;LS("deck-sound","0");clearInterval(W4.iv);W4.iv=0;teardown(true);syncBtn()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearInterval(W4.iv);W4.iv=0;if(W4.master)teardown(true)}else if(W4.on&&W4.armed){arm();tick()}});
+/* ---- UI ---- */
+const css=document.createElement("style");css.textContent="#w4v[hidden]{display:none}.ov{flex-wrap:wrap}#w4s,#w4v{min-height:44px;min-width:44px}#w4s:focus-visible,#w4v:focus-visible{outline:2px solid #ffc547;outline-offset:2px}";document.head.appendChild(css);
+const bS=document.createElement("button"),bV=document.createElement("button");bS.id="w4s";bS.type="button";bV.id="w4v";bV.type="button";
+const anchor=document.getElementById("cineb");
+function syncBtn(){bS.setAttribute("aria-pressed",String(W4.on));bS.setAttribute("aria-label",W4.on?"Sound on. Tap to turn off":"Sound off. Tap to turn on");bS.title="Ship sound (synthesised, default off)";bS.innerHTML=(W4.on?"🔊":"🔇")+' Sound '+(W4.on?"on":"off");bV.hidden=!W4.on;bV.textContent="Vol "+W4.vol;bV.setAttribute("aria-label","Sound volume "+W4.vol+" of 3. Tap to change");bV.title="Volume 1 to 3"}
+bS.onclick=()=>{W4.armed=1;W4.on?disable():enable()};
+bV.onclick=()=>{W4.vol=W4.vol%3+1;LS("deck-sound-vol",String(W4.vol));if(W4.master){try{W4.master.gain.setTargetAtTime(BASE*VOLS[W4.vol],AC_().currentTime,.05)}catch(e){}}syncBtn();play("chime")};
+if(anchor){anchor.insertAdjacentElement("afterend",bV);anchor.insertAdjacentElement("afterend",bS)}syncBtn();
+/* stored "on": the audio context may only start from a user gesture (iOS), so wait for the first tap/key */
+if(W4.on){const first=()=>{removeEventListener("pointerdown",first,true);removeEventListener("keydown",first,true);if(W4.on&&!W4.master){W4.armed=1;build();arm();tick()}};addEventListener("pointerdown",first,true);addEventListener("keydown",first,true)}else W4.armed=0;
+if(W4.on)W4.armed=1;
+document.addEventListener("click",e=>{if(!W4.master)return;const b=e.target.closest&&e.target.closest("button,.btn,[role=button],a.btn");if(!b||b===bS||b===bV)return;const t=(b.id||"")+" "+(b.textContent||"").slice(0,12);play(/(^|\s)\w*x\b|close|back|cancel|done/i.test(t)&&/x\s|close|back|cancel/i.test(t)?"close":"tap")},true);
+try{new MutationObserver(ms=>{if(!W4.master)return;for(const m of ms){const t=m.target;if(!t.classList||!(t.classList.contains("modal")||t.getAttribute("role")==="dialog"))continue;play(t.hidden?"close":"open");break}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]})}catch(e){}
+/* ---- event hooks (wrap, never replace behaviour) ---- */
+try{const j=juiceVen;juiceVen=function(){play("chime");return j.apply(this,arguments)}}catch(e){}
+try{const j=juiceHome;juiceHome=function(){play("approval");return j.apply(this,arguments)}}catch(e){}
+try{const ev=event;event=function(t,r,err){if(err)play("error");return ev.apply(this,arguments)}}catch(e){}
+try{const ib=inboxBell;inboxBell=function(){const r=ib.apply(this,arguments);try{const n=nbCount();if(W4.nbN>=0&&n>W4.nbN)play("needs");W4.nbN=n}catch(e){}return r};}catch(e){}
+window.__w4={state(){return{on:W4.on,vol:W4.vol,room:W4.room,ctx:typeof AC!=="undefined"&&!!AC,master:!!W4.master,live:W4.live.size,bus:!!W4.bus,interval:!!W4.iv,quiet:quiet()}},trigger(n,a){if(n==="on"){W4.armed=1;enable();return}if(n==="off"){disable();return}if(n==="room"){setRoom(a);return}if(n==="tick"){tick();return}if(n==="goto"){ME.c=a[0];ME.r=a[1];[ME.x,ME.y]=center([a[0],a[1]]);return}if(n==="arc"){ARC.open=!!a;return}play(n,a)}};
+})();
+
 const HOL={on:(()=>{try{const q=location.search;if(/[?&]noholiday/.test(q))return false;if(/[?&]holiday/.test(q))return true;
   const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Detroit",month:"numeric",day:"numeric"}).formatToParts(new Date()),m=+f.find(x=>x.type==="month").value,d=+f.find(x=>x.type==="day").value;return(m===12&&d>=20)||(m===1&&d<=2)}catch(e){return false}})(),A:null,B:null,snow:null};
 function holBuild(){const cols=["#ff5a4d","#5fe3a1","#ffc547","#6cc6ff"];
@@ -3593,6 +3685,174 @@ function budgetLine(){const b=S.budget;if(!b||typeof b!=="object")return "";cons
   setInterval(()=>{const mb=document.getElementById("mbadge");mb.hidden=!S.unread;mb.textContent=S.unread},1000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&RUN&&!RW.ws)rconnect()});
 }
+
+/* w3 menus */
+if(!/[?&]nomenus/.test(location.search))(function(){
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const jget=(k)=>{try{const a=JSON.parse(LS(k)||"[]");return Array.isArray(a)?a.filter(x=>typeof x==="string"):[]}catch(e){return[]}};
+const $=id=>document.getElementById(id);
+const css=document.createElement("style");css.id="w3css";css.textContent=`
+#w3t{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;justify-content:center;font-weight:700}
+#w3t .w3k{font:600 12px ui-monospace,Menlo,monospace;color:#a6afbc;border:1px solid #46556f;border-radius:5px;padding:1px 5px}
+@media(max-width:760px),(pointer:coarse){#w3t .w3k{display:none}}
+#w3t:focus-visible,#w3more:focus-visible,.w3r:focus-visible,.w3pin:focus-visible,#w3q:focus-visible,#w3x:focus-visible{outline:3px solid #ffc547;outline-offset:2px}
+#w3m{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(3,5,10,.82)}
+#w3m[hidden]{display:none}
+#w3p{background:#111723;border:1px solid #46556f;border-radius:14px;width:min(560px,100%);max-height:min(82vh,760px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6);color:#f2f5fa;overflow:hidden}
+#w3p header{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+#w3p header b{font:700 18px "Pixelify Sans",system-ui,sans-serif;flex:1}
+#w3x{min-height:44px;min-width:44px;background:#19212f;border:1px solid #46556f;border-radius:10px;color:#f2f5fa;font:600 15px "Pixelify Sans",system-ui,sans-serif;padding:0 14px}
+#w3q{box-sizing:border-box;width:calc(100% - 24px);margin:2px 12px 8px;min-height:44px;background:#0b1019;border:1px solid #46556f;border-radius:10px;color:#f2f5fa;font:16px system-ui,sans-serif;padding:0 12px}
+#w3l{overflow-y:auto;padding:0 12px 8px;flex:1;overscroll-behavior:contain}
+#w3l h3{font:700 13px "Pixelify Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffc547;margin:12px 2px 4px}
+.w3row{display:flex;gap:6px;margin:0 0 5px}
+.w3r{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;text-align:left;background:#19212f;border:1px solid #2c374b;border-radius:10px;color:#f2f5fa;padding:4px 10px;font:600 16px system-ui,sans-serif;cursor:pointer}
+.w3r:hover,.w3r.w3on{border-color:#7fb9e6;background:#1f2a3c}
+.w3r[aria-disabled=true]{opacity:.62;cursor:default}
+.w3r .w3i{font-size:22px;width:30px;text-align:center;flex:none}
+.w3r .w3tx{display:flex;flex-direction:column;min-width:0}
+.w3r .w3tx small{font:500 13px system-ui,sans-serif;color:#aeb8c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w3pin{flex:none;min-width:44px;min-height:48px;background:#19212f;border:1px solid #2c374b;border-radius:10px;color:#aeb8c7;font-size:20px;cursor:pointer}
+.w3pin[aria-pressed=true]{color:#ffc547;border-color:#7a5a1c}
+#w3f{padding:6px 14px calc(8px + env(safe-area-inset-bottom));font:500 12px system-ui,sans-serif;color:#aeb8c7;border-top:1px solid #2c374b}
+#w3e{padding:14px 4px;color:#aeb8c7;font:15px system-ui,sans-serif}
+@media(max-width:760px){#w3m{place-items:end stretch}#w3p{width:100%;max-height:88dvh;border-radius:16px 16px 0 0;border-bottom:0}
+#w3f{display:none}
+body .mnav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+body .mnav button{font-size:12px;padding:0 2px}
+.ov{flex-wrap:wrap}
+.ov:not(.w3o) #biome,.ov:not(.w3o) #lgdb,.ov:not(.w3o) #zoom,.ov:not(.w3o) #chatb,.ov:not(.w3o) #w4v{display:none!important}
+#w3more{display:inline-block}
+.ov.w3o #w3more{border-color:#ffc547}}
+@media(min-width:761px){#w3more{display:none!important}}
+@media(prefers-reduced-motion:no-preference){#w3p{animation:w3in .16s ease-out}@keyframes w3in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+body .bld::after{content:"";position:absolute;inset:-11px -4px}
+`;document.head.appendChild(css);
+
+/* ---- the catalogue. Each row reuses an existing control (click) or the same open function the map uses ---- */
+const shown=el=>!!el&&!el.hidden&&!el.closest("[hidden]")&&(!!el.closest(".ov")||getComputedStyle(el).display!=="none");
+const clk=id=>()=>{const e=$(id);if(e)e.click()};
+const toSide=t=>()=>{try{const sd=document.querySelector(".side");if(sd.classList.contains("min"))sideToggle(true);setTab(t);sd.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}};
+const ROWS=[
+ /* Work now */
+ {id:"inbox",g:"Work now",i:"🔔",t:"Needs you inbox",s:"Approvals and replies waiting for you",k:"approve approvals inbox bell replies",el:"inbtn",run:clk("inbtn")},
+ {id:"asks",g:"Work now",i:"➡️",t:"Next asks",s:"The strip under the map",k:"needs asks queue next",el:"needs",dis:1,disS:"Nothing queued right now",run:()=>{$("needs").scrollIntoView({behavior:"smooth",block:"center"})}},
+ {id:"missions",g:"Work now",i:"🎯",t:"Missions",s:"Assembly line: what each team is on",k:"lanes assembly tasks work",el:"lanesec",run:()=>{lanesToggle(true);$("lanesec").scrollIntoView({behavior:"smooth",block:"start"})}},
+ {id:"week",g:"Work now",i:"📅",t:"Week brief",s:"This week's priorities",k:"brief priorities ticker weekly",el:"tick",run:()=>openWeek()},
+ /* Sell */
+ {id:"ventures",g:"Sell",i:"🚀",t:"Ventures, leads and outreach",s:"Venture panel for the room you are in",k:"venture leads outreach acorp rooms panel",run:toSide("room")},
+ {id:"funnels",g:"Sell",i:"📊",t:"Funnels",s:"Progress across ventures",k:"funnel pipeline progress",el:"fnbtn",run:clk("fnbtn")},
+ {id:"dm",g:"Sell",i:"💬",t:"DM Hub",s:"Copy the drafted message, then send by hand",k:"dm direct message outreach hub instagram",el:"dmhubbtn",run:clk("dmhubbtn")},
+ {id:"insta",g:"Sell",i:"📷",t:"Trib3 EXP on Instagram",s:"Open the account",k:"instagram social exp",run:()=>openInsta()},
+ /* Make */
+ {id:"media",g:"Make",i:"🎞️",t:"Media assembly line",s:"Clips in, reels out for review",k:"media video reel clip line",el:"mlbtn",run:clk("mlbtn")},
+ {id:"ideas",g:"Make",i:"💡",t:"Idea Translator",s:"Say it messy, get a build spec",k:"ideas idea machine spark translator",el:"idbtn",run:clk("idbtn")},
+ {id:"arcade",g:"Make",i:"🕹️",t:"Arcade",s:"Space games in the lounge",k:"arcade game play fun nebula stack",run:()=>openPack()},
+ /* Ship */
+ {id:"juke",g:"Ship",i:"🎵",t:"Jukebox",s:"Radio, Claude FM and playlists",k:"music radio jukebox fm spotify song",run:()=>openJuke()},
+ {id:"sound",g:"Ship",i:"🔊",t:"Sound on or off",s:"Ship sound, off by default",k:"sound audio mute ambience",el:"w4s",run:clk("w4s")},
+ {id:"vol",g:"Ship",i:"🎚️",t:"Sound volume",s:"Cycle volume 1 to 3",k:"volume louder quieter",el:"w4v",run:clk("w4v")},
+ {id:"printer",g:"Ship",i:"🖨️",t:"3D printer",s:"Anycubic Kobra S1",k:"print printer 3d anycubic",run:()=>openPrinter()},
+ {id:"legend",g:"Ship",i:"🗺️",t:"Legend",s:"What the map symbols mean",k:"legend key map help",el:"lgdb",run:clk("lgdb")},
+ {id:"view",g:"Ship",i:"🔭",t:"Overview or follow me",s:"Switch the map camera",k:"overview zoom follow camera map",el:"zoom",run:clk("zoom")},
+ {id:"cine",g:"Ship",i:"🎬",t:"Cinematic look",s:"Lighting and effects on or off",k:"cinematic flat look graphics fx",el:"cineb",run:clk("cineb")},
+ {id:"biome",g:"Ship",i:"🪐",t:"Change the biome",s:"The scenery the ship flies over",k:"biome space scenery theme",el:"biome",run:clk("biome")},
+ {id:"text",g:"Ship",i:"🔠",t:"Larger text",s:"Bigger type on this device",k:"font size a+ accessibility larger text",el:"aplus",run:clk("aplus")},
+ {id:"intro",g:"Ship",i:"▶️",t:"Replay the ship intro",s:"The opening flythrough",k:"intro replay start",el:"introbtn",run:clk("introbtn")},
+ {id:"build",g:"Ship",i:"🧾",t:"Check this build",s:"Is everyone on the same version",k:"build version update reload stamp settings",el:"bld",run:clk("bld")},
+ /* Crew */
+ {id:"war",g:"Crew",i:"🛰️",t:"War room",s:"Meetings, calls and swarms",k:"war room meeting call swarm",run:()=>{if(typeof P!=="undefined"&&P.war)select("war");else select("trib3")}},
+ {id:"chat",g:"Crew",i:"🗨️",t:"Ship chat",s:"Talk to everyone aboard",k:"chat talk message",el:"chatb",run:clk("chatb")},
+ {id:"jarvis",g:"Crew",i:"🤖",t:"Jarvis",s:"The ship's AI commander",k:"jarvis ai command comms talk",el:"t-comms",run:toSide("comms")},
+ {id:"scribe",g:"Crew",i:"📚",t:"Scribe's archive",s:"All knowledge, every venture",k:"archive library scribe knowledge docs",el:"libbtn",run:clk("libbtn")},
+ {id:"shifts",g:"Crew",i:"🛰",t:"Crew shifts 24/7",s:"Who is on duty",k:"shifts crew duty agents",el:"shiftbtn",run:clk("shiftbtn")},
+ {id:"guest",g:"Crew",i:"👋",t:"Join as guest",s:"Enter the ship link and your name",k:"guest join login",el:"gjb",run:clk("gjb")},
+ {id:"unlock",g:"Crew",i:"🔐",t:"Captain unlock",s:"Enter the captain passcode",k:"unlock captain passcode lock login",when:()=>{try{return S.mode==="locked"}catch(e){return false}},run:()=>openLock()}
+];
+const GROUPS=["Work now","Sell","Make","Ship","Crew"];
+/* availability = exactly what the existing UI shows: hidden attribute or body.tm rules hide the control, so the row goes too */
+function avail(r){
+ if(r.when&&!r.when())return 0;
+ if(r.el){const e=$(r.el);if(!e)return 0;
+  if(r.dis){if(getComputedStyle(e).display==="none"&&!e.hidden)return 0;return e.hidden?2:1}
+  if(!shown(e))return 0}
+ return 1}
+const byId={};ROWS.forEach(r=>byId[r.id]=r);
+
+/* ---- DOM ---- */
+const m=document.createElement("div");m.id="w3m";m.hidden=true;
+m.innerHTML=`<div id="w3p" role="dialog" aria-modal="true" aria-labelledby="w3h"><header><b id="w3h">Ship tools</b><button type="button" id="w3x">Close</button></header><label class="sr" for="w3q">Search tools</label><input id="w3q" type="search" placeholder="Search tools: media, sound, leads…" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><div id="w3l" role="list"></div><p class="sr" id="w3s" aria-live="polite"></p><div id="w3f">/ or Ctrl+K opens · ↑ ↓ choose · Enter open · Esc close · ★ pins to the top</div></div>`;
+document.body.appendChild(m);
+const L=$("w3l"),Q=$("w3q"),P_=$("w3p");
+let last=null,vis=[];
+const recent=()=>jget("deck-w3-recent"),pins=()=>jget("deck-w3-pins");
+function row(r,a,tag){
+ const d=document.createElement("div");d.className="w3row";d.setAttribute("role","listitem");
+ const b=document.createElement("button");b.type="button";b.className="w3r";b.dataset.w3=r.id;
+ b.innerHTML='<span class="w3i" aria-hidden="true"></span><span class="w3tx"><span class="w3n"></span><small></small></span>';
+ b.querySelector(".w3i").textContent=r.i;b.querySelector(".w3n").textContent=r.t;b.querySelector("small").textContent=a===2?(r.disS||r.s):r.s;
+ if(a===2){b.setAttribute("aria-disabled","true")}
+ const p=pins().includes(r.id),pb=document.createElement("button");pb.type="button";pb.className="w3pin";pb.dataset.w3p=r.id;pb.setAttribute("aria-pressed",String(p));pb.setAttribute("aria-label",(p?"Unpin ":"Pin ")+r.t);pb.title=p?"Unpin":"Pin to the top";pb.textContent=p?"★":"☆";
+ d.appendChild(b);d.appendChild(pb);return d}
+function render(){
+ const q=Q.value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
+ const av={};ROWS.forEach(r=>{const a=avail(r);if(a)av[r.id]=a});
+ const match=r=>!words.length||words.every(w=>(r.t+" "+r.s+" "+r.k+" "+r.g).toLowerCase().includes(w));
+ L.textContent="";let n=0;
+ const sect=(title,list)=>{list=list.filter(r=>av[r.id]&&match(r));if(!list.length)return;const h=document.createElement("h3");h.textContent=title;L.appendChild(h);list.forEach(r=>{L.appendChild(row(r,av[r.id]));n++})};
+ if(!words.length){sect("Pinned",pins().map(i=>byId[i]).filter(Boolean));sect("Recent",recent().map(i=>byId[i]).filter(Boolean).filter(r=>!pins().includes(r.id)).slice(0,4))}
+ GROUPS.forEach(g=>sect(g,ROWS.filter(r=>r.g===g)));
+ if(!n){const e=document.createElement("p");e.id="w3e";e.textContent="No tool matches \""+Q.value.trim()+"\". Try a shorter word.";L.appendChild(e)}
+ vis=[...L.querySelectorAll(".w3r")];$("w3s").textContent=n?n+" tools":"No tools found";
+ vis.forEach(b=>b.classList.remove("w3on"));if(words.length&&vis[0])vis[0].classList.add("w3on")}
+function open(){if(!m.hidden)return;try{held.clear()}catch(e){}last=document.activeElement;Q.value="";m.hidden=false;render();Q.focus({preventScroll:true})}
+function close(restore){if(m.hidden)return;m.hidden=true;if(restore!==false&&last&&last.focus&&document.contains(last)){try{last.focus({preventScroll:true})}catch(e){}}last=null}
+function run(id){const r=byId[id];if(!r||avail(r)!==1)return;
+ const rc=recent().filter(x=>x!==id);rc.unshift(id);LS("deck-w3-recent",JSON.stringify(rc.slice(0,6)));
+ close(false);try{r.run()}catch(e){try{live("Could not open "+r.t)}catch(_){}}}
+function pin(id){const p=pins(),i=p.indexOf(id);if(i<0)p.push(id);else p.splice(i,1);LS("deck-w3-pins",JSON.stringify(p));render();const nb=L.querySelector('[data-w3p="'+id+'"]');if(nb)nb.focus()}
+L.addEventListener("click",e=>{const pb=e.target.closest(".w3pin");if(pb)return pin(pb.dataset.w3p);const b=e.target.closest(".w3r");if(b){if(b.getAttribute("aria-disabled")==="true"){$("w3s").textContent=b.querySelector("small").textContent;return}run(b.dataset.w3)}});
+Q.addEventListener("input",render);
+$("w3x").onclick=()=>close();
+m.addEventListener("pointerdown",e=>{if(e.target===m)close()});
+m.addEventListener("keydown",e=>{
+ e.stopPropagation(); /* the map's walking keys must not see these */
+ if(e.key==="Escape"){e.preventDefault();close();return}
+ if(e.key==="Tab"){const f=[...P_.querySelectorAll("button,input")].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}return}
+ const mains=[Q,...vis];const i=mains.indexOf(document.activeElement);
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const d=e.key==="ArrowDown"?1:-1;let j=i<0?0:i+d;j=Math.max(0,Math.min(mains.length-1,j));mains[j].focus();if(mains[j].scrollIntoView)mains[j].scrollIntoView({block:"nearest"});return}
+ if(e.key==="Enter"&&document.activeElement===Q){e.preventDefault();const t=vis.find(b=>b.classList.contains("w3on"))||vis[0];if(t&&t.getAttribute("aria-disabled")!=="true")run(t.dataset.w3);return}
+});
+/* ---- openers: header, bottom nav, keys ---- */
+const tb=document.createElement("button");tb.type="button";tb.className="btn sm";tb.id="w3t";tb.setAttribute("aria-haspopup","dialog");tb.setAttribute("aria-label","Tools: open every tool on the ship");tb.title="Tools: every tool on the ship (/ or Ctrl+K)";
+tb.innerHTML='<span aria-hidden="true">🧰</span><span>Tools</span><span class="w3k" aria-hidden="true">/</span>';
+const hd=document.querySelector("header.bar"),md=$("mode");
+if(hd){if(md)md.insertAdjacentElement("afterend",tb);else hd.insertBefore(tb,hd.firstChild)}
+tb.onclick=()=>open();
+const nav=$("mnav");
+if(nav){const nb=document.createElement("button");nb.type="button";nb.dataset.go="w3tools";nb.innerHTML='<span aria-hidden="true">🧰</span> Tools';nb.setAttribute("aria-haspopup","dialog");nav.appendChild(nb);
+ nav.addEventListener("click",e=>{const b=e.target.closest("button[data-go=w3tools]");if(b){e.stopImmediatePropagation();open()}},true);
+ new MutationObserver(()=>{nav.querySelectorAll("button").forEach(b=>{if(b.classList.contains("on"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}).observe(nav,{attributes:true,subtree:true,attributeFilter:["class"]})}
+addEventListener("keydown",e=>{
+ if(!m.hidden)return;
+ const tg=e.target,typing=tg&&tg.closest&&tg.closest("input,textarea,select,[contenteditable=true]");
+ const ck=(e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==="k"||e.key==="K"),sl=e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing;
+ if(!ck&&!sl)return;
+ try{if(ARC.open||STK.open||window.__pko)return}catch(_){}
+ if(document.querySelector(".modal:not([hidden]),#intro"))return;
+ e.preventDefault();e.stopPropagation();open()},true);
+/* ---- phone: one-row map overlay, secondary controls under More ---- */
+const ov=document.querySelector(".stage .ov");
+if(ov){const mb=document.createElement("button");mb.type="button";mb.id="w3more";mb.setAttribute("aria-expanded","false");mb.textContent="⋯ More";mb.setAttribute("aria-label","More map controls: space, legend, overview, chat");ov.appendChild(mb);
+ const set=v=>{ov.classList.toggle("w3o",v);mb.setAttribute("aria-expanded",String(v));mb.textContent=(v?"✕ Less":"⋯ More")+(!v&&$("chatn")&&!$("chatn").hidden?" •":"")};
+ mb.onclick=()=>set(!ov.classList.contains("w3o"));
+ ov.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b!==mb&&ov.classList.contains("w3o")&&/^(biome|lgdb|zoom|chatb)$/.test(b.id))setTimeout(()=>set(false),0)});
+ document.addEventListener("pointerdown",e=>{if(ov.classList.contains("w3o")&&!ov.contains(e.target))set(false)});
+ ov.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("w3o")){set(false);mb.focus()}});
+ const cn=$("chatn");if(cn)new MutationObserver(()=>set(ov.classList.contains("w3o"))).observe(cn,{attributes:true,childList:true,characterData:true,subtree:true})}
+window.__w3={rows:()=>ROWS.map(r=>({id:r.id,g:r.g,t:r.t,a:avail(r)})),open,close,run};
+})();
+
 /* ================= boot ================= */
 {const l=document.getElementById("logo").getContext("2d");l.fillStyle="#ff6a4d";l.fillRect(1,4,8,3);l.fillRect(3,2,4,7);l.fillStyle="#ffc547";l.fillRect(9,5,2,1);l.fillStyle="#7ff0ff";l.fillRect(6,4,2,2)}
 paintBG();paintHD();deriveStates();requestAnimationFrame(frame);renderAll();
@@ -4129,7 +4389,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"666572f",at:"2026-12-22T05:45:17Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"0663930",at:"2026-12-22T05:47:44Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
