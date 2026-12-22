@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build aca69ec</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build ce4d6e6</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3169,7 +3169,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","aca69ec"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","ce4d6e6"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -5771,7 +5771,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"aca69ec",at:"2026-12-22T18:31:56Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"ce4d6e6",at:"2026-12-22T18:33:36Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -6283,6 +6283,122 @@ document.addEventListener("click",e=>{if(dd.hidden)return;if(px||e.target.closes
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dd.hidden)shut(1)});
 mb.addEventListener("click",()=>{if(!dd.hidden)shut(0)});
 }}
+})();
+
+/* n3 needs cards */
+(function(){if(/[?&]nonc(&|=|$)/.test(location.search))return;const de=document.documentElement,$=id=>document.getElementById(id),pn=$("m2p"),mb=$("m2b");
+if(!pn||!mb||!de.classList.contains("m2")||typeof renderInbox!=="function"||typeof nbSend!=="function")return;
+const N3={sk:{},dr:{},op:{},showL:false,stale:false,LK:"trib3-n3later"};
+let LT={};try{LT=JSON.parse(localStorage.getItem(N3.LK)||"{}")||{}}catch(e){}
+const saveLT=()=>{try{localStorage.setItem(N3.LK,JSON.stringify(LT))}catch(e){}};
+const css=document.createElement("style");css.id="n3s";css.textContent=`
+#n3sec h2{display:flex;align-items:center;gap:8px;margin-top:2px}#n3sec h2 b{background:#ffd56b;color:#1a1300;border-radius:99px;font:700 13px/1 ui-monospace,monospace;padding:4px 8px}
+#n3{display:grid;gap:10px}#n3 .n3sub{margin:0;font-size:13px;line-height:1.4;color:#b4bdcb}#n3 .n3sub a{color:#8fd3ff}
+.n3c{background:#161d29;border:1px solid #2c374b;border-left:4px solid var(--kc,#ffd56b);border-radius:12px;overflow:hidden}
+.n3c>summary{list-style:none;display:grid;gap:4px;padding:10px 12px;min-height:44px;cursor:pointer}.n3c>summary::-webkit-details-marker{display:none}
+.n3c>summary:focus-visible{outline:2px solid #ffd56b;outline-offset:-2px}
+.n3top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12px;color:#aab4c3}
+.n3k{font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--kc,#ffd56b)}
+.n3v{display:inline-flex;align-items:center;gap:5px}.n3v i{width:9px;height:9px;border-radius:50%;background:var(--vc,#ffd56b)}
+.n3ti{font:600 15px/1.35 system-ui,sans-serif;color:#f2f5fa;overflow-wrap:anywhere}
+.n3cv{font-size:12px;color:#8fa0b6}.n3c[open]>summary .n3cv::after{content:" ▲"}.n3c:not([open])>summary .n3cv::after{content:" ▼"}
+.n3b{display:grid;gap:10px;padding:2px 12px 12px}
+.n3s{display:grid;gap:3px;background:#0f141b;border-radius:10px;padding:8px 10px}.n3s>span{font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8fa0b6}
+.n3s>p{margin:0;font-size:14px;line-height:1.45;color:#dfe6ef;overflow-wrap:anywhere}
+.n3s.rec{border:1px solid #2c6b4c;background:#10241b}.n3s.rec>span{color:#8fe3b4}.n3s.rec>p{color:#e4f9ee}
+.n3w{margin:0;font-size:13px;color:#ffcf8a;background:#2a1f0a;border-radius:8px;padding:7px 10px}
+.n3b label{display:grid;gap:4px;font-size:13px;color:#aab4c3}.n3b input[type=text]{min-height:44px;border-radius:10px;border:1px solid #3a4862;background:#0b0f17;color:#f2f5fa;font:15px system-ui,sans-serif;padding:0 12px;width:100%;box-sizing:border-box}
+.n3b input[type=text]:focus-visible{outline:2px solid #ffd56b;outline-offset:1px}
+.n3go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:12px;border:1px solid #2c6b4c;background:#17402c;color:#d6fbe6;font:700 16px system-ui,sans-serif;cursor:pointer;padding:6px 12px;text-align:center}
+.n3go small{font:600 12px ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#8fe3b4}
+.n3alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.n3alt button,.n3lk{min-height:44px;border-radius:10px;border:1px solid #46556f;background:#1b2434;color:#f2f5fa;font:600 14px system-ui,sans-serif;cursor:pointer;padding:4px 6px}
+.n3alt button:hover,.n3go:hover{filter:brightness(1.12)}.n3go:focus-visible,.n3alt button:focus-visible,.n3lk:focus-visible{outline:2px solid #ffd56b;outline-offset:2px}
+.n3lks{display:flex;flex-wrap:wrap;gap:8px}.n3lk{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.n3pend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#2a2410;border:1px solid #8a6a1a;border-radius:10px;padding:8px 10px;font-size:14px;color:#ffe3a3}
+.n3pend button{min-height:44px;border-radius:10px;border:1px solid #8a6a1a;background:#3a2f10;color:#ffe3a3;font:700 14px system-ui,sans-serif;padding:0 16px}
+.n3err{margin:0;color:#ffb4a8;font-size:13px}
+.n3d{font-size:13px}.n3d>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#8fd3ff}.n3d pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:14em;overflow:auto;font:12px/1.4 ui-monospace,monospace;background:#0b0f17;border-radius:8px;padding:8px;color:#d5dbe3}
+.n3d ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.n3d li{background:#0f141b;border-radius:8px;padding:8px}
+.n3bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.n3bar button{min-height:44px;border-radius:10px;border:1px solid #46556f;background:#1b2434;color:#f2f5fa;font:600 14px system-ui,sans-serif;padding:0 14px;cursor:pointer}
+.n3ok{margin:0;font-size:15px;color:#bff3d3}
+@media(max-width:420px){.n3alt{grid-template-columns:1fr 1fr 1fr;gap:6px}.n3alt button{font-size:13px}}
+`;document.head.appendChild(css);
+/* what / why / recommended, per kind (used when the runner does not send its own rec / why) */
+const G={
+ emails:["Your Acorp send queue for today: first emails and follow-ups, already fact-checked.","Nothing goes to a real person until you say OK.","Approve. It sends exactly the emails shown, at the normal pace (a few at a time, never a blast).","Send it back with a note, or open See all and drop single emails."],
+ reply:["A reply to a prospect who wrote to you.","A person is waiting on this answer, and replies only go out with your OK.","Approve the drafted reply as written.","Send it back with a note on what to change."],
+ invite:["A tour invite to a prospect.","Tour times are yours to commit.","Approve so the invite goes out with the proposed time.","Send it back with a different time in the note."],
+ intro:["An intro email to a new contact.","First contact with a person needs your OK.","Approve the intro as written.","Send it back with a note."],
+ broker:["A message to brokers.","Broker blasts reach many people at once.","Approve only if the list and wording look right to you.","Send it back with a note, or Later."],
+ outbound:["An email to a person outside the team.","Everything outside the team needs your OK.","Approve the draft as written.","Send it back with a note."],
+ crew:["The crew hit a question it can't answer alone.","It is stopped until you answer.","Type a short answer in the note box and tap Approve (the note goes to the crew as your answer).","If it's not worth doing, send it back and say why."],
+ sponsor:["A sponsor pitch draft for House Bl3nd.","Pitches go to real companies, so they wait for you.","Approve to move it to send. Read the draft first if it's new.","Send it back with what to change."],
+ listing:["A Facebook Marketplace listing for a space.","Posting is public and needs a monthly price from you.","Type the monthly price, then Approve.","Send it back, or Later if you don't have a price yet."],
+ social:["A social post ready for the content calendar.","Posts go public, so you approve each one.","Approve to schedule it as written.","Send it back with a note."],
+ linkedin:["A LinkedIn message or connection to send by hand.","It goes out under your name.","Approve to mark it ready, then send it from LinkedIn.","Skip it, or send it back with a note."],
+ call:["A call to make.","Calls are yours.","Approve once you've made or booked the call.","Later, if today is full."],
+ decision:["A decision the team is waiting on.","Only you can set direction.","Approve the recommended path in the card, or add a note with your own call.","Send it back with a different direction in the note."],
+ notion:["A change waiting in Notion.","Edits to shared pages wait for your OK.","Approve if it looks right.","Send it back with a note."],
+ improve:["A suggested improvement.","Optional, nothing is blocked.","Approve to queue it.","Skip it, or Later."],
+ idea:["One of your ideas, waiting to be turned into a plan.","It's parked until you say go.","Approve to start the plan.","Skip it, or Later."]};
+const g=x=>G[x.kind]||["Something is waiting on you.","It needs your OK before the team goes on.","Approve if it looks right.","Send it back with a note."];
+const idc=s=>String(s).replace(/"/g,'\\"');
+const later=id=>LT[id]&&LT[id]>Date.now();
+function visible(items){return items.filter(x=>!N3.sk[x.id]&&(N3.showL||!later(x.id)))}
+function cardH(x,act,first){
+ const E=esc(x.id),vc=(P[x.venture]&&P[x.venture].color)||"#ffd56b",kc=NKC[x.kind]||"#ffd56b",K=((S.needs&&S.needs.kinds)||{})[x.kind]||{},vn=(P[x.venture]&&P[x.venture].name)||x.venture||"",pd=NB.pend[x.id],gd=g(x),dr=N3.dr[x.id]||{};
+ const op=(x.id in N3.op)?N3.op[x.id]:(first||!!pd);
+ const why=x.why?x.why:gd[1],rec=x.rec||gd[2],alt=x.alt||gd[3];
+ const warn=(x.warn&&x.warn.length?`<p class="n3w">⚠ Check before approving: ${esc(x.warn.join(", "))}. The fact-check rules keep these out of outreach.</p>`:"")+(x.unchecked?`<p class="n3w">⚠ ${+x.unchecked} of these have no fact-check stamp.</p>`:"");
+ const parts=x.parts&&x.parts.length?`<details class="n3d"><summary>See all ${x.parts.length}</summary><ul>${x.parts.map(q=>`<li><div><b>${esc(q.company||"")}</b>${q.to?` · ${esc(q.to)}`:""}${q.warn&&q.warn.length?` ⚠ ${esc(q.warn.join(", "))}`:""}${q.factCheck?"":" · no fact-check stamp"}</div><details class="n3d"><summary>Read the emails</summary><pre>${esc(q.preview||"")}</pre></details>${act&&!NB.pend[q.id]?`<button type="button" class="n3lk" data-n3a="drop" data-n3id="${esc(q.id)}">Drop this one</button>`:NB.pend[q.id]?`<div class="n3sub">Dropping…</div>`:""}</li>`).join("")}</ul></details>`:"";
+ const prev=x.preview&&!x.parts?`<details class="n3d"><summary>${x.kind==="sponsor"?"Read the draft":x.kind==="crew"?"Full question":"Read it"}</summary><pre>${esc(x.preview)}</pre></details>`:"";
+ const lks=[...(act?(x.copy||[]).filter(c=>c&&c.t).map((c,i)=>`<button type="button" class="n3lk" data-n3c="${E}" data-i="${i}">${esc(c.l)}</button>`):[]),
+  x.open&&/^https:\/\//.test(x.open)?`<a class="n3lk" href="${esc(x.open)}" target="_blank" rel="noopener">Open profile ↗</a>`:"",x.tel&&act?`<a class="n3lk" href="tel:${esc(String(x.tel).replace(/[^\d+]/g,""))}">📞 Call</a>`:"",x.email&&act?`<a class="n3lk" href="mailto:${esc(x.email)}">✉️ Email</a>`:"",x.url&&/^https:\/\//.test(x.url)?`<a class="n3lk" href="${esc(x.url)}" target="_blank" rel="noopener">Open ↗</a>`:""].join("");
+ let act2="";
+ if(!act)act2=`<p class="n3sub">View only here. Sign in as captain on a connected ship to act, or use <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Notion ↗</a>.</p>`;
+ else if(pd&&pd.state==="wait")act2=`<div class="n3pend"><span>${pd.decision==="approve"?"Approving":"Sending back"} in <b data-nbcd="${E}">${Math.max(1,Math.ceil((pd.at-Date.now())/1000))}</b>s</span><button type="button" data-n3u="${E}">Undo</button></div>`;
+ else{const lab=esc(x.approve||"Approve");
+  act2=(pd&&pd.err?`<p class="n3err">Didn't go through: ${esc(pd.err)}</p>`:"")+
+  (x.price?`<label>Monthly price ($)<input type="text" inputmode="decimal" data-n3p="${E}" placeholder="e.g. 600" value="${esc(dr.price||"")}"></label>${x.priceNote?`<p class="n3w">${esc(x.priceNote)}</p>`:""}`:"")+
+  `<label>${x.kind==="crew"?"Your answer to the crew (optional)":"Note: why, or what to change (optional)"}<input type="text" maxlength="400" data-n3n="${E}" value="${esc(dr.note||"")}" placeholder="Type or dictate here"></label>`+
+  `<button type="button" class="n3go" data-n3a="approve" data-n3id="${E}"><span>✓ ${lab}</span><small>Recommended</small></button>`+
+  `<div class="n3alt">${x.reject?`<button type="button" data-n3a="reject" data-n3id="${E}">✕ ${esc(x.reject)}</button>`:`<button type="button" data-n3a="skip" data-n3id="${E}">Skip</button>`}<button type="button" data-n3a="later" data-n3id="${E}">Later</button>${x.reject?`<button type="button" data-n3a="skip" data-n3id="${E}">Skip</button>`:`<button type="button" data-n3a="later1" data-n3id="${E}">Not now</button>`}</div>`}
+ return `<details class="n3c" style="--kc:${kc};--vc:${esc(vc)}" data-n3d="${E}"${op?" open":""}><summary aria-label="${esc((x.title||"")+". "+(op?"Collapse":"Open"))}"><div class="n3top"><span class="n3k">${x.icon||""} ${esc(K.label||x.label||x.kind||"")}</span>${vn?`<span class="n3v"><i></i>${esc(vn)}</span>`:""}${x.at?`<span>${cvRel(x.at)}</span>`:""}${later(x.id)?`<span>· snoozed</span>`:""}</div><div class="n3ti">${esc(x.title||"")}</div><div class="n3cv">${op?"Hide details":"Details and choices"}</div></summary>
+ <div class="n3b"><div class="n3s"><span>What it is</span><p>${esc(gd[0])}${x.count>1?` (${+x.count} items)`:""}</p></div><div class="n3s"><span>Why it needs you</span><p>${esc(why)}</p></div>${warn}<div class="n3s rec"><span>Recommended</span><p>${esc(rec)}</p></div>${parts}${prev}${lks?`<div class="n3lks">${lks}</div>`:""}${act2}${act&&!(pd&&pd.state==="wait")?`<p class="n3sub">Other way: ${esc(alt)}</p>`:""}</div></details>`}
+let sec=null,box=null;
+function ensure(){if(sec&&sec.isConnected)return true;sec=document.createElement("div");sec.id="n3sec";sec.innerHTML='<h2><span>🔔 Needs you</span><b id="n3n">0</b></h2><div id="n3" aria-live="polite"></div>';box=sec.querySelector("#n3");pn.insertBefore(sec,pn.firstChild);return true}
+function render(){ensure();const a=document.activeElement;if(a&&box.contains(a)&&a.tagName==="INPUT"){N3.stale=true;return}N3.stale=false;
+ const live=nbLive(),src=w10View(nbItems()||nbOffline()),all=src,vis=visible(all),tot=vis.length;
+ sec.querySelector("#n3n").textContent=String(tot);
+ const nSk=all.filter(x=>N3.sk[x.id]).length,nLt=all.filter(x=>!N3.sk[x.id]&&later(x.id)).length;
+ const head=live?`<p class="n3sub">Tap a card for what it is, why it needs you, and the recommended answer. Approve goes out after 4 seconds (Undo until then). Every gate still applies. <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Same list in Notion ↗</a></p>`
+  :`<p class="n3sub">${can()?"The ship isn't connected to your Mac right now, so this is the list from Notion. Approve here once it reconnects.":"Captain only: sign in as captain to approve. Here is what's waiting."} <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Open in Notion ↗</a></p>`;
+ const foot=`<div class="n3bar">${(nSk+nLt)?`<button type="button" data-n3a="showl">${N3.showL?"Hide snoozed":"Show "+(nSk+nLt)+" skipped / later"}</button>`:""}<button type="button" data-n3a="wide">Wide view</button></div>`;
+ const firstId=vis.length?vis[0].id:"";
+ box.innerHTML=head+(vis.length?vis.map((x,i)=>cardH(x,live,i===0)).join(""):`<p class="n3ok">✓ Nothing waiting on you.</p>`)+foot}
+const wrapR=renderInbox;renderInbox=function(){const m=$("inm");if(m&&m.hidden){const b=$("inb");if(b)b.textContent=""}else{try{wrapR.apply(this,arguments)}catch(e){}}try{render()}catch(e){}};
+const origOpen=openInbox;
+function openSheet(){if(pn.hidden)mb.click();render();setTimeout(()=>{try{sec.scrollIntoView({block:"start"});pn.scrollTop=0;const f=box.querySelector("summary");f&&f.focus({preventScroll:true})}catch(e){}},30)}
+openInbox=function(){setTimeout(openSheet,0)};
+pn.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.n3d)N3.op[d.dataset.n3d]=d.open},true);
+pn.addEventListener("input",e=>{const t=e.target,k=t.dataset&&(t.dataset.n3n||t.dataset.n3p);if(!k)return;const o=N3.dr[k]=N3.dr[k]||{};if(t.dataset.n3n)o.note=t.value;else o.price=t.value});
+pn.addEventListener("focusout",()=>{setTimeout(()=>{if(N3.stale&&!(box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT"))render()},50)});
+pn.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-n3a],[data-n3u],[data-n3c]");if(!t||!box.contains(t))return;e.stopPropagation();
+ if(t.dataset.n3u){const pd=NB.pend[t.dataset.n3u];if(pd)clearTimeout(pd.t);delete NB.pend[t.dataset.n3u];render();live("Undone");return}
+ if(t.dataset.n3c){const x=S.needs&&S.needs.items.find(y=>y.id===t.dataset.n3c),c=x&&x.copy&&x.copy[+t.dataset.i];if(c)nbCopy(c.t,c.l.replace(/^Copy /,"").replace(/^./,m=>m.toUpperCase())+" copied");return}
+ const a=t.dataset.n3a,id=t.dataset.n3id;
+ if(a==="wide"){pn.hidden=true;mb.setAttribute("aria-expanded","false");origOpen();return}
+ if(a==="showl"){N3.showL=!N3.showL;render();return}
+ if(a==="skip"){N3.sk[id]=1;render();live("Skipped for now");return}
+ if(a==="later"||a==="later1"){LT[id]=Date.now()+(a==="later"?864e5:36e5);saveLT();render();live(a==="later"?"Back tomorrow":"Back in an hour");return}
+ if(!can()||!nbLive())return;
+ const q=n=>box.querySelector(`[data-${n}="${CSS.escape(id)}"]`),note=(q("n3n")||{value:""}).value.trim(),price=(q("n3p")||{value:""}).value.trim(),x=S.needs.items.find(y=>y.id===id)||{id};
+ if(a==="drop"){nbSend(id,"reject","",undefined,true);return}
+ if(a==="approve"&&x.price&&!/\d/.test(price)){live("Add the monthly price first");const i=q("n3p");i&&i.focus();return}
+nbSend(id,a==="approve"?"approve":"reject",note,price,false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pn.hidden){/* sheet's own Escape handler closes it */}});
+render();try{inboxBell()}catch(e){}
+window.__n3={render,N3,openSheet};
 })();
 
 /* tb panels */
