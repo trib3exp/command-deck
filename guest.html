@@ -788,12 +788,16 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 .mlrow small{font-size:12.5px;color:#9db;grid-column:1/3}.mltag{font-size:12.5px;padding:2px 8px;border-radius:10px;border:1px solid;align-self:start;white-space:nowrap}
 .mltag.run{color:#ffd98a;border-color:#7a5a1a}.mltag.ok{color:#8ff0b5;border-color:#2f7a52}.mltag.bad{color:#ff9c92;border-color:#7a2a22}.mltag.q{color:#bcd;border-color:#456}
 @media(prefers-reduced-motion:reduce){.mlst.on .mlbelt,.mlcr{animation:none}}
+.mlfac canvas{width:100%;aspect-ratio:320/96;display:block;image-rendering:pixelated;border-radius:6px;border:2px solid #2a3b33;background:#0c1218}
+.mllb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 10px}
+.mlc{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:6px;font-size:13px;color:#d6f5e2;text-align:center;border:1px solid transparent}
+.mlc b{font-size:13px}.mlc small{font-size:12.5px;color:#9db}.mlc.on{border-color:#ffc547;background:#1d1a0c}.mlc.on small{color:#ffd98a}
 </style>
 </head>
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 87c03c3</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build f5d2802</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -839,7 +843,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
   <div class="tfoot" id="tft"></div>
 </div></div>
 <div class="modal" id="igm" hidden><div class="wkbox igbox" role="dialog" aria-modal="true" aria-labelledby="igh"><header><b id="igh">Trib3 EXP · Instagram</b><button class="btn sm" id="igx" type="button">Close</button></header><div id="igb"></div></div></div>
-<div class="modal" id="mlm" hidden><div class="wkbox mlbox" role="dialog" aria-modal="true" aria-labelledby="mlh"><header><b id="mlh">🎞️ Media assembly line</b><span style="flex:1"></span><button class="btn sm" id="mlx" type="button">Close</button></header><div class="mlw"><div class="mlbn" id="mlstat" aria-live="polite"></div><div class="mldz" id="mldz"><span>📥 <b>Drop zone.</b> Drop clips on the Mac drop zone; the line picks a style, cuts, brands, captions and crops them, then sends reels to review. Nothing is ever posted.</span><a class="btn sm" href="http://localhost:7780" target="_blank" rel="noopener">Open Mac drop zone</a></div><div class="mlline" id="mlline" role="list" aria-label="Assembly line stations"></div><div class="mljobs" id="mljobs" aria-live="polite"></div></div></div></div>
+<div class="modal" id="mlm" hidden><div class="wkbox mlbox" role="dialog" aria-modal="true" aria-labelledby="mlh"><header><b id="mlh">🎞️ Media assembly line</b><span style="flex:1"></span><button class="btn sm" id="mlx" type="button">Close</button></header><div class="mlw"><div class="mlbn" id="mlstat" aria-live="polite"></div><div class="mldz" id="mldz"><span>📥 <b>Drop zone.</b> Drop clips on the Mac drop zone; the line picks a style, cuts, brands, captions and crops them, then sends reels to review. Nothing is ever posted.</span><a class="btn sm" href="http://localhost:7780" target="_blank" rel="noopener">Open Mac drop zone</a></div><div class="mlfac" id="mlfac"><canvas id="mlc0" aria-hidden="true"></canvas><div class="mllb" id="mll0" role="list" aria-label="Line, first half"></div><canvas id="mlc1" aria-hidden="true"></canvas><div class="mllb" id="mll1" role="list" aria-label="Line, second half"></div></div><div class="mljobs" id="mljobs" aria-live="polite"></div></div></div></div>
 <div class="modal" id="prm" hidden><div class="wkbox prbox" role="dialog" aria-modal="true" aria-labelledby="prh"><header><b id="prh">🖨️ 3D printer<span class="prsub"> · Anycubic Kobra S1</span></b><span style="flex:1"></span><button class="btn sm" id="prx" type="button">Close</button></header><div id="prb"></div></div></div>
 <div class="modal" id="arcm" hidden><div class="arc" role="dialog" aria-modal="true" aria-labelledby="arh">
   <header><b id="arh">Nebula Run · arcade</b><span class="note" id="arhi">High 0</span><button class="btn sm pksnd" type="button">Sound off</button><button class="btn sm" id="arsw" type="button">Menu</button><button class="btn sm" id="arx" type="button">Close</button></header>
@@ -3838,7 +3842,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"87c03c3",at:"2026-12-22T04:21:14Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"f5d2802",at:"2026-12-22T04:33:55Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -4005,17 +4009,73 @@ function mlRender(){const D=mlData(),J=D.jobs,cap=can(),nm=(j,i)=>cap||D.src==="
   const run=J.filter(j=>!j.done&&!j.fail).length,rdy=J.filter(j=>j.done).length;
   st.textContent=D.src==="demo"?"DEMO preview. Nothing is running. Demo crates ride the line so you can see how it works; real jobs appear here once the Mac video engine is connected.":(D.src==="live"?"Live from the ship runner. ":"Live from this Mac. ")+(J.length?run+" running, "+rdy+" ready for review.":"Line is idle. Drop clips to start a job.");
   const at={};MLS.forEach(x=>at[x[0]]=[]);J.forEach(j=>{if(!j.done&&at[j.stage])at[j.stage].push(j);else if(!j.done&&!j.fail)at.ingest.push(j)});
-  let h=MLS.map(([k,l,ic])=>{const a=at[k],on=a.length>0;return`<div class="mlst${on?" on":""}" role="listitem"><span class="ic" aria-hidden="true">${ic}</span><b>${l}</b><div class="mlcrs">${a.slice(0,3).map(j=>`<i class="mlcr${j.fail?" f":""}" title="${esc(nm(j))}"></i>`).join("")}${a.length>3?`<small>+${a.length-3}</small>`:""}</div><small>${on?a.length+" here":"idle"}</small><div class="mlbelt"></div></div>`}).join("");
-  h+=`<div class="mlst out" role="listitem"><span class="ic" aria-hidden="true">🧺</span><b>Out tray</b><div class="mlcrs"><small>${rdy} reel${rdy===1?"":"s"}</small></div><small>${rdy?"ready for review":"empty"}</small><div class="mlbelt"></div></div>`;
-  document.getElementById("mlline").innerHTML=h;
+  ML.D=D;ML.rdy=rdy;mlLabels(at,rdy);
   document.getElementById("mljobs").innerHTML=J.map(j=>{const tag=j.fail?'<span class="mltag bad">⚠️ Failed</span>':j.done?'<span class="mltag ok">✅ Ready for review</span>':j.stage?'<span class="mltag run">⚙️ '+esc((MLS.find(x=>x[0]===j.stage)||[0,j.stage])[1])+'</span>':'<span class="mltag q">⏳ Queued</span>';
     return`<div class="mlrow"><b>${esc(nm(j))}</b>${tag}<small>${j.clips} clip${j.clips===1?"":"s"}${j.note?" · "+esc(j.note):""}${j.done?" · "+j.files+" files, nothing posted, you approve first":""}${j.el?" · "+j.el+"s":""}</small></div>`}).join("")}
 async function mlPoll(){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),1500),r=await fetch("http://127.0.0.1:7780/jobs",{signal:c.signal});clearTimeout(t);if(!r.ok)return;const j=await r.json();ML.local=mlNorm(j);ML.lat=Date.now()}catch(e){}}
-function openML(){held.clear();ML.open=true;document.getElementById("mlm").hidden=false;mlRender();mlPoll();let n=0;ML.tm=setInterval(()=>{if(++n%4===0)mlPoll();mlRender()},1000);const x=document.getElementById("mlx");if(x)x.focus({preventScroll:true})}
-function closeML(){ML.open=false;clearInterval(ML.tm);document.getElementById("mlm").hidden=true;cv.focus({preventScroll:true})}
+function openML(){held.clear();ML.open=true;document.getElementById("mlm").hidden=false;mlRender();mlPoll();mlStart();let n=0;ML.tm=setInterval(()=>{if(++n%4===0)mlPoll();mlRender()},1000);const x=document.getElementById("mlx");if(x)x.focus({preventScroll:true})}
+function closeML(){ML.open=false;clearInterval(ML.tm);mlStop();document.getElementById("mlm").hidden=true;cv.focus({preventScroll:true})}
 document.getElementById("mlbtn").onclick=openML;document.getElementById("mlx").onclick=closeML;document.getElementById("mlm").addEventListener("click",e=>{if(e.target.id==="mlm")closeML()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ML.open)closeML()});
 {const z=document.getElementById("mldz");["dragenter","dragover"].forEach(v=>z.addEventListener(v,e=>{e.preventDefault();z.classList.add("over")}));["dragleave","drop"].forEach(v=>z.addEventListener(v,e=>{e.preventDefault();z.classList.remove("over");if(v==="drop"){const n=(e.dataTransfer&&e.dataTransfer.files||[]).length;document.getElementById("mlstat").textContent="Got "+n+" file"+(n===1?"":"s")+". The ship can't upload to the Mac yet: drop them on the Mac drop zone (button on the right)."}}))}
+/* m01c factory */
+const MLAC=["#6cc6ff","#ff6a4d","#b48cff","#5fe3a1","#ffc547","#ff9a3d","#7ff0ff"],MLJC=["#ffc547","#ff8ad8","#6cc6ff","#5fe3a1","#ff6a4d","#b48cff"];
+ML.vis={};ML.run=false;ML.last=0;ML.ding=-9;ML.prevR=0;ML.rdy=0;
+function mlH(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h}
+function mlLabels(at,rdy){const cell=(i)=>{if(i===7)return`<div class="mlc${rdy?" on":""}" role="listitem"><span aria-hidden="true">🧺</span><b>Out tray</b><small>${rdy} reel${rdy===1?"":"s"}</small></div>`;const x=MLS[i],a=at[x[0]]||[];return`<div class="mlc${a.length?" on":""}" role="listitem"><span aria-hidden="true">${x[2]}</span><b>${x[1]}</b><small>${a.length?a.length+" here":"idle"}</small></div>`};
+  document.getElementById("mll0").innerHTML=[0,1,2,3].map(cell).join("");document.getElementById("mll1").innerHTML=[7,6,5,4].map(cell).join("")}
+function mlR(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function mlBox(g,x,y,w,h,c){mlR(g,x,y,w,h,"#243240");mlR(g,x,y,w,2,c);mlR(g,x+1,y+h-2,w-2,1,"#0b1015")}
+function mlMach(g,i,cx,p,act,jc,rdy){const acc=MLAC[i];
+  if(i===7){for(let r=0;r<26;r++){const w=48-r*.5;mlR(g,cx-w/2,40+r,w,1,r<2?"#4a6677":(r%6?"#2c3d4a":"#34495a"))}
+    const n=Math.min(rdy,6);for(let k=0;k<n;k++){const x=cx-19+(k%3)*13,y=36-Math.floor(k/3)*14;mlR(g,x,y,9,14,"#0b1015");mlR(g,x+1,y+1,7,12,MLJC[k%6]);mlR(g,x+1,y+1,7,1,"#fff");mlR(g,x+3,y+5,3,4,"#0b1015")}
+    if(p-ML.ding<1.3)for(let k=0;k<7;k++){const x=cx-22+((k*13+Math.floor(p*9)*5)%44),y=34-(((p-ML.ding)*34+k*5)%30);mlR(g,x,y,2,2,"#ffe14a")}
+    mlR(g,cx+19,16,5,5,rdy?"#5fe3a1":"#2f7a52");return}
+  mlR(g,cx-27,12,54,60,"#0b1015");mlR(g,cx-26,13,52,58,"#1b2630");mlR(g,cx-26,13,52,2,acc);mlR(g,cx-26,66,52,5,"#141c24");
+  mlR(g,cx+19,17,5,5,act?(Math.floor(p*4+i)%2?"#ffc547":"#7a5a1a"):(Math.floor(p*.7+i)%2?"#2f7a52":"#1f5a3e"));
+  if(i===0){for(let r=0;r<14;r++){const w=44-r*2;mlR(g,cx-w/2,22+r,w,1,r%4?"#38515f":"#4a6677")}mlR(g,cx-4,36,8,30,"#2a3a46");mlR(g,cx-4,36,1,30,"#0b1015");
+    if(act){for(let k=0;k<3;k++)mlR(g,cx-2,40+((p*40+k*10)%22),4,2,acc);mlBox(g,cx-5,22+((p*30)%14),10,7,jc)}}
+  else if(i===1){mlR(g,cx-20,20,3,44,"#2a3a46");mlR(g,cx+17,20,3,44,"#2a3a46");mlR(g,cx-20,18,40,4,"#3a4a58");const by=act?34+Math.sin(p*9)*10:28;
+    mlR(g,cx-2,22,4,by-22,"#3a4a58");mlR(g,cx-12,by,24,3,"#cfe0ee");mlR(g,cx-12,by+3,24,1,"#7f94a6");mlR(g,cx-18,62,36,4,"#5a4630");
+    if(act&&by>38)for(let k=0;k<5;k++)mlR(g,cx-9+((k*7+Math.floor(p*12)*3)%19),57-((k*3)%6),1,1,"#ffe14a")}
+  else if(i===2){const sy=act?34+Math.abs(Math.sin(p*5))*16:34;mlR(g,cx-3,16,6,sy-16,"#3a4a58");mlR(g,cx-12,sy,24,7,"#4a5b6b");mlR(g,cx-10,sy+7,20,3,jc);
+    mlR(g,cx-20,62,40,5,"#2f3a46");if(act&&sy>=46){mlR(g,cx-16,60,32,1,acc);mlR(g,cx-12,59,24,1,jc)}}
+  else if(i===3){mlR(g,cx-22,34,44,30,"#26323d");mlR(g,cx-22,34,44,2,"#3a4a58");mlR(g,cx-14,32,28,3,"#0b1015");
+    for(let k=0;k<4;k++){const y=16+((k*7+(act?p*16:0))%16),w=[16,22,12,19][k];if(y>=16&&y<31)mlR(g,cx-w/2,y,w,2,"#e8f0f6")}
+    for(let k=0;k<5;k++)mlR(g,cx-16+k*7,56,4,3,act&&((Math.floor(p*6)+k)%3===0)?acc:"#17402e")}
+  else if(i===4){const q=act?.5+.5*Math.sin(p*3):0,w=40-23*q,x0=cx-w/2,y0=26,h=32;mlR(g,cx-20,y0,40,1,"#2a3a46");mlR(g,cx-20,y0+h,40,1,"#2a3a46");mlR(g,x0,y0,w,h,"#0e1a22");
+    [[x0,y0,1,1],[x0+w,y0,-1,1],[x0,y0+h,1,-1],[x0+w,y0+h,-1,-1]].forEach(([x,y,dx,dy])=>{mlR(g,dx>0?x:x-7,dy>0?y:y-2,7,2,acc);mlR(g,dx>0?x:x-2,dy>0?y:y-7,2,7,acc)});mlR(g,cx-3,y0+h/2,6,1,"#5a6b7a");mlR(g,cx,y0+h/2-3,1,6,"#5a6b7a")}
+  else if(i===5){mlR(g,cx-23,26,46,38,"#2a303a");mlR(g,cx-17,32,34,22,act?"#5a2410":"#18100c");
+    if(act){g.globalAlpha=.65+.35*Math.sin(p*14);["#ff6a2d","#ff8a3d","#ffb347","#ff8a3d","#ff6a2d"].forEach((c,r)=>mlR(g,cx-15,34+r*4,30,3,c));g.globalAlpha=1}
+    mlR(g,cx-19,58,38,4,"#0b1015");mlR(g,cx-19,58,act?((p*.35)%1)*38:0,4,acc);
+    if(Math.floor(act?p*6:0)%2){mlR(g,cx-6,18,12,3,"#9aa7b8");mlR(g,cx-1,13,3,12,"#9aa7b8")}else{mlR(g,cx-5,14,3,3,"#9aa7b8");mlR(g,cx+3,14,3,3,"#9aa7b8");mlR(g,cx-5,22,3,3,"#9aa7b8");mlR(g,cx+3,22,3,3,"#9aa7b8")}
+    if(act)for(let k=0;k<3;k++){g.globalAlpha=.5;mlR(g,cx-10+k*10,10-((p*12+k*4)%10),3,3,"#c8d2dc");g.globalAlpha=1}}
+  else if(i===6){mlR(g,cx-20,22,4,42,"#2a3a46");mlR(g,cx+16,22,4,42,"#2a3a46");mlR(g,cx-20,18,40,5,"#3a4a58");mlR(g,cx-5,19,10,3,act?(Math.floor(p*3)%2?"#fff":acc):"#1f5a3e");
+    mlR(g,cx-16,26+((p*(act?26:8))%34),32,1,acc);if(act&&Math.floor(p*2)%2)[[-6,46],[-4,48],[-2,46],[0,44],[2,42],[4,40]].forEach(([dx,dy])=>mlR(g,cx+dx,dy,2,2,acc))}}
+function mlCrate(g,x,s,col,fail,p,ph){const y=-12-(Math.floor(p*6+ph)%2?0:1);g.save();g.translate(Math.round(x),74);g.scale(2,2);x=0;
+  if(s<2){mlBox(g,x-10,y+4,9,6,col);mlBox(g,x+1,y+4,9,6,col);mlBox(g,x-5,y-3,9,6,col)}
+  else if(s<5){mlBox(g,x-8,y-2,16,12,col);for(let k=0;k<3;k++){mlR(g,x-7,y+k*4-1,1,2,"#0b1015");mlR(g,x+6,y+k*4-1,1,2,"#0b1015")}mlR(g,x-1,y+3,3,3,"#e8f0f6")}
+  else{mlR(g,x-13,y-4,7,14,"#0b1015");mlR(g,x-12,y-3,5,12,col);mlR(g,x-12,y-3,5,1,"#fff");mlR(g,x-5,y+1,9,9,"#0b1015");mlR(g,x-4,y+2,7,7,col);mlR(g,x-4,y+2,7,1,"#fff");mlR(g,x+5,y+3,12,8,"#0b1015");mlR(g,x+6,y+4,10,6,col);mlR(g,x+6,y+4,10,1,"#fff")}
+  if(fail){mlR(g,x-1,y-12,3,6,"#ff6b5e");mlR(g,x-1,y-4,3,2,"#ff6b5e")}g.restore()}
+function mlDraw(p,dt){const D=ML.D;if(!D)return;const J=D.jobs,dpr=Math.min(2,window.devicePixelRatio||1);
+  J.forEach(j=>{let v=ML.vis[j.name];const idx=MLS.findIndex(x=>x[0]===j.stage),tg=j.done?7.5:idx>=0?idx+.5:.2;if(!v)v=ML.vis[j.name]={s:-.5,col:MLJC[mlH(j.name)%6]};v.j=j;v.tg=tg;const d=tg-v.s,st=.0012*dt;v.s+=Math.abs(d)<st?d:Math.sign(d)*st});
+  const names={};J.forEach(j=>names[j.name]=1);for(const k in ML.vis)if(!names[k])delete ML.vis[k];
+  const act=[0,0,0,0,0,0,0,0],jcs=[];J.forEach(j=>{const v=ML.vis[j.name],idx=MLS.findIndex(x=>x[0]===j.stage);if(!j.done&&idx>=0){act[idx]=1;jcs[idx]=v.col}if(!j.done&&Math.abs(v.s-(idx+.5))<.4&&idx>=0)act[idx]=1});
+  const rdy=ML.rdy;if(rdy>ML.prevR)ML.ding=p;ML.prevR=rdy;
+  const rowAct=[act[0]||act[1]||act[2]||act[3],act[4]||act[5]||act[6]||rdy&&0];
+  for(let r=0;r<2;r++){const c=document.getElementById("mlc"+r);if(!c)continue;const w=Math.max(1,Math.round(c.clientWidth*dpr));if(c.width!==w){c.width=w;c.height=Math.round(w*96/320)}
+    const g=c.getContext("2d"),u=c.width/320;g.setTransform(u,0,0,u,0,0);g.imageSmoothingEnabled=false;
+    mlR(g,0,0,320,96,"#0c1218");for(let x=0;x<320;x+=16)mlR(g,x,0,1,96,"#101a22");for(let y=8;y<96;y+=16)mlR(g,0,y,320,1,"#101a22");
+    for(let x=0;x<320;x+=16)mlR(g,x,90,8,6,(x/16)%2?"#1a1a1a":"#c99a2e");
+    const moving=rowAct[r]||(D.src==="demo"&&J.some(j=>!j.done));
+    for(let c2=0;c2<4;c2++){const st=r===0?c2:7-c2,cx=40+c2*80;mlMach(g,st,cx,p,st===7?false:!!act[st],jcs[st]||"#ffc547",rdy)}
+    mlR(g,0,74,320,11,"#232c36");mlR(g,0,74,320,2,"#3a4756");mlR(g,0,83,320,2,"#0f151b");const off=moving&&!reduce?Math.floor(p*30)%16:0;
+    for(let x=-16;x<336;x+=16)mlR(g,x+off,77,2,5,"#0f151b");for(let x=8;x<320;x+=40){mlR(g,x,85,4,5,"#141c24")}
+    if(r===0){mlR(g,310,74,10,22,"#232c36");mlR(g,312,76,6,20,"#10161d");for(let k=0;k<3;k++)mlR(g,313,78+((p*20+k*7)%16),4,2,"#ffc547")}
+    else{mlR(g,310,0,10,85,"#232c36");mlR(g,312,0,6,74,"#10161d");for(let k=0;k<4;k++)mlR(g,313,((p*20+k*18)%72),4,2,"#ffc547")}
+    J.forEach(j=>{const v=ML.vis[j.name],s=v.s;let row,x;if(s<4){row=0;x=s*80}else{row=1;x=320-(s-4)*80}if(row!==r)return;let a=1;if(x>296)a=Math.max(0,(312-x)/16);if(x<8)a=Math.max(0,x/8+.2);if(a<=0)return;g.globalAlpha=a;mlCrate(g,x,s,v.col,j.fail,p,mlH(j.name)%2);g.globalAlpha=1})}}
+function mlStart(){if(ML.run)return;ML.run=true;ML.last=0;const t0=performance.now(),loop=t=>{if(!ML.run)return;ML.raf=requestAnimationFrame(loop);if(document.hidden)return;if(t-ML.last<(reduce?1000:33))return;const dt=ML.last?Math.min(100,t-ML.last):33;ML.last=t;mlDraw((t-t0)/1000,dt)};ML.raf=requestAnimationFrame(loop)}
+function mlStop(){ML.run=false;cancelAnimationFrame(ML.raf)}
 /* --- Guests + people aboard: presence, avatars, ship chat (runner relays; guests never get admin) --- */
 const PPL={},PPS={},CHAT={list:[],unread:0,open:false,lastSent:0};
 function gsOpen(err){const m=document.getElementById("gsm");m.hidden=false;const q=new URLSearchParams(location.search),j=q.get("join");let r=null;try{r=JSON.parse(localStorage.getItem("deck-runner")||"null")}catch(e){}
