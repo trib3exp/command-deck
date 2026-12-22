@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 6251c32</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 1dec953</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3276,7 +3276,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","6251c32"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","1dec953"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -4052,6 +4052,96 @@ function w4Prof(fi,bi){let r=W4.m.get(fi);if(r)return r;const W=fi.width,H=fi.he
   x.globalCompositeOperation="source-atop";x.fillStyle="rgba(6,8,24,.14)";x.fillRect(0,0,W,H);
   const L=document.createElement("canvas");L.width=W;L.height=H;const y=L.getContext("2d");y.translate(W,0);y.scale(-1,1);y.drawImage(R,0,0);
   return W4.m.set(fi,r={R,L,hw,W}),r}
+/* z8 depth3d */
+const VXon=!/[?&]nodepth3d/.test(location.search),VX={m:new WeakMap(),lru:[],bake:0,ft:-1,cap:(typeof FB!=="undefined"&&FB.coarse)?14:30},VXN=16,VXS=2,VXCW=100;
+const VXP={head:1,torso:2,armL:3,armR:4,legL:5,legR:6};
+/* volumetric model from the HD front + back sprites: every body part (head, torso, two arms, two legs) is inflated into a rounded volume, front
+   surface coloured from the front art and rear surface from the back art, with a nose bump; it is baked into small turntable images (16 headings)
+   per part, lazily, so a frame only draws a handful of cached images that can swing and turn independently. */
+function vxModel(L){let M=VX.m.get(L);if(M!==undefined){if(M&&VX.lru[VX.lru.length-1]!==L){const i=VX.lru.indexOf(L);if(i>=0)VX.lru.splice(i,1);VX.lru.push(L)}return M}
+  M=null;try{const fi=hdCanvas(L,"down",0,false),bi=hdCanvas(L,"up",0,false);if(fi&&bi&&fi.width===32&&fi.height===48)M=vxMake(fi,bi)}catch(_){M=null}
+  VX.m.set(L,M);if(M){VX.lru.push(L);while(VX.lru.length>VX.cap)VX.m.delete(VX.lru.shift())}return M}
+function vxDist(P,id,w,h){const d=new Float32Array(w*h).fill(1e3),at=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&P[y*w+x]===id;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(P[y*w+x]===id&&!(at(x-1,y)&&at(x+1,y)&&at(x,y-1)&&at(x,y+1)))d[y*w+x]=1;
+  const rl=(x,y,a,b,c)=>{const i=y*w+x;let v=d[i];if(v>=1e3)return;for(const [dx,dy,k] of [[a,0,1],[0,b,1],[a,b,1.4],[-a,b,1.4]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<w&&Y<h)v=Math.min(v,d[Y*w+X]+k)}d[i]=v};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(P[y*w+x]===id)rl(x,y,-1,-1);
+  for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--)if(P[y*w+x]===id)rl(x,y,1,1);return d}
+function vxMake(fi,bi){const w=32,h=48,gd=c=>{const x=document.createElement("canvas");x.width=w;x.height=h;const q=x.getContext("2d",{willReadFrequently:true});q.drawImage(c,0,0);return q.getImageData(0,0,w,h).data};
+  const F=gd(fi),B=gd(bi),A=new Uint8Array(w*h);for(let i=0;i<w*h;i++)A[i]=F[i*4+3]>40?1:0;
+  const y1=Math.round(h*.33),y2=Math.round(h*.79),ya=Math.round(y1+(y2-y1)*.85);let xmn=w,xmx=0;
+  for(let y=y1;y<y2;y++)for(let x=0;x<w;x++)if(A[y*w+x]){if(x<xmn)xmn=x;if(x>xmx)xmx=x}
+  if(xmx<=xmn)return null;const cx=(xmn+xmx+1)/2,hw=(xmx-xmn+1)/2,P=new Uint8Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!A[y*w+x])continue;let id;if(y<y1)id=1;else if(y<y2){id=(y<ya&&Math.abs(x+.5-cx)>hw*.66)?(x+.5<cx?3:4):2}else id=x+.5<w/2?5:6;P[y*w+x]=id}
+  const M={w,h,parts:{}};
+  for(const nm in VXP){const id=VXP[nm];let x0=w,x1=-1,y0=h,y1b=-1,n=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(P[y*w+x]===id){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1b)y1b=y}
+    if(n<4){M.parts[nm]=null;continue}
+    const d=vxDist(P,id,w,h);let md=1;for(let i=0;i<w*h;i++)if(P[i]===id&&d[i]<1e3&&d[i]>md)md=d[i];
+    const wp=x1-x0+1,Hm=nm==="head"?.46*wp:nm==="torso"?.30*wp:nm.startsWith("arm")?Math.min(2.2,.45*wp+.2):.42*wp,Hf=new Float32Array(w*h),Hb=new Float32Array(w*h);
+    for(let i=0;i<w*h;i++)if(P[i]===id){const u=Math.max(0,Math.min(1,(d[i]-.5)/Math.max(.5,md-.5))),v=Math.max(.6,Hm*Math.sqrt(1-(1-u)*(1-u)));Hf[i]=v;Hb[i]=v}
+    if(nm==="head"){/* nose bump on the skin-coloured centre of the face */const fy=y0+Math.round((y1b-y0)*.6);for(let yy=fy;yy<=fy+1;yy++)for(let xx=Math.floor(cx)-1;xx<=Math.floor(cx);xx++){const i=yy*w+xx;if(P[i]===id){const r=F[i*4],g=F[i*4+1],b=F[i*4+2];if(r>120&&r>b+18&&g>70)Hf[i]+=1.7}}}
+    let hairC=null,skinC=null;if(nm==="head"){const hh=y1b-y0+1,cnt=(src,ya,yb,flt)=>{const m=new Map();for(let y=ya;y<yb;y++)for(let x=Math.floor(cx)-4;x<Math.floor(cx)+4;x++){if(P[y*w+x]!==id)continue;const o=(y*w+x)*4,r=src[o],g=src[o+1],b=src[o+2];if(src[o+3]<40||(flt&&!(r>110&&r>g+8&&g>=b-6)))continue;const k=(r>>3)<<10|(g>>3)<<5|(b>>3);m.set(k,(m.get(k)||0)+1)}let bk=-1,bn=0;for(const [k,n] of m)if(n>bn){bn=n;bk=k}return bk<0?null:[((bk>>10)&31)*8+4,((bk>>5)&31)*8+4,(bk&31)*8+4]};
+      hairC=cnt(B,y0,y0+Math.round(hh*.4),false);skinC=cnt(F,y0+Math.round(hh*.45),y0+Math.round(hh*.8),true);if(!hairC&&skinC)hairC=skinC.map(v=>v*.45)}
+    const at=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&P[y*w+x]===id,V=[];
+    for(let y=y0;y<=y1b;y++)for(let x=x0;x<=x1;x++){const i=y*w+x;if(P[i]!==id)continue;const zf=Math.round(Hf[i]),zb=Math.round(Hb[i]);
+      const hf=(xx,yy)=>at(xx,yy)?Hf[yy*w+xx]:0,hb=(xx,yy)=>at(xx,yy)?Hb[yy*w+xx]:0;
+      const gfx=(hf(x+1,y)-hf(x-1,y))/2,gfy=(hf(x,y+1)-hf(x,y-1))/2,gbx=(hb(x+1,y)-hb(x-1,y))/2,gby=(hb(x,y+1)-hb(x,y-1))/2;
+      const mx=w-1-x,bo=(y*w+mx)*4,fo=i*4,ba=B[bo+3]>40;
+      for(let z=-zb;z<=zf;z++){let ex=0,ey=0,exp=false;
+        for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){const X=x+dx,Y=y+dy;if(!at(X,Y)||Hf[Y*w+X]<z||-Hb[Y*w+X]>z){exp=true;ex+=dx;ey+=dy}}
+        const top=z>=zf-1,bot=z<=-zb+1;if(!top&&!bot&&!exp)continue;
+        let nx,ny,nz;if(top&&!exp){nx=-gfx;ny=-gfy;nz=1}else if(bot&&!exp){nx=-gbx;ny=-gby;nz=-1}else{nx=ex;ny=ey;nz=z>=0?.35:-.35}
+        const l=Math.hypot(nx,ny,nz)||1;let r,g,b;
+        if(hairC&&skinC&&exp&&Math.abs(nz)<.75){const hh=y1b-y0+1,fy=(y-y0)/hh;let C;if(fy<.38||z<-.2*zf)C=hairC;else{C=skinC;if(Math.abs(z)<=1.2&&fy>.5&&fy<.7)C=skinC.map(v=>v*.78)}r=C[0];g=C[1];b=C[2]}
+        else if(z>=-1){r=F[fo];g=F[fo+1];b=F[fo+2]}else if(ba){r=B[bo];g=B[bo+1];b=B[bo+2]}else{r=F[fo]*.7;g=F[fo+1]*.7;b=F[fo+2]*.7}
+        V.push(x,y,z,r,g,b,nx/l,ny/l,nz/l)}}
+    M.parts[nm]={V:new Float32Array(V),n:V.length/9,y0,y1:y1b,x0,x1,cx:(x0+x1+1)/2-w/2,bins:new Array(VXN).fill(null),ch:(y1b-y0+1+4)*VXS}}
+  return M}
+function vxBake(M,nm,bin){const pt=M.parts[nm],th=bin*2*Math.PI/VXN,c=Math.cos(th),s=Math.sin(th),V=pt.V,n=pt.n,idx=new Array(n),dep=new Float32Array(n);
+  for(let k=0;k<n;k++){const o=k*9,X=V[o]+.5-M.w/2,Z=V[o+2];dep[k]=Z*c-X*s;idx[k]=k}
+  idx.sort((a,b)=>dep[a]-dep[b]);const cv=document.createElement("canvas");cv.width=VXCW;cv.height=pt.ch;const q=cv.getContext("2d"),ob=Math.abs(Math.sin(2*th))>.35,sq=ob?3:2,LX=-.35,LY=.55,LZ=.76;
+  for(let j=0;j<n;j++){const o=idx[j]*9,X=V[o]+.5-M.w/2,Y=V[o+1],Z=V[o+2],sx=X*c+Z*s,nx=V[o+6]*c+V[o+8]*s,nz=V[o+8]*c-V[o+6]*s,ny=-V[o+7],dot=nx*LX+ny*LY+nz*LZ,sh=Math.max(.42,Math.min(1.12,.72+.5*dot));
+    q.fillStyle="rgb("+Math.min(255,V[o+3]*sh|0)+","+Math.min(255,V[o+4]*sh|0)+","+Math.min(255,V[o+5]*sh|0)+")";q.fillRect(Math.round(VXCW/2+sx*VXS-sq/2),Math.round((Y+.5-pt.y0+2)*VXS-sq/2),sq,sq)}
+  pt.bins[bin]=cv;return cv}
+function vxGet(M,nm,yaw){const pt=M.parts[nm];if(!pt)return 0;let b=Math.round(w3Wrap(yaw)/(2*Math.PI/VXN));b=((b%VXN)+VXN)%VXN;
+  if(pt.bins[b])return{c:pt.bins[b],b};
+  if(VX.bake<3){VX.bake++;return{c:vxBake(M,nm,b),b}}
+  for(let d=1;d<=4;d++)for(const sg of[-1,1]){const bb=((b+sg*d)%VXN+VXN)%VXN;if(pt.bins[bb])return{c:pt.bins[bb],b:bb}}return null}
+function vxDraw(q,e,L,p0,p1,ps,t,a0,o){const M=vxModel(L);if(!M)return false;if(VX.ft!==W8.last){VX.ft=W8.last;VX.bake=0}
+  const R=!reduce,m=o.m,sw=R?o.sn*m:0,rho=o.rho,sR=Math.sin(rho),cR=Math.cos(rho),k=.25*ps,
+    G={head:vxGet(M,"head",o.yH),torso:vxGet(M,"torso",o.yT),armL:vxGet(M,"armL",o.yT),armR:vxGet(M,"armR",o.yT),legL:vxGet(M,"legL",o.yL),legR:vxGet(M,"legR",o.yL)};
+  for(const nm in G)if(G[nm]===null)return false;
+  const work=o.work,st=o.st,idle=!o.moving,tt=t;
+  /* arm targets: forward swing (signed, 1 = horizontal forward) and outward spread */
+  let fwdL=-sw*.5,fwdR=sw*.5,abd=.05+.04*m,vs=0;
+  if(work&&R){fwdL=.42+Math.sin(tt/70)*.08;fwdR=.42+Math.sin(tt/70+2.1)*.1;abd=.12;vs=.35}
+  else if(R&&idle&&(st==="planning"||st==="meeting")){fwdR=.5+.55*Math.max(0,Math.sin(tt/330+o.ph));fwdL=.12+Math.sin(tt/900+o.ph)*.06;abd=.1}
+  else if(R&&st==="approval"){fwdL=fwdR=2.4+Math.sin(tt/130)*.2;abd=.5}
+  if(R&&o.w5==="n"){fwdL=fwdR=2.5+Math.sin(tt/110)*.25;abd=.6}else if(R&&o.w5==="s"){fwdL=fwdR=.05;abd=0}
+  const legL=-.6*sw*sR,legR=.6*sw*sR,liftL=Math.max(0,sw)*.45,liftR=Math.max(0,-sw)*.45,
+    bob=R?.55*(1-Math.abs(sw))*m:0,tr=o.hop+bob,hr=tr+o.hdUp-o.nod;
+  const bodyOx=o.sway+o.shake+o.lean*.5*sR,headOx=o.sway*1.2+o.shake+o.lean*sR;
+  const ops=[];const add=(nm,ox,r,ang,pvx,pvy,sy,dep)=>{const g=G[nm];if(!g)return;const pt=M.parts[nm];ops.push({g,pt,ox,r,ang,pvx,pvy,sy,dep})};
+  const hipY=(M.parts.legL?M.parts.legL.y0:36),shY=(M.parts.torso?M.parts.torso.y0+1:18);
+  const cb=th=>Math.cos(th);
+  add("legL",-o.sway*.5,o.hop+liftL,legL,0,0,1,-(M.parts.legL?M.parts.legL.cx:0)*sR);
+  add("legR",-o.sway*.5,o.hop+liftR,legR,0,0,1,-(M.parts.legR?M.parts.legR.cx:0)*sR);
+  add("torso",bodyOx,tr,-o.lean*.08*sR,0,0,o.tors,0.01);
+  const aL=-fwdL*sR+abd*cR,aR=-fwdR*sR-abd*cR,sy=1-Math.min(.6,vs+.3*Math.abs(Math.sin(Math.min(1.6,Math.max(fwdL,fwdR)))*cR));
+  add("armL",bodyOx,tr,aL,0,0,sy,-(M.parts.armL?M.parts.armL.cx:0)*sR);
+  add("armR",bodyOx,tr,aR,0,0,sy,-(M.parts.armR?M.parts.armR.cx:0)*sR);
+  add("head",headOx,hr,-o.nod*.25*sR+(o.hdYaw||0)*0,0,0,1,0.02);
+  /* far to near; torso and head sit between the arms */
+  ops.sort((a,b)=>{const ra=a.g===G.head?.5:a.g===G.torso?0:a.dep,rb=b.g===G.head?.5:b.g===G.torso?0:b.dep;const pa=(a.pt===M.parts.legL||a.pt===M.parts.legR)?-9:ra,pb=(b.pt===M.parts.legL||b.pt===M.parts.legR)?-9:rb;return pa-pb});
+  /* soft shadow */
+  q.save();q.globalAlpha=a0*.5;q.translate(p0,p1);q.scale(1,.34);const sg=q.createRadialGradient(0,0,0,0,0,8.5*ps);sg.addColorStop(0,"rgba(0,0,0,.55)");sg.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=sg;q.beginPath();q.arc(0,0,8.5*ps,0,6.283);q.fill();q.restore();
+  q.imageSmoothingEnabled=true;q.globalAlpha=a0;
+  for(const op of ops){const pt=op.pt,c=op.g.c,x=p0+op.ox*ps-VXCW*k/2,top=p1+ps*((pt.y0-2)*.5-24-op.r),isArm=pt===M.parts.armL||pt===M.parts.armR,isLeg=pt===M.parts.legL||pt===M.parts.legR;
+    if(op.ang||op.sy!==1){/* rotate about the shoulder or hip (top centre of the part), or scale about the foot for breathing */
+      let pvx=VXCW/2+pt.cx*Math.cos(op.g.b*2*Math.PI/VXN)*VXS,pvy=(isArm||isLeg)?6:pt.ch;
+      if(!isArm&&!isLeg){pvx=VXCW/2;pvy=pt.ch-4}
+      const sx=x+pvx*k,sy0=top+pvy*k;q.save();q.translate(sx,sy0);q.rotate(op.ang);q.scale(1,isArm?op.sy:op.sy);q.drawImage(c,-pvx*k,-pvy*k,VXCW*k,pt.ch*k);q.restore()}
+    else q.drawImage(c,x,top,VXCW*k,pt.ch*k)}
+  q.globalAlpha=1;return true}
 function w3Draw(q,e,p,ps,t,a0){
   if(W3D&&e.id==="trib3.lead")return w3DroidGL(q,e,p,ps,t,a0)||w3Droid(q,e,p,ps*.8,t,a0);
   const L=e.L;if(!L)return false;const z=w3Pose(e,t),moving=z.m>.5||(e.path&&e.path.length>0),fr=moving?Math.floor((e.walk||0)/110)%4:0,blink=(t%4200)<120,work=!(e.path&&e.path.length>0)&&e.state==="working";
@@ -4085,6 +4175,7 @@ function w3Draw(q,e,p,ps,t,a0){
     [.33,.79,yT,sway+shake+lean*.5*Math.sin(rho),hop+lift-tH,hop+lift],
     [0,.33,yH,sway*1.2+shake+lean*Math.sin(rho),hop+lift-tH+hdUp-nod,hop+lift-tH-nod*.4]];
   const Zs=[-1,-.5,0,.5,1].filter((_,i)=>NS===5||i%2===0);
+  if(VXon&&L.hd&&!W8.low&&ps>=1.5&&vxDraw(q,e,L,p0,p1,ps,t,a0,{m,sn,rho,yH,yT,yL,work,st,moving:moving||m>.2,ph,w5,sway,shake,lean,hop,hdUp,nod,tors,hdYaw}))return true;
   q.imageSmoothingEnabled=true;q.globalAlpha=a0;
   const PR=W4on&&L.hd&&!low;
   if(PR){/* one card per band; at side angles it keeps a character-proportioned depth (head ~90%, torso ~66%, legs ~72% of the front width) instead of squashing to a sliver, and keeps the same art/colours; the near edge is shaded for depth */
@@ -6444,7 +6535,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"6251c32",at:"2026-12-22T19:28:49Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"1dec953",at:"2026-12-22T19:34:14Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
