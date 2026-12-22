@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 4a609a8</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build a35db53</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3276,7 +3276,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","4a609a8"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","a35db53"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3509,7 +3509,21 @@ function wneBake(v){const M=MOD[v],col=(P[v]&&P[v].color)||"#7ff0ff",K=WNE.K,PD=
   pass(.5,.7,.85,3,true);pass(.5,.35,.9,1,true);pass(-2.6,.5,.35,2,false);
   /* corner nodes */q.fillStyle=mix(col,"#ffffff",.6);q.shadowColor=col;q.shadowBlur=3*K;for(const [x,y,w,h] of rects){for(const [px,py] of [[x+.5,y+.5],[x+w-.5,y+.5],[x+.5,y+h-.5],[x+w-.5,y+h-.5]]){q.fillRect(px-.7,py-.7,1.4,1.4)}}
   return {c,top}}
-function wneDraw(g,t,x0,x1,y0,y1){if(!WNE.on)return;const PD=WNE.PAD;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const sp=WNE.spr[v]||(WNE.spr[v]=wneBake(v)),k=on(v)?1:.6,pu=reduce?.5:.5+.5*Math.sin(t/(CALM.on?1700:3100)+vi*.9);WNE.n++;g.save();g.imageSmoothingEnabled=true;g.globalCompositeOperation="lighter";g.globalAlpha=(CALM.on?.55+.04*pu:.55+.3*pu)*k;g.drawImage(sp.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);g.restore()}g.globalAlpha=1}
+/* wv1 depth + lift (Dec 22, Fable audit batch 1): (a) dim-lift: dormant ventures get a soft venture-colour lift so they read as asleep, not broken (?nodimlift); (b) ao: baked contact-shadow strips under the north/west walls of each room (?noao); (c) spill: static venture-colour light spill at the room doors into the corridor (?nospill). All static, no pulse, no flashing. */
+const WV1={dim:!/[?&]nodimlift(&|=|$)/.test(location.search),ao:!/[?&]noao(&|=|$)/.test(location.search),sp:!/[?&]nospill(&|=|$)/.test(location.search),spr:{},n:0,PAD:28,K:2};
+function wv1Bake(v){const M=MOD[v],col=(P[v]&&P[v].color)||"#7ff0ff",K=WV1.K,PD=WV1.PAD,top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),Wp=15*TS,Hp=(bot-top)*TS,c=document.createElement("canvas");c.width=(Wp+PD*2)*K;c.height=(Hp+PD*2)*K;const q=c.getContext("2d");q.scale(K,K);q.translate(PD,PD);
+  const rects=[[0,(M.ty-top)*TS,Wp,M.th*TS],[0,(M.ly-top)*TS,Wp,6*TS]];
+  if(WV1.ao){for(const [x,y,w,h] of rects){let g=q.createLinearGradient(0,y+TS,0,y+TS+5);g.addColorStop(0,"rgba(0,0,0,.38)");g.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g;q.fillRect(x+TS,y+TS,w-2*TS,5);g=q.createLinearGradient(x+TS,0,x+TS+5,0);g.addColorStop(0,"rgba(0,0,0,.34)");g.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g;q.fillRect(x+TS,y+TS,5,h-2*TS)}}
+  let sp=null;if(WV1.sp){sp=document.createElement("canvas");sp.width=c.width;sp.height=c.height;const s=sp.getContext("2d");s.scale(K,K);s.translate(PD,PD);const cx=7*TS;for(const [x,y,w,h] of rects){for(const yy of [y,y+h]){const r=3.2*TS,g=s.createRadialGradient(cx,yy,0,cx,yy,r);g.addColorStop(0,rgba(col,.2));g.addColorStop(1,rgba(col,0));s.fillStyle=g;s.fillRect(cx-r,yy-r,2*r,2*r)}}}
+  return {c,sp,top,rects}}
+function wv1Draw(g,t,x0,x1,y0,y1){let any=WV1.dim||WV1.ao||WV1.sp;if(!any)return;const PD=WV1.PAD;for(const v of VEN){const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const s=WV1.spr[v]||(WV1.spr[v]=wv1Bake(v));WV1.n++;g.save();
+  if(WV1.dim&&!on(v)){g.globalCompositeOperation="lighter";g.fillStyle=rgba((P[v]&&P[v].color)||"#7ff0ff",.13);g.fillRect(X+TS,M.ty*TS+TS,Wp-2*TS,M.th*TS-2*TS)}
+  g.globalCompositeOperation="source-over";g.drawImage(s.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);
+  if(s.sp){g.globalCompositeOperation="lighter";g.globalAlpha=on(v)?1:.55;g.drawImage(s.sp,X-PD,Y-PD,Wp+PD*2,Hp+PD*2)}
+  g.restore()}}
+window.__wv1={state:()=>({draws:WV1.n,baked:Object.keys(WV1.spr).length}),WV1};
+
+function wneDraw(g,t,x0,x1,y0,y1){try{wv1Draw(g,t,x0,x1,y0,y1)}catch(e){}if(!WNE.on)return;const PD=WNE.PAD;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const sp=WNE.spr[v]||(WNE.spr[v]=wneBake(v)),k=on(v)?1:.6,pu=reduce?.5:.5+.5*Math.sin(t/(CALM.on?1700:3100)+vi*.9);WNE.n++;g.save();g.imageSmoothingEnabled=true;g.globalCompositeOperation="lighter";g.globalAlpha=(CALM.on?.55+.04*pu:.55+.3*pu)*k;g.drawImage(sp.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);g.restore()}g.globalAlpha=1}
 window.__wne={on:WNE.on,state:()=>({draws:WNE.n,baked:Object.keys(WNE.spr).length}),WNE};
 
 /* t1 guided tour: Jarvie walks the ship room to room in 3D with voiceover + captions. Flag ?notour. Own rAF only while running. Sound only after a tap. */
@@ -6614,7 +6628,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"4a609a8",at:"2026-12-22T20:26:20Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"a35db53",at:"2026-12-22T20:36:08Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
