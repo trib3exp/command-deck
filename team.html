@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 219fc18</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d9ab8e1</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -4393,6 +4393,16 @@ function wkFreeze(){if(RUN||!can())return;const w=S.settings.week;if(w&&w.key===
 function tkCode(v){return v==="trib3"?"TRIB3":(P[v]?.name||v).replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,7)}
 function needYou(){const T=Object.values(S.tasks).filter(t=>t.status==="approval"&&!llow(t)).length;return T+(RUN?outQ().length:0)}
 function renderTicker(){const el=document.getElementById("tick");if(!el||!WK)return;const w=curWeek(),it=[];
+  /* w12 ticker */
+  if(W10.n2&&!/[?&]noticker2(&|=|$)/.test(location.search)){
+    it.push(`<button class="tki wk" data-wk="1"><b>${esc(w.label||wkLabel())}</b><i>${w.brief?"Jarvis brief ▸":"Open brief ▸"}</i></button>`);
+    let L=[];try{L=w10Need(nbItems()||nbOffline())}catch(e){}
+    const ny=L.length;it.push(`<button class="tki" data-tn="1"><b>NEED YOU</b><span class="${ny?"dn":"up"}">${ny?"▼":"▲"}${ny}</span>${ny?"waiting":"all clear"}</button>`);
+    L.slice(0,12).forEach(x=>it.push(`<button class="tki" data-tn="1" style="--tc:${esc(P[x.venture]?.color||"#9aa")}"><b>${esc(tkCode(x.venture||"trib3"))}</b>${esc(clip(String(x.title||x.kind||""),64))}</button>`));
+    const html=it.join('<span class="tks" aria-hidden="true">◆</span>');if(html===WK.sig)return;WK.sig=html;
+    const n=html.replace(/<[^>]+>/g,"").length;el.style.setProperty("--tkd",Math.max(40,Math.round(n*.2))+"s");
+    el.innerHTML=`<div class="tkt"><div class="tkr">${html}</div><div class="tkr" aria-hidden="true" inert>${html}</div></div>`;
+    if(WK.open)renderWeek();return}
   it.push(`<button class="tki wk" data-wk="1"><b>${esc(w.label||wkLabel())}</b><i>${w.brief?"Jarvis brief ▸":"Open brief ▸"}</i></button>`);
   (w.priorities||[]).forEach((p,i)=>it.push(`<button class="tki" data-tv="${esc(p.venture)}" style="--tc:${esc(P[p.venture]?.color||"#9aa")}"><b>${esc(tkCode(p.venture))}</b><span class="up">▲${i+1}</span>${esc(clip(p.text,70))}</button>`));
   const ny=needYou();it.push(`<span class="tki"><b>NEED YOU</b><span class="${ny?"dn":"up"}">${ny?"▼":"▲"}${ny}</span>approvals</span>`);
@@ -4483,7 +4493,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElemen
 setTimeout(crewBtn,400);setInterval(crewBtn,30000);setTimeout(crewPoll,4000);setInterval(crewPoll,60000);
 function openWeek(){WK.open=true;const m=document.getElementById("wkm");m.hidden=false;renderWeek();document.getElementById("wkx").focus()}
 function closeWeek(){WK.open=false;document.getElementById("wkm").hidden=true}
-document.getElementById("tick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.wk)return openWeek();if(b.dataset.tv&&P[b.dataset.tv])select(b.dataset.tv)});
+document.getElementById("tick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.wk)return openWeek();if(b.dataset.tn){const ib=document.getElementById("inbtn");if(ib)ib.click();return}if(b.dataset.tv&&P[b.dataset.tv])select(b.dataset.tv)});
 document.getElementById("wkm").addEventListener("click",e=>{if(e.target.id==="wkm"||e.target.id==="wkx")return closeWeek();if(e.target.id==="wkg")return wkBrief();if(e.target.id==="wkn")return wkNotion()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WK.open)closeWeek()});
 /* ================= crew v4: agent profiles ================= */
@@ -4871,7 +4881,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"219fc18",at:"2026-12-22T16:31:14Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"d9ab8e1",at:"2026-12-22T16:36:25Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5269,7 +5279,7 @@ document.getElementById("aplus")?.addEventListener("click",()=>aplusSet(!documen
 aplusShow(document.documentElement.classList.contains("aplus"));
 /* w10 menu */
 (function(){const $=id=>document.getElementById(id),de=document.documentElement,q=location.search;
-if(W10.n2){de.classList.add("n2");try{if(localStorage.getItem("trib3-tick")==="1")de.classList.add("tickon")}catch(e){}}
+if(W10.n2){de.classList.add("n2");try{const t=localStorage.getItem("trib3-tick");if(/[?&]noticker2(&|=|$)/.test(q)?t==="1":t!=="0")de.classList.add("tickon")}catch(e){de.classList.add("tickon")}}
 if(!W10.m2)return;const hd=document.querySelector("header.bar");if(!hd)return;de.classList.add("m2");
 const bell=$("inbtn"),tools=$("w3t");const h1=hd.querySelector("h1");if(h1)h1.innerHTML='TRIB3<span class="m2x"> command deck</span>';
 const mb=document.createElement("button");mb.type="button";mb.className="btn sm";mb.id="m2b";mb.setAttribute("aria-haspopup","dialog");mb.setAttribute("aria-expanded","false");mb.setAttribute("aria-controls","m2p");mb.setAttribute("aria-label","More: panels, view, text size, status");mb.innerHTML='<span aria-hidden="true">☰</span><span>More</span>';
