@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build ce4d6e6</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 36b2ffa</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3169,7 +3169,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","ce4d6e6"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","36b2ffa"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3407,7 +3407,7 @@ function w3Droid(q,e,p,ps,t,a0){const z=w3Pose(e,t),R=!reduce,ph=z.ph,m=z.m,work
   pods.filter(o=>o.D>=0).forEach(drawPod);
   q.globalAlpha=1;return true}
 /* z3 droidgl */
-const W3GL=!/[?&]nodroidgl/.test(location.search),W3G={c3:undefined,w:new Float32Array(40),sz:224,lt:0};
+/*z4 jarvie*/const W3XE=/[?&]xeyes/.test(location.search),W3AT=!/[?&]noatoms/.test(location.search)&&!(typeof FB!=="undefined"&&FB.coarse);const W3GL=!/[?&]nodroidgl/.test(location.search),W3G={c3:undefined,w:new Float32Array(40),sz:224,lt:0};
 function w3DroidGL(q,e,p,ps,t,a0){
   if(!W3GL||W8.low)return false;
   if(W3G.c3===undefined){W3G.c3=null;try{if(typeof BriefChar3D!=="undefined"){const co=typeof FB!=="undefined"&&FB.coarse;W3G.sz=co?128:192;W3G.gap=co?66:24;W3G.c3=BriefChar3D.make(W3G.sz,W3G.sz)}}catch(_){W3G.c3=null}}
@@ -3418,14 +3418,14 @@ function w3DroidGL(q,e,p,ps,t,a0){
     amp=talk?.45+.3*Math.abs(Math.sin(t/230)):.12;
   for(let i=0;i<40;i++)W3G.w[i]=talk?Math.sin(i*.9+t/90)*Math.sin(i*.31+t/310):Math.sin(i*.4+t/700)*.25;
   const bl=R&&(t%4300)<140?.12:1;
-  if(t-W3G.lt>=W3G.gap)try{W3G.lt=t;W3G.c3.render({t:t/1000,amp,blink:bl,yaw:rho,pitch:R?Math.sin(t/1700+ph)*.04+(work?.1:0):0,cam:0,sway:R?Math.sin(t/2100+ph)*.5:0,breath:R?Math.sin(t/1000+ph):0,gaze:[gz,0],A:"#7ff0ff",B:"#6a8cff",w:W3G.w})}catch(_){W3G.c3=null;return false}
+  if(t-W3G.lt>=W3G.gap)try{W3G.lt=t;W3G.c3.render({t:t/1000,amp,blink:bl,yaw:rho,pitch:R?Math.sin(t/1700+ph)*.04+(work?.1:0):0,cam:0,sway:R?Math.sin(t/2100+ph)*.5:0,breath:R?Math.sin(t/1000+ph):0,gaze:[gz,0],A:"#7ff0ff",B:"#6a8cff",w:W3G.w,xeyes:W3XE||/^(error|fail|failed|offline|sleep|sleeping)$/.test(e.state||""),atoms:W3AT,still:!R})}catch(_){W3G.c3=null;return false}
   const S=W3G.c3.canvas,size=30*ps*.8,cx=p[0],gy=p[1]+ps,top=gy-size*.5-(1.0/2.75)*size*-1+0;
   /* canvas centre sits 1.0 unit (of 2.75) above the lowest hover ring */
   const cyc=gy-(1.0/2.75)*size-hov*ps*.6;
   q.globalAlpha=a0;q.imageSmoothingEnabled=true;q.imageSmoothingQuality="low";
   /* soft contact shadow + hover glow on the floor */
   q.save();q.translate(cx,gy);q.scale(1,.38);let g=q.createRadialGradient(0,0,0,0,0,9*ps);g.addColorStop(0,"rgba(0,0,0,"+(.5-hov*.04)+")");g.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g;q.beginPath();q.arc(0,0,9*ps,0,6.283);q.fill();
-  q.globalCompositeOperation="lighter";g=q.createRadialGradient(0,0,0,0,0,11*ps);g.addColorStop(0,"rgba(80,200,255,.34)");g.addColorStop(.6,"rgba(40,120,255,.12)");g.addColorStop(1,"rgba(40,120,255,0)");q.fillStyle=g;q.beginPath();q.arc(0,0,11*ps,0,6.283);q.fill();q.restore();
+  q.globalCompositeOperation="lighter";g=q.createRadialGradient(0,0,0,0,0,11*ps);g.addColorStop(0,"rgba(255,110,30,.34)");g.addColorStop(.6,"rgba(224,58,4,.12)");g.addColorStop(1,"rgba(224,58,4,0)");q.fillStyle=g;q.beginPath();q.arc(0,0,11*ps,0,6.283);q.fill();q.restore();
   /* glossy floor reflection (squashed mirror, fades out) */
   q.save();q.globalAlpha=a0*.16;q.translate(cx,gy+(1.0/2.75)*size*.15);q.scale(1,-.42);q.drawImage(S,-size/2,-size*(.5+1.0/2.75*.0)-(1.0/2.75)*size,size,size);q.restore();
   q.globalAlpha=a0;q.drawImage(S,cx-size/2,cyc-size/2,size,size);
@@ -5771,7 +5771,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"ce4d6e6",at:"2026-12-22T18:33:36Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"36b2ffa",at:"2026-12-22T18:45:27Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -6662,6 +6662,7 @@ K.entry("tcd4b","📜","Ship log",()=>K.open("tcd4"));
 
 
 
+
 /* y1 brief */
 (function(){if(/[?&]nobrief(&|=|$)/.test(location.search)||!window.tbKit||!tbKit.ok())return;
 const BR=/*BRIEF_DATA*/{"enabled": false, "today": "", "history": []}/*END_BRIEF_DATA*/;
@@ -6673,7 +6674,7 @@ if(!BR||!BR.enabled||!BR.history||!BR.history.length)return;
 (function(G){
 const VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 const FS=`precision highp float;
-uniform vec2 uRes;uniform float uT,uAmp,uBlink,uYaw,uPitch,uCam,uSway,uBreath;uniform vec2 uGaze;uniform vec3 uA,uB;uniform float uW[40];
+uniform vec2 uRes;uniform float uT,uAmp,uBlink,uYaw,uPitch,uCam,uSway,uBreath,uX,uAt;uniform vec3 uO;uniform vec2 uGaze;uniform vec3 uA,uB;uniform float uW[40];
 mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
 mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
 mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
@@ -6681,29 +6682,33 @@ float sdE(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1
 float cap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
 float rc(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 ba=b-a;float l2=dot(ba,ba);float rr=r1-r2;float a2=l2-rr*rr;float il2=1./l2;vec3 pa=p-a;float y=dot(pa,ba);float z=y-l2;vec3 w=pa*l2-ba*y;float x2=dot(w,w);float y2=y*y*l2;float z2=z*z*l2;float k=sign(rr)*rr*rr*x2;if(sign(z)*a2*z2>k)return sqrt(x2+z2)*il2-r2;if(sign(y)*a2*y2<k)return sqrt(x2+y2)*il2-r1;return (sqrt(x2*a2*il2)+y*rr)*il2-r1;}
 float tor(vec3 p,vec2 t){vec2 q=vec2(length(p.xz)-t.x,p.y);return length(q)-t.y;}
+float hept(vec3 p,float R,float rot,float th){vec2 q=p.xz;float c=cos(rot),s=sin(rot);q=mat2(c,-s,s,c)*q;float sec=6.2831853/7.;float a=atan(q.y,q.x)+3.14159265;float m=mod(a,sec)-sec*.5;float dp=length(q)*cos(m)-R*cos(sec*.5);float d2=abs(dp)-th;float dy=abs(p.y)-th;return length(max(vec2(d2,dy),0.))+min(max(d2,dy),0.);}
+vec3 atomPos(int k,float o){float a=uT*(.9+.3*float(k))+o+float(k)*2.1;vec3 v=vec3(1.05*cos(a),0.,.44*sin(a));v=rZ(.5*(float(k)-1.))*v;v=rY(float(k)*1.0472)*v;return v+vec3(0.,-.1,0.);}
 vec3 lc(vec3 p){p.y-=uBreath*.07;p-=vec3(0.,.1,0.);p=rZ(uSway*.05)*(rX(-uPitch)*(rY(-uYaw)*p));return p+vec3(0.,.1,0.);}
 vec2 mp(vec3 w){vec3 q=lc(w);
  float head=sdE(q-vec3(0.,.3,0.),vec3(.62,.5,.5));
  float cap2=sdE(q-vec3(0.,.78,0.),vec3(.24,.09,.2));
  float ear=min(sdE(q-vec3(.64,.3,0.),vec3(.1,.2,.2)),sdE(q-vec3(-.64,.3,0.),vec3(.1,.2,.2)));
  float body=sdE(q-vec3(0.,-.45,0.),vec3(.4,.36,.34));
- vec3 sh=vec3(.34,-.36,.04);float wv=sin(uT*5.2)*.25+.05;vec3 qa=sh+rZ(-wv)*(q-sh);
+ vec3 sh=vec3(.34,-.36,.04);float wv=-.45+sin(uT*1.3)*.04;vec3 qa=sh+rZ(-wv)*(q-sh);
  float arm=rc(qa,sh,vec3(.74,-.1,.08),.115,.1);float hand=sdE(qa-vec3(.8,-.04,.08),vec3(.13,.17,.1));
- float arm2=rc(q,vec3(-.34,-.4,.02),vec3(-.62,-.62,.06),.115,.1);
+ float arm2=rc(q,vec3(-.34,-.4,.02),vec3(-.62+sin(uT*1.1)*.02,-.62,.06),.115,.1);
  float fin=min(rc(q,vec3(.6,.5,0.),vec3(.68,.88,-.02),.075,.035),rc(q,vec3(-.6,.5,0.),vec3(-.68,.88,-.02),.075,.035));
  float wh=min(head,min(cap2,min(ear,min(body,min(arm,min(hand,arm2))))));
- float ringA=tor(w-vec3(0.,-1.2,0.),vec2(.95,.012)),ringB=tor(w-vec3(0.,-1.2,0.),vec2(.7,.01));
+ float br=1.+.06*sin(uT*1.6);vec3 hp=w-vec3(0.,-1.2,0.);float ringA=hept(hp,.95*br,uT*.22,.013),ringB=hept(hp,.7*br,-uT*.3,.011);
  vec2 r=vec2(wh,2.);if(fin<r.x)r=vec2(fin,3.);float rg=min(ringA,ringB);if(rg<r.x)r=vec2(rg,7.);return r;}
 vec3 nor(vec3 p){vec2 k=vec2(1.,-1.)*.0015;return normalize(k.xyy*mp(p+k.xyy).x+k.yyx*mp(p+k.yyx).x+k.yxy*mp(p+k.yxy).x+k.xxx*mp(p+k.xxx).x);}
 vec3 env(vec3 r){vec3 c=mix(vec3(.05,.1,.3),vec3(.6,.75,1.),smoothstep(-.3,.9,r.y));c+=vec3(1.,.97,.92)*pow(max(dot(r,normalize(vec3(-.45,.75,.55))),0.),30.)*2.2;c+=uB*pow(max(dot(r,normalize(vec3(.8,.15,-.55))),0.),12.)*1.2;c=mix(c,uA*.35,smoothstep(.0,-.8,r.y)*.7);return c;}
 float eyeArc(vec2 e,float bl){e.y/=max(bl,.12);vec2 c=vec2(0.,-.12);float d=abs(length(e-c)-.15)-.013;float up=smoothstep(-.01,.01,e.y);return (1.-smoothstep(0.,.012,d))*up+exp(-pow(max(d,0.)/.03,2.))*up*.5;}
+float pxX(vec2 e,float bl){vec2 g=e/.03;vec2 ij=floor(g+2.5);vec2 ic=ij-2.;if(abs(ic.x)>2.||abs(ic.y)>2.||abs(ic.x)!=abs(ic.y))return 0.;vec2 f=fract(g+2.5);float box=step(.1,f.x)*step(f.x,.9)*step(.1,f.y)*step(f.y,.9);return box*(.75+.25*sin(uT*3.+ic.x));}
 void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
  vec3 tg=vec3(.1,-.2,0.);float d0=6.6;vec3 ro=tg+vec3(sin(uCam)*d0,.9,cos(uCam)*d0);
  vec3 fw=normalize(tg-ro),rt=normalize(cross(fw,vec3(0.,1.,0.))),up=cross(rt,fw);vec3 rd=normalize(fw*2.4+rt*uv.x+up*uv.y);
  float t=0.;vec2 m=vec2(1e3,0.);bool hit=false;
  vec3 oc=ro-tg;float bb=dot(oc,rd),cc=dot(oc,oc)-3.6;float disc=bb*bb-cc;
  if(disc>0.){t=max(0.,-bb-sqrt(disc));for(int i=0;i<72;i++){m=mp(ro+rd*t);if(m.x<.0015){hit=true;break;}t+=m.x*.9;if(t>9.)break;}}
- if(!hit){gl_FragColor=vec4(0.);return;}
+ vec3 ag=vec3(0.);float tz=hit?t:99.;if(uAt>.5){for(int k=0;k<3;k++)for(int j=0;j<2;j++){vec3 P=atomPos(k,float(j)*3.14159);vec3 pr=P-ro;float tp=dot(pr,rd);if(tp<tz){float d2=dot(cross(rd,pr),cross(rd,pr));ag+=(j==0?uO:vec3(.55,.85,1.))*(.0022/(d2+.0012)+.35*exp(-d2*2200.));}}}
+ if(!hit){float al=clamp(max(ag.r,max(ag.g,ag.b)),0.,1.)*.9;gl_FragColor=vec4(ag*.9,al);return;}
  vec3 p=ro+rd*t,n=nor(p);float id=m.y;vec3 q=lc(p);
  vec3 alb=vec3(.93,.94,.97);float gl=.7;vec3 emi=vec3(0.);
  if(id==2.){
@@ -6711,33 +6716,33 @@ void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
   if(fm>0.){alb=mix(alb,vec3(.005,.02,.12),fm);gl=mix(gl,1.,fm);
    emi+=vec3(.03,.12,.8)*fm*(.1+.5*pow(length(fc),3.));
    float bl=max(uBlink,.1);
-   for(int s2=-1;s2<=1;s2+=2){vec2 e=vec2(q.x-float(s2)*.2-uGaze.x*.03,q.y-.34-uGaze.y*.02);float k=eyeArc(e,bl);emi+=mix(uA,vec3(.85,1.,1.),.7)*k*(1.6+uAmp*.9)*fm;emi+=uA*exp(-dot(e,e)*55.)*.18*fm;}
+   for(int s2=-1;s2<=1;s2+=2){vec2 e=vec2(q.x-float(s2)*.2-uGaze.x*.03,q.y-.34-uGaze.y*.02);float k=uX>.5?pxX(e,bl):eyeArc(e,bl);emi+=(uX>.5?mix(uO,vec3(1.),.35):mix(uA,vec3(.85,1.,1.),.7))*k*(1.6+uAmp*.9)*fm;emi+=uA*exp(-dot(e,e)*55.)*.18*fm;}
    float xs=clamp((q.x+.3)/.6,0.,1.)*39.;int i0=int(floor(xs));float w0=0.,w1=0.;for(int i=0;i<40;i++){if(i==i0)w0=uW[i];if(i==i0+1)w1=uW[i];}float wv2=mix(w0,w1,fract(xs));
    float ly=.16+wv2*.07*(.45+uAmp);float line=exp(-pow((q.y-ly)/.009,2.))*step(abs(q.x),.3);float glow=exp(-pow((q.y-ly)/.04,2.))*step(abs(q.x),.32)*.2;emi+=(mix(vec3(1.),uA,.3)*line*1.6+uA*glow)*fm;}
   if(q.z>.08&&q.y<-.25&&q.y>-.82){float ax=abs(q.x);float lim=-.27-.28*sqrt(max(1.-(ax/.27)*(ax/.27),0.));
-   float pm=step(ax,.27)*step(lim,q.y)*step(q.y,-.27);if(pm>0.){alb=vec3(.1,.75,.78);gl=.8;
+   float pm=step(ax,.27)*step(lim,q.y)*step(q.y,-.27);if(pm>0.){alb=uO*.8;gl=.35;
     vec2 v=q.xy;float d3=1e3;vec2 c1=vec2(0.,-.34),c2=vec2(0.,-.45);
     float d1=abs(length(v-c1)-.052)-.014;d1=max(d1,c1.x-.02-v.x);float d2=abs(length(v-c2)-.052)-.014;d2=max(d2,c2.x-.02-v.x);d3=min(d1,d2);
-    float k3=1.-smoothstep(0.,.006,d3);alb=mix(alb,vec3(.96,1.,1.),k3);emi+=vec3(.5,.9,1.)*k3*.5;}}}
- if(id==3.){alb=vec3(.1,.78,.8);gl=.8;}
- if(id==7.){alb=vec3(.1,.9,1.);emi+=vec3(.2,.9,1.)*1.6;gl=.2;}
+    float k3=1.-smoothstep(0.,.006,d3);alb=mix(alb,vec3(.96,1.,1.),k3);emi+=vec3(1.,.8,.6)*k3*.4;}}}
+ if(id==3.){alb=uO*.8;gl=.35;}
+ if(id==7.){alb=uO;emi+=uO*(.6+.25*sin(uT*1.6));gl=.2;}
  vec3 L1=normalize(vec3(-.45,.75,.55)),L2=normalize(vec3(.8,.15,-.55)),L3=normalize(vec3(.7,-.1,.6));
  float ao=1.;if(id!=7.){float oc2=0.;for(int i=1;i<=4;i++){float h=.04*float(i);oc2+=(h-mp(p+n*h).x)/float(i);}ao=clamp(1.-oc2*1.6,.3,1.);}
  float d1=max(dot(n,L1),0.),d2=max(dot(n,L2),0.),d3=max(dot(n,L3),0.);vec3 V=-rd,H=normalize(L1+V);
  float spec=pow(max(dot(n,H),0.),mix(40.,220.,gl))*gl*1.5;float fr=pow(1.-max(dot(n,V),0.),3.);vec3 R=reflect(rd,n);
  vec3 col=alb*(vec3(.3,.34,.5)*ao+vec3(1.,.97,.93)*d1*1.0+uB*d2*.9+uA*d3*.3)+spec*vec3(1.,.97,.92)+env(R)*(.08+.4*gl)*fr*ao+env(R)*gl*.12*ao+uA*fr*.45*ao+emi;
- if(id==7.)col=alb*2.+emi;
- col=1.-exp(-col*1.15);col=pow(col,vec3(.4545));gl_FragColor=vec4(col,1.);}`;
+ if(id==7.)col=alb*(1.1+.3*sin(uT*1.6))+emi*.5;
+ col=1.-exp(-col*1.15);col=pow(col,vec3(.4545));col+=ag*.8;gl_FragColor=vec4(min(col,vec3(1.)),1.);}`;
 function hex(h){h=h.replace("#","");return [parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255]}
 function make(w,h){let c;try{c=document.createElement("canvas")}catch(e){return null}c.width=w;c.height=h;
  const gl=c.getContext("webgl",{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true,antialias:false});if(!gl)return null;
  function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){G.__c3err=gl.getShaderInfoLog(o);return null}return o}
  const v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return null;const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
- const U={};["uRes","uT","uAmp","uBlink","uYaw","uPitch","uCam","uSway","uBreath","uGaze","uA","uB","uW"].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ const U={};["uRes","uT","uAmp","uBlink","uYaw","uPitch","uCam","uSway","uBreath","uGaze","uA","uB","uW","uX","uAt","uO"].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
  gl.viewport(0,0,w,h);
- function render(u){gl.uniform2f(U.uRes,w,h);gl.uniform1f(U.uT,u.t);gl.uniform1f(U.uAmp,u.amp);gl.uniform1f(U.uBlink,u.blink);gl.uniform1f(U.uYaw,u.yaw);gl.uniform1f(U.uPitch,u.pitch);gl.uniform1f(U.uCam,u.cam);gl.uniform1f(U.uSway,u.sway);gl.uniform1f(U.uBreath,u.breath);
-  gl.uniform2f(U.uGaze,u.gaze[0],u.gaze[1]);gl.uniform3fv(U.uA,hex(u.A));gl.uniform3fv(U.uB,hex(u.B));gl.uniform1fv(U.uW,u.w);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return c}
+ function render(u){gl.uniform2f(U.uRes,w,h);gl.uniform1f(U.uT,u.still?0:u.t);gl.uniform1f(U.uAmp,u.amp);gl.uniform1f(U.uBlink,u.blink);gl.uniform1f(U.uYaw,u.yaw);gl.uniform1f(U.uPitch,u.pitch);gl.uniform1f(U.uCam,u.cam);gl.uniform1f(U.uSway,u.sway);gl.uniform1f(U.uBreath,u.breath);
+  gl.uniform2f(U.uGaze,u.gaze[0],u.gaze[1]);gl.uniform3fv(U.uA,hex(u.A));gl.uniform3fv(U.uB,hex(u.B));gl.uniform1fv(U.uW,u.w);gl.uniform1f(U.uX,u.xeyes?1:0);gl.uniform1f(U.uAt,u.atoms===false?0:1);gl.uniform3fv(U.uO,hex(u.acc||'#e03a04'));gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return c}
  return {canvas:c,render}}
 G.BriefChar3D={make}})(typeof window!=="undefined"?window:globalThis);
 
@@ -6778,7 +6783,7 @@ function create(cv,O){const W=cv.width,H=cv.height,g=cv.getContext("2d"),S=O.sli
   const fg=g.createRadialGradient(0,215*s,0,0,215*s,190*s);fg.addColorStop(0,A+"66");fg.addColorStop(1,"#00000000");g.fillStyle=fg;g.fillRect(-220*s,170*s,440*s,90*s);
   if(C3){const lk=Math.sin(t*.7)*.5+Math.sin(t*1.9)*.25,ph=t%4.3,bl=ph<.12?Math.abs(ph/.12-.5)*2:1;
    for(let i=0;i<40;i++){let v=0;for(let k=-1;k<=1;k++)v+=samp(t-(1-Math.min(39,Math.max(0,i+k))/39)*.04);WV[i]=Math.max(-1,Math.min(1,v/3*5))}
-   C3.render({t,amp:a,blink:bl,yaw:-.12+Math.sin(t*.6)*.14+lk*.06+(a>.3?Math.sin(t*4.7)*.03:0),pitch:.04+Math.sin(t*.8)*.03-(a>.35?.025:0),cam:Math.sin(t*.25)*.22,sway:Math.sin(t*.5),breath:Math.sin(t*1.7),gaze:[lk,Math.sin(t*.9+1)*.3],A:A,B:B,w:WV});
+   C3.render({t,amp:a,blink:bl,yaw:-.12+Math.sin(t*.6)*.14+lk*.06+(a>.3?Math.sin(t*4.7)*.03:0),pitch:.04+Math.sin(t*.8)*.03-(a>.35?.025:0),cam:Math.sin(t*.25)*.22,sway:Math.sin(t*.5),breath:Math.sin(t*1.7),gaze:[lk,Math.sin(t*.9+1)*.3],A:A,B:B,w:WV,xeyes:!!O.xeyes||(typeof location!=="undefined"&&/[?&]xeyes/.test(location.search)),still:(typeof matchMedia!=="undefined"&&matchMedia("(prefers-reduced-motion: reduce)").matches&&!O.video)});
    g.restore();
    /* floating: shadow + thruster glow on the floor, scaled by the bob so it reads as hovering */
    const bob=Math.sin(t*1.7);g.save();g.translate(cx,cy);g.globalCompositeOperation="lighter";const gr2=g.createRadialGradient(20*s,205*s,0,20*s,205*s,150*s);gr2.addColorStop(0,A+(a>.1?"88":"55"));gr2.addColorStop(1,"#00000000");g.save();g.scale(1,.2);g.fillStyle=gr2;g.fillRect(-140*s,205*s*5-150*s*5,320*s,300*s*5);g.restore();g.globalCompositeOperation="source-over";g.restore();
@@ -6882,9 +6887,9 @@ const css=document.createElement("style");css.textContent=`
 @keyframes y1sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.y1nb i{animation:none}}
 .y1nb span small{display:block;font:400 12px system-ui,sans-serif;color:#b8d6ff}`;document.head.appendChild(css);
 const m=document.createElement("div");m.id="y1m";m.className="tbm";m.hidden=true;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Briefing portal");
-m.innerHTML='<header><h2>🌀 Briefing portal</h2><button type="button" class="tbx">Close</button></header><div class="y1w"><div class="y1d" id="y1d" role="group" aria-label="Choose a briefing day"></div><div class="y1st"><canvas id="y1cv" width="1280" height="720" aria-label="Jarvie briefing, animated"></canvas><video id="y1v" controls playsinline hidden aria-label="Briefing video"></video></div><div class="y1c"><button type="button" class="tbbtn go" id="y1go">▶ Play</button><button type="button" class="tbbtn" id="y1pv" aria-label="Previous slide">‹</button><button type="button" class="tbbtn" id="y1nx" aria-label="Next slide">›</button><button type="button" class="tbbtn" id="y1mu" aria-pressed="true">🔊 Voice on</button><button type="button" class="tbbtn" id="y1md">🎞 Video</button><a class="tbbtn" id="y1pdf" hidden>⬇ PDF</a><a class="tbbtn" id="y1dl" hidden>⬇ MP4</a></div><div class="y1ch" id="y1ch" role="group" aria-label="Chapters"></div><p class="tbn" id="y1ft"></p><div class="y1nm" id="y1nm"></div><div class="y1tx" id="y1tx"></div></div>';
-m.addEventListener("click",ev=>{const b=ev.target.closest("[data-ch]");if(!b)return;chap(+b.dataset.ch)});
-m.querySelector("#y1v").addEventListener("timeupdate",()=>{if(!day||!day.tl)return;const t=m.querySelector("#y1v").currentTime;let k=0;day.tl.forEach((x,i)=>{if(t>=x.t0)k=i});mark(k)});
+m.innerHTML='<header><h2>🌀 Briefing portal</h2><button type="button" class="tbx">Close</button></header><div class="y1w"><div class="y1d" id="y1d" role="group" aria-label="Choose a briefing day"></div><div class="y1st"><canvas id="y1cv" width="1280" height="720" aria-label="Jarvie briefing, animated"></canvas><video id="y1v" controls playsinline hidden aria-label="Briefing video"></video></div><div class="y1c"><button type="button" class="tbbtn go" id="y1go">▶ Play</button><button type="button" class="tbbtn" id="y1pv" aria-label="Previous slide">‹</button><button type="button" class="tbbtn" id="y1nx" aria-label="Next slide">›</button><button type="button" class="tbbtn" id="y1mu" aria-pressed="true">🔊 Voice on</button><button type="button" class="tbbtn" id="y1md">🎞 Video</button><button type="button" class="tbbtn" id="y1cl" hidden>🎬 Build clips</button><a class="tbbtn" id="y1pdf" hidden>⬇ PDF</a><a class="tbbtn" id="y1dl" hidden>⬇ MP4</a></div><div class="y1ch" id="y1ch" role="group" aria-label="Chapters"></div><p class="tbn" id="y1ft"></p><div class="y1nm" id="y1nm"></div><div class="y1tx" id="y1tx"></div></div>';
+m.addEventListener("click",ev=>{if(ev.target.closest("#y1cl")){const o=MED[day.date]||{},v=$("y1v");if(v.dataset.clips){delete v.dataset.clips;setMode("video");ev.target.closest("#y1cl").textContent="🎬 Build clips"}else if(o.clips){setMode("video");v.dataset.clips="1";v.src=o.clips;v.play&&v.play().catch(()=>{});ev.target.closest("#y1cl").textContent="↩ Back to the briefing"}return}const b=ev.target.closest("[data-ch]");if(!b)return;chap(+b.dataset.ch)});
+m.querySelector("#y1v").addEventListener("timeupdate",()=>{if(!day||!day.tl||m.querySelector("#y1v").dataset.clips)return;const t=m.querySelector("#y1v").currentTime;let k=0;day.tl.forEach((x,i)=>{if(t>=x.t0)k=i});mark(k)});
 document.body.appendChild(m);
 const cv=$("y1cv"),vd=$("y1v");let day=BR.history[0],sc=null,mode="live",playing=false,idx=0,t0=0,tm=0,raf=0,speaking=false,rid=0,voiceOn=true,blobs={};
 const syn=window.speechSynthesis;let voices=[];function lv(){if(syn)voices=syn.getVoices().filter(v=>/^en/i.test(v.lang))}if(syn){lv();syn.onvoiceschanged=lv}
@@ -6910,24 +6915,24 @@ async function akey(){if(ARCH.key)return ARCH.key;const m=await manifest();let p
  return ARCH.key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(m.salt),iterations:m.it,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"])}
 async function pull(file,type){const k=await akey();if(!k)return null;const r=await fetch("briefings/"+file,{cache:"force-cache"});if(!r.ok)return null;const buf=new Uint8Array(await r.arrayBuffer());
  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},k,buf.slice(12));return URL.createObjectURL(new Blob([pt],{type}))}
-async function loadMedia(d){if(MED[d])return MED[d];const o=MED[d]={mp4:null,pdf:null};
+async function loadMedia(d){if(MED[d])return MED[d];const o=MED[d]={mp4:null,pdf:null,clips:null};
  if(d===BR.today){o.mp4=toBlob(MP4_URI,"video/mp4");o.pdf=toBlob(PDF_URI,"application/pdf")}
  const m=await manifest(),row=m&&(m.days||[]).find(x=>x.date===d);
- try{if(!o.mp4&&row&&row.mp4)o.mp4=await pull(row.mp4,"video/mp4")}catch(x){}try{if(!o.pdf&&row&&row.pdf)o.pdf=await pull(row.pdf,"application/pdf")}catch(x){}return o}
+ try{if(!o.mp4&&row&&row.mp4)o.mp4=await pull(row.mp4,"video/mp4")}catch(x){}try{if(!o.pdf&&row&&row.pdf)o.pdf=await pull(row.pdf,"application/pdf")}catch(x){}try{if(row&&row.clips)o.clips=await pull(row.clips,"video/mp4")}catch(x){}return o}
 function setMode(md){mode=md;stop();playing=false;$("y1go").textContent="▶ Play";const v=md==="video";cv.hidden=v;vd.hidden=!v;$("y1md").textContent=v?"✨ Live scene":"🎞 Video";$("y1go").hidden=v;$("y1pv").hidden=v;$("y1nx").hidden=v;$("y1mu").hidden=v;
  if(v){const u=(MED[day.date]||{}).mp4;if(u){vd.src=u;vd.currentTime=0}}else{vd.pause();idx=0;go(0,false)}}
-function chap(i){if(!day)return;if(mode==="video"&&day.tl&&day.tl[i]){const v=$("y1v");v.currentTime=day.tl[i].t0+.02;v.play&&v.play().catch(()=>{});mark(i)}else{go(i,true);mark(i)}}
+function chap(i){if(!day)return;const vv=$("y1v");if(vv.dataset.clips){delete vv.dataset.clips;setMode("video")}if(mode==="video"&&day.tl&&day.tl[i]){const v=$("y1v");v.currentTime=day.tl[i].t0+.02;v.play&&v.play().catch(()=>{});mark(i)}else{go(i,true);mark(i)}}
 function mark(k){document.querySelectorAll("#y1ch button").forEach((b,i)=>b.setAttribute("aria-current",String(i===k)))}
 function numbers(d){const n=d.numbers;if(!n)return"";const mx=Math.max(1,...n.stats.map(s=>Math.max(s.v,s.prev)));
  const tiles=n.stats.map(s=>{const df=s.v-s.prev,cl=df===0?"fl":(df>0)===(s.good>0)?"up":"dn",ar=df===0?"–":df>0?"▲":"▼";const bw=x=>Math.max(2,Math.round(x/mx*52));
   return `<div class="tile"><small>${e(s.label)}</small><b style="color:${e(s.c)}">${s.v}</b> <span class="${cl}" title="vs previous day">${ar} ${Math.abs(df)}</span><svg width="60" height="16" viewBox="0 0 60 16" aria-hidden="true"><rect x="0" y="1" width="${bw(s.prev)}" height="5" rx="2" fill="#56637c"/><rect x="0" y="10" width="${bw(s.v)}" height="5" rx="2" fill="${e(s.c)}"/></svg></div>`}).join("");
- const nr=n.needsReply||[];const nm=r=>typeof r==="string"?r:[r.name||r.who||r.lead||"",r.subject||r.note||""].filter(Boolean).join(" - ");
- return `<h4>Live numbers: today so far vs the previous full day (grey bar = previous day)</h4><div class="tiles">${tiles}</div><p class="tbn">${n.onDeck!=null?"On deck: "+e(String(n.onDeck))+". ":""}${n.plan?"Plan: "+e(String(n.plan))+". ":""}</p><h4>Replies to answer</h4>${nr.length?"<ul>"+nr.map(r=>`<li>${e(nm(r))}</li>`).join("")+"</ul>":'<p class="tbn">No replies waiting.</p>'}`}
+ const nr=n.needsReply||[];const safe=u=>/^https:\/\/(www\.)?notion\.so\//.test(u||"")?u:"";const tr=(n.tiers||[]).map(t=>{const col=["#ff6b7a","#ffc552","#4be39a","#3ee0ff"][t.level]||"#9fb0c8";return `<div class="tile"><small>${e(t.label)} (${e(t.tiers)})</small><b style="color:${t.early?"#9fb0c8":col}">${e(t.value)}</b> <span style="color:${t.early?"#9fb0c8":col}">${t.early?"too early":e(t.name)}</span><small>${e(t.note||"")}</small></div>`}).join("");const nm=r=>typeof r==="string"?r:[r.name||r.who||r.lead||"",r.subject||r.note||""].filter(Boolean).join(" - ");
+ return `<h4>Live numbers: today so far vs the previous full day (grey bar = previous day)</h4><div class="tiles">${tiles}</div><p class="tbn">${n.onDeck!=null?"On deck: "+e(String(n.onDeck))+". ":""}${n.plan?"Plan: "+e(String(n.plan))+". ":""}</p>${tr?`<h4>Against the benchmark tiers</h4><div class="tiles">${tr}</div>`:""}${n.line?`<p class="tbn">${e(n.line)}</p>`:""}<h4>Replies to answer</h4>${nr.length?"<ul>"+nr.map(r=>{const u=safe(r.url);return `<li>${u?`<a href="${e(u)}" target="_blank" rel="noopener">${e(nm(r))} ↗</a>`:e(nm(r))}</li>`}).join("")+"</ul>":'<p class="tbn">No replies waiting.</p>'}`}
 function pickDay(d){day=d;build();idx=0;stop();playing=false;$("y1go").textContent="▶ Play";const isT=d.date===BR.today;
  $("y1d").innerHTML=BR.history.map(h=>`<button type="button" data-d="${e(h.date)}" aria-pressed="${h.date===d.date}">${h.date===BR.today?"Today · ":""}${e(new Date(h.date+"T12:00").toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))}</button>`).join("");
- ["y1pdf","y1dl","y1md"].forEach(i=>$(i).hidden=true);$("y1ft").textContent="Loading this day's saved video and PDF… ";
+ ["y1pdf","y1dl","y1md","y1cl"].forEach(i=>$(i).hidden=true);$("y1ft").textContent="Loading this day's saved video and PDF… ";
  setMode("live");
- loadMedia(d.date).then(o=>{if(day!==d)return;const a=[["y1pdf",o.pdf,"jarvie-briefing-"+d.date+".pdf"],["y1dl",o.mp4,"jarvie-briefing-"+d.date+".mp4"]];a.forEach(([id,u,fn])=>{const el=$(id);el.hidden=!u;if(u){el.href=u;el.download=fn}});$("y1md").hidden=!o.mp4;
+ loadMedia(d.date).then(o=>{if(day!==d)return;const a=[["y1pdf",o.pdf,"jarvie-briefing-"+d.date+".pdf"],["y1dl",o.mp4,"jarvie-briefing-"+d.date+".mp4"]];a.forEach(([id,u,fn])=>{const el=$(id);el.hidden=!u;if(u){el.href=u;el.download=fn}});$("y1md").hidden=!o.mp4;$("y1cl").hidden=!o.clips;
   $("y1ft").textContent=(o.mp4?"":onPages()?"No saved video for this day, showing the live scene. ":"Older days' video and PDF play on the GitHub Pages deck; here they replay as the live scene. ")+"Generated "+(d.generated||d.date)+" from the run ledger and Notion send reports. Voice is Kokoro in the video, your browser's speech in the live scene. Nothing is sent or posted.";
   if(o.mp4&&isT&&mode==="live"&&!playing)setMode("video")});
  $("y1ch").innerHTML=d.slides.map((s,i)=>`<button type="button" data-ch="${i}" aria-current="${i===0}">${e(s.tag)}</button>`).join("");$("y1nm").innerHTML=numbers(d);
