@@ -797,7 +797,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build fc46dbd</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build aa131fe</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2812,11 +2812,43 @@ function renderRoomDyn(){if(window.TRIB3_TEAM)return tmRoomDyn();
   if(id==="acorp"){acorpFill(box);soFill(box)}if(id==="house-bl3nd")hbFill(box);
   ms.forEach(m=>{const o=document.getElementById("o-"+m.id);if(o)o.textContent=m.output;(m.plan||[]).forEach(s=>{const so=document.getElementById("so-"+s.id);if(so)so.textContent=s.output||(s.status==="working"?"Working…":"Not started")})});
 }
+/* w6 feed digest */
+const FD_ACT=/\b(ready (for you|to (send|post))|approve|approval|came in on|reply draft|needs? you|couldn.?t|removed|stale deal|time to renew|decision|send it|your (ok|go)|blocked|failed|error)\b/i;
+const FD_RTN=/\b(sync(ed)?|heartbeat|skip(ped)?|no (real )?change|started|picked up|working on|checked|idle|queued|refresh(ed)?|cost_usd|nothing new)\b/i;
+function fdKind(c){return c.err||FD_ACT.test(c.text)?"act":FD_RTN.test(c.text)?"rtn":"res"}
+function fdKey(c){return (c.room||"")+"|"+c.text.replace(/[0-9]+/g,"#").toLowerCase().slice(0,90)}
+function fdTime(t){return new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
+function fdRender(list){
+  const out=[],now=Date.now();let rtn=null;
+  const seen={};
+  list.forEach(c=>{if(c.kind==="chat"){rtn=null;out.push(c);return}
+    const k=fdKey(c),kd=fdKind(c);c._kd=kd;
+    const p=seen[k];if(p&&c.t-p.t<7200000){p.n=(p.n||1)+1;p.t=c.t;return}
+    seen[k]=c;c.n=1;
+    if(kd==="rtn"){const hr=Math.floor(c.t/3600000);if(rtn&&rtn.hr===hr){rtn.items.push(c);return}rtn={id:"rtn"+c.id,rtn:1,hr,t:c.t,items:[c]};out.push(rtn);return}
+    rtn=null;out.push(c)});
+  const asks=out.filter(c=>!c.rtn&&c.kind!=="chat"&&c._kd==="act"&&now-c.t<86400000).slice(-3).reverse();
+  return {out,asks}}
 function renderFeed(){const list=Object.values(S.comms).sort((a,b)=>a.t-b.t).slice(-140),f=document.getElementById("feed");
   const pend=f.querySelector(".msg.pend");
+  if(/[?&]nodigest/.test(location.search)){
   f.innerHTML=list.map(c=>c.kind==="chat"?`<div class="msg ${c.role==="captain"?"captain":"jarvis"}" data-id="${esc(c.id)}"><span class="who">${c.role==="captain"?"Captain":"Jarvis"}</span><span></span></div>`
     :`<div class="ev" data-id="${esc(c.id)}"><i style="background:${esc(P[c.room]?.color||(c.err?"#ff6a4d":"#7ff0ff"))}"></i><span></span></div>`).join("")||'<p class="note">Comms are quiet.</p>';
   list.forEach(c=>{const el=f.querySelector(`[data-id="${CSS.escape(c.id)}"] span:last-child`);if(el)el.textContent=(c.kind==="event"?new Date(c.t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"  ":"")+c.text});
+  if(pend)f.appendChild(pend);scrollFeed();return}
+  const D=fdRender(list.map(c=>({...c})));
+  const nb=nbCount();
+  let h="";
+  if(D.asks.length||nb)h+=`<div class="fdask" role="region" aria-label="Waiting on you"><b>Waiting on you</b>${nb?`<button type="button" class="btn sm go" data-inbox="1">Open inbox (${nb})</button>`:""}<ul>${D.asks.map(c=>`<li data-fa="${esc(c.id)}"></li>`).join("")}</ul></div>`;
+  h+=D.out.map(c=>c.kind==="chat"?`<div class="msg ${c.role==="captain"?"captain":"jarvis"}" data-id="${esc(c.id)}"><span class="who">${c.role==="captain"?"Captain":"Jarvis"}</span><span></span></div>`
+    :c.rtn?`<details class="ev fdrtn"><summary>${fdTime(c.t)}  ${c.items.length} routine update${c.items.length>1?"s":""}, nothing needs you</summary><div data-fr="${esc(c.id)}"></div></details>`
+    :`<div class="ev ${c._kd==="act"?"fdact":""}" data-id="${esc(c.id)}"><i style="background:${esc(P[c.room]?.color||(c.err?"#ff6a4d":"#7ff0ff"))}"></i><span></span></div>`).join("")||'<p class="note">Comms are quiet.</p>';
+  f.innerHTML=h;
+  D.asks.forEach(c=>{const e=f.querySelector(`[data-fa="${CSS.escape(c.id)}"]`);if(e)e.textContent=(c.text||"").slice(0,200)});
+  D.out.forEach(c=>{if(c.rtn){const e=f.querySelector(`[data-fr="${CSS.escape(c.id)}"]`);if(e)e.textContent=c.items.map(x=>fdTime(x.t)+" "+x.text.slice(0,110)).join("\n");return}
+    const el=f.querySelector(`[data-id="${CSS.escape(c.id)}"] span:last-child`);if(el)el.textContent=(c.kind==="event"?(c._kd==="act"?"Needs you · ":"Done · ")+fdTime(c.t)+"  ":"")+c.text+(c.n>1?`  (x${c.n})`:"")});
+  if(!document.getElementById("w6css")){const st=document.createElement("style");st.id="w6css";st.textContent=`.fdask{background:#2a2110;border:1px solid #ffc547;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px;color:#f2f5fa}.fdask b{display:block;font-size:16px;margin-bottom:4px}.fdask ul{margin:6px 0 0;padding-left:18px}.fdask li{margin:3px 0;line-height:1.35}.fdask .btn{min-height:44px}.fdact{color:#f2f5fa;font-weight:600}.fdrtn{display:block;color:#a6afbc;font-size:14px}.fdrtn summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.fdrtn div{white-space:pre-wrap;padding:0 0 8px 8px}`;document.head.appendChild(st)}
+  f.querySelectorAll("[data-inbox]").forEach(b=>b.onclick=()=>openInbox());
   if(pend)f.appendChild(pend);scrollFeed()}
 function scrollFeed(){const p=document.querySelector("#p-comms .pane");if(p)p.scrollTop=p.scrollHeight}
 function renderCompose(){const el=document.getElementById("compose");
@@ -3940,7 +3972,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"fc46dbd",at:"2026-12-22T05:24:35Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"aa131fe",at:"2026-12-22T05:25:03Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
