@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 8a88f7d</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d7aaa82</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3214,7 +3214,7 @@ function w15Bake(v){const col=(P[v]&&P[v].color)||"#7ff0ff",name=W15.ND[v]||v.to
   return {wall,fl}}
 function w15Draw(g,t,x0,x1,y0,y1){if(!W15.on)return;for(const v of VEN){const M=MOD[v];if(!M)continue;const wx=(M.x+1)*TS,wy=(M.top?M.ty:M.ty+M.th-1)*TS,fy=(M.top?29.5:48.5)*TS-7,fx=(M.x+8.1)*TS;const vis=(x,y,w,h)=>x+w>=x0&&x<=x1&&y+h>=y0&&y<=y1;const a=vis(wx,wy,112,8),b=vis(fx,fy,62,14);if(!a&&!b)continue;const sp=W15.spr[v]||(W15.spr[v]=w15Bake(v));W15.n++;g.save();g.imageSmoothingEnabled=true;const k=on(v)?1:.75;
   if(a){g.globalAlpha=k;g.drawImage(sp.wall,wx,wy,112,8);const pu=reduce?.5:.5+.5*Math.sin(t/1400+M.x);g.globalAlpha=.22*pu*k;g.fillStyle=P[v].color;g.fillRect(wx,wy+(M.top?8:-1),112,1)}
-  if(b){g.globalAlpha=.9*k;g.drawImage(sp.fl,fx,fy,62,14)}g.restore()}g.globalAlpha=1}
+  if(b){if(WV2.plate){g.globalAlpha=.62*k;g.fillStyle="#0d1220";g.fillRect(fx-2,fy-1.5,66,17);g.globalAlpha=.5*k;g.fillStyle=P[v].color;g.fillRect(fx-2,fy-1.5,66,.6);g.fillRect(fx-2,fy+14.9,66,.6)}g.globalAlpha=.9*k;g.drawImage(sp.fl,fx,fy,62,14);if(WV2.plate){g.globalAlpha=.45*k;g.globalCompositeOperation="lighter";g.drawImage(sp.fl,fx,fy,62,14);g.globalCompositeOperation="source-over"}}g.restore()}g.globalAlpha=1}
 window.__w15={on:W15.on,state:()=>({draws:W15.n,baked:Object.keys(W15.spr).length}),W15};
 
 /* w18 terminals (Dec 22): each room totem and each machine on the ship opens a terminal panel (E or tap). Tabs: Overview, Past, Present, Future.
@@ -3276,7 +3276,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","8a88f7d"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","d7aaa82"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3522,6 +3522,13 @@ function wv1Draw(g,t,x0,x1,y0,y1){let any=WV1.dim||WV1.ao||WV1.sp;if(!any)return
   if(s.sp){g.globalCompositeOperation="lighter";g.globalAlpha=on(v)?1:.55;g.drawImage(s.sp,X-PD,Y-PD,Wp+PD*2,Hp+PD*2)}
   g.restore()}}
 window.__wv1={state:()=>({draws:WV1.n,baked:Object.keys(WV1.spr).length}),WV1};
+
+/* wv2 (Dec 22, Fable audit batch 2): (a) 3D wall caps: wall tops/sides inside a venture room take a venture tint (?nocaps); (b) corridor name stencils get a dark backing plate + brighter ink (?nocorrlabel); (c) room chips follow the rooms in the 3D view (?nochips3d). Static, no pulse, CALM-safe. */
+const WV2={caps:!/[?&]nocaps(&|=|$)/.test(location.search),plate:!/[?&]nocorrlabel(&|=|$)/.test(location.search),chips:!/[?&]nochips3d(&|=|$)/.test(location.search),vt:null};
+function wv2Hex(h){h=String(h||"#7ff0ff").replace("#","");if(h.length===3)h=h.replace(/./g,"$&$&");return [parseInt(h.slice(0,2),16)||0,parseInt(h.slice(2,4),16)||0,parseInt(h.slice(4,6),16)||0]}
+function wv2Tile(c,r){if(!WV2.vt){const m=new Map();for(const v of VEN){const M=MOD[v];if(!M)continue;const rgb=wv2Hex(P[v]&&P[v].color),top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6);for(let rr=top;rr<=bot;rr++)for(let cc=M.x;cc<=M.x+15;cc++)m.set(rr*COLS+cc,rgb)}WV2.vt=m}return WV2.vt.get(r*COLS+c)||null}
+function wv2Mix(b,v,a){return [b[0]+(v[0]-b[0])*a,b[1]+(v[1]-b[1])*a,b[2]+(v[2]-b[2])*a]}
+if(WV2.chips){const st=document.createElement("style");st.textContent="#stage.v3d .rl.rl{display:flex}#stage.v3d .rl.hide{display:none}";document.head.appendChild(st)}
 
 function wneDraw(g,t,x0,x1,y0,y1){try{wv1Draw(g,t,x0,x1,y0,y1)}catch(e){}if(!WNE.on)return;const PD=WNE.PAD;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const sp=WNE.spr[v]||(WNE.spr[v]=wneBake(v)),k=on(v)?1:.6,pu=reduce?.5:.5+.5*Math.sin(t/(CALM.on?1700:3100)+vi*.9);WNE.n++;g.save();g.imageSmoothingEnabled=true;g.globalCompositeOperation="lighter";g.globalAlpha=(CALM.on?.55+.04*pu:.55+.3*pu)*k;g.drawImage(sp.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);g.restore()}g.globalAlpha=1}
 window.__wne={on:WNE.on,state:()=>({draws:WNE.n,baked:Object.keys(WNE.spr).length}),WNE};
@@ -4434,14 +4441,14 @@ function w8Post(t,dt){
     if(!it.e){const x0=it.c*TS,y0=it.r*TS,h=it.h,Gp=[],Tp=[],Sp=[];
       for(let i=0;i<4;i++){const wx=x0+CN[i][0]*TS,wy=y0+CN[i][1]*TS;Gp.push(w8P(C,wx,wy,0));Tp.push(w8P(C,wx,wy,h));Sp.push(w8P(C,wx+h*.5,wy+h*.6,0))}
       if(!lod){poly(Sp,"rgba(0,0,0,.2)");poly([Gp[1],Gp[2],Sp[2],Sp[1]],"rgba(0,0,0,.2)");poly([Gp[2],Gp[3],Sp[3],Sp[2]],"rgba(0,0,0,.2)")}
-      const base=w8Col(it.k)||(it.wall?[44,54,82]:[60,60,76]);let bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;
+      let base=w8Col(it.k)||(it.wall?[44,54,82]:[60,60,76]);const wvT=(WV2.caps&&it.wall)?wv2Tile(it.c,it.r):null;if(wvT)base=wv2Mix(base,wvT,.16);let bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;
       for(const [a,b,nx,ny] of ED){const nrx=nx*cs+ny*sn,nry=-nx*sn+ny*cs,fx=(x0+(CN[a][0]+CN[b][0])*TS/2)-cam.x,fy=(y0+(CN[a][1]+CN[b][1])*TS/2)-cam.y,frx=fx*cs+fy*sn,fry=-fx*sn+fy*cs;
         if(nrx*(0-frx)+nry*(150-fry)<=0)continue;
         const L=(.58+.42*(nx*W8L[0]+ny*W8L[1]))*nf,wl=it.wall?.82:1,col="rgb("+Math.round(base[0]*L*wl*.95+6)+","+Math.round(base[1]*L*wl*.95+8)+","+Math.round(base[2]*L*wl*.95+14)+")",A=Gp[a],B=Gp[b],TA=Tp[a],TB=Tp[b];
         poly([A,B,TB,TA],col);if(!lod){const m=.38;poly([A,B,[B[0]+(TB[0]-B[0])*m,B[1]+(TB[1]-B[1])*m],[A[0]+(TA[0]-A[0])*m,A[1]+(TA[1]-A[1])*m]],"rgba(0,0,0,.18)");
         q.strokeStyle="rgba(255,255,255,.22)";q.lineWidth=Math.max(1,PS*.1);q.beginPath();q.moveTo(TA[0],TA[1]);q.lineTo(TB[0],TB[1]);q.stroke()}}
       /* top: the baked tile art, lit */
-      const T0=Tp[0],T1=Tp[1],T3=Tp[3];q.setTransform(T1[0]-T0[0],T1[1]-T0[1],T3[0]-T0[0],T3[1]-T0[1],T0[0],T0[1]);q.drawImage(W8.FL,(x0+M)*2,(y0+M)*2,16,16,0,0,1,1);q.setTransform(1,0,0,1,0,0);
+      const T0=Tp[0],T1=Tp[1],T3=Tp[3];q.setTransform(T1[0]-T0[0],T1[1]-T0[1],T3[0]-T0[0],T3[1]-T0[1],T0[0],T0[1]);q.drawImage(W8.FL,(x0+M)*2,(y0+M)*2,16,16,0,0,1,1);q.setTransform(1,0,0,1,0,0);if(wvT){poly(Tp,"rgba("+wvT[0]+","+wvT[1]+","+wvT[2]+",.34)");q.strokeStyle="rgba("+wvT[0]+","+wvT[1]+","+wvT[2]+",.7)";q.lineWidth=Math.max(1,PS*.16);q.beginPath();q.moveTo(Tp[0][0],Tp[0][1]);q.lineTo(Tp[1][0],Tp[1][1]);q.stroke()}
       if(!it.wall){for(const P of [Gp,Tp])for(const p of P){bx0=Math.min(bx0,p[0]);bx1=Math.max(bx1,p[0]);by0=Math.min(by0,p[1]);by1=Math.max(by1,p[1])}hits.push({x0:bx0,x1:bx1,y0:by0,y1:by1,wx:x0+TS/2,wy:y0+TS/2})}
       continue}
     const e=it.e,p=it.p,ps=PS*p[2],S=W8.sp,sg=W8.sq,k=W8.k;
@@ -4513,7 +4520,7 @@ function frame(t){
     const lead=AG[e.id]&&(AG[e.id].role==="lead"||AG[e.id].v==="trib3");
     const show=X>-5&&X<105&&Y>-5&&Y<105&&(e===ME||!far||e.state==="approval");
     e.tag.style.left=X+"%";e.tag.style.top=Y+"%";e.tag.className="nt "+(e===ME?"me":e.state)+(e.guest?" guest":"")+(show?"":" hide");if(!e.tagC&&e.L.ring){e.tagC=1;e.tag.style.boxShadow=`inset 0 -2px 0 ${e.L.ring}`}});
-  for(const k in RLAB){const [c,r]=RLPOS[k],X=sx(c*TS),Y=sy(r*TS);RLAB[k].style.left=X+"%";RLAB[k].style.top=Y+"%";RLAB[k].className="rl"+(VW<700||z<.75&&MOB()?" code":"")+(far&&X>0&&X<100&&Y>0&&Y<100?"":" hide")}
+  const wvC=(WV2.chips&&W8.v)?w8C():null;for(const k in RLAB){const [c,r]=RLPOS[k];let X=sx(c*TS),Y=sy(r*TS);if(wvC){const pp=w8P(wvC,c*TS,r*TS,10);X=pp[0]/wvC.dw*100;Y=pp[1]/wvC.dh*100}RLAB[k].style.left=X+"%";RLAB[k].style.top=Y+"%";RLAB[k].className="rl"+(VW<700||z<.75&&MOB()?" code":"")+(far&&X>0&&X<100&&Y>0&&Y<100?"":" hide")}
   w8Post(t,dt);requestAnimationFrame(frame);
 }
 function animProps(t,gq){const g=gq||GMAIN,R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)},bl=k=>Math.floor(t/k)%2;
@@ -6739,7 +6746,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"8a88f7d",at:"2026-12-22T20:39:58Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"d7aaa82",at:"2026-12-22T20:41:35Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
