@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 8515ed5</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 7956995</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2799,8 +2799,34 @@ function w3Droid(q,e,p,ps,t,a0){const z=w3Pose(e,t),R=!reduce,ph=z.ph,m=z.m,work
   q.fillStyle=R&&(Math.floor(t/500)%2)?"#7ff0ff":"#3aa3b5";q.beginPath();q.arc(hx+(R?Math.sin(t/700+ph)*.4:0)*ps,hy-Rh-3*ps,.75*ps,0,6.283);q.fill();
   pods.filter(o=>o.D>=0).forEach(drawPod);
   q.globalAlpha=1;return true}
+/* z3 droidgl */
+const W3GL=!/[?&]nodroidgl/.test(location.search),W3G={c3:undefined,w:new Float32Array(40),sz:224,lt:0};
+function w3DroidGL(q,e,p,ps,t,a0){
+  if(!W3GL||W8.low)return false;
+  if(W3G.c3===undefined){W3G.c3=null;try{if(typeof BriefChar3D!=="undefined"){const co=typeof FB!=="undefined"&&FB.coarse;W3G.sz=co?128:192;W3G.gap=co?66:24;W3G.c3=BriefChar3D.make(W3G.sz,W3G.sz)}}catch(_){W3G.c3=null}}
+  if(!W3G.c3)return false;
+  const z=w3Pose(e,t),R=!reduce,ph=z.ph,work=!(e.path&&e.path.length>0)&&e.state==="working",talk=R&&(work||e.state==="planning"||e.state==="meeting"),
+    rho=z.yaw+z.st+W8.yaw,gz=Math.max(-1,Math.min(1,(z.hd+z.err*.5)*1.4)),
+    bob=R?Math.sin(t/520+ph)*.5:0,hov=bob+(R&&e.state==="approval"?Math.abs(Math.sin(t/260)):0),
+    amp=talk?.45+.3*Math.abs(Math.sin(t/230)):.12;
+  for(let i=0;i<40;i++)W3G.w[i]=talk?Math.sin(i*.9+t/90)*Math.sin(i*.31+t/310):Math.sin(i*.4+t/700)*.25;
+  const bl=R&&(t%4300)<140?.12:1;
+  if(t-W3G.lt>=W3G.gap)try{W3G.lt=t;W3G.c3.render({t:t/1000,amp,blink:bl,yaw:rho,pitch:R?Math.sin(t/1700+ph)*.04+(work?.1:0):0,cam:0,sway:R?Math.sin(t/2100+ph)*.5:0,breath:R?Math.sin(t/1000+ph):0,gaze:[gz,0],A:"#7ff0ff",B:"#6a8cff",w:W3G.w})}catch(_){W3G.c3=null;return false}
+  const S=W3G.c3.canvas,size=30*ps*.8,cx=p[0],gy=p[1]+ps,top=gy-size*.5-(1.0/2.75)*size*-1+0;
+  /* canvas centre sits 1.0 unit (of 2.75) above the lowest hover ring */
+  const cyc=gy-(1.0/2.75)*size-hov*ps*.6;
+  q.globalAlpha=a0;q.imageSmoothingEnabled=true;q.imageSmoothingQuality="low";
+  /* soft contact shadow + hover glow on the floor */
+  q.save();q.translate(cx,gy);q.scale(1,.38);let g=q.createRadialGradient(0,0,0,0,0,9*ps);g.addColorStop(0,"rgba(0,0,0,"+(.5-hov*.04)+")");g.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g;q.beginPath();q.arc(0,0,9*ps,0,6.283);q.fill();
+  q.globalCompositeOperation="lighter";g=q.createRadialGradient(0,0,0,0,0,11*ps);g.addColorStop(0,"rgba(80,200,255,.34)");g.addColorStop(.6,"rgba(40,120,255,.12)");g.addColorStop(1,"rgba(40,120,255,0)");q.fillStyle=g;q.beginPath();q.arc(0,0,11*ps,0,6.283);q.fill();q.restore();
+  /* glossy floor reflection (squashed mirror, fades out) */
+  q.save();q.globalAlpha=a0*.16;q.translate(cx,gy+(1.0/2.75)*size*.15);q.scale(1,-.42);q.drawImage(S,-size/2,-size*(.5+1.0/2.75*.0)-(1.0/2.75)*size,size,size);q.restore();
+  q.globalAlpha=a0;q.drawImage(S,cx-size/2,cyc-size/2,size,size);
+  /* bloom: the same render, small and additive, gives the emissive eyes and rings a halo */
+  q.save();q.globalCompositeOperation="lighter";q.globalAlpha=a0*.1;q.imageSmoothingQuality="high";q.drawImage(S,cx-size*.55,cyc-size*.55,size*1.1,size*1.1);q.restore();
+  q.globalAlpha=1;return true}
 function w3Draw(q,e,p,ps,t,a0){
-  if(W3D&&e.id==="trib3.lead")return w3Droid(q,e,p,ps*.8,t,a0);
+  if(W3D&&e.id==="trib3.lead")return w3DroidGL(q,e,p,ps,t,a0)||w3Droid(q,e,p,ps*.8,t,a0);
   const L=e.L;if(!L)return false;const z=w3Pose(e,t),moving=z.m>.5||(e.path&&e.path.length>0),fr=moving?Math.floor((e.walk||0)/110)%4:0,blink=(t%4200)<120,work=!(e.path&&e.path.length>0)&&e.state==="working";
   const low=W8.low||ps<2.4,NS=low?3:5,hi=ps>=2.6&&L.hd;
   /* sources: front + back art, as (img,sx,sy,sw,sh) and the world size of the card */
@@ -5126,7 +5152,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"8515ed5",at:"2026-12-22T18:01:08Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"7956995",at:"2026-12-22T18:06:56Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
