@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 38d5862</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 035d9f0</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3507,7 +3507,7 @@ function scrollFeed(){const p=document.querySelector("#p-comms .pane");if(p)p.sc
 function renderCompose(){const el=document.getElementById("compose");
   if(!can()){el.innerHTML=`<p class="note">${S.mode==="locked"?'Locked. <button class="btn sm" id="unl">Unlock</button>':"You're watching live. Only the captain can talk to Jarvis."}${!/claude/.test(location.hostname)&&!RUN&&S.mode!=="locked"?' <button class="btn sm go" id="jcon" type="button">Captain? Connect your Mac to talk to Jarvis</button>':""}</p>`;const jc=el.querySelector("#jcon");if(jc)jc.onclick=()=>document.getElementById("mode").click();return}
   if(el.querySelector("#jf")){el.querySelector("#jf button.go").disabled=!!S.jbusy;return}
-  el.innerHTML=`<div class="chips">${["Morning briefing: what matters today?","What's blocked across the ship?","Swarm House Bl3nd and Trib3 Media on TAKEOFF promo","Get Acorp leads moving this week"].map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  el.innerHTML=`${typeof tcQA==="function"?tcQA():""}<div class="chips">${["Morning briefing: what matters today?","What's blocked across the ship?","Swarm House Bl3nd and Trib3 Media on TAKEOFF promo","Get Acorp leads moving this week"].map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div>
    <form id="jf"><label class="sr" for="ji">Message Jarvis</label><textarea id="ji" placeholder="Tell Jarvis what you need…" maxlength="2000" required></textarea><button class="btn go">Send to Jarvis</button><div class="jnow"><a class="btn sm go" href="${esc(JCHAT())}" target="_blank" rel="noopener">💬 Talk to Jarvis now</a><span class="note">Opens the project chat for an instant answer. Here, status questions answer right away; other asks wait for Jarvis's hourly pass.</span></div>${sample?"":RUN?'<p class="note">Live through your Mac runner. Jarvis\'s Notion edits and outreach come back as approvals for you to tap.</p>':'<p class="note">Jarvis answers when this page runs on claude.ai or is connected to your Mac.</p>'}</form>`;
   el.querySelector("#jf button.go").disabled=!!S.jbusy}
 function renderBadge(){const b=document.getElementById("cbadge");b.hidden=!S.unread;b.textContent=S.unread}
@@ -4797,7 +4797,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"38d5862",at:"2026-12-22T09:49:30Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"035d9f0",at:"2026-12-22T10:00:24Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5418,6 +5418,115 @@ const o=K.modal("tbu8","🧭 Command view",render,{onclick:(e,m)=>{const b=e.tar
  if(b.dataset.u8v){K.close("tbu8");try{select(b.dataset.u8v,false)}catch(x){}return}
  if(b.dataset.u8dm){K.close("tbu8");const d=document.getElementById("dmhubbtn");if(d)d.click()}}});
 K.entry("tbu8b","🧭","Command view",()=>K.open("tbu8"));
+})();
+
+
+/* tc shared */
+const tcOn=f=>!new RegExp("[?&]no"+f+"(&|=|$)").test(location.search);
+const tcCss=document.createElement("style");tcCss.textContent=`
+.tcrow{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.tcqa{display:grid;gap:6px;margin:0 0 8px}.tcqa .tcq{display:flex;gap:6px;flex-wrap:wrap}
+.tcqa button{min-height:44px;border-radius:99px;padding:6px 14px;font-size:14px;border:1px solid #2c6b4c;background:#17402c;color:#baf5d3;cursor:pointer}
+.tcqa button:focus-visible,.tbm .tcrp:focus-visible{outline:2px solid #ffd56b;outline-offset:2px}
+.tcans{margin:0;padding:10px 12px;border-radius:10px;border:1px solid #33405a;background:#141a24;color:#eef3fa;font-size:15px;line-height:1.45}
+.tcans b{color:#ffe3a3}.tcans ul{margin:6px 0 0;padding-left:18px}.tcans li{margin:3px 0}
+.tbm .tcrp{display:grid;gap:3px;width:100%;min-height:56px;padding:10px 12px;border-radius:10px;border:1px solid #2c374b;border-left:5px solid var(--sc,#b48cff);background:#141a24;color:#eef3fa;text-align:left;font:15px/1.35 system-ui,sans-serif;cursor:pointer}
+.tbm .tcrp b{font-size:16px}.tbm .tcrp .tk{font-size:13px;color:#cfd8e6}.tbm .tcrp .nx{font-size:14px;color:#ffe3a3}
+.tbm .tclog{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tbm .tclog li{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:8px 10px;min-height:44px;border-radius:9px;background:#141a24;font-size:14px;line-height:1.4;border-left:4px solid var(--sc,#7ff0ff)}
+.tbm .tclog time{font-size:13px;color:#b4bdcb}
+#tcms{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;max-width:min(92vw,420px);padding:10px 16px;border-radius:12px;border:1px solid #2c6b4c;background:#10281d;color:#baf5d3;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}
+#tcms[hidden]{display:none}
+#cvm,#inm{z-index:60}`;document.head.appendChild(tcCss);
+const tcCap=()=>can()&&!window.TRIB3_TEAM&&!window.TRIB3_GUEST;
+function tcReplied(){const O=S.outreach||{},Q=Object.values(O.sequences||{}),by={};
+ const ent=k=>by[k]||(by[k]={key:k,at:0,seqs:[]});
+ Q.forEach(q=>{if(!q.leadKey||q.state==="rejected")return;const inb=q.inbound||[];if(!inb.length&&q.state!=="replied")return;
+  const e=ent(q.leadKey);e.seqs.push(q);e.at=Math.max(e.at,tms(q.repliedAt),...inb.map(m=>tms(m.at)))});
+ Object.entries(S.leads||{}).forEach(([k,l])=>{const t=tms(l.crm&&l.crm.replied);if(t){const e=ent(l.key||k);e.at=Math.max(e.at,t)}});
+ return Object.values(by).sort((a,b)=>b.at-a.at)}
+function tcLead(k){const L=S.leads||{};return L[k]||Object.values(L).find(l=>l.key===k)||{}}
+
+/* tc f03 */
+(function(){if(!tcOn("f03")||!tbKit.ok())return;const K=tbKit;
+function nextStep(e,l){const R=Object.values((S.outreach||{}).replies||{}),ids=new Set(e.seqs.map(q=>q.id));
+ if(R.some(r=>ids.has(r.sequenceId)&&r.state==="pending_approval"))return "Your reply is drafted and waiting on your OK";
+ let sm=null;try{sm=cvSum(e.key)}catch(_){}
+ if(sm&&sm.next)return `Next: ${("Email "+(sm.nextN||"")).trim()} · ${cvWhen(sm.next)}`;
+ if(sm&&sm.wait)return "Waiting on your OK";
+ const tt=tms(l.crm&&l.crm.tourDate);if(tt&&tt>Date.now())return "Tour on "+cvWhen(tt);
+ if(e.seqs.length&&e.seqs.every(q=>["bounced","optout","stopped"].includes(q.state)))return "Sequence stopped, nothing scheduled";
+ return "No next step set yet. Open it to decide."}
+function render(){if(!tcCap())return `<p class="tbn">The reply inbox is for the Captain.</p>`;
+ const L=tcReplied().slice(0,40);
+ if(!L.length)return `<p class="tbn">No replies yet. When a lead writes back it shows up here, newest first.</p>`;
+ return `<p class="tbn">Leads that wrote back, newest reply first. Tap one to open the conversation.</p>`+L.map(e=>{const l=tcLead(e.key),co=l.company||(e.seqs[0]&&e.seqs[0].company)||"Lead",pr=shortP(l.property||(e.seqs[0]&&e.seqs[0].property)||""),st=l.stage?stg(l):"";
+  return `<button type="button" class="tcrp" data-tcrp="${esc(e.key)}" style="--sc:${esc(STC[st]||"#b48cff")}" aria-label="${esc(co)}. ${e.at?"Replied "+esc(ago(e.at)):"Replied"}. ${esc(nextStep(e,l))}. Opens the conversation."><b>${esc(co)}${pr?" · "+esc(pr):""}</b><span class="tk">📥 ${e.at?"Replied "+esc(ago(e.at)):"Replied (time not recorded)"}${st?" · stage: "+esc(st):""}</span><span class="nx">${esc(nextStep(e,l))}</span></button>`}).join("")}
+K.modal("tcf3","📥 Replies",render,{onclick:(e,m)=>{const b=e.target.closest("[data-tcrp]");if(!b||!tcCap())return;K.close("tcf3");try{openConvo(b.dataset.tcrp)}catch(x){}}});
+K.entry("tcf3b","📥","Replies",()=>K.open("tcf3"));
+})();
+
+/* tc f12 */
+(function(){if(!tcOn("f12"))return;
+const needs=()=>{const out=[];let n=0;try{n=nbCount()}catch(_){}
+ let items=[];try{items=(nbLive()?nbItems():nbOffline())||[]}catch(_){}
+ let ap=0;try{ap=outQ().length}catch(_){}
+ if(!n&&!ap&&!items.length)return `<b>Nothing is waiting on you right now.</b>`;
+ items.slice(0,3).forEach(x=>out.push(esc(String(x.title||"").slice(0,90))));
+ return `<b>${n||items.length} thing${(n||items.length)===1?"":"s"} need${(n||items.length)===1?"s":""} you.</b>${ap?` ${ap} email${ap===1?"":"s"} waiting on your OK.`:""}${out.length?`<ul>${out.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}`};
+const tours=()=>{const T=ymdL(new Date()),Ls=Object.values(S.leads||{}).filter(l=>l.crm&&l.crm.tourDate),now=Date.now();
+ const td=Ls.filter(l=>ymdL(new Date(tms(l.crm.tourDate)))===T).sort((a,b)=>tms(a.crm.tourDate)-tms(b.crm.tourDate));
+ const f=l=>`<li>${esc(new Date(tms(l.crm.tourDate)).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}))} · ${esc(l.company||"Lead")}${l.property?" · "+esc(shortP(l.property)):""}</li>`;
+ if(td.length)return `<b>${td.length} tour${td.length===1?"":"s"} today.</b><ul>${td.map(f).join("")}</ul>`;
+ const nx=Ls.filter(l=>tms(l.crm.tourDate)>now).sort((a,b)=>tms(a.crm.tourDate)-tms(b.crm.tourDate))[0];
+ return `<b>No tours today.</b>${nx?` Next one: ${esc(nx.company||"Lead")}, ${esc(cvWhen(tms(nx.crm.tourDate)))}.`:" None booked yet."}`};
+const usage=()=>{const pc=(typeof CREW!=="undefined"&&CREW&&CREW.pacing)||{},lt=pc.latest||{};
+ if(lt.weekly==null)return `<b>No usage reading yet.</b> The squad asks for one each morning.`;
+ return `<b>Weekly usage: ${esc(lt.weekly)}%</b>${pc.band?` (target: ${esc(pc.band)})`:""}.${lt.fiveHour!=null?` 5-hour window: ${esc(lt.fiveHour)}%.`:""}${lt.at?` Reading from ${esc(bldFmt(Date.parse(lt.at)))}.`:""}${pc.hold&&pc.hold.reason&&!/^none/i.test(pc.hold.reason)?` Hold: ${esc(pc.hold.reason)}.`:""}`};
+const QA={needs:["What needs me?",needs],tours:["Today's tours",tours],usage:["Usage?",usage]};
+window.tcQA=function(){return can()?`<div class="tcqa" id="tcqa"><div class="tcq" role="group" aria-label="Quick questions">${Object.entries(QA).map(([k,v])=>`<button type="button" data-tcqa="${k}">${v[0]}</button>`).join("")}</div><p class="tcans" id="tcans" role="status" hidden></p></div>`:""};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tcqa]");if(!b||!can())return;const a=document.getElementById("tcans");if(!a)return;
+ let h="";try{h=QA[b.dataset.tcqa][1]()}catch(x){h="Couldn't work that out just now."}a.innerHTML=h;a.hidden=false;
+ document.querySelectorAll("#tcqa [data-tcqa]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))});
+const c=document.getElementById("compose");if(c&&c.querySelector("#jf")&&!c.querySelector("#tcqa")&&can())c.insertAdjacentHTML("afterbegin",tcQA());
+})();
+
+/* tc d03 */
+(function(){if(!tcOn("d03")||!tbKit.ok())return;const KEY="trib3-ms-tc";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}};
+const bookN=()=>Array.isArray(S.bk)?S.bk.filter(r=>/^(booked|confirmed|completed|done|paid)$/i.test(String(r.status||""))&&r.rate!==0).length:null;
+const M=[["reply","First reply","A lead wrote back. Your first reply is in.",()=>S.outreach?tcReplied().length>0:null],
+ ["tour","First tour","Your first tour is on the calendar.",()=>{const L=Object.values(S.leads||{});return L.length?L.some(l=>l.crm&&l.crm.tourDate):null}],
+ ["booking","First booking","Your first studio booking is in.",()=>{const n=bookN();return n==null?null:n>0}],
+ ["lease","Lease signed","A lease just moved to Signed.",()=>{const L=Object.values(S.leads||{});return L.length?L.some(l=>stg(l)==="Signed"):null}]];
+let el=null,tm=0;
+function toast(t){if(!el){el=document.createElement("div");el.id="tcms";el.setAttribute("role","status");el.hidden=true;document.body.appendChild(el)}
+ el.textContent="✨ "+t;el.hidden=false;clearTimeout(tm);tm=setTimeout(()=>{el.hidden=true},6000)}
+function tick(){if(!tcCap()||!(RW&&RW.ok))return;let ch=false;
+ for(const [k,name,msg,fn] of M){let v=null;try{v=fn()}catch(_){}if(v==null)continue;const o=st[k];
+  if(!o){st[k]=v?{done:1,quiet:1}:{armed:1};ch=true}
+  else if(o.armed&&v){st[k]={done:1,at:Date.now()};ch=true;toast(name+": "+msg)}}
+ if(ch)save()}
+setInterval(tick,5000);
+window.tcMilestones=()=>M.filter(m=>st[m[0]]&&st[m[0]].at).map(m=>({k:m[0],name:m[1],at:st[m[0]].at}));
+})();
+
+/* tc d04 */
+(function(){if(!tcOn("d04")||!tbKit.ok())return;const K=tbKit;
+const clip=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1)+"…":t};
+function collect(){const E=[];
+ Object.values(S.comms||{}).forEach(c=>{if(c.kind!=="event"||!c.t||!c.text)return;E.push({t:+c.t,x:clip(c.text,160),c:c.err?"#ff6a4d":(P[c.room]&&P[c.room].color)||"#7ff0ff"})});
+ let runs=[];try{runs=crewLive().runs||[]}catch(_){}
+ runs.forEach(r=>{const t=Date.parse(r.end||"");if(!t||!r.summary)return;const w=/skip/i.test(r.status||"")?"was skipped":/cut|fail/i.test(r.status||"")?"stopped early":"finished";E.push({t,x:`Squad run "${clip(r.label||r.task||r.id,50)}" ${w}. ${clip(r.summary,110)}`,c:"#6cc6ff"})});
+ Object.values((S.outreach||{}).sequences||{}).forEach(q=>(q.inbound||[]).forEach(m=>{const t=tms(m.at);if(t)E.push({t,x:`${q.toName||q.to||"A contact"} at ${q.company||"a lead"} replied.`,c:"#b48cff"})}));
+ try{(window.tcMilestones?tcMilestones():[]).forEach(m=>E.push({t:m.at,x:`Milestone reached: ${m.name}.`,c:"#5fe3a1"}))}catch(_){}
+ const b=Date.parse(BUILD&&BUILD.at||"");if(b)E.push({t:b,x:`This copy of the ship was built (${BUILD.id}).`,c:"#ffc547"});
+ return E.filter(e=>e.t<=Date.now()+6e4).sort((a,b)=>b.t-a.t).slice(0,50)}
+function render(){if(!tcCap())return `<p class="tbn">The ship log is for the Captain.</p>`;
+ const L=collect();if(!L.length)return `<p class="tbn">Nothing logged yet. Runs finishing, replies and builds show up here, newest first.</p>`;
+ return `<p class="tbn">The last ${L.length} things that really happened, newest first.</p><ul class="tclog">${L.map(e=>`<li style="--sc:${esc(e.c)}"><time datetime="${new Date(e.t).toISOString()}" title="${esc(new Date(e.t).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}">${esc(ago(e.t))}</time><span>${esc(e.x)}</span></li>`).join("")}</ul>`}
+K.modal("tcd4","📜 Ship log",render);
+K.entry("tcd4b","📜","Ship log",()=>K.open("tcd4"));
 })();
 
 }
