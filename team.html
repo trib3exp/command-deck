@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build abd12d9</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build dadf17f</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -5126,7 +5126,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"abd12d9",at:"2026-12-22T17:58:04Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"dadf17f",at:"2026-12-22T17:59:28Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5897,12 +5897,13 @@ K.entry("tcd4b","📜","Ship log",()=>K.open("tcd4"));
 
 
 
+
 /* y1 brief */
 (function(){if(/[?&]nobrief(&|=|$)/.test(location.search)||!window.tbKit||!tbKit.ok())return;
 const BR=/*BRIEF_DATA*/{"enabled": false, "today": "", "history": []}/*END_BRIEF_DATA*/;
 const MP4_URI=/*BRIEF_MP4*/""/*END_BRIEF_MP4*/,PDF_URI=/*BRIEF_PDF*/""/*END_BRIEF_PDF*/;
 if(!BR||!BR.enabled||!BR.history||!BR.history.length)return;
-/* Jarvie 3D: a real raymarched (signed distance field) floating drone-robot in WebGL, no libraries (TRIB3 reference image Dec 22: striped sphere core, cream shell, copper rings, ribbed thrusters, purple nozzle, top fins). Glass face,
+/* Jarvie 3D: a real raymarched (signed distance field) floating drone-robot in WebGL, no libraries (TRIB3 reference Dec 22 #2: glossy white round bot, dark blue glass face with smiling eyes, teal fins and chest plate with a 3, waving arm, hover rings). Glass face,
    emissive eyes, MOUTH = the voice waveform drawn on the glass, studio key/rim lights, soft AO, orbiting camera.
    BriefChar3D.make(w,h) -> {canvas, render(u)} or null when WebGL is unavailable (the 2D character is the fallback). */
 (function(G){
@@ -5916,52 +5917,52 @@ float sdE(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1
 float cap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
 float rc(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 ba=b-a;float l2=dot(ba,ba);float rr=r1-r2;float a2=l2-rr*rr;float il2=1./l2;vec3 pa=p-a;float y=dot(pa,ba);float z=y-l2;vec3 w=pa*l2-ba*y;float x2=dot(w,w);float y2=y*y*l2;float z2=z*z*l2;float k=sign(rr)*rr*rr*x2;if(sign(z)*a2*z2>k)return sqrt(x2+z2)*il2-r2;if(sign(y)*a2*y2<k)return sqrt(x2+y2)*il2-r1;return (sqrt(x2*a2*il2)+y*rr)*il2-r1;}
 float tor(vec3 p,vec2 t){vec2 q=vec2(length(p.xz)-t.x,p.y);return length(q)-t.y;}
-vec3 lc(vec3 p){p.y-=uBreath*.07;p-=vec3(0.,.1,0.);p=rZ(-.2+uSway*.07)*(rX(-uPitch)*(rY(-uYaw)*p));return p+vec3(0.,.1,0.);}
+vec3 lc(vec3 p){p.y-=uBreath*.07;p-=vec3(0.,.1,0.);p=rZ(uSway*.05)*(rX(-uPitch)*(rY(-uYaw)*p));return p+vec3(0.,.1,0.);}
 vec2 mp(vec3 w){vec3 q=lc(w);
- float core=length(q-vec3(0.,.1,0.))-.52;
- float shell=sdE(q-vec3(.44,-.14,-.2),vec3(.46,.42,.4));
- float ring=tor((q-vec3(-.4,.1,0.)).yxz,vec2(.335,.04));
- float ring2=tor((q-vec3(.34,-.12,.14)).xzy,vec2(.17,.035));
- float t1=cap(q,vec3(.5,-.2,-.05),vec3(.84,-.72,-.1),.12),t2=cap(q,vec3(.3,-.14,.13),vec3(.66,-.7,.1),.12);
- float th=min(t1,t2);
- float nz=min(cap(q,vec3(.85,-.74,-.1),vec3(.9,-.82,-.1),.1),cap(q,vec3(.68,-.72,.1),vec3(.73,-.8,.1),.1));
- float fn=rc(q,vec3(-.22,.5,0.),vec3(-.18,.92,0.),.1,.15);fn=min(fn,rc(q,vec3(.28,.46,-.06),vec3(.4,.86,-.06),.1,.15));
- float front=rc(q,vec3(-.14,-.38,.2),vec3(-.36,-.8,.3),.13,.19);
- float cp=min(cap(q,vec3(-.5,.3,.2),vec3(-.56,.34,.28),.07),cap(q,vec3(-.55,.1,.18),vec3(-.6,.12,.26),.07));
- vec2 r=vec2(core,1.);
- if(shell<r.x)r=vec2(shell,2.);
- float cu=min(ring,ring2);if(cu<r.x)r=vec2(cu,5.);
- if(th<r.x)r=vec2(th,3.);
- if(nz<r.x)r=vec2(nz,4.);if(front<r.x)r=vec2(front,4.);
- if(fn<r.x)r=vec2(fn,6.);if(cp<r.x)r=vec2(cp,6.);return r;}
+ float head=sdE(q-vec3(0.,.3,0.),vec3(.62,.5,.5));
+ float cap2=sdE(q-vec3(0.,.78,0.),vec3(.24,.09,.2));
+ float ear=min(sdE(q-vec3(.64,.3,0.),vec3(.1,.2,.2)),sdE(q-vec3(-.64,.3,0.),vec3(.1,.2,.2)));
+ float body=sdE(q-vec3(0.,-.45,0.),vec3(.4,.36,.34));
+ vec3 sh=vec3(.34,-.36,.04);float wv=sin(uT*5.2)*.25+.05;vec3 qa=sh+rZ(-wv)*(q-sh);
+ float arm=rc(qa,sh,vec3(.74,-.1,.08),.115,.1);float hand=sdE(qa-vec3(.8,-.04,.08),vec3(.13,.17,.1));
+ float arm2=rc(q,vec3(-.34,-.4,.02),vec3(-.62,-.62,.06),.115,.1);
+ float fin=min(rc(q,vec3(.6,.5,0.),vec3(.68,.88,-.02),.075,.035),rc(q,vec3(-.6,.5,0.),vec3(-.68,.88,-.02),.075,.035));
+ float wh=min(head,min(cap2,min(ear,min(body,min(arm,min(hand,arm2))))));
+ float ringA=tor(w-vec3(0.,-1.2,0.),vec2(.95,.012)),ringB=tor(w-vec3(0.,-1.2,0.),vec2(.7,.01));
+ vec2 r=vec2(wh,2.);if(fin<r.x)r=vec2(fin,3.);float rg=min(ringA,ringB);if(rg<r.x)r=vec2(rg,7.);return r;}
 vec3 nor(vec3 p){vec2 k=vec2(1.,-1.)*.0015;return normalize(k.xyy*mp(p+k.xyy).x+k.yyx*mp(p+k.yyx).x+k.yxy*mp(p+k.yxy).x+k.xxx*mp(p+k.xxx).x);}
-vec3 env(vec3 r){vec3 c=mix(vec3(.04,.05,.1),vec3(.55,.66,.9),smoothstep(-.3,.9,r.y));c+=vec3(1.,.97,.92)*pow(max(dot(r,normalize(vec3(-.45,.75,.55))),0.),30.)*2.2;c+=uB*pow(max(dot(r,normalize(vec3(.8,.15,-.55))),0.),12.)*1.2;c=mix(c,uA*.25,smoothstep(.0,-.8,r.y)*.7);return c;}
+vec3 env(vec3 r){vec3 c=mix(vec3(.05,.1,.3),vec3(.6,.75,1.),smoothstep(-.3,.9,r.y));c+=vec3(1.,.97,.92)*pow(max(dot(r,normalize(vec3(-.45,.75,.55))),0.),30.)*2.2;c+=uB*pow(max(dot(r,normalize(vec3(.8,.15,-.55))),0.),12.)*1.2;c=mix(c,uA*.35,smoothstep(.0,-.8,r.y)*.7);return c;}
+float eyeArc(vec2 e,float bl){e.y/=max(bl,.12);vec2 c=vec2(0.,-.12);float d=abs(length(e-c)-.15)-.013;float up=smoothstep(-.01,.01,e.y);return (1.-smoothstep(0.,.012,d))*up+exp(-pow(max(d,0.)/.03,2.))*up*.5;}
 void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
- vec3 tg=vec3(.22,-.12,0.);float d0=6.6;vec3 ro=tg+vec3(sin(uCam)*d0,.15,cos(uCam)*d0);
+ vec3 tg=vec3(.1,-.2,0.);float d0=6.6;vec3 ro=tg+vec3(sin(uCam)*d0,.9,cos(uCam)*d0);
  vec3 fw=normalize(tg-ro),rt=normalize(cross(fw,vec3(0.,1.,0.))),up=cross(rt,fw);vec3 rd=normalize(fw*2.4+rt*uv.x+up*uv.y);
  float t=0.;vec2 m=vec2(1e3,0.);bool hit=false;
- vec3 oc=ro-tg;float bb=dot(oc,rd),cc=dot(oc,oc)-2.4;float disc=bb*bb-cc;
- if(disc>0.){t=max(0.,-bb-sqrt(disc));for(int i=0;i<64;i++){m=mp(ro+rd*t);if(m.x<.0015){hit=true;break;}t+=m.x*.9;if(t>8.)break;}}
+ vec3 oc=ro-tg;float bb=dot(oc,rd),cc=dot(oc,oc)-3.6;float disc=bb*bb-cc;
+ if(disc>0.){t=max(0.,-bb-sqrt(disc));for(int i=0;i<72;i++){m=mp(ro+rd*t);if(m.x<.0015){hit=true;break;}t+=m.x*.9;if(t>9.)break;}}
  if(!hit){gl_FragColor=vec4(0.);return;}
  vec3 p=ro+rd*t,n=nor(p);float id=m.y;vec3 q=lc(p);
- vec3 alb=vec3(.9,.84,.85);float gl=.35;vec3 emi=vec3(0.);
- if(id==1.){float ang=atan(q.x,q.z);float s=floor((ang+3.14159)/.5236);float k=mod(s,4.);
-  alb=k<.5?vec3(.1,.04,.07):k<1.5?vec3(.88,.82,.82):k<2.5?vec3(.1,.04,.07):vec3(.76,.4,.2);gl=.4;
-  float face=(1.-smoothstep(.5,.66,abs(ang)))*smoothstep(-.05,.08,q.z)*(1.-smoothstep(.2,.3,abs(q.y-.05)-.12));
-  if(face>0.){alb=mix(alb,vec3(.01,.015,.035),face);gl=mix(gl,1.,face);
+ vec3 alb=vec3(.93,.94,.97);float gl=.7;vec3 emi=vec3(0.);
+ if(id==2.){
+  vec2 fc=vec2(q.x/.5,(q.y-.3)/.3);float fm=(1.-smoothstep(.93,1.,length(fc)))*smoothstep(.12,.2,q.z);
+  if(fm>0.){alb=mix(alb,vec3(.005,.02,.12),fm);gl=mix(gl,1.,fm);
+   emi+=vec3(.03,.12,.8)*fm*(.1+.5*pow(length(fc),3.));
    float bl=max(uBlink,.1);
-   for(int s2=-1;s2<=1;s2+=2){vec2 e=vec2(q.x-float(s2)*.15-uGaze.x*.03,q.y-.16-uGaze.y*.02);vec2 ee=e*vec2(1./.075,1./(.06*bl));float kk=exp(-dot(ee,ee));emi+=mix(uA,vec3(1.),.6)*kk*(.9+uAmp*.7)*face;emi+=uA*exp(-dot(ee,ee)*.18)*.25*face;}
-   float xs=clamp((q.x+.24)/.48,0.,1.)*39.;int i0=int(floor(xs));float w0=0.,w1=0.;for(int i=0;i<40;i++){if(i==i0)w0=uW[i];if(i==i0+1)w1=uW[i];}float wv=mix(w0,w1,fract(xs));
-   float ly=-.06+wv*.09*(.45+uAmp);float line=exp(-pow((q.y-ly)/.011,2.))*step(abs(q.x),.24);float glow=exp(-pow((q.y-ly)/.045,2.))*step(abs(q.x),.26)*.2;emi+=(mix(vec3(1.),uA,.25)*line*1.7+uA*glow)*face;}}
- if(id==3.){alb=vec3(.68,.7,.77);float rb=sin(dot(q,normalize(vec3(.34,-.52,-.05)))*70.);alb*=.85+.15*rb;gl=.5;}
- if(id==4.){alb=vec3(.34,.29,.5);gl=.3;if(q.y<-.7)alb*=.5;emi+=uA*smoothstep(-.78,-.9,q.y)*.9;}
- if(id==5.){alb=vec3(.78,.42,.2);gl=.55;}
- if(id==6.)alb=vec3(.93,.87,.89);
+   for(int s2=-1;s2<=1;s2+=2){vec2 e=vec2(q.x-float(s2)*.2-uGaze.x*.03,q.y-.34-uGaze.y*.02);float k=eyeArc(e,bl);emi+=mix(uA,vec3(.85,1.,1.),.7)*k*(1.6+uAmp*.9)*fm;emi+=uA*exp(-dot(e,e)*55.)*.18*fm;}
+   float xs=clamp((q.x+.3)/.6,0.,1.)*39.;int i0=int(floor(xs));float w0=0.,w1=0.;for(int i=0;i<40;i++){if(i==i0)w0=uW[i];if(i==i0+1)w1=uW[i];}float wv2=mix(w0,w1,fract(xs));
+   float ly=.16+wv2*.07*(.45+uAmp);float line=exp(-pow((q.y-ly)/.009,2.))*step(abs(q.x),.3);float glow=exp(-pow((q.y-ly)/.04,2.))*step(abs(q.x),.32)*.2;emi+=(mix(vec3(1.),uA,.3)*line*1.6+uA*glow)*fm;}
+  if(q.z>.08&&q.y<-.25&&q.y>-.82){float ax=abs(q.x);float lim=-.27-.28*sqrt(max(1.-(ax/.27)*(ax/.27),0.));
+   float pm=step(ax,.27)*step(lim,q.y)*step(q.y,-.27);if(pm>0.){alb=vec3(.1,.75,.78);gl=.8;
+    vec2 v=q.xy;float d3=1e3;vec2 c1=vec2(0.,-.34),c2=vec2(0.,-.45);
+    float d1=abs(length(v-c1)-.052)-.014;d1=max(d1,c1.x-.02-v.x);float d2=abs(length(v-c2)-.052)-.014;d2=max(d2,c2.x-.02-v.x);d3=min(d1,d2);
+    float k3=1.-smoothstep(0.,.006,d3);alb=mix(alb,vec3(.96,1.,1.),k3);emi+=vec3(.5,.9,1.)*k3*.5;}}}
+ if(id==3.){alb=vec3(.1,.78,.8);gl=.8;}
+ if(id==7.){alb=vec3(.1,.9,1.);emi+=vec3(.2,.9,1.)*1.6;gl=.2;}
  vec3 L1=normalize(vec3(-.45,.75,.55)),L2=normalize(vec3(.8,.15,-.55)),L3=normalize(vec3(.7,-.1,.6));
- float ao=1.;{float oc2=0.;for(int i=1;i<=4;i++){float h=.04*float(i);oc2+=(h-mp(p+n*h).x)/float(i);}ao=clamp(1.-oc2*1.6,.25,1.);}
+ float ao=1.;if(id!=7.){float oc2=0.;for(int i=1;i<=4;i++){float h=.04*float(i);oc2+=(h-mp(p+n*h).x)/float(i);}ao=clamp(1.-oc2*1.6,.3,1.);}
  float d1=max(dot(n,L1),0.),d2=max(dot(n,L2),0.),d3=max(dot(n,L3),0.);vec3 V=-rd,H=normalize(L1+V);
- float spec=pow(max(dot(n,H),0.),mix(40.,200.,gl))*gl*1.4;float fr=pow(1.-max(dot(n,V),0.),3.);vec3 R=reflect(rd,n);
- vec3 col=alb*(vec3(.2,.22,.32)*ao+vec3(1.,.96,.9)*d1*1.1+uB*d2*1.0+uA*d3*.25)+spec*vec3(1.,.97,.92)+env(R)*(.1+.5*gl)*fr*ao+env(R)*gl*.15*ao+uA*fr*.5*ao+emi;
+ float spec=pow(max(dot(n,H),0.),mix(40.,220.,gl))*gl*1.5;float fr=pow(1.-max(dot(n,V),0.),3.);vec3 R=reflect(rd,n);
+ vec3 col=alb*(vec3(.3,.34,.5)*ao+vec3(1.,.97,.93)*d1*1.0+uB*d2*.9+uA*d3*.3)+spec*vec3(1.,.97,.92)+env(R)*(.08+.4*gl)*fr*ao+env(R)*gl*.12*ao+uA*fr*.45*ao+emi;
+ if(id==7.)col=alb*2.+emi;
  col=1.-exp(-col*1.15);col=pow(col,vec3(.4545));gl_FragColor=vec4(col,1.);}`;
 function hex(h){h=h.replace("#","");return [parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255]}
 function make(w,h){let c;try{c=document.createElement("canvas")}catch(e){return null}c.width=w;c.height=h;
@@ -6013,7 +6014,7 @@ function create(cv,O){const W=cv.width,H=cv.height,g=cv.getContext("2d"),S=O.sli
   const fg=g.createRadialGradient(0,215*s,0,0,215*s,190*s);fg.addColorStop(0,A+"66");fg.addColorStop(1,"#00000000");g.fillStyle=fg;g.fillRect(-220*s,170*s,440*s,90*s);
   if(C3){const lk=Math.sin(t*.7)*.5+Math.sin(t*1.9)*.25,ph=t%4.3,bl=ph<.12?Math.abs(ph/.12-.5)*2:1;
    for(let i=0;i<40;i++){let v=0;for(let k=-1;k<=1;k++)v+=samp(t-(1-Math.min(39,Math.max(0,i+k))/39)*.04);WV[i]=Math.max(-1,Math.min(1,v/3*5))}
-   C3.render({t,amp:a,blink:bl,yaw:-.32+Math.sin(t*.6)*.16+lk*.06+(a>.3?Math.sin(t*4.7)*.03:0),pitch:.04+Math.sin(t*.8)*.03-(a>.35?.025:0),cam:Math.sin(t*.25)*.22,sway:Math.sin(t*.5),breath:Math.sin(t*1.7),gaze:[lk,Math.sin(t*.9+1)*.3],A:A,B:B,w:WV});
+   C3.render({t,amp:a,blink:bl,yaw:-.12+Math.sin(t*.6)*.14+lk*.06+(a>.3?Math.sin(t*4.7)*.03:0),pitch:.04+Math.sin(t*.8)*.03-(a>.35?.025:0),cam:Math.sin(t*.25)*.22,sway:Math.sin(t*.5),breath:Math.sin(t*1.7),gaze:[lk,Math.sin(t*.9+1)*.3],A:A,B:B,w:WV});
    g.restore();
    /* floating: shadow + thruster glow on the floor, scaled by the bob so it reads as hovering */
    const bob=Math.sin(t*1.7);g.save();g.translate(cx,cy);g.globalCompositeOperation="lighter";const gr2=g.createRadialGradient(20*s,205*s,0,20*s,205*s,150*s);gr2.addColorStop(0,A+(a>.1?"88":"55"));gr2.addColorStop(1,"#00000000");g.save();g.scale(1,.2);g.fillStyle=gr2;g.fillRect(-140*s,205*s*5-150*s*5,320*s,300*s*5);g.restore();g.globalCompositeOperation="source-over";g.restore();
