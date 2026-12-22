@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 494f847</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 219fc18</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -4871,7 +4871,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"494f847",at:"2026-12-22T16:30:52Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"219fc18",at:"2026-12-22T16:31:14Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5855,5 +5855,13 @@ const pr=$("p-room");if(pr){const ins=()=>{if(S.sel!=="trib3"||!can()||pr.queryS
 
 }
 </script>
-<script>/* v31 dmhub */(function(){var b=document.getElementById("dmhubbtn");if(!b)return;b.addEventListener("click",function(){var h=location.hostname,u=(window.TRIB3_RUNNER||h.indexOf("ts.net")>-1||h==="localhost"||h==="127.0.0.1")?"/dm":"https://trib3s-mac-mini.tail7da576.ts.net/dm";window.open(u,"_blank","noopener")})})();</script></body>
+<script>/* v32 dmhub-inship */(function(){var b=document.getElementById("dmhubbtn");if(!b)return;
+var ov=null;function close(){if(ov){ov.remove();ov=null}}
+b.addEventListener("click",function(){if(ov)return close();
+ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;z-index:70;background:#0e1116;display:flex;flex-direction:column";
+var bar=document.createElement("div");bar.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:#171c24;color:#e8edf3;font:600 14px -apple-system,system-ui,sans-serif";
+var t=document.createElement("span");t.textContent="DM Hub: you send by hand, nothing sends itself";var x=document.createElement("button");x.textContent="Close \u2715";x.style.cssText="background:none;border:1px solid #262d38;color:#e8edf3;border-radius:9px;padding:6px 12px;font:inherit";x.addEventListener("click",close);bar.append(t,x);
+var fr=document.createElement("iframe");fr.style.cssText="flex:1;border:0;width:100%";fr.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-modals");fr.setAttribute("allow","clipboard-write");
+try{fr.srcdoc=JSON.parse(document.getElementById("dmhubdoc").textContent)}catch(e){fr.srcdoc="<p style='color:#fff'>DM Hub failed to load</p>"}
+ov.append(bar,fr);document.body.append(ov)})})();</script><script type="application/json" id="dmhubdoc">"<p style='color:#fff;font:15px sans-serif;padding:24px'>DM Hub is owner-only.</p>"</script></body>
 </html>
