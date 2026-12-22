@@ -468,6 +468,26 @@ body:not(.tm) .tmonly{display:none!important}
 #tmm .box p{font-size:16px;line-height:1.5}#tmc{font-size:18px;letter-spacing:.02em}
 .tmhi{font-size:16px;line-height:1.5;color:#d6dde6}
 @media (max-width:760px){.fnl0 li{grid-template-columns:minmax(6.4em,7.6em) 1fr 2.8em 3em;font-size:15px}.wkbox.fnbox{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;border-width:0;box-shadow:none}}
+html.h2 .stage::after{background:radial-gradient(ellipse at center,transparent 78%,rgba(0,0,0,.14) 100%)}
+html.n2:not(.tickon) #tick{display:none}
+html.m2 header.bar{flex-wrap:nowrap;gap:8px;align-items:center;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px;position:sticky;top:0;z-index:30}
+html.m2 header.bar .brand{flex:1 1 auto;min-width:0;margin:0;gap:8px}
+html.m2 header.bar h1{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html.m2 header.bar>#w3t,html.m2 header.bar>#inbtn,html.m2 header.bar>#m2b{flex:none;min-height:44px;min-width:44px;justify-content:center;font-size:15px}
+html.m2 #w3t .w3k,html.m2 header.bar>#inbtn .bl{display:none}
+html.m2 header.bar>#inbtn .inct{font-size:14px}
+@media(max-width:480px){html.m2 .m2x{display:none}}
+#m2b{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+#m2p{position:fixed;z-index:60;top:calc(56px + env(safe-area-inset-top));right:8px;left:8px;max-width:440px;margin-left:auto;max-height:calc(100vh - 80px - env(safe-area-inset-top));overflow:auto;background:#121826;border:1px solid #3a4862;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.65);padding:10px 12px 14px}
+#m2p[hidden]{display:none}
+#m2p h2{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#aeb8c7;margin:12px 0 6px}
+#m2p .m2g{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#m2p .btn.sm,#m2p .mode,#m2p .bld,#m2p .frc{min-height:44px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+#m2p .bl{display:inline!important}
+#m2p .stats{width:100%;flex-wrap:wrap}#m2p .stat{font-size:14px;padding:6px 10px}
+#m2p #gjb[hidden],#m2p [hidden]{display:none!important}
+#m2p .m2slot{width:100%;color:#aeb8c7;font-size:13px}
+@media(prefers-reduced-motion:no-preference){#m2p{animation:m2in .12s ease-out}@keyframes m2in{from{opacity:0;transform:translateY(-6px)}}}
 </style>
 <style>/* Crew 24/7 (v16) */
 #shiftbtn{display:inline-flex;align-items:center;gap:6px;max-width:300px}#shiftbtn .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -813,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build f05a93b</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 8865d0b</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -1724,26 +1744,30 @@ document.getElementById("lgd").addEventListener("click",e=>{const b=e.target.clo
   if(P[k]&&k!=="trib3")return select(k);const c=CORE.find(x=>x[0]===k);if(k==="trib3")return select("trib3");if(c){setCam("follow");const [cc,rr]=c[4];const t=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0]].map(([a,b2])=>[cc+a,rr+b2]).find(([a,b2])=>walk(a,b2));if(t)go(ME,t);cv.focus({preventScroll:true})}});
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const STARS=Array.from({length:220},()=>({x:rnd()*VW,y:rnd()*VH,z:1+Math.floor(rnd()*3)}));
+/* w9 clarity */
+const W9={f:!/[?&]nohaze2(&|=|$)/.test(location.search),hz:/[?&]haze(&|=|$)/.test(location.search),gl:/[?&]glint(&|=|$)/.test(location.search)};
+if(W9.f)document.documentElement.classList.add("h2");
+W9.lm=n=>W9.f?.06+n*.1:.16+n*.3;
 /* ================= Cinematic grade: teal/amber interstellar look, bloom, anamorphic flares, vignette, grain, long cast shadows ================= */
-const CINE={on:(()=>{try{return localStorage.getItem("trib3-cine")!=="0"}catch(e){return true}})(),grain:null,bl:null,sil:new WeakMap()};
+const CINE={on:(()=>{if(!/[?&]noslim(&|=|$)/.test(location.search)){try{return localStorage.getItem("trib3-cine3")==="1"||/[?&]cine(&|=|$)/.test(location.search)}catch(e){return false}}try{return localStorage.getItem("trib3-cine")!=="0"}catch(e){return true}})(),grain:null,bl:null,sil:new WeakMap()};
 function hdSil(c){let s=CINE.sil.get(c);if(s)return s;s=document.createElement("canvas");s.width=c.width;s.height=c.height;const q=s.getContext("2d");q.drawImage(c,0,0);q.globalCompositeOperation="source-in";q.fillStyle="#020308";q.fillRect(0,0,s.width,s.height);CINE.sil.set(c,s);return s}
 function cineSkew(g,x,y){/* shadow falls down-right from the nucleus light and lies flat on the floor */const T=g.getTransform().translate(x+6,y+16).multiply(new DOMMatrix([1,0,-.9,-.42,0,0])).translate(-8,-24);return [T.a,T.b,T.c,T.d,T.e,T.f]}
 /* gfx G01: grade + vignette gradients built once per canvas size */
 function cineGV(W2,H2){const c=CINE.gv;if(c&&c.w===W2&&c.h===H2)return c;const tg=g.createLinearGradient(0,0,W2,H2);tg.addColorStop(0,"#1a6f8f");tg.addColorStop(.55,"#5a5a7a");tg.addColorStop(1,"#d9853b");
-  const vg=g.createRadialGradient(W2/2,H2/2,Math.min(W2,H2)*.32,W2/2,H2/2,Math.hypot(W2,H2)*.58);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(2,3,10,.62)");return CINE.gv={w:W2,h:H2,tg,vg}}
+  const vg=g.createRadialGradient(W2/2,H2/2,Math.min(W2,H2)*(W9.f?.45:.32),W2/2,H2/2,Math.hypot(W2,H2)*.58);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,W9.f?"rgba(2,3,10,.2)":"rgba(2,3,10,.62)");return CINE.gv={w:W2,h:H2,tg,vg}}
 function cinePass(t,z,ox,oy){const W2=cv.width,H2=cv.height,now=performance.now();CINE.ft=CINE.ft==null?16:CINE.ft*.97+Math.min(100,now-(CINE.lt||now))*.03;CINE.lt=now;if(!CINE.lite&&CINE.ft>30&&t>8000)CINE.lite=1;/* slow device: keep the grade, drop the heavy passes */
   g.save();g.setTransform(1,0,0,1,0,0);if(!CINE.lite){
   if(!CINE.bl){CINE.bl=document.createElement("canvas")}const b=CINE.bl,bw=Math.max(60,W2>>3),bh=Math.max(40,H2>>3);if(b.width!==bw||b.height!==bh){b.width=bw;b.height=bh}
   const q=b.getContext("2d");q.imageSmoothingEnabled=true;q.globalCompositeOperation="source-over";q.drawImage(cv,0,0,bw,bh);q.globalCompositeOperation="multiply";q.drawImage(b,0,0);q.drawImage(b,0,0);q.globalCompositeOperation="source-over";
-  g.imageSmoothingEnabled=true;g.globalCompositeOperation="overlay";g.globalAlpha=.28;g.drawImage(cv,0,0);g.globalCompositeOperation="lighter";g.globalAlpha=.3;g.drawImage(b,0,0,W2,H2);g.globalAlpha=.1;g.drawImage(b,-W2*.02,0,W2*1.04,H2)}
+  g.imageSmoothingEnabled=true;g.globalCompositeOperation="overlay";g.globalAlpha=W9.f?.08:.28;g.drawImage(cv,0,0);g.globalCompositeOperation="lighter";g.globalAlpha=W9.f?.08:.3;g.drawImage(b,0,0,W2,H2);g.globalAlpha=W9.f?.02:.1;g.drawImage(b,-W2*.02,0,W2*1.04,H2)}
   /* anamorphic streak across the nucleus */
   const J=E["trib3.lead"];if(J){const X=(J.x*z+ox)*RSC,Y=((J.y-10)*z+oy)*RSC,k=.55+.15*Math.sin(t/700),gr=g.createLinearGradient(X-W2*.45,0,X+W2*.45,0);gr.addColorStop(0,"rgba(80,200,255,0)");gr.addColorStop(.5,`rgba(120,230,255,${.28*k})`);gr.addColorStop(1,"rgba(80,200,255,0)");g.globalAlpha=1;g.fillStyle=gr;g.fillRect(X-W2*.45,Y-1.5*RSC,W2*.9,3*RSC)}
-  g.globalCompositeOperation="soft-light";g.globalAlpha=.45;const GV=cineGV(W2,H2);g.fillStyle=GV.tg;g.fillRect(0,0,W2,H2);
+  g.globalCompositeOperation="soft-light";g.globalAlpha=W9.f?.16:.45;const GV=cineGV(W2,H2);g.fillStyle=GV.tg;g.fillRect(0,0,W2,H2);
   g.globalCompositeOperation="source-over";g.globalAlpha=1;g.fillStyle=GV.vg;g.fillRect(0,0,W2,H2);
-  if(!CINE.grain){const n=document.createElement("canvas");n.width=n.height=128;const x=n.getContext("2d"),im=x.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=13}x.putImageData(im,0,0);CINE.grain=g.createPattern(n,"repeat")}
+  if(!CINE.grain){const n=document.createElement("canvas");n.width=n.height=128;const x=n.getContext("2d"),im=x.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=W9.f?6:13}x.putImageData(im,0,0);CINE.grain=g.createPattern(n,"repeat")}
   g.globalCompositeOperation="overlay";g.fillStyle=CINE.grain;const gx=reduce?0:(Math.random()*128)|0,gy=reduce?0:(Math.random()*128)|0;g.translate(-gx,-gy);g.fillRect(gx,gy,W2,H2);
   g.restore();g.globalCompositeOperation="source-over";g.globalAlpha=1;g.imageSmoothingEnabled=false}
-function cineSet(v){CINE.on=v;try{localStorage.setItem("trib3-cine",v?"1":"0")}catch(e){}const b=document.getElementById("cineb");if(b){b.setAttribute("aria-pressed",v);b.textContent=v?"🎬 Cinematic":"🎬 Flat"}}
+function cineSet(v){CINE.on=v;try{localStorage.setItem("trib3-cine",v?"1":"0");localStorage.setItem("trib3-cine3",v?"1":"0")}catch(e){}const b=document.getElementById("cineb");if(b){b.setAttribute("aria-pressed",v);b.textContent=v?"🎬 Cinematic":"🎬 Flat"}}
 /* ================= Biomes: the ship flies over space, tropical seas, desert or ice (B key / button) ================= */
 const BIOMES={space:["Space","🌌"],tropical:["Tropical","🌴"],desert:["Desert","🏜"],ice:["Ice","🧊"]};
 const BIO={k:(()=>{try{const v=localStorage.getItem("trib3-biome");return BIOMES[v]?v:"space"}catch(e){return "space"}})(),tex:{},parts:[],clouds:null,sh:null};
@@ -1788,13 +1812,13 @@ function w1sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 function w1N(h){if(!W1.fday)return h>=20||h<6?1:h>=18||h<8?.5:0;const f=w1hf();return f<12?1-w1sm(5,8.2,f):w1sm(16.8,20.2,f)}
 /* hour -> [r,g,b,alpha] tint laid over the hull (one source-over layer): deep blue night, peach dawn, warm haze by day, amber dusk */
 const W1K=[[0,[20,36,112,.4]],[5,[20,36,112,.4]],[6.6,[255,150,120,.18]],[8.4,[255,222,160,.12]],[12,[255,236,176,.11]],[16,[255,224,150,.12]],[18.2,[255,130,80,.22]],[19.8,[90,60,140,.3]],[21.2,[20,36,112,.4]],[24,[20,36,112,.4]]];
-function w1Col(f){let i=1;while(i<W1K.length-1&&f>W1K[i][0])i++;const a=W1K[i-1],b=W1K[i],k=w1sm(a[0],b[0],f);return a[1].map((v,j)=>v+(b[1][j]-v)*k)}
+function w1Col(f){let i=1;while(i<W1K.length-1&&f>W1K[i][0])i++;const a=W1K[i-1],b=W1K[i],k=w1sm(a[0],b[0],f);return a[1].map((v,j)=>{const o=v+(b[1][j]-v)*k;return j===3&&W9.f?o*.25:o})}
 function w1Bake(f){const c=w1Col(f),cc=W1.M||(W1.M=document.createElement("canvas"));cc.width=W;cc.height=H;const q=cc.getContext("2d");q.drawImage(bg,0,0);q.globalCompositeOperation="source-in";q.fillStyle="rgba("+Math.round(c[0])+","+Math.round(c[1])+","+Math.round(c[2])+","+c[3].toFixed(3)+")";q.fillRect(0,0,W,H)}
 function w1LM(g){/* grade + darkness map in ONE blit: C = lm over tint (source-over is associative, so identical to tint then lm), re-baked only when the hour step, night easing step or FX.lm changes */
   if(!W1.fday||!FX.lm)return 0;const f=w1hf(),hk=W1.ov!=null?"o"+W1.ov:Math.floor(f*20);if(W1.key!==hk||!W1.M){W1.key=hk;w1Bake(f);W1.ck=null}
-  const ck=hk+"|"+Math.round(FX.night*100);if(W1.ck!==ck||W1.cs!==FX.lm){W1.ck=ck;W1.cs=FX.lm;const c=W1.C||(W1.C=document.createElement("canvas"));if(c.width!==W||c.height!==H){c.width=W;c.height=H}const q=c.getContext("2d");q.clearRect(0,0,W,H);q.globalAlpha=1;q.drawImage(W1.M,0,0);q.globalAlpha=.16+FX.night*.3;q.imageSmoothingEnabled=true;q.drawImage(FX.lm,0,0)}
+  const ck=hk+"|"+Math.round(FX.night*100);if(W1.ck!==ck||W1.cs!==FX.lm){W1.ck=ck;W1.cs=FX.lm;const c=W1.C||(W1.C=document.createElement("canvas"));if(c.width!==W||c.height!==H){c.width=W;c.height=H}const q=c.getContext("2d");q.clearRect(0,0,W,H);q.globalAlpha=1;q.drawImage(W1.M,0,0);q.globalAlpha=W9.lm(FX.night);q.imageSmoothingEnabled=true;q.drawImage(FX.lm,0,0)}
   g.globalAlpha=1;g.imageSmoothingEnabled=true;g.drawImage(W1.C,0,0);g.imageSmoothingEnabled=false;return 1}
-function w1GA(){/* night swell folded into the existing glow blit alpha (no second full-view blit) */return W1.fday&&FX.night>=.04?.42*FX.night:0}
+function w1GA(){/* night swell folded into the existing glow blit alpha (no second full-view blit) */return W1.fday&&FX.night>=.04&&!W9.f?.42*FX.night:0}
 /* ---- G11 deep space ---- */
 function w1n3(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),fx=x-xi,fy=y-yi,fz=z-zi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),w=fz*fz*(3-2*fz);
   const h=(a,b,c)=>{let n=Math.imul(xi+a,374761393)+Math.imul(yi+b,668265263)+Math.imul(zi+c,1274126177)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967295},l=(a,b,t)=>a+(b-a)*t;
@@ -1926,8 +1950,8 @@ function fxWorld(g,t,dt,all){if(FX.lsig!==VEN.map(on).join())fxBuild();
   all.forEach(e=>{if(e.state!=="approval")return;const x=Math.round(e.x),k=.25+.2*Math.sin(t/220);g.fillStyle=rgba("#ffc547",k*.6);g.fillRect(x-1,e.y-70,3,52);g.fillStyle=rgba("#ffc547",k*.25);g.fillRect(x-3,e.y-70,7,52);
     const r=(t/8)%22;g.strokeStyle=rgba("#ffc547",1-r/22);g.lineWidth=1;g.strokeRect(x-r/2,e.y-r/4,r,r/2)});
   const h=fxHour(),night=w1N(h);FX.night+=(night-FX.night)*(W1.fday?.05:.02);
-  w1LM(g)||(g.globalAlpha=.16+FX.night*.3,g.imageSmoothingEnabled=true,g.drawImage(FX.lm,0,0),g.imageSmoothingEnabled=false,g.globalAlpha=1);
-  g.globalCompositeOperation="lighter";g.globalAlpha=(.55+FX.night*.35)*(reduce?1:.9+.1*Math.sin(t/180)*Math.sin(t/77))+w1GA();g.imageSmoothingEnabled=true;g.drawImage(FX.gl,0,0,W,H);g.imageSmoothingEnabled=false;g.globalAlpha=1;fxLive(g,t);fxrGlow(g,t);w6Glow(g,t);g.globalCompositeOperation="source-over"}
+  w1LM(g)||(g.globalAlpha=W9.lm(FX.night),g.imageSmoothingEnabled=true,g.drawImage(FX.lm,0,0),g.imageSmoothingEnabled=false,g.globalAlpha=1);
+  g.globalCompositeOperation="lighter";g.globalAlpha=(W9.f?.42+FX.night*.2:.55+FX.night*.35)*(reduce?1:.9+.1*Math.sin(t/180)*Math.sin(t/77))+w1GA();g.imageSmoothingEnabled=true;g.drawImage(FX.gl,0,0,W,H);g.imageSmoothingEnabled=false;g.globalAlpha=1;fxLive(g,t);fxrGlow(g,t);w6Glow(g,t);g.globalCompositeOperation="source-over"}
 /* v22b Fable lights: practical + emissive lights with floor spill (G02/G04-lite), baked ambient occlusion + contact shadows (G05), nucleus light rays, bridge-window shafts + dust motes (G10). Static parts are baked (AO into bgHD by paintHD; lights into FX.lm/FX.gl by fxBuild); per-frame work is a few culled draws, all off when reduce. */
 function fxPrac(){const L=[],C=(c,r)=>[c*TS,r*TS],A=(p,r,c,a,o)=>L.push(Object.assign({p,r,c,a},o||{}));
   VEN.forEach(v=>{if(!on(v))return;const M=MOD[v],col=mix(P[v].color,"#ffffff",.3);
@@ -2014,7 +2038,7 @@ function fxBakeAO(q){/* soft darkening where floor meets walls, in room corners 
   oc.globalAlpha=1;oc.imageSmoothingEnabled=false;oc.globalCompositeOperation="destination-in";oc.drawImage(f,0,0,W*2,H*2);oc.globalCompositeOperation="source-in";oc.fillStyle="#03051a";oc.fillRect(0,0,W*2,H*2);
   q.save();q.setTransform(1,0,0,1,0,0);q.globalAlpha=.5;q.drawImage(o,0,0);q.restore()}
 function fxScreens(g,t,x0,x1,y0,y1,ps){FX.v=[x0,x1,y0,y1];if(reduce||ps<1.5||!FX.pl)return;/* a scan line rolling down each lit monitor */
-  g.fillStyle="rgba(255,255,255,.2)";const k=Math.floor(t/230);FX.pl.forEach((l,i)=>{const s=l.scr;if(!s||s[0]<x0||s[0]>x1||s[1]<y0||s[1]>y1)return;const row=(k+i*2)%(s[3]+3);if(row<s[3])g.fillRect(s[0],s[1]+row,s[2],1)})}
+  g.fillStyle=W9.f?"rgba(255,255,255,.07)":"rgba(255,255,255,.2)";const k=Math.floor(t/230);FX.pl.forEach((l,i)=>{const s=l.scr;if(!s||s[0]<x0||s[0]>x1||s[1]<y0||s[1]>y1)return;const row=(k+i*2)%(s[3]+3);if(row<s[3])g.fillRect(s[0],s[1]+row,s[2],1)})}
 function fxLive(g,t){/* called at the end of fxWorld with "lighter" already set */const v=FX.v;if(!v||!FX.ray)return;const cx=48*TS,cy=31*TS,R=74;
   g.imageSmoothingEnabled=true;
   if(cx+R>v[0]&&cx-R<v[1]&&cy+R>v[2]&&cy-R<v[3]){g.save();g.translate(cx,cy);g.rotate(reduce?.3:t/16000);g.globalAlpha=reduce?.3:.3+.07*Math.sin(t/1300);g.drawImage(FX.ray,-R,-R,R*2,R*2);g.restore()}
@@ -2236,7 +2260,7 @@ function fxrHazeBuild(){const cp=new Path2D(),ep=new Path2D();let prev={};/* cor
   const T={cool:mk("150,190,230",11,1),cool2:mk("190,170,255",23,1.7),warm:mk("255,176,110",31,1.15),grn:mk("120,235,175",47,1.8)};
   for(const k in T)T[k].p=document.createElement("canvas").getContext("2d").createPattern(T[k].t,"repeat");
   return FXR.hz={cp,ep,T}}
-function fxrHaze(g,t,v){const H=FXR.hz||fxrHazeBuild(),T=H.T,w=v[1]-v[0],h=v[3]-v[2],lay=(L,vx,vy,al)=>{const ox=reduce?0:t*vx/1000,oy=reduce?0:t*vy/1000;g.save();g.translate(ox,oy);g.fillStyle=L.p;g.globalAlpha=al;g.fillRect(v[0]-ox,v[2]-oy,w,h);g.restore()};
+function fxrHaze(g,t,v){if(W9.f&&!W9.hz)return;const H=FXR.hz||fxrHazeBuild(),T=H.T,w=v[1]-v[0],h=v[3]-v[2],lay=(L,vx,vy,al)=>{const ox=reduce?0:t*vx/1000,oy=reduce?0:t*vy/1000;g.save();g.translate(ox,oy);g.fillStyle=L.p;g.globalAlpha=al;g.fillRect(v[0]-ox,v[2]-oy,w,h);g.restore()};
   g.imageSmoothingEnabled=true;/* tiles are pre-scaled, so no pattern scaling; one clip per region (corridors, engine) */
   g.save();g.clip(H.cp);lay(T.cool,7,0,.2);lay(T.cool2,-4.5,.8,.13);g.restore();
   if(48<v[1]&&160>v[0]&&200<v[3]&&312>v[2]){g.save();g.clip(H.ep);lay(T.warm,5,-1.5,.3);lay(T.grn,-3,1.2,.16);g.restore()}
@@ -2246,7 +2270,7 @@ function fxrGlintT(){if(FXR.gl&&FXR.glk===FX.pl)return FXR.gl;const L=[];(FX.pl|
   L.push({x:650,y:249,w:52,h:14,per:8200,ph:1500,dur:1700,a:.5,wd:6});L.push({x:376,y:240,w:16,h:16,per:10300,ph:4200,dur:1200,a:.5,wd:3});
   [224,240,256,272].forEach((x,i)=>L.push({x:x+2,y:202,w:6,h:6,per:6400+i*1300,ph:i*1900,dur:800,a:.55,wd:2}));
   FXR.glk=FX.pl;return FXR.gl=L}
-function fxrGlints(g,t,v){const L=fxrGlintT();for(const T of L){if(T.x+T.w<v[0]||T.x>v[1]||T.y+T.h<v[2]||T.y>v[3])continue;const q=(t+T.ph)%T.per;if(q>T.dur)continue;const u=q/T.dur,cx=-T.wd+u*(T.w+T.h+2*T.wd);
+function fxrGlints(g,t,v){if(W9.f&&!W9.gl)return;const L=fxrGlintT();for(const T of L){if(T.x+T.w<v[0]||T.x>v[1]||T.y+T.h<v[2]||T.y>v[3])continue;const q=(t+T.ph)%T.per;if(q>T.dur)continue;const u=q/T.dur,cx=-T.wd+u*(T.w+T.h+2*T.wd);
     g.fillStyle=`rgba(235,250,255,${(T.a*Math.sin(Math.PI*u)).toFixed(3)})`;for(let r=0;r<T.h;r++){const x0=Math.max(0,cx-r),x1=Math.min(T.w,cx-r+T.wd);if(x1>x0)g.fillRect(T.x+x0,T.y+r,x1-x0,1)}}
   if(PXS>=2.4)for(const id in E){const e=E[id];if(!e.L||e.x<v[0]||e.x>v[1]||e.y<v[2]||e.y>v[3]||e.state==="off")continue;const h=id.length*37+(e.x*0|0)%7,q=(t+h*1117)%11000;if(q>520)continue;const u=q/520,a=Math.sin(Math.PI*u);
     const x=Math.round(e.x)-1,y=Math.round(e.y)-12;g.fillStyle=`rgba(255,255,255,${(.85*a).toFixed(3)})`;g.fillRect(x,y,1,1);if(a>.4){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}}}
@@ -3204,11 +3228,19 @@ const JCHAT=()=>{const u=(S.settings&&S.settings.jarvisChatUrl)||(REG.hub&&REG.h
    Listings, Content Calendar, LinkedIn/calls, Crew Queue answers). Offline or spectator: the registry asks + Notion links. */
 const NKC={emails:"#6cc6ff",reply:"#6cc6ff",invite:"#6cc6ff",intro:"#6cc6ff",broker:"#6cc6ff",outbound:"#6cc6ff",crew:"#ff9f43",sponsor:"#ff7ac8",listing:"#ffd56b",social:"#b48cff",linkedin:"#4aa3ff",call:"#5fe3a1",decision:"#a6afbc",notion:"#a6afbc",improve:"#a6afbc",idea:"#ffe066"};
 const NB={f:"all",pend:{},open:{},iv:0};
+/* w10 noti */
+const W10={n2:!/[?&]nonoti2(&|=|$)/.test(location.search),m2:!/[?&]nomenu2(&|=|$)/.test(location.search),all:false};
+const W10_ROUTINE={notion:1,improve:1,idea:1},W10_AGING={listing:1,social:1,linkedin:1,call:1,decision:1};
+function w10Need(L){const seen={},now=Date.now();return L.filter(x=>{if(W10_ROUTINE[x.kind])return false;if(x.at>0&&now-x.at>14*864e5&&W10_AGING[x.kind])return false;const k=x.kind+"|"+x.venture+"|"+(x.title||x.id);if(seen[k])return false;seen[k]=1;return true})}
+function w10View(L){if(!W10.n2||W10.all)return L;const ok=new Set(w10Need(L));return L.filter(x=>ok.has(x))}
+function w10Bar(L){if(!W10.n2)return "";const a=L.length,n=w10Need(L).length;if(a===n)return "";return `<p class="nbsub" id="w10bar">${W10.all?`Showing all <b>${a}</b> rows.`:`Showing the <b>${n}</b> that need you (routine, duplicate and stale rows are folded away).`} <button type="button" class="btn sm" data-w10all="1">${W10.all?"Only what needs me":"Show all "+a}</button></p>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-w10all]");if(!b)return;W10.all=!W10.all;renderInbox();inboxBell()});
+
 const NEEDS_NOTION="https://app.notion.com/p/43a8aa5376aa81fa86cde51eafa44393";
 function nbLive(){const n=S.needs;return !!(n&&Array.isArray(n.items)&&can()&&RW.ws&&RW.ws.readyState===1)}
 function nbItems(){return nbLive()?S.needs.items.filter(x=>!(NB.pend[x.id]&&NB.pend[x.id].state==="sent")):null}
 function nbOffline(){const L=[];VEN.filter(on).forEach(id=>vData(id).needs.forEach(x=>L.push({id:"off:"+id+":"+x.t,kind:"decision",venture:id,icon:"🧭",title:(x.n!=null?x.n+" · ":"")+x.t,why:"",url:((P[id].links||[])[0]||{}).url||""})));return L}
-function nbCount(){const n=S.needs;if(n&&RW.ws&&RW.ws.readyState===1){if(Array.isArray(n.items)&&n.items.length)return n.items.filter(x=>!(NB.pend[x.id]&&NB.pend[x.id].state==="sent")).reduce((a,x)=>a+(x.count||1),0);if(n.counts)return n.counts.total||0}return nbOffline().length}
+function nbCount(){if(W10.n2){const n=S.needs;if(n&&RW.ws&&RW.ws.readyState===1&&Array.isArray(n.items)){if(n.items.length||!(n.counts&&n.counts.total))return w10Need(n.items.filter(x=>!(NB.pend[x.id]&&NB.pend[x.id].state==="sent"))).length;const k=n.counts.byKind||n.counts.kinds||{};let t=n.counts.total;for(const q in W10_ROUTINE)t-=+k[q]||0;return Math.max(0,t)}}const n=S.needs;if(n&&RW.ws&&RW.ws.readyState===1){if(Array.isArray(n.items)&&n.items.length)return n.items.filter(x=>!(NB.pend[x.id]&&NB.pend[x.id].state==="sent")).reduce((a,x)=>a+(x.count||1),0);if(n.counts)return n.counts.total||0}return nbOffline().length}
 function nbNotionUrl(){const u=S.needs&&S.needs.notionUrl;return /^https:\/\//.test(u||"")?u:NEEDS_NOTION}
 function nbCard(x,act){const vc=(P[x.venture]&&P[x.venture].color)||"#ffd56b",kc=NKC[x.kind]||"#ffd56b",pd=NB.pend[x.id],K=((S.needs&&S.needs.kinds)||{})[x.kind]||{},vn=(P[x.venture]&&P[x.venture].name)||x.venture||"",E=esc(x.id);
   const warn=x.warn&&x.warn.length?`<p class="nbwarn">⚠ Check before approving: ${esc(x.warn.join(", "))}. The fact-check rules keep these out of outreach.</p>`:"";
@@ -3242,14 +3274,14 @@ function u7View(inbox){if(!u7On())return "";try{
   let note="";if(!live)note=`<p class="u7n">Offline copy: the asks from the registry${last?`. Last live count ${esc(bldFmt(last.t))}: ${+last.n||0} waiting${last.a&&last.a.length?`, oldest asked ${esc(ago(Math.min(...last.a)))}`:""}`:""}.</p>`;
   return `<section class="u7" role="region" aria-label="Next 5 asks"><div class="u7h"><b>Next 5 asks</b><span>${tot?tot+" waiting on you":"all clear"}</span></div>${top.length?top.map(row).join(""):`<p class="u7e">✓ Nothing waiting on you.</p>`}${more}${note}</section>`}catch(e){return ""}}
 function u7Upd(){if(u7On()&&S.sel==="trib3"){try{vDyn("trib3")}catch(_){}}}
-function renderInbox(){const b=document.getElementById("inb");if(!b)return;const lv=nbLive(),items=nbItems()||nbOffline(),kinds={};
+function renderInbox(){const b=document.getElementById("inb");if(!b)return;const lv=nbLive(),items=w10View(nbItems()||nbOffline()),kinds={};
   items.forEach(x=>{kinds[x.kind]=(kinds[x.kind]||0)+(x.count||1)});if(NB.f!=="all"&&!kinds[NB.f])NB.f="all";
   const K=(S.needs&&S.needs.kinds)||{},tot=items.reduce((a,x)=>a+(x.count||1),0),nv=new Set(items.map(x=>x.venture)).size;
   const tabs=Object.keys(kinds).length>1?`<div class="nbtabs" role="tablist" aria-label="Filter">${[["all","All",tot],...Object.entries(kinds).map(([k,n])=>[k,(K[k]&&K[k].label)||k,n])].map(([k,l,n])=>`<button type="button" role="tab" aria-selected="${NB.f===k}" data-nbf="${esc(k)}" style="--kc:${NKC[k]||"#ffd56b"}">${esc(l)} <b>${n}</b></button>`).join("")}</div>`:"";
   const head=lv?`<p class="nbsub"><b>${tot}</b> waiting across ${nv} venture${nv===1?"":"s"}. Approve goes out after 4 seconds (Undo until then). Every gate still applies. <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Same list in Notion ↗</a></p>`
     :`<p class="nbsub">${can()?"The ship isn't connected to your Mac right now, so this is the list from Notion. Approve here once it reconnects, or in the Needs You table in Notion.":"Captain only: sign in as captain to approve. Here is what's waiting."} <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Open in Notion ↗</a></p>`;
   const L=items.filter(x=>NB.f==="all"||x.kind===NB.f);
-  b.innerHTML=u7View(1)+head+tabs+(L.length?`<div class="nbl">${L.map(x=>nbCard(x,lv)).join("")}</div>`:`<p class="nbempty">Nothing waiting on you. 🎉</p>`)}
+  b.innerHTML=u7View(1)+w10Bar(nbItems()||nbOffline())+head+tabs+(L.length?`<div class="nbl">${L.map(x=>nbCard(x,lv)).join("")}</div>`:`<p class="nbempty">Nothing waiting on you. 🎉</p>`)}
 function inboxBell(){const b=document.getElementById("inbtn"),c=document.getElementById("inct");if(!b||!c)return;const n=nbCount();c.textContent=n>99?"99+":String(n);b.classList.toggle("hot",n>0);b.title=`Needs you: ${n} waiting`;b.setAttribute("aria-label",n?`Needs you inbox, ${n} waiting`:"Needs you inbox, nothing waiting")}
 function inboxUpd(){inboxBell();u7Upd();const m=document.getElementById("inm");if(m&&!m.hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#inb input")))renderInbox()}
 function nbTick(){const m=document.getElementById("inm");const now=Date.now();
@@ -4755,7 +4787,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"f05a93b",at:"2026-12-22T09:29:10Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"8865d0b",at:"2026-12-22T09:40:00Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5151,6 +5183,93 @@ function aplusShow(on){const b=document.getElementById("aplus");if(b){b.setAttri
 function aplusSet(on){document.documentElement.classList.toggle("aplus",on);aplusShow(on);try{localStorage.setItem("trib3-aplus",on?"1":"0")}catch(_){}live(on?"Larger text on":"Larger text off");setTimeout(()=>{try{fitView()}catch(_){}},60)}
 document.getElementById("aplus")?.addEventListener("click",()=>aplusSet(!document.documentElement.classList.contains("aplus")));
 aplusShow(document.documentElement.classList.contains("aplus"));
+/* w10 menu */
+(function(){const $=id=>document.getElementById(id),de=document.documentElement,q=location.search;
+if(W10.n2){de.classList.add("n2");try{if(localStorage.getItem("trib3-tick")==="1")de.classList.add("tickon")}catch(e){}}
+if(!W10.m2)return;const hd=document.querySelector("header.bar");if(!hd)return;de.classList.add("m2");
+const bell=$("inbtn"),tools=$("w3t");const h1=hd.querySelector("h1");if(h1)h1.innerHTML='TRIB3<span class="m2x"> command deck</span>';
+const mb=document.createElement("button");mb.type="button";mb.className="btn sm";mb.id="m2b";mb.setAttribute("aria-haspopup","dialog");mb.setAttribute("aria-expanded","false");mb.setAttribute("aria-controls","m2p");mb.setAttribute("aria-label","More: panels, view, text size, status");mb.innerHTML='<span aria-hidden="true">☰</span><span>More</span>';
+const pn=document.createElement("div");pn.id="m2p";pn.hidden=true;pn.setAttribute("role","dialog");pn.setAttribute("aria-label","More");
+const grp=(t,ids)=>{const h=document.createElement("h2");h.textContent=t;const g=document.createElement("div");g.className="m2g";pn.appendChild(h);pn.appendChild(g);ids.forEach(i=>{const e=typeof i==="string"?$(i):i;if(e)g.appendChild(e)});return g};
+const tk=document.createElement("button");tk.type="button";tk.className="btn sm";tk.id="m2tick";
+const tkSet=()=>{const on=de.classList.contains("tickon");tk.setAttribute("aria-pressed",on);tk.textContent="📰 Ticker: "+(on?"on":"off")};tkSet();
+tk.onclick=()=>{const on=de.classList.toggle("tickon");try{localStorage.setItem("trib3-tick",on?"1":"0")}catch(e){}tkSet()};
+const slot=document.createElement("div");slot.id="m2slot";slot.className="m2slot";
+grp("Status",["mode","rbadge","gjb","bld","frc"]);
+grp("Crew",["stats"]);
+grp("Panels",["fnbtn","libbtn","shiftbtn","dmhubbtn","mlbtn","idbtn"]);
+const vg=grp("View",["v3btn","aplus",tk,"introbtn"]);vg.appendChild(slot);
+const x=document.createElement("button");x.type="button";x.className="btn sm";x.textContent="Close";x.onclick=()=>cl();pn.appendChild(x);x.style.marginTop="12px";
+hd.appendChild(mb);document.body.appendChild(pn);
+if(tools)hd.insertBefore(tools,mb);if(bell)hd.insertBefore(bell,mb);
+function op(){pn.hidden=false;mb.setAttribute("aria-expanded","true");const f=pn.querySelector("button:not([hidden])");f&&f.focus()}
+function cl(){pn.hidden=true;mb.setAttribute("aria-expanded","false");mb.focus()}
+mb.onclick=()=>pn.hidden?op():cl();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pn.hidden)cl()});
+document.addEventListener("click",e=>{if(pn.hidden)return;if(e.target.closest("#m2p,#m2b"))return;pn.hidden=true;mb.setAttribute("aria-expanded","false")});
+pn.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.id&&/^(fnbtn|libbtn|shiftbtn|dmhubbtn|mlbtn|idbtn|introbtn)$/.test(b.id))setTimeout(()=>{pn.hidden=true;mb.setAttribute("aria-expanded","false")},0)});
+})();
+
+/* w11 slim */
+(function(){if(/[?&]noslim(&|=|$)/.test(location.search))return;const de=document.documentElement,$=id=>document.getElementById(id);
+const pn=$("m2p"),mb=$("m2b"),hd=document.querySelector("header.bar");if(!pn||!mb||!hd||!de.classList.contains("m2"))return;de.classList.add("s2");
+const css=document.createElement("style");css.id="w11s";css.textContent=`
+html.s2 .stage::after{display:none!important}
+html.s2 header.bar{height:48px;min-height:48px;max-height:48px;padding:2px 10px;gap:8px;flex-wrap:nowrap;overflow:hidden}
+html.s2 header.bar>*:not(.brand):not(#inbtn):not(#m2b){display:none!important}
+html.s2 header.bar .brand{gap:8px;flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow:hidden}
+html.s2 header.bar .brand>*:not(#logo):not(h1):not(#s2chip){display:none!important}
+html.s2 header.bar h1{font-size:18px;margin:0}html.s2 .m2x{display:none}
+#s2chip{flex:none;font:600 10px/1 ui-monospace,monospace;color:#8fa0b6;background:transparent;border:1px solid #33405a;border-radius:99px;padding:3px 7px;min-height:22px;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#s2chip.new{color:#1a1300;background:#ffd56b;border-color:#ffd56b}
+html.s2 header.bar>#inbtn{min-width:44px;padding:0 10px}
+html.s2 #m2b{min-width:44px;padding:0 12px;position:relative}html.s2 #m2b span+span{display:none}
+#s2dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#ffc547;box-shadow:0 0 0 2px #121826}#s2dot[hidden]{display:none}
+html.s2 #m2p{top:52px;max-height:calc(100dvh - 64px)}
+#m2p .m2g>*{flex:0 0 auto}
+#m2p .m2g.m2wide>*{flex:1 1 140px}
+#m2p .stats{display:flex;gap:6px}
+#m2p input[type=range]{flex:1 1 160px;min-height:44px;accent-color:#7fb9e6}
+#m2p .btn.sm[aria-pressed=true]{border-color:#ffc547}
+#m2p .m2lb{font:600 13px system-ui,sans-serif;color:#aeb8c7;flex:none}
+#m2p button:disabled{opacity:.45}
+#m2p #bld,#m2p #frc,#m2p #rbadge,#m2p #mode{font-size:14px}
+html.s2 .ov{pointer-events:none}html.s2 .ov>.chatp,html.s2 .ov>.lgd{pointer-events:auto}
+html.s2 #v3rot{display:none!important}
+#s2dock{position:absolute;right:8px;top:8px;z-index:8;width:44px;height:44px;border-radius:12px;border:1px solid #46556f;background:rgba(10,14,24,.78);color:#f2f5fa;font:700 20px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
+html.s2 #v3zp{display:none!important}`;document.head.appendChild(css);
+/* build chip + dot */
+const bld=$("bld"),rb=$("rbadge"),brand=hd.querySelector(".brand");
+const chip=document.createElement("button");chip.type="button";chip.id="s2chip";chip.title="Build stamp. Tap to check for a newer build.";if(brand)brand.appendChild(chip);
+const dot2=document.createElement("i");dot2.id="s2dot";dot2.hidden=true;mb.appendChild(dot2);mb.setAttribute("aria-label","Menu");
+function sync(){const t=bld?bld.textContent:"",nw=/new build/i.test(t);chip.textContent=nw?"↻ new":(t||"build").replace(/^build\s*/i,"b ").slice(0,12);chip.classList.toggle("new",nw);
+ const off=rb&&!rb.hidden&&rb.className.indexOf("ok")<0&&/offline/i.test(rb.textContent);dot2.hidden=!(nw||off);mb.setAttribute("aria-label","Menu"+(nw?", new build available":"")+(off?", runner offline":""))}
+chip.onclick=()=>bld&&bld.click();
+const mo=new MutationObserver(sync);[bld,rb].forEach(e=>e&&mo.observe(e,{childList:true,characterData:true,subtree:true,attributes:true}));sync();setInterval(sync,4000);
+/* sheet rebuild */
+const take=ids=>ids.map(i=>typeof i==="string"?$(i):i).filter(Boolean);
+const mk=(tag,txt,fn,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(fn)e.onclick=fn;if(tag==="button")e.type="button";return e};
+const tk=$("m2tick"),A={tools:$("w3t"),fn:$("fnbtn"),lib:$("libbtn"),shift:$("shiftbtn"),dm:$("dmhubbtn"),ml:$("mlbtn"),id:$("idbtn"),v3:$("v3btn"),ap:$("aplus"),intro:$("introbtn"),stats:$("stats"),mode:$("mode"),gjb:$("gjb"),frc:$("frc"),cine:$("cineb"),snd:$("w4s"),vol:$("w4v"),bio:$("biome"),chat:$("chatb"),lgd:$("lgdb"),zoom:$("zoom"),more:$("w3more"),zb:$("v3zoom")};
+pn.textContent="";pn.setAttribute("aria-label","Menu");
+const grp=(t,list,cls)=>{const L=take(list);if(!L.length)return null;const h=mk("h2",t),g=mk("div",null,null,"m2g"+(cls?" "+cls:""));g.id="m2g-"+t.toLowerCase().replace(/\W+/g,"");pn.appendChild(h);pn.appendChild(g);L.forEach(e=>g.appendChild(e));return g};
+/* views: 2D/3D, zoom slider, rotate, overview, biome */
+const zl=mk("span","Zoom",null,"m2lb"),zr=document.createElement("input");zr.type="range";zr.min=.5;zr.max=3.2;zr.step=.01;zr.value=1;zr.setAttribute("aria-label","Map zoom");zr.oninput=()=>{try{w8Zoom(+zr.value,1)}catch(e){}};
+const zw=mk("div",null,null,"m2g");zw.style.cssText="width:100%;flex-wrap:nowrap";zw.appendChild(zl);zw.appendChild(zr);
+const rl=mk("button","⟲ Rotate",()=>{try{w8Turn(-1)}catch(e){}}),rr=mk("button","Rotate ⟳",()=>{try{w8Turn(1)}catch(e){}});rl.className=rr.className="btn sm";rl.id="m2rl";rr.id="m2rr";
+const vg=grp("Views",[A.v3,A.zoom,rl,rr,A.bio]);if(vg){vg.insertBefore(zw,vg.firstChild)}
+grp("Panels",[A.tools,A.fn,A.lib,A.shift,A.dm,A.ml,A.id,A.lgd,A.chat]);
+grp("Crew",[A.stats]);
+grp("Settings",[A.snd,A.vol,A.cine,A.ap,tk,A.intro]);
+const stg=grp("Status",[A.mode,rb,A.gjb,bld,A.frc]);
+if(A.zb)A.zb.style.display="none";if(A.more)A.more.style.display="none";
+[A.cine,A.snd,A.vol,A.bio,A.chat,A.lgd,A.zoom].forEach(e=>{if(e){e.classList.add("btn","sm");e.removeAttribute("style")}});
+const x=mk("button","Close",()=>mb.click(),"btn sm");x.style.marginTop="12px";pn.appendChild(x);
+const sy=()=>{const on=typeof W8!=="undefined"&&W8.v;rl.disabled=rr.disabled=!on;try{zr.value=W8.zm||1}catch(e){}};
+mb.addEventListener("click",()=>setTimeout(sy,0));
+pn.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&/^(zoom|lgdb|chatb|tools|w3t)$/.test(b.id))setTimeout(()=>{pn.hidden=true;mb.setAttribute("aria-expanded","false")},0)});
+/* dock: single 44px button on the map */
+const st=$("stage");if(st){const d=mk("button","⚙",()=>{if(pn.hidden)mb.click();else mb.click()},null);d.id="s2dock";d.setAttribute("aria-label","Map controls: view, zoom, sound");d.title="Map controls";st.appendChild(d)}
+})();
 }
 </script>
 <script>/* v31 dmhub */(function(){var b=document.getElementById("dmhubbtn");if(!b)return;b.addEventListener("click",function(){var h=location.hostname,u=(window.TRIB3_RUNNER||h.indexOf("ts.net")>-1||h==="localhost"||h==="127.0.0.1")?"/dm":"https://trib3s-mac-mini.tail7da576.ts.net/dm";window.open(u,"_blank","noopener")})})();</script></body>
