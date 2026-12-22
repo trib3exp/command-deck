@@ -32,6 +32,22 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
 .nt.guest{background:rgba(20,40,70,.9)}.nt.guest i{background:#6cc6ff}
 @media (max-width:760px){.chatp{left:8px;right:8px;width:auto;bottom:70px;max-height:45%}}
 .bld{font:600 10px/1 ui-monospace,Menlo,monospace;color:#8fa3b8;background:#141a24;border:1px solid #2a3344;border-radius:6px;padding:3px 6px;cursor:pointer}.bld.ok{color:#5fe3a1;border-color:#2c6b4c}.bld.new{color:#ffc547;border-color:#7a5a1c}
+.u6{display:grid;gap:10px;padding:12px;border:1px solid #2c374b;border-top:3px solid var(--vc,#a855f7);border-radius:12px;background:#0c111a;margin-top:12px}
+.u6 h3{margin:0;font:700 17px "Pixelify Sans",system-ui,sans-serif;color:#ffe3a3;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.u6 h3 .note{font:400 12px system-ui,sans-serif;color:#b4bdcb}
+.u6c{display:flex;gap:8px;flex-wrap:wrap}.u6c a,.u6c span{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #33405a;background:#141a24;color:#eef3fa;font-size:14px;text-decoration:none}
+.u6c a:focus-visible{outline:2px solid #ffd56b;outline-offset:2px}.u6c .pg{border-color:#7a5a1c;color:#ffd166}.u6c .pg.ok{border-color:#2c6b4c;color:#7debb3}
+.u6n{margin:0;font-size:12px;color:#b4bdcb}.u6l{list-style:none;margin:0;padding:0;display:grid;gap:6px}.u6l li{min-height:44px;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:9px;background:#141a24;font-size:15px;flex-wrap:wrap}.u6l li b{font-size:12px;color:#cfd8e6;min-width:92px}
+.frc{display:inline-flex;align-items:center;gap:5px;font:600 12px/1 system-ui,sans-serif;color:#b4bdcb;background:#0c111a;border:1px solid #33405a;border-radius:7px;padding:4px 8px;cursor:pointer;position:relative;white-space:nowrap;min-height:26px}
+.frc::after{content:"";position:absolute;inset:-9px -4px}.frc:focus-visible{outline:2px solid #ffd56b;outline-offset:2px}
+.frc.live{color:#7debb3;border-color:#2c6b4c}.frc.upd{color:#9fd3ff;border-color:#35557a}.frc.old{color:#ffd166;border-color:#7a5a1c}.frc.off{color:#b4bdcb}
+@media (max-width:760px){.frc .frl{display:none}.frc{padding:4px 7px}}
+.frp b{display:block;margin-bottom:6px}.frp p{margin:4px 0;font-size:13px;color:#cfd8e6}
+.u7{display:grid;gap:6px;margin:0 0 14px;padding:10px;border:1px solid #2c374b;border-top:3px solid #ffc547;border-radius:12px;background:#0c111a}
+.u7h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.u7h b{font:700 16px "Pixelify Sans",system-ui,sans-serif;color:#ffe3a3}.u7h span{font-size:12px;color:#b4bdcb}
+.u7r{display:grid;grid-template-columns:1fr auto;grid-template-areas:"v a" "t t";gap:2px 10px;align-items:center;min-height:44px;padding:6px 10px;border-radius:9px;border-left:4px solid var(--vc,#ffd56b);background:#141a24;color:#eef3fa;text-decoration:none}
+.u7r:hover{background:#1a2230}.u7r:focus-visible,.u7m:focus-visible{outline:2px solid #ffd56b;outline-offset:2px}
+.u7v{grid-area:v;font-size:12px;font-weight:700;color:#cfd8e6;letter-spacing:.02em}.u7a{grid-area:a;font-size:12px;color:#b4bdcb;white-space:nowrap}.u7t{grid-area:t;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.u7e{margin:0;font-size:15px;color:#9ae6b8;min-height:44px;display:flex;align-items:center}.u7n{margin:0;font-size:12px;color:#b4bdcb}.u7m{min-height:44px;font-size:14px}
 .bldp{position:fixed;top:52px;left:12px;z-index:80;background:#0e131c;border:1px solid #2a3344;border-radius:10px;padding:12px 14px;font-size:13px;max-width:320px;box-shadow:0 10px 30px #0008}.bldp table{border-collapse:collapse;margin:6px 0}.bldp td{padding:2px 8px 2px 0}.bldp code{font:600 12px ui-monospace,Menlo,monospace}
 .logo{width:34px;height:34px;image-rendering:pixelated}
 .mode.rb{background:#2e2614;color:#ffe3a3;border-color:#5d4b1d}.mode.rb.ok{background:#12291f;color:var(--mint);border-color:#2f5d48}
@@ -797,7 +813,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 8587b33</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build ea1dc7f</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3140,6 +3156,23 @@ function nbCard(x,act){const vc=(P[x.venture]&&P[x.venture].color)||"#ffd56b",kc
     else acts=`<div class="nbact"><button type="button" class="btn go" data-na="approve" data-nid="${E}">✓ ${esc(x.approve||"Approve")}</button>${x.reject?`<button type="button" class="btn" data-na="${x.note?"note-reject":"reject"}" data-nid="${E}">✕ ${esc(x.reject)}</button>`:""}${x.kind==="crew"?`<button type="button" class="btn sm" data-na="note-approve" data-nid="${E}">Answer…</button>`:""}</div>`;
     if(pd&&pd.err)acts=`<p class="nbwarn">Didn't go through: ${esc(pd.err)}</p>`+acts}
   return `<article class="nbi" style="--kc:${kc};--vc:${esc(vc)}" data-nb="${E}"><div class="nbh"><span class="nbk">${x.icon||""} ${esc(K.label||x.label||x.kind||"")}</span>${vn?`<span class="nbv"><i></i>${esc(vn)}</span>`:""}${x.shipOnly?`<span class="nbso" title="Emails to people outside are approved here, behind your passcode">ship only</span>`:""}${x.at?`<span class="nbt">${cvRel(x.at)}</span>`:""}</div><b class="nbtl">${esc(x.title||"")}</b>${x.why?`<p class="nbw">${esc(x.why)}</p>`:""}${warn}${unc}${price}${parts}${prev}${copy||links?`<div class="nbx">${copy}${links}</div>`:""}${acts}</article>`}
+/* u07 Next5 */
+const U7={REV:{acorp:0,s3ssions:1,"trib3-media":2}};
+function u7On(){return !/[?&]nou07\b/.test(location.search)}
+function u7Last(){try{const j=JSON.parse(localStorage.getItem("deck-lastsnap")||"null");return j&&j.cap&&(can()||localStorage.getItem("deck-runner")||window.TRIB3_RUNNER)?j:null}catch(e){return null}}
+function u7View(inbox){if(!u7On())return "";try{
+  const live=nbLive(),src=(live?nbItems():nbOffline())||[],tot=live?nbCount():src.length;
+  const L=src.map((x,i)=>({x,i,t:live?tms(x.at):0,r:U7.REV[x.venture]!=null?0:1}));
+  L.sort((a,b)=>a.r-b.r||((a.t||9e15)-(b.t||9e15))||a.i-b.i);
+  const top=L.slice(0,5),last=live?null:u7Last();
+  const row=o=>{const x=o.x,vn=(P[x.venture]&&P[x.venture].name)||x.venture||"Ask",vc=(P[x.venture]&&P[x.venture].color)||"#ffd56b";
+    let ti=String(x.title||"").replace(/\s+/g," ").trim();if(ti.length>70)ti=ti.slice(0,69)+"…";
+    const url=/^https:\/\//.test(x.url||"")?x.url:nbNotionUrl(),age=o.t?"asked "+ago(o.t):"waiting",ex=o.t?new Date(o.t).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+    return `<a class="u7r" href="${esc(url)}" target="_blank" rel="noopener" style="--vc:${esc(vc)}" title="${esc(ex||"Open in Notion")}" aria-label="${esc(vn+": "+ti+", "+age+". Opens in Notion")}"><span class="u7v">${esc(vn)}</span><span class="u7a">${esc(age)}</span><span class="u7t">${esc(ti)}</span></a>`};
+  const more=tot>top.length&&!inbox?`<button type="button" class="btn u7m" data-inbox="1">See all ${tot} in the inbox</button>`:"";
+  let note="";if(!live)note=`<p class="u7n">Offline copy: the asks from the registry${last?`. Last live count ${esc(bldFmt(last.t))}: ${+last.n||0} waiting${last.a&&last.a.length?`, oldest asked ${esc(ago(Math.min(...last.a)))}`:""}`:""}.</p>`;
+  return `<section class="u7" role="region" aria-label="Next 5 asks"><div class="u7h"><b>Next 5 asks</b><span>${tot?tot+" waiting on you":"all clear"}</span></div>${top.length?top.map(row).join(""):`<p class="u7e">✓ Nothing waiting on you.</p>`}${more}${note}</section>`}catch(e){return ""}}
+function u7Upd(){if(u7On()&&S.sel==="trib3"){try{vDyn("trib3")}catch(_){}}}
 function renderInbox(){const b=document.getElementById("inb");if(!b)return;const lv=nbLive(),items=nbItems()||nbOffline(),kinds={};
   items.forEach(x=>{kinds[x.kind]=(kinds[x.kind]||0)+(x.count||1)});if(NB.f!=="all"&&!kinds[NB.f])NB.f="all";
   const K=(S.needs&&S.needs.kinds)||{},tot=items.reduce((a,x)=>a+(x.count||1),0),nv=new Set(items.map(x=>x.venture)).size;
@@ -3147,9 +3180,9 @@ function renderInbox(){const b=document.getElementById("inb");if(!b)return;const
   const head=lv?`<p class="nbsub"><b>${tot}</b> waiting across ${nv} venture${nv===1?"":"s"}. Approve goes out after 4 seconds (Undo until then). Every gate still applies. <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Same list in Notion ↗</a></p>`
     :`<p class="nbsub">${can()?"The ship isn't connected to your Mac right now, so this is the list from Notion. Approve here once it reconnects, or in the Needs You table in Notion.":"Captain only: sign in as captain to approve. Here is what's waiting."} <a href="${esc(nbNotionUrl())}" target="_blank" rel="noopener">Open in Notion ↗</a></p>`;
   const L=items.filter(x=>NB.f==="all"||x.kind===NB.f);
-  b.innerHTML=head+tabs+(L.length?`<div class="nbl">${L.map(x=>nbCard(x,lv)).join("")}</div>`:`<p class="nbempty">Nothing waiting on you. 🎉</p>`)}
+  b.innerHTML=u7View(1)+head+tabs+(L.length?`<div class="nbl">${L.map(x=>nbCard(x,lv)).join("")}</div>`:`<p class="nbempty">Nothing waiting on you. 🎉</p>`)}
 function inboxBell(){const b=document.getElementById("inbtn"),c=document.getElementById("inct");if(!b||!c)return;const n=nbCount();c.textContent=n>99?"99+":String(n);b.classList.toggle("hot",n>0);b.title=`Needs you: ${n} waiting`;b.setAttribute("aria-label",n?`Needs you inbox, ${n} waiting`:"Needs you inbox, nothing waiting")}
-function inboxUpd(){inboxBell();const m=document.getElementById("inm");if(m&&!m.hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#inb input")))renderInbox()}
+function inboxUpd(){inboxBell();u7Upd();const m=document.getElementById("inm");if(m&&!m.hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#inb input")))renderInbox()}
 function nbTick(){const m=document.getElementById("inm");const now=Date.now();
   for(const [id,pd] of Object.entries(NB.pend)){if(pd.state==="wait"){const el=document.querySelector(`[data-nbcd="${CSS.escape(id)}"]`);if(el)el.textContent=Math.max(1,Math.ceil((pd.at-now)/1000))}
     else if(pd.state==="sent"&&now-pd.sentAt>25000){delete NB.pend[id];inboxUpd()}}
@@ -3222,7 +3255,7 @@ function vPipe(pp){if(!pp)return "";return `<div><div class="vsub">${esc(pp.labe
 function vTiles(t){return t.length?`<div class="vtiles">${t.map(x=>`<div class="${x.tone||""}"><b>${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join("")}</div>`:""}
 function vNeedChips(o){return o.needs.length?`<div><div class="vsub">Needs you</div><div class="vneeds">${o.needs.map(x=>`<span class="nchip"><i></i>${x.n!=null?`<b>${esc(x.n)}</b>`:""}<span>${esc(x.t)}${x.by?` · ${esc(vWhen(vDays(x.by)).toLowerCase())}`:""}</span></span>`).join("")}</div></div>`:""}
 function vHero(id){const p=P[id],o=vData(id),nx=o.next;
-  return `<div class="vhero" style="--vc:${esc(p.color)}">${vNeedChips(o)}${vGoal(o.goal)}${o.mix&&id!=="house-bl3nd"?`<div><div class="vsub">${esc(o.mix.label)}</div>${vMix(o.mix,true)}</div>`:""}${vPipe(o.pipe)}${vTiles(o.tiles)}${nx?`<div class="vnext"><b>${esc(vWhen(nx.n))}</b> · ${esc(nx.l)} · ${esc(fmtD(nx.d))}</div>`:""}${o.live?'<p class="vasof" style="margin:0">Live from the runner</p>':o.asOf?`<p class="vasof" style="margin:0">Numbers as of ${esc(vAsOf(o.asOf)||o.asOf)} · live when the runner is connected</p>`:""}</div>${id==="acorp"&&RUN?outreachView()+linkedinPanel():""}`}
+  return `<div class="vhero" style="--vc:${esc(p.color)}">${vNeedChips(o)}${vGoal(o.goal)}${o.mix&&id!=="house-bl3nd"?`<div><div class="vsub">${esc(o.mix.label)}</div>${vMix(o.mix,true)}</div>`:""}${vPipe(o.pipe)}${vTiles(o.tiles)}${nx?`<div class="vnext"><b>${esc(vWhen(nx.n))}</b> · ${esc(nx.l)} · ${esc(fmtD(nx.d))}</div>`:""}${o.live?'<p class="vasof" style="margin:0">Live from the runner</p>':o.asOf?`<p class="vasof" style="margin:0">Numbers as of ${esc(vAsOf(o.asOf)||o.asOf)} · live when the runner is connected</p>`:""}</div>${id==="acorp"&&RUN?outreachView()+linkedinPanel():""}${id==="s3ssions"?u06View():""}`}
 function vKey(id,o){if(o&&o.locked)return "🔒 Not shared with you";if(window.TRIB3_TEAM&&id==="trib3")return `${VEN.filter(tmOk).length} shared with you · view only`;if(window.TRIB3_TEAM&&id==="acorp"){const t=k=>(o.tiles.find(x=>x.l===k)||{}).v??0;return `${t("Leads in CRM")} leads · ${t("Hot")} hot · ${t("Emails sent")} emails sent`}if(id==="trib3"){const n=VEN.reduce((a,v)=>a+vData(v).needs.length,0);return `${VEN.filter(on).length} ventures live${n?` · ${n} asks for you`:""}`}
   if(id==="acorp")return `${o.tiles[0].v} leads · ${o.tiles[1].v} hot · ${o.tiles[3].v} emails to OK`;
   if(id==="house-bl3nd")return `${o.tiles[0].v} sponsors · ${o.tiles[1].v} signed`;
@@ -3230,9 +3263,25 @@ function vKey(id,o){if(o&&o.locked)return "🔒 Not shared with you";if(window.T
   const t=o.tiles[0];return t?`${t.v} ${t.l.toLowerCase()}`:""}
 function vCard(id,wide){const p=P[id],o=id==="trib3"?{needs:[],mix:null}:vData(id),nn=o.needs.length;
   return `<button type="button" data-room="${id}" class="vcard${wide?" wide":""}${on(id)?"":" dorm"}" aria-pressed="${id===S.sel}" style="--vc:${esc(p.color)}"><span class="vh">${swatch(id)}<b>${esc(id==="trib3"?"Nucleus":p.name)}</b>${nn?`<span class="vdot" aria-label="${nn} need you">${nn}</span>`:""}</span>${id==="trib3"?'<span class="vbadge vb-act">Jarvis · command</span>':vBadge(id)}${wide?`<span class="vab">${esc(vAbout(p).split(/(?<=\.)\s/)[0])}</span>`:""}${vMix(o.mix)}<span class="vk">${esc(vKey(id,o))}</span></button>`}
+/* u06 Bookings */
+function u06On(){return !/[?&]nou06\b/.test(location.search)}
+function u06Upd(){if(u06On()&&S.sel==="s3ssions"){setTimeout(()=>{try{vDyn("s3ssions")}catch(_){}},0)}}
+function u06View(){if(!u06On())return "";try{
+  const p=P.s3ssions||{},tr=p.tracker||{},tl=tr.tiles||[],live=!!(can()&&Array.isArray(S.bk)),B=live?S.bk:[],ST=r=>String(r.status||"");
+  const booked=B.filter(r=>/^(booked|confirmed|completed|done|paid)$/i.test(ST(r))&&r.rate!==0),inq=B.filter(r=>/^inquiry$/i.test(ST(r))),hrs=Math.round(booked.reduce((a,r)=>a+(+r.hours||0),0)*10)/10;
+  const pick=re=>tl.find(x=>re.test(x.l)),fun=[["Leads",/^leads/i],["On Instagram",/instagram/i],["DMs to OK",/dms? to ok/i]].map(([n,re])=>{const t=pick(re);return t?{l:t.l,v:t.v}:null}).filter(Boolean);
+  const pt=pick(/paid hours/i),g=tr.goal&&tr.goal.items&&tr.goal.items[0],tgt=g?g.t:3,have=live?hrs:(pt?+pt.v||0:g?+g.v||0:0);
+  const nums=[{l:"Bookings",v:live?booked.length:"–",tone:live&&booked.length?"":""},{l:"Inquiries",v:live?inq.length:"–",tone:inq.length?"you":""},{l:"Booked hours",v:live?hrs:(pt?pt.v:"–")}];
+  const ps=B.filter(r=>/peerspace/i.test(r.source||"")).length,pl=(p.nextActions||[]).some(x=>/peerspace live/i.test(x)),
+    chip=live?`<span class="pg${ps?" ok":""}">${ps?"✓ Peerspace: "+ps+" booking"+(ps===1?"":"s"):"Peerspace: no bookings yet"}</span>`:pl?`<span class="pg">Peerspace listing: not live yet</span>`:"";
+  const lk=(re,t)=>{const k=(p.links||[]).find(x=>re.test(x.label||""));return k&&/^https:\/\//.test(k.url)?`<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`:""};
+  const now=Date.now(),nx=live?B.filter(r=>/^(booked|confirmed)$/i.test(ST(r))&&Date.parse(r.start||"")>now).sort((a,b)=>String(a.start).localeCompare(String(b.start))).slice(0,3):[];
+  const up=nx.length?`<ul class="u6l" aria-label="Next sessions">${nx.map(r=>`<li><b>${esc(new Date(r.start).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</b><span>${esc(String(r.type||"Session").slice(0,28))} · ${esc(ST(r))}</span></li>`).join("")}</ul>`:"";
+  const goal=g?vGoal({label:g.l?"Jan 5 goal":"Goal",by:tr.goal.by,items:[{l:"Paid studio hours booked",v:have,t:tgt}]}):"";
+  return `<section class="u6" aria-label="S3ssions bookings" style="--vc:${esc(p.color||"#a855f7")}"><h3>Studio bookings <span class="note">${live?"live from the runner":"offline copy"+(p.nowAsOf?" · registry as of "+esc(vAsOf(p.nowAsOf)||""):"")}</span></h3>${goal}${vTiles(fun)}${vTiles(nums)}${up}<div class="u6c">${chip}${lk(/booking request/i,"Booking request form")}${lk(/studio leads/i,"Russell Studio Leads")}${lk(/dm queue/i,"Instagram DM Queue")}</div>${live?"":`<p class="u6n">Bookings and inquiries show here once the runner is linked.</p>`}</section>`}catch(e){return ""}}
 function renderNeeds(){setTimeout(()=>{try{inboxBell()}catch(_){}},0);const el=document.getElementById("needs");if(!el)return;const L=[];VEN.filter(on).forEach(id=>vData(id).needs.forEach(x=>L.push({id,...x})));
   const NBc=nbCount();el.hidden=!L.length&&!NBc;el.innerHTML=(L.length||NBc)?`<b>Needs you</b><button type="button" class="nchip nopen" data-inbox="1">📥 Inbox <b>${NBc}</b></button>${L.map(x=>`<button type="button" class="nchip" data-room="${x.id}" style="--vc:${esc(P[x.id].color)}"><i></i>${x.n!=null?`<b>${esc(x.n)}</b>`:""}${esc(x.t)} · ${esc(P[x.id].name)}</button>`).join("")}`:""}
-function vDyn(id){const h=document.getElementById("vhero");if(h){const x=id==="trib3"?`<h3>Ventures</h3><div class="vfleet">${[...VEN].sort((a,b)=>(P[a].priority??9)-(P[b].priority??9)).map(v=>vCard(v,true)).join("")}</div>`:vHero(id);if(h.dataset.h!==x){h.innerHTML=x;h.dataset.h=x}}}
+function vDyn(id){const h=document.getElementById("vhero");if(h){const x=id==="trib3"?`${u7View()}<h3>Ventures</h3><div class="vfleet">${[...VEN].sort((a,b)=>(P[a].priority??9)-(P[b].priority??9)).map(v=>vCard(v,true)).join("")}</div>`:vHero(id);if(h.dataset.h!==x){h.innerHTML=x;h.dataset.h=x}}}
 /* Venture descriptions (v13, Dec 18): registry `about` + `now` ("Where it stands") lead the panel; open tasks sit in
    collapsible groups (`taskGroups`); the running `summary` folds into a collapsed update log, newest first. */
 function vAbout(p){return p.about||String(p.summary||"").split(/(?<=\.)\s/).slice(0,2).join(" ")}
@@ -3822,7 +3871,7 @@ function rmode(){const h=RW.hello||{};if(RUN.team)return tmMode(h);S.owner=RUN.m
   S.mode=h.owner?"captain":RUN.guest?"spectator":((RUN.mode==="owner"&&h.passcode)||h.needAuth)?"locked":"spectator";if(RUN.guest&&h.authFailed){try{sessionStorage.removeItem("guest-code")}catch(e){}gsOpen("That guest code didn't match. Ask the captain for the current one.")}
   if(h.needAuth&&!h.owner){const d0=document.querySelector("#lockm .d");if(d0)d0.textContent="This ship is private. Enter your passcode to open it."}
   ME.L=look(S.mode==="captain"?"captain":"guest");ME.tag.querySelector("span").textContent=S.mode==="captain"?"TRIB3":"You";lastSig="";renderAll()}
-function rsnap(d){if(!d)return;if(d.team&&typeof d.team==="object")setTimeout(()=>tmLive(d.team),0);if(Array.isArray(d.people))d.people.forEach(x=>{if(x&&x.id&&x.x!=null)pplIn(x)});if(Array.isArray(d.chat)&&!CHAT.list.length){d.chat.slice(-30).forEach(m=>chatIn(m));CHAT.unread=0;chatRender()}if(d.printer){PRN.p=d.printer;prnRender()}if(d.week)S.rweek={...d.week,source:"runner"};
+function rsnap(d){if(!d)return;frTouch("snapshot");if(d.team&&typeof d.team==="object")setTimeout(()=>tmLive(d.team),0);if(Array.isArray(d.people))d.people.forEach(x=>{if(x&&x.id&&x.x!=null)pplIn(x)});if(Array.isArray(d.chat)&&!CHAT.list.length){d.chat.slice(-30).forEach(m=>chatIn(m));CHAT.unread=0;chatRender()}if(d.printer){PRN.p=d.printer;prnRender()}if(d.week)S.rweek={...d.week,source:"runner"};
   S.ra={};(d.agents||[]).forEach(a=>S.ra[rid(a.id)]=a);
   S.rt={};(d.tasks||[]).forEach(t=>S.rt[t.id]=t);
   S.rap={};(d.approvals||[]).forEach(a=>S.rap[a.id]=a);
@@ -3833,7 +3882,7 @@ function rsnap(d){if(!d)return;if(d.team&&typeof d.team==="object")setTimeout(()
   if(d.sponsors)S.sponsors=d.sponsors;
   if(d.social)S.social=d.social;
   if(d.jukebox){JB.remote=d.jukebox;if(JB.open)jbRender()}
-  if(Array.isArray(d.knowledge))S.knowledge=d.knowledge;if(d.pipeline)S.pipeline=d.pipeline;if(d.outreach){S.outreach=d.outreach;S.outreachAt=Date.now()}if(d.outreachStats)S.ostats=d.outreachStats;if(d.ideas){S.ideas=d.ideas;setTimeout(()=>{try{ideasUpd()}catch(_){}},0)}if(d.needs){S.needs=d.needs;setTimeout(inboxUpd,0)}if(d.division)S.division=d.division;S.mock=!!d.mock;rbuild();deriveStates();schedule()}
+  if(Array.isArray(d.knowledge))S.knowledge=d.knowledge;if(d.pipeline)S.pipeline=d.pipeline;if(d.outreach){S.outreach=d.outreach;S.outreachAt=Date.now()}if(d.outreachStats)S.ostats=d.outreachStats;if(d.ideas){S.ideas=d.ideas;setTimeout(()=>{try{ideasUpd()}catch(_){}},0)}if(d.needs){S.needs=d.needs;setTimeout(inboxUpd,0)}if(d.bookings){S.bk=d.bookings;u06Upd()}if(d.division)S.division=d.division;S.mock=!!d.mock;rbuild();deriveStates();schedule()}
 function rcomm(c){const chat=c.kind==="chat";
   if(chat&&c.from==="scribe"&&(c.to==="captain"||!c.to)&&!S.comms[c.id]&&LIB.busy){LIB.busy=false;LIB.chat.push({who:"scribe",text:String(c.text||"")});if(LIB.open&&LIB.tab==="ask")libRender()}S.comms[c.id]={id:c.id,t:c.t||Date.now(),kind:chat?"chat":"event",role:chat?(c.from==="captain"?"captain":"jarvis"):undefined,room:c.venture||"",err:!!c.err||c.kind==="blocked",
   text:chat?String(c.text||""):`${c.from&&c.from!=="system"?aName(rid(c.from))+": ":""}${c.text||""}`.slice(0,400)};
@@ -3855,7 +3904,7 @@ function rbuild(){const T=Object.values(S.rt),tasks={};
     const p=a.payload||{};m.actions.push({id:a.id,kind:RAK[a.kind]||"comment",title:p.title||a.summary||"Notion page",text:a.summary||p.text||p.content||p.markdown||"",state:RAS[a.state]||a.state,by:rid(a.agentId),err:a.state==="failed"?String(a.result?.error||a.result||""):""})});
   Object.values(tasks).forEach(m=>{if(m.actions.some(x=>x.state==="pending"))m.status="approval"});
   for(const k in S.tasks)delete S.tasks[k];Object.assign(S.tasks,tasks)}
-function rmsg(d){const t=d.type;if(t==="team_funnels"){tmLive(d.data||{});return}if(t==="printer_note"||t==="printer_token"||t==="printer_jobs"){prnMsg(d);return}if(t==="presence")return pplIn(d);if(t==="left"){pplDrop(d.id);return}if(t==="chat")return chatIn(d);if(t==="printer"){const was=PRN.p&&PRN.p.state;PRN.p=d.printer;prnRender();if(d.printer&&was!==d.printer.state&&(d.printer.state==="done"||d.printer.state==="error"))event(d.printer.state==="done"?`3D print finished: ${d.printer.file||"plate"}.`:`3D printer error: ${d.printer.error||"check the printer"}.`,"trib3");return}if(t==="ideas"&&IDM.busy&&!d.ideas){clearTimeout(IDM.wait);IDM.busy=false;IDM.items=(d.items||[]).slice(0,6);IDM.src="Jarvis + New Initiatives crew";idmRender();return}if(typeof t==="string"&&t.startsWith("rtc_"))return rtcMsg(d);if(t==="week"&&d.week){S.rweek={...d.week,source:"runner"};WK.busy=false;WK.sig="";renderTicker();if(d.week.brief)event("Jarvis filed this week's brief. Open it from the ticker.");return}
+function rmsg(d){const t=d.type;frTouch(t);if(t==="team_funnels"){tmLive(d.data||{});return}if(t==="printer_note"||t==="printer_token"||t==="printer_jobs"){prnMsg(d);return}if(t==="presence")return pplIn(d);if(t==="left"){pplDrop(d.id);return}if(t==="chat")return chatIn(d);if(t==="printer"){const was=PRN.p&&PRN.p.state;PRN.p=d.printer;prnRender();if(d.printer&&was!==d.printer.state&&(d.printer.state==="done"||d.printer.state==="error"))event(d.printer.state==="done"?`3D print finished: ${d.printer.file||"plate"}.`:`3D printer error: ${d.printer.error||"check the printer"}.`,"trib3");return}if(t==="ideas"&&IDM.busy&&!d.ideas){clearTimeout(IDM.wait);IDM.busy=false;IDM.items=(d.items||[]).slice(0,6);IDM.src="Jarvis + New Initiatives crew";idmRender();return}if(typeof t==="string"&&t.startsWith("rtc_"))return rtcMsg(d);if(t==="week"&&d.week){S.rweek={...d.week,source:"runner"};WK.busy=false;WK.sig="";renderTicker();if(d.week.brief)event("Jarvis filed this week's brief. Open it from the ticker.");return}
   if(t==="hello"){RW.hello=d;if(d.locked){const el=document.getElementById("lke");if(el)el.textContent="Too many wrong tries. Locked for 15 minutes.";}if(d.authFailed){RW.authErr="That passcode didn't match.";try{sessionStorage.removeItem("runner-pass")}catch(e){}const el=document.getElementById("lke");if(el)el.textContent=RW.authErr}
     else if(d.owner){document.getElementById("lockm").hidden=true}rmode();if(S.mode==="locked")openLock();return}
   if(t==="snapshot")return rsnap(d.data||d);
@@ -3875,7 +3924,7 @@ function rmsg(d){const t=d.type;if(t==="team_funnels"){tmLive(d.data||{});return
   else if(t==="sponsors"){const was=S.sponsors;S.sponsors=d.sponsors||d;if(was)FLASH["house-bl3nd"]=performance.now()}
   else if(t==="outreach"){S.outreach=d.outreach||d;S.outreachAt=Date.now();cvOutreach()}
   else if(t==="media_jobs"){mlSet(d.jobs)}else if(t==="outreach_stats"){S.ostats=d.stats||d}else if(t==="ideas"&&d.ideas){S.ideas=d.ideas;ideasUpd()}else if(t==="idea_saved"){ideaSaved(d)}else if(t==="idea_done"){ideaDone(d)}else if(t==="needs"){S.needs=d.needs||d;inboxUpd();try{renderNeeds()}catch(_){}}else if(t==="needs_done"){inboxDone(d)}else if(t==="lead_convo"){convoIn(d)}
-  else if(t==="division"){S.division=d.division||d}
+  else if(t==="bookings"){S.bk=d.bookings||d;u06Upd()}else if(t==="division"){S.division=d.division||d}
   else if(t==="scribe_results"){LIB.results=(d.results||[]).map(r=>({title:r.title,url:r.url})).filter(r=>r.url);LIB.searching=false;if(LIB.open&&LIB.tab!=="ask")libRender();return}
   else if(t==="knowledge"&&Array.isArray(d.items)){S.knowledge=d.items;if(LIB.open)libRender();return}
   else if(t==="jukebox"){JB.remote=d.state||d;if(JB.open)jbRender();return}
@@ -4637,10 +4686,33 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"8587b33",at:"2026-12-22T09:13:30Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"ea1dc7f",at:"2026-12-22T09:17:22Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
+/* f08 Fresh */
+const FR={t:0,sv:0,last:""};
+function frOn(){return !/[?&]nof08\b/.test(location.search)}
+function deckFresh(){const ws=!!(RW&&RW.ws&&RW.ws.readyState===1),age=FR.t?Date.now()-FR.t:null;return {live:age!=null&&(age<12e4||(ws&&age<9e5)),ageMs:age,ws,builtAt:BUILD.at}}
+function frTouch(t){if(!frOn())return;FR.t=Date.now();frPaint();if(!FR.sv&&(t==="snapshot"||t==="needs"||t==="outreach_stats")){FR.sv=setTimeout(()=>{FR.sv=0;frSave()},2500)}}
+function frSave(){try{if(!can()||!nbLive())return;const it=nbItems()||[],a=it.map(x=>tms(x.at)).filter(Boolean).sort((p,q)=>p-q).slice(0,5);
+  let r=null;try{const tl=((vData("acorp")||{}).tiles||[]).find(x=>x.l==="Replies");if(tl)r=+tl.v||0}catch(_){}
+  let q=null;try{q=sqWaiting()}catch(_){}
+  localStorage.setItem("deck-lastsnap",JSON.stringify({cap:1,t:Date.now(),n:nbCount(),q,r,a}))}catch(e){}}
+function frLine(){const D=deckFresh(),tm=new Date(BUILD.at),bt=isNaN(tm)?"":tm.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  if(!FR.t)return {c:"off",i:"○",s:"Offline copy",l:"Offline copy, built "+bt};
+  const m=Math.max(1,Math.round(D.ageMs/6e4));
+  if(D.live)return {c:"live",i:"●",s:"Live",l:""};
+  return {c:m>=15?"old":"upd",i:"◐",s:"Updated "+(m>=60?Math.round(m/60)+" h":m+" min")+" ago",l:""}}
+function frPaint(){if(!frOn())return;const b=document.getElementById("frc"),t=document.getElementById("frt");if(!b||!t)return;const f=frLine(),key=f.c+f.s+f.l;if(key===FR.last)return;FR.last=key;
+  b.className="frc "+f.c;b.firstChild.textContent=f.i;t.innerHTML=f.l?`<span class="frs">Offline copy</span><span class="frl">, built ${esc(f.l.replace(/^.*built /,""))}</span>`:esc(f.s);b.setAttribute("aria-label","Data freshness: "+(f.l||f.s)+". Tap for details")}
+function frSheet(){let p=document.getElementById("frp");if(!p){p=document.createElement("div");p.id="frp";p.className="bldp frp";p.setAttribute("role","dialog");p.setAttribute("aria-label","Data freshness");p.hidden=true;document.body.appendChild(p)}
+  if(!p.hidden){p.hidden=true;return}const D=deckFresh(),f=frLine(),ls=(()=>{try{return JSON.parse(localStorage.getItem("deck-lastsnap")||"null")}catch(e){return null}})(),cap=ls&&ls.cap&&(can()||localStorage.getItem("deck-runner"));
+  p.hidden=false;p.innerHTML=`<b>${esc(f.l||f.s)}</b><p>Runner: ${D.ws?"connected":FR.t?"not connected right now":"not linked in this copy"}.</p><p>Last update from the runner: ${FR.t?esc(bldFmt(FR.t)):"none in this session"}.</p><p>Deck build <code>${esc(BUILD.id)}</code>, built ${esc(bldFmt(BUILD.at))}.</p>${!FR.t&&cap?`<p>Last live counts (${esc(bldFmt(ls.t))}): ${+ls.n||0} waiting${ls.q!=null?`, ${+ls.q} queued sends`:""}${ls.r!=null?`, ${+ls.r} replies`:""}. Counts only, no names.</p>`:""}<button class="btn sm go" id="frr" type="button">Reload</button> <button class="btn sm" id="frx" type="button">Close</button>`;
+  p.querySelector("#frr").onclick=()=>location.reload();p.querySelector("#frx").onclick=()=>{p.hidden=true}}
+(function(){if(!frOn()){const b=document.getElementById("frc");if(b)b.hidden=true;return}const b=document.getElementById("frc");if(!b)return;b.addEventListener("click",()=>frSheet());
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.getElementById("frp");if(p&&!p.hidden)p.hidden=true}});
+  setInterval(()=>{if(!document.hidden)frPaint()},3e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)frPaint()});setTimeout(frPaint,1200);setTimeout(frPaint,6e3)})();
 async function bldCheck(){try{const r=await fetch(PAGES.replace("build.json","")+"?t="+Date.now(),{cache:"no-store",headers:{Range:"bytes=0-1023"}});if(!r.ok)throw 0;const m=(await r.text()).slice(0,4000).match(/name="deck-build" content="([0-9a-f]+)\|([^"]+)"/);if(!m)throw 0;BLD.remote={build:m[1],at:m[2]};BLD.err=""}catch(e){BLD.err="GitHub build file not reachable from here"}BLD.checked=Date.now();bldPaint()}
 function bldPaint(){const b=document.getElementById("bld");if(!b)return;const R=BLD.remote;b.classList.toggle("ok",!!R&&R.build===BUILD.id);const newer=!!R&&R.build!==BUILD.id&&R.at>BUILD.at;b.classList.toggle("new",newer);
   b.textContent=newer?"new build · reload":"build "+BUILD.id;if(newer&&!BLD.told){BLD.told=1;live("A newer deck build is out. Tap the build stamp to reload.")}
