@@ -769,13 +769,33 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 @media (max-width:760px){.sql .who{font-size:15px}.sq .sqa .btn.sm{flex:1 1 auto;justify-content:center}.sql li>a,.sql li>div{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}}
 @media (prefers-reduced-motion:reduce){.sql li>a{transition:none}}
 </style>
+<style id="ml-css">/* m01 Media line */
+.mlbox{max-width:780px}.mlw{padding:12px;display:grid;gap:12px;overflow:auto}
+.mlbn{font-size:14px;line-height:1.4;padding:8px 10px;border-radius:6px;border:1px solid #2a3b33;background:#101a16;color:#d6f5e2}
+.mlbn.demo{border-color:#7a5a1a;background:#241b0a;color:#ffd98a}
+.mldz{border:2px dashed #5fe3a1;border-radius:6px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:#d6f5e2}
+.mldz.over{background:#12301f}.mldz a.btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.mlline{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}
+.mlst{min-height:92px;padding:8px 6px;border:2px solid #2a3b33;border-radius:6px;background:#0f1713;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;text-align:center;color:#cfe}
+.mlst .ic{font-size:22px}.mlst b{font-size:13px}.mlst.on{border-color:#ffc547;box-shadow:0 0 12px rgba(255,197,71,.35)}
+.mlst.out{border-color:#3f7a5a;background:#0f1d16}.mlst small{font-size:12.5px;color:#9db}
+.mlbelt{height:8px;width:100%;border-radius:4px;background:repeating-linear-gradient(90deg,#2a3340 0 8px,#1a212b 8px 16px)}
+.mlst.on .mlbelt{animation:mlbelt .5s linear infinite}@keyframes mlbelt{to{background-position:16px 0}}
+.mlcrs{display:flex;gap:4px;min-height:20px;align-items:center}
+.mlcr{width:18px;height:18px;background:#ffc547;border:2px solid #7a5a1a;box-shadow:0 0 0 1px #000;animation:mlbob 1s ease-in-out infinite}
+.mlcr.f{background:#ff6b5e;border-color:#7a2a22}@keyframes mlbob{50%{transform:translateY(-3px)}}
+.mljobs{display:grid;gap:8px}.mlrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px;border:1px solid #24382d;border-radius:6px;background:#0d1511;font-size:14px;color:#e6fff0}
+.mlrow small{font-size:12.5px;color:#9db;grid-column:1/3}.mltag{font-size:12.5px;padding:2px 8px;border-radius:10px;border:1px solid;align-self:start;white-space:nowrap}
+.mltag.run{color:#ffd98a;border-color:#7a5a1a}.mltag.ok{color:#8ff0b5;border-color:#2f7a52}.mltag.bad{color:#ff9c92;border-color:#7a2a22}.mltag.q{color:#bcd;border-color:#456}
+@media(prefers-reduced-motion:reduce){.mlst.on .mlbelt,.mlcr{animation:none}}
+</style>
 </head>
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 9b2e3b4</button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 0312503</button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
-  <button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
+  <button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
   <claude-people></claude-people><claude-share></claude-share>
 </header>
@@ -819,6 +839,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
   <div class="tfoot" id="tft"></div>
 </div></div>
 <div class="modal" id="igm" hidden><div class="wkbox igbox" role="dialog" aria-modal="true" aria-labelledby="igh"><header><b id="igh">Trib3 EXP · Instagram</b><button class="btn sm" id="igx" type="button">Close</button></header><div id="igb"></div></div></div>
+<div class="modal" id="mlm" hidden><div class="wkbox mlbox" role="dialog" aria-modal="true" aria-labelledby="mlh"><header><b id="mlh">🎞️ Media assembly line</b><span style="flex:1"></span><button class="btn sm" id="mlx" type="button">Close</button></header><div class="mlw"><div class="mlbn" id="mlstat" aria-live="polite"></div><div class="mldz" id="mldz"><span>📥 <b>Drop zone.</b> Drop clips on the Mac drop zone; the line picks a style, cuts, brands, captions and crops them, then sends reels to review. Nothing is ever posted.</span><a class="btn sm" href="http://localhost:7780" target="_blank" rel="noopener">Open Mac drop zone</a></div><div class="mlline" id="mlline" role="list" aria-label="Assembly line stations"></div><div class="mljobs" id="mljobs" aria-live="polite"></div></div></div></div>
 <div class="modal" id="prm" hidden><div class="wkbox prbox" role="dialog" aria-modal="true" aria-labelledby="prh"><header><b id="prh">🖨️ 3D printer<span class="prsub"> · Anycubic Kobra S1</span></b><span style="flex:1"></span><button class="btn sm" id="prx" type="button">Close</button></header><div id="prb"></div></div></div>
 <div class="modal" id="arcm" hidden><div class="arc" role="dialog" aria-modal="true" aria-labelledby="arh">
   <header><b id="arh">Nebula Run · arcade</b><span class="note" id="arhi">High 0</span><button class="btn sm pksnd" type="button">Sound off</button><button class="btn sm" id="arsw" type="button">Menu</button><button class="btn sm" id="arx" type="button">Close</button></header>
@@ -3225,7 +3246,7 @@ function rmsg(d){const t=d.type;if(t==="team_funnels"){tmLive(d.data||{});return
   else if(t==="social"){const was=S.social;S.social=d.social||d;if(was)FLASH.acorp=performance.now()}
   else if(t==="sponsors"){const was=S.sponsors;S.sponsors=d.sponsors||d;if(was)FLASH["house-bl3nd"]=performance.now()}
   else if(t==="outreach"){S.outreach=d.outreach||d;S.outreachAt=Date.now();cvOutreach()}
-  else if(t==="outreach_stats"){S.ostats=d.stats||d}else if(t==="ideas"&&d.ideas){S.ideas=d.ideas;ideasUpd()}else if(t==="idea_saved"){ideaSaved(d)}else if(t==="idea_done"){ideaDone(d)}else if(t==="needs"){S.needs=d.needs||d;inboxUpd();try{renderNeeds()}catch(_){}}else if(t==="needs_done"){inboxDone(d)}else if(t==="lead_convo"){convoIn(d)}
+  else if(t==="media_jobs"){mlSet(d.jobs)}else if(t==="outreach_stats"){S.ostats=d.stats||d}else if(t==="ideas"&&d.ideas){S.ideas=d.ideas;ideasUpd()}else if(t==="idea_saved"){ideaSaved(d)}else if(t==="idea_done"){ideaDone(d)}else if(t==="needs"){S.needs=d.needs||d;inboxUpd();try{renderNeeds()}catch(_){}}else if(t==="needs_done"){inboxDone(d)}else if(t==="lead_convo"){convoIn(d)}
   else if(t==="division"){S.division=d.division||d}
   else if(t==="scribe_results"){LIB.results=(d.results||[]).map(r=>({title:r.title,url:r.url})).filter(r=>r.url);LIB.searching=false;if(LIB.open&&LIB.tab!=="ask")libRender();return}
   else if(t==="knowledge"&&Array.isArray(d.items)){S.knowledge=d.items;if(LIB.open)libRender();return}
@@ -3816,7 +3837,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"9b2e3b4",at:"2026-12-22T04:07:07Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"0312503",at:"2026-12-22T04:15:29Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -3971,6 +3992,29 @@ function closePrinter(){prCamStop();PRN.open=false;PRN.built="";document.getElem
 document.getElementById("prx").onclick=closePrinter;document.getElementById("prm").addEventListener("click",e=>{if(e.target.id==="prm")closePrinter()});
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(PRN.open)closePrinter();if(!document.getElementById("igm").hidden)document.getElementById("igm").hidden=true});
 
+/* m01 Media line */
+const ML={open:false,live:null,at:0,local:null,lat:0,tm:null,t0:performance.now(),prevDone:{}};
+const MLS=[["ingest","Ingest","📥"],["cut","Cut","✂️"],["polish","Brand","🎨"],["captions","Caption","💬"],["reframe","Crop","📐"],["export","Export","📦"],["review","Review","👀"]];
+function mlNorm(a){return(Array.isArray(a)?a:[]).map(j=>{const st=j.status||{},stage=String(st.stage||""),state=String(j.state||"");return{name:String(j.job||j.name||"job"),clips:j.clips|0,stage,done:!!st.done||state==="done",fail:/fail|error/i.test(state)||!!st.error,note:String(st.note||""),el:st.elapsed|0,files:(j.files||[]).length}})}
+function mlSet(jobs){ML.live=mlNorm(jobs);ML.at=Date.now();const nowDone={};ML.live.forEach(j=>{nowDone[j.name]=j.done;if(j.done&&ML.prevDone[j.name]===false&&typeof juiceHome==="function")juiceHome()});ML.prevDone=nowDone;if(ML.open)mlRender()}
+function mlDemo(){const n=Math.floor((performance.now()-ML.t0)/2200);return[["sample-reel-1",0],["sample-vlog-2",3]].map(([name,off])=>{const k=(n+off)%10,done=k>=7;return{name,clips:6,stage:done?"review":MLS[k][0],done,fail:false,note:"",el:0,files:done?5:0}})}
+function mlData(){if(ML.live&&Date.now()-ML.at<60000)return{src:"live",jobs:ML.live};if(ML.local&&Date.now()-ML.lat<15000)return{src:"local",jobs:ML.local};return{src:"demo",jobs:mlDemo()}}
+function mlRender(){const D=mlData(),J=D.jobs,cap=can(),nm=(j,i)=>cap||D.src==="demo"?j.name:"Job "+(J.indexOf(j)+1);
+  const st=document.getElementById("mlstat");st.className="mlbn"+(D.src==="demo"?" demo":"");
+  const run=J.filter(j=>!j.done&&!j.fail).length,rdy=J.filter(j=>j.done).length;
+  st.textContent=D.src==="demo"?"DEMO preview. Nothing is running. Demo crates ride the line so you can see how it works; real jobs appear here once the Mac video engine is connected.":(D.src==="live"?"Live from the ship runner. ":"Live from this Mac. ")+(J.length?run+" running, "+rdy+" ready for review.":"Line is idle. Drop clips to start a job.");
+  const at={};MLS.forEach(x=>at[x[0]]=[]);J.forEach(j=>{if(!j.done&&at[j.stage])at[j.stage].push(j);else if(!j.done&&!j.fail)at.ingest.push(j)});
+  let h=MLS.map(([k,l,ic])=>{const a=at[k],on=a.length>0;return`<div class="mlst${on?" on":""}" role="listitem"><span class="ic" aria-hidden="true">${ic}</span><b>${l}</b><div class="mlcrs">${a.slice(0,3).map(j=>`<i class="mlcr${j.fail?" f":""}" title="${esc(nm(j))}"></i>`).join("")}${a.length>3?`<small>+${a.length-3}</small>`:""}</div><small>${on?a.length+" here":"idle"}</small><div class="mlbelt"></div></div>`}).join("");
+  h+=`<div class="mlst out" role="listitem"><span class="ic" aria-hidden="true">🧺</span><b>Out tray</b><div class="mlcrs"><small>${rdy} reel${rdy===1?"":"s"}</small></div><small>${rdy?"ready for review":"empty"}</small><div class="mlbelt"></div></div>`;
+  document.getElementById("mlline").innerHTML=h;
+  document.getElementById("mljobs").innerHTML=J.map(j=>{const tag=j.fail?'<span class="mltag bad">⚠️ Failed</span>':j.done?'<span class="mltag ok">✅ Ready for review</span>':j.stage?'<span class="mltag run">⚙️ '+esc((MLS.find(x=>x[0]===j.stage)||[0,j.stage])[1])+'</span>':'<span class="mltag q">⏳ Queued</span>';
+    return`<div class="mlrow"><b>${esc(nm(j))}</b>${tag}<small>${j.clips} clip${j.clips===1?"":"s"}${j.note?" · "+esc(j.note):""}${j.done?" · "+j.files+" files, nothing posted, you approve first":""}${j.el?" · "+j.el+"s":""}</small></div>`}).join("")}
+async function mlPoll(){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),1500),r=await fetch("http://127.0.0.1:7780/jobs",{signal:c.signal});clearTimeout(t);if(!r.ok)return;const j=await r.json();ML.local=mlNorm(j);ML.lat=Date.now()}catch(e){}}
+function openML(){held.clear();ML.open=true;document.getElementById("mlm").hidden=false;mlRender();mlPoll();let n=0;ML.tm=setInterval(()=>{if(++n%4===0)mlPoll();mlRender()},1000);const x=document.getElementById("mlx");if(x)x.focus({preventScroll:true})}
+function closeML(){ML.open=false;clearInterval(ML.tm);document.getElementById("mlm").hidden=true;cv.focus({preventScroll:true})}
+document.getElementById("mlbtn").onclick=openML;document.getElementById("mlx").onclick=closeML;document.getElementById("mlm").addEventListener("click",e=>{if(e.target.id==="mlm")closeML()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ML.open)closeML()});
+{const z=document.getElementById("mldz");["dragenter","dragover"].forEach(v=>z.addEventListener(v,e=>{e.preventDefault();z.classList.add("over")}));["dragleave","drop"].forEach(v=>z.addEventListener(v,e=>{e.preventDefault();z.classList.remove("over");if(v==="drop"){const n=(e.dataTransfer&&e.dataTransfer.files||[]).length;document.getElementById("mlstat").textContent="Got "+n+" file"+(n===1?"":"s")+". The ship can't upload to the Mac yet: drop them on the Mac drop zone (button on the right)."}}))}
 /* --- Guests + people aboard: presence, avatars, ship chat (runner relays; guests never get admin) --- */
 const PPL={},PPS={},CHAT={list:[],unread:0,open:false,lastSent:0};
 function gsOpen(err){const m=document.getElementById("gsm");m.hidden=false;const q=new URLSearchParams(location.search),j=q.get("join");let r=null;try{r=JSON.parse(localStorage.getItem("deck-runner")||"null")}catch(e){}
