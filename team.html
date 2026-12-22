@@ -856,7 +856,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 1888905</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 60f572b</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3192,7 +3192,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","1888905"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","60f572b"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3243,6 +3243,162 @@ function w18Label(nf){if(!W18.on||!nf)return "";if(nf.indexOf("tot:")===0)return
 function w18Tap(c,r){if(!W18.on||!W13.on)return null;for(const v of VEN){const M=MOD[v];if(c>=M.x+10&&c<=M.x+13&&r>=M.ly+2&&r<=M.ly+5)return v}return null}
 function w18Init(){if(!W18.on||!W13.on)return;for(const v of VEN){const M=MOD[v];if(!M)continue;FUN.push({k:"tot:"+v,c:M.x+12,r:M.ly+5},{k:"tot:"+v,c:M.x+11,r:M.ly+5});blk(M.x+12,M.ly+5);blk(M.x+11,M.ly+5)}}
 window.__w18={W18,open:w18Open,close:w18Close,tap:w18Tap,state:()=>({open:W18.open,key:W18.key,tab:W18.tab,err:W18.err||null,data:!!W18.D})};
+
+/* w19 Y2K mp3 player (Dec 22): portable player in the Crew loadout (menu sheet). Reuses the jukebox engine (JB, RADIO, jbPlay/jbStop/jbSkip, runner Spotify via useRemote/jbSend); no second audio path. Sound only starts on a tap. ?nomp3 removes it. rAF runs only while open. */
+const W19={on:!/[?&]nomp3(&|=|$)/.test(location.search),open:false,raf:0,last:0,hold:false,list:false,cur:0,vol:60,el:null,cv:null,g:null,t0:0,vol_t:0};
+function w19Ctl(){return !RUN||jbCan()}
+function w19Rem(){return useRemote()}
+function w19Info(){const R=w19Rem()?JB.remote:null;if(R)return{src:"SPOTIFY·MAC",t:R.track||"Nothing playing",a:[R.artist,R.album].filter(Boolean).join(" - "),on:!!R.playing,idx:-1};
+ const tr=RADIO[JB.idx];return{src:"SHIP RADIO",t:tr.t,a:tr.a.replace(/^.*· /,""),on:!!JB.playing,idx:JB.idx}}
+function w19Act(k){if(!W19.open)return;if(W19.hold&&k!=="hold"){w19Flash("HOLD");return}if(!w19Ctl()){w19Flash("VIEW ONLY");return}
+ if(k==="hold")return;
+ const rem=w19Rem();
+ if(k==="pp"){if(W19.list&&!rem){JB.idx=W19.cur;JB.step=0;JB.playing=false;jbPlay();W19.list=false}else if(rem)jbSend(JB.remote.playing?"pause":"play");else JB.playing?jbStop():jbPlay()}
+ else if(k==="next"){if(W19.list&&!rem)W19.cur=(W19.cur+1)%RADIO.length;else if(rem)jbSend("next");else jbSkip(1)}
+ else if(k==="prev"){if(W19.list&&!rem)W19.cur=(W19.cur+RADIO.length-1)%RADIO.length;else if(rem)jbSend("prev");else jbSkip(-1)}
+ else if(k==="vup"||k==="vdn"){W19.vol=Math.max(0,Math.min(100,W19.vol+(k==="vup"?10:-10)));W19.vol_t=performance.now();if(rem)jbSend("volume",{value:W19.vol});else{JB.vol=W19.vol/100;if(JB.master)JB.master.gain.value=JB.vol*.5}}
+ else if(k==="list"){if(!rem){W19.list=!W19.list;W19.cur=JB.idx}else w19Flash("SPOTIFY")}
+ if(k==="pp"||k==="next"||k==="prev")try{jbRender()}catch(e){}
+ w19Draw(performance.now())}
+function w19Flash(m){W19.flash=m;W19.flT=performance.now()+1100}
+function w19Build(){if(W19.el)return;const st=document.createElement("style");
+ st.textContent="#w19{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 30%,rgba(120,160,255,.22),rgba(5,7,12,.94) 70%);display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow:auto}#w19[hidden]{display:none}"+
+ "#w19 .mp{position:relative;width:min(300px,92vw);padding:18px 18px 22px;border-radius:34px 34px 44px 44px;background:linear-gradient(155deg,rgba(255,255,255,.95) 0,#cfd6e4 18%,#9aa4b8 55%,#c7cfdd 100%);box-shadow:0 0 0 2px #6b7589,0 0 0 5px #1b2130,0 18px 50px rgba(0,0,0,.65),0 0 60px rgba(120,190,255,.28),inset 0 2px 3px #fff,inset 0 -8px 16px rgba(60,70,95,.45);color:#1d2433;font-family:'Pixelify Sans',ui-monospace,Menlo,monospace}"+
+ "#w19 .mp:before{content:'';position:absolute;inset:6px;border-radius:30px 30px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 36%);pointer-events:none}"+
+ "#w19 .top{display:flex;justify-content:space-between;align-items:center;font:700 12px/1 system-ui,sans-serif;letter-spacing:.18em;color:#46506a;margin:0 4px 8px}#w19 .top b{font:800 14px 'Pixelify Sans',system-ui,sans-serif;letter-spacing:.14em;color:#26304a}"+
+ "#w19 .led{width:10px;height:10px;border-radius:50%;background:#2a4a38;box-shadow:inset 0 1px 2px #000}#w19 .led.on{background:#58ffa8;box-shadow:0 0 10px 3px rgba(88,255,168,.7)}"+
+ "#w19 .scr{position:relative;border-radius:14px;padding:6px;background:#2a3142;box-shadow:inset 0 3px 7px #000,0 1px 0 #fff}#w19 canvas{display:block;width:100%;aspect-ratio:160/104;image-rendering:pixelated;border-radius:8px;background:#06222a;box-shadow:0 0 22px 3px rgba(95,230,255,.4)}"+
+ "#w19 .wheel{position:relative;width:196px;height:196px;margin:18px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#d6dce9 40%,#8f9ab0 100%);box-shadow:0 0 0 2px #6b7589,inset 0 3px 5px #fff,inset 0 -6px 12px rgba(50,60,85,.5),0 6px 14px rgba(0,0,0,.35)}"+
+ "#w19 .wheel button{position:absolute;display:grid;place-items:center;min-width:48px;min-height:48px;border:0;background:transparent;color:#2b3550;font:800 15px system-ui,sans-serif;cursor:pointer;border-radius:50%;padding:0}#w19 .wheel button:active{background:rgba(90,120,200,.28)}#w19 .wheel button:focus-visible,#w19 .mpb:focus-visible,#w19 .hold:focus-visible{outline:3px solid #ff8a1f;outline-offset:2px}"+
+ "#w19 .wv{left:74px;top:6px}#w19 .wd{left:74px;bottom:6px}#w19 .wl{left:6px;top:74px}#w19 .wr{right:6px;top:74px}#w19 .wc{left:62px;top:62px;width:72px;height:72px;min-width:72px;min-height:72px;background:radial-gradient(circle at 35% 30%,#fff,#bcc6dc 70%);box-shadow:0 0 0 2px #7d889e,inset 0 2px 3px #fff,0 2px 6px rgba(0,0,0,.35);font-size:22px}"+
+ "#w19 .row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:12px 4px 0}#w19 .mpb{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #5d6880;background:linear-gradient(180deg,#f4f6fb,#aab4c8);color:#1d2433;font:700 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 #4a546b}"+
+ "#w19 .hold{position:relative;width:76px;height:44px;border-radius:999px;border:2px solid #5d6880;background:#39425a;cursor:pointer;padding:0;box-shadow:inset 0 2px 5px #000}#w19 .hold i{position:absolute;top:4px;left:4px;width:34px;height:32px;border-radius:999px;background:linear-gradient(180deg,#fff,#aeb8cc);box-shadow:0 1px 3px #000;transition:left .15s}#w19 .hold[aria-pressed=true] i{left:36px;background:linear-gradient(180deg,#ffb48a,#ff6a3d)}#w19 .hold span{position:absolute;right:8px;top:13px;font:800 11px system-ui,sans-serif;color:#ffd7a8;opacity:0}#w19 .hold[aria-pressed=true] span{opacity:1;right:auto;left:8px}"+
+ "#w19 .sp{display:block;margin:12px 4px 0;text-align:center;font:700 13px system-ui,sans-serif;color:#2b3550}#w19 .sp a{color:#134fb0}#w19 .x{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:48px;min-width:48px;padding:0 16px;border-radius:14px;border:2px solid #4a5568;background:rgba(10,14,22,.8);color:#eaf2ff;font:600 15px system-ui,sans-serif;cursor:pointer}#w19 .x:focus-visible{outline:3px solid #ffc547}#w19 .tip{position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));text-align:center;font:13px system-ui,sans-serif;color:#b9c6d8;pointer-events:none}";
+ document.head.appendChild(st);
+ const d=document.createElement("div");d.id="w19";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Portable MP3 player");
+ d.innerHTML='<div class="mp"><div class="top"><span>TRIB3</span><b>MP3·X2K</b><span class="led" id="w19led"></span></div><div class="scr"><canvas id="w19cv" width="160" height="104" role="img" aria-label="Player display"></canvas></div>'+
+ '<div class="wheel" role="group" aria-label="Click wheel"><button class="wv" data-k="vup" type="button" aria-label="Volume up">+</button><button class="wd" data-k="vdn" type="button" aria-label="Volume down">−</button><button class="wl" data-k="prev" type="button" aria-label="Previous track">⏮</button><button class="wr" data-k="next" type="button" aria-label="Next track">⏭</button><button class="wc" data-k="pp" type="button" aria-label="Play or pause" id="w19pp">▶</button></div>'+
+ '<div class="row"><button class="mpb" data-k="list" type="button" aria-label="Show track list">MENU</button><button class="hold" id="w19hold" type="button" aria-pressed="false" aria-label="Hold switch, locks the buttons"><i></i><span>HOLD</span></button></div>'+
+ '<div class="sp" id="w19sp"></div></div><button class="x" id="w19x" type="button" aria-label="Close the player">✕ Close</button><div class="tip">Sound starts only when you press play · Esc closes</div>';
+ document.body.appendChild(d);W19.el=d;W19.cv=d.querySelector("#w19cv");W19.g=W19.cv.getContext("2d");
+ d.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)w19Act(b.dataset.k)});
+ const h=d.querySelector("#w19hold");h.onclick=()=>{W19.hold=!W19.hold;h.setAttribute("aria-pressed",W19.hold)};
+ d.querySelector("#w19x").onclick=w19Close;
+ addEventListener("keydown",e=>{if(!W19.open)return;const k=e.key;if(k==="Escape"){e.preventDefault();e.stopImmediatePropagation();w19Close();return}
+  const m={" ":"pp","Enter":"pp",ArrowRight:"next",ArrowLeft:"prev",ArrowUp:"vup",ArrowDown:"vdn",m:"list",M:"list"}[k];if(m){if(document.activeElement&&document.activeElement.tagName==="BUTTON"&&(k===" "||k==="Enter"))return;e.preventDefault();e.stopImmediatePropagation();w19Act(m)}},true)}
+function w19Open(){if(!W19.on)return;w19Build();held.clear();W19.open=true;W19.list=false;W19.hold=false;W19.el.querySelector("#w19hold").setAttribute("aria-pressed","false");W19.vol=Math.round(JB.vol*100);try{jbConnect()}catch(e){}
+ const sp=W19.el.querySelector("#w19sp");sp.innerHTML='Playlist: <a href="'+SP_URL+'" target="_blank" rel="noopener">open in Spotify</a>'+(RUN&&JB.ws&&JB.ws.readyState===1&&jbCan()?' · <a href="#" id="w19mac">play it on the Mac</a>':"");
+ const mc=sp.querySelector("#w19mac");if(mc)mc.onclick=e=>{e.preventDefault();jbSend("play_uri",{uri:"spotify:playlist:"+SP_PL});logFun("started the TRIB3 playlist on Spotify")};
+ W19.el.hidden=false;W19.t0=performance.now();cancelAnimationFrame(W19.raf);W19.last=0;W19.raf=requestAnimationFrame(w19Loop);W19.el.querySelector("#w19pp").focus()}
+function w19Close(){W19.open=false;cancelAnimationFrame(W19.raf);if(W19.el)W19.el.hidden=true;try{cv.focus({preventScroll:true})}catch(e){}}
+function w19Loop(t){if(!W19.open)return;W19.raf=requestAnimationFrame(w19Loop);if(t-W19.last<66)return;W19.last=t;w19Draw(t)}
+function w19Draw(t){const g=W19.g;if(!g)return;const I=w19Info(),on=I.on,W=160,H=104,s=t/1000;
+ g.fillStyle="#073038";g.fillRect(0,0,W,H);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#0d4a58");gr.addColorStop(1,"#062a33");g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.font="8px ui-monospace,Menlo,monospace";g.textBaseline="top";const fg="#aef6ff",dim="#4f9aa6";
+ g.fillStyle=dim;g.fillRect(0,12,W,1);g.fillStyle=fg;g.fillText(I.src,3,2);g.fillStyle=on?"#7dffb4":dim;g.fillText(on?"▶ PLAY":"❚❚ PAUSE",W-3-g.measureText(on?"▶ PLAY":"❚❚ PAUSE").width,2);
+ const ctl=w19Ctl();
+ if(W19.list&&!w19Rem()){g.fillStyle=dim;g.fillText("TRACKS",3,16);RADIO.forEach((r,i)=>{const y=27+i*13,sel=i===W19.cur;if(sel){g.fillStyle="#aef6ff";g.fillRect(0,y-2,W,12)}g.fillStyle=sel?"#06323b":(i===JB.idx?"#7dffb4":fg);g.fillText((i+1)+". "+r.t.slice(0,20),4,y)});g.fillStyle=dim;g.fillText("◀▶ pick · ● play",3,90)}
+ else{g.fillStyle=dim;g.fillText("♪",3,17);const txt=I.t+"  -  "+I.a+"  -  ",tw=g.measureText(txt).width;g.save();g.beginPath();g.rect(12,15,W-14,12);g.clip();g.fillStyle=fg;
+  const off=(reduce||tw<W-16)?0:((s*18)%tw);g.fillText(txt,13-off,17);if(!reduce&&tw>=W-16)g.fillText(txt,13-off+tw,17);g.restore();
+  /* spectrum */let spec=null;if(JB.playing&&JB.an&&!w19Rem()){JB.sbuf=JB.sbuf||new Uint8Array(JB.an.frequencyBinCount);JB.an.getByteFrequencyData(JB.sbuf);spec=JB.sbuf}
+  const N=20,bw=W/N;for(let i=0;i<N;i++){let v=spec?spec[Math.floor(Math.pow(i/N,1.6)*spec.length*.5)+1]/255:on?.2+.3*Math.abs(Math.sin(s*3.1+i*.6)*Math.sin(s*1.7+i*.23)):.04;const h=Math.max(1,v*44);for(let y=0;y<h;y+=3){g.fillStyle=y>30?"#ff9aa8":y>20?"#ffe27a":"#6ef2ff";g.globalAlpha=.9;g.fillRect(i*bw+1,80-y,bw-2,2)}}g.globalAlpha=1;
+  g.fillStyle=dim;g.fillRect(0,83,W,1);const tp=Math.floor((s*7)%1);g.fillStyle=fg;g.fillText(I.idx>=0?"TRK "+String(I.idx+1).padStart(2,"0")+"/"+String(RADIO.length).padStart(2,"0"):"LIVE",3,89);
+  const vol=Math.round(W19.vol/10);g.fillStyle=dim;g.fillText("VOL",W-60,89);for(let i=0;i<10;i++){g.fillStyle=i<vol?fg:"#1f5560";g.fillRect(W-40+i*3.6,90,2.4,6)}}
+ if(W19.hold){g.fillStyle="#ffb48a";g.fillText("🔒",W-14,15)}
+ if(W19.flash&&t<W19.flT){g.fillStyle="rgba(6,34,42,.88)";g.fillRect(30,40,100,22);g.fillStyle="#ffe27a";const w=g.measureText(W19.flash).width;g.fillText(W19.flash,80-w/2,46)}else W19.flash=null;
+ g.fillStyle="rgba(0,0,0,.14)";for(let y=0;y<H;y+=2)g.fillRect(0,y,W,1);
+ const pp=W19.el.querySelector("#w19pp");if(pp)pp.textContent=on?"❚❚":"▶";const led=W19.el.querySelector("#w19led");if(led)led.classList.toggle("on",on)}
+window.__w19={W19,open:w19Open,close:w19Close,act:w19Act,state:()=>({open:W19.open,hold:W19.hold,list:W19.list,vol:W19.vol,playing:JB.playing})};
+
+/* w20 loadout tools (Dec 22): TI-15 style calculator (?nocalc) and Notion notepad (?nonotes). Event-driven, no rAF. Notes go through the Idea Translator drop (WS idea_drop -> Idea Intake row, Raw) with a local fallback and a synced/pending state per note. Nothing is posted anywhere else. */
+const W20={on:!/[?&]nocalc(&|=|$)/.test(location.search),open:false,ex:"",res:null,show:"",ans:null,fmode:"fr",mixed:false,fr:false,done:false,el:null};
+const W21={on:!/[?&]nonotes(&|=|$)/.test(location.search),open:false,notes:[],sendId:null,sendT:0,el:null,err:""};
+/* ---- calculator engine: exact rationals, float fallback ---- */
+function w20G(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function w20Q(n,d){if(d<0){n=-n;d=-d}const g=w20G(n,d);n/=g;d/=g;if(Math.abs(n)>2**50||d>2**50)return{f:n/d};return{n,d}}
+const w20F=v=>v.f!==undefined?v.f:v.n/v.d;
+function w20Op(o,a,b){if(a.f===undefined&&b.f===undefined){if(o==="+")return w20Q(a.n*b.d+b.n*a.d,a.d*b.d);if(o==="−")return w20Q(a.n*b.d-b.n*a.d,a.d*b.d);if(o==="×")return w20Q(a.n*b.n,a.d*b.d);if(o==="÷"){if(!b.n)throw 0;return w20Q(a.n*b.d,a.d*b.n)}}
+ const x=w20F(a),y=w20F(b);if(o==="+")return{f:x+y};if(o==="−")return{f:x-y};if(o==="×")return{f:x*y};if(!y)throw 0;return{f:x/y}}
+function w20Eval(src,ans){let i=0,fr=false;const s=src;
+ const pk=()=>s[i];
+ function num(){const m=/^(\d+\.?\d*|\.\d+)(?:_(\d+)⁄(\d+)|⁄(\d+))?/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;let t=m[1],v;const dp=t.includes(".")?t.length-t.indexOf(".")-1:0;v=w20Q(Math.round(parseFloat(t)*10**dp),10**dp);
+  if(m[3]!==undefined){fr=true;if(!+m[3])throw 0;v=w20Op("+",v,w20Q(+m[2],+m[3]))}else if(m[4]!==undefined){fr=true;if(!+m[4])throw 0;v=w20Op("÷",v,w20Q(+m[4],1))}return v}
+ function prim(){const c=pk();if(c==="("){i++;const v=ex();if(pk()===")")i++;return v}if(c==="√"){i++;const v=un();const x=w20F(v);if(x<0)throw 0;const r=Math.sqrt(x);if(v.f===undefined){const a=Math.sqrt(v.n),b=Math.sqrt(v.d);if(Number.isInteger(a)&&Number.isInteger(b))return w20Q(a,b)}return{f:r}}
+  if(c==="π"){i++;return{f:Math.PI}}if(s.startsWith("Ans",i)){i+=3;if(!ans)throw 0;return ans}return num()}
+ function post(){let v=prim();for(;;){if(pk()==="²"){i++;v=w20Op("×",v,v)}else if(pk()==="%"){i++;v=w20Op("÷",v,w20Q(100,1))}else return v}}
+ function un(){if(pk()==="−"){i++;return w20Op("−",w20Q(0,1),un())}return post()}
+ function tm(){let v=un();for(;;){const c=pk();if(c==="×"||c==="÷"){i++;v=w20Op(c,v,un())}else if(c==="("||c==="π"||s.startsWith("Ans",i)||c==="√"){v=w20Op("×",v,un())}else return v}}
+ function ex(){let v=tm();for(;;){const c=pk();if(c==="+"||c==="−"){i++;v=w20Op(c,v,tm())}else return v}}
+ if(!s.trim())throw 0;const v=ex();while(pk()===")")i++;if(i<s.length)throw 0;if(w20F(v)!==w20F(v)||!isFinite(w20F(v)))throw 0;return{v,fr}}
+function w20Dec(x){if(x===0)return"0";let t=Math.abs(x)>=1e10||Math.abs(x)<1e-9?x.toExponential(6):String(+x.toPrecision(10));return t.replace(/(\.\d*?)0+(e|$)/,"$1$2").replace(/\.(e|$)/,"$1")}
+function w20Fmt(r){if(!r)return"";const v=r.v;if(v.f!==undefined)return w20Dec(v.f);const dec=w20Dec(v.n/v.d);if(W20.fmode==="dec"||v.d===1)return W20.fmode==="dec"?dec:String(v.n);
+ const neg=v.n<0?"−":"",n=Math.abs(v.n);if(W20.mixed&&n>v.d){const w=Math.floor(n/v.d),r2=n%v.d;return r2?neg+w+" "+r2+"/"+v.d:neg+w}return neg+n+"/"+v.d}
+function w20Press(k){if(!W20.open)return;let e=W20.ex;const isNum=/^[0-9]$/.test(k),isOp=["+","−","×","÷"].includes(k);
+ if(k==="C"){W20.ex="";W20.res=null;W20.done=false;return w20Render()}
+ if(k==="D"){if(W20.done){W20.ex="";W20.res=null;W20.done=false}else e=e.endsWith("Ans")?e.slice(0,-3):e.slice(0,-1);W20.ex=e;return w20Render()}
+ if(k==="FD"){if(W20.res){W20.fmode=W20.fmode==="fr"?"dec":"fr";return w20Render()}return}
+ if(k==="UN"){if(W20.res&&W20.res.v.f===undefined&&W20.res.v.d!==1){W20.mixed=!W20.mixed;return w20Render()}if(/\d$/.test(e)&&!/[⁄_.]\d*$/.test(e.replace(/.*[^\d_⁄.]/,"")))e+="_";W20.ex=e;return w20Render()}
+ if(k==="="){if(!e.trim())return;try{W20.res=w20Eval(e,W20.ans);W20.ans=W20.res.v;W20.fmode=W20.res.fr||W20.res.v.f!==undefined?"fr":"dec";W20.mixed=false;W20.show=e}catch(x){W20.res={err:1}}W20.done=true;return w20Render()}
+ if(W20.done){if(isOp||k==="²"||k==="%")e="Ans";else e="";W20.done=false;W20.res=null}
+ const map={"NEG":"−","FR":"⁄","SQ":"²","SR":"√","ANS":"Ans","PI":"π"};const ch=map[k]||k;
+ if(ch==="⁄"&&!/\d$/.test(e))return;if(ch==="²"&&!e)return;
+ if(e.length<60)e+=ch;W20.ex=e;w20Render()}
+function w20Render(){const d=W20.el;if(!d)return;const r=W20.res;d.querySelector("#w20t").textContent=(W20.done?W20.show:W20.ex.slice(-22)||"").replace(/_/g," ").slice(-24);
+ const o=d.querySelector("#w20b");o.setAttribute("aria-live","polite");let txt,fr=false;if(r&&r.err){txt="ERROR"}else if(r){txt=w20Fmt(r);fr=txt.includes("/")}else{txt=(W20.ex.slice(-14)||"0").replace(/_/g," ")}
+ const m=/^(−?)(\d+ )?(\d+)\/(\d+)$/.exec(txt);o.innerHTML=m&&r&&!r.err?`${m[1]}${m[2]?"<span>"+m[2]+"</span>":""}<span class="fr"><i>${m[3]}</i><u>${m[4]}</u></span>`:txt.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ d.querySelector("#w20fl").textContent=(r&&!r.err?(W20.fmode==="fr"?"FRAC":"DEC"):"")+(W20.ans?" ANS":"")}
+function w20Build(){if(W20.el)return;const st=document.createElement("style");st.textContent="#w20{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 20%,rgba(120,170,255,.18),rgba(5,7,12,.95) 70%);display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));overflow:auto}#w20[hidden]{display:none}"+
+ "#w20 .ti{width:min(330px,96vw);padding:14px 14px 16px;border-radius:26px 26px 34px 34px;background:linear-gradient(160deg,#fbfcff,#dfe5f0 55%,#c7d0e2);box-shadow:0 0 0 2px #7a869c,0 0 0 5px #1b2130,0 16px 44px rgba(0,0,0,.6),inset 0 2px 3px #fff;color:#16203a;font-family:system-ui,sans-serif}"+
+ "#w20 .hd{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 8px;font:800 12px system-ui;letter-spacing:.16em;color:#2a3a63}#w20 .hd b{font:800 15px 'Pixelify Sans',system-ui;letter-spacing:.08em;color:#c0392b}#w20 .hd em{font-style:normal;color:#5c6b8f}"+
+ "#w20 .lcd{border-radius:8px;padding:6px 10px 8px;background:linear-gradient(#b9c7a6,#a9b896);box-shadow:inset 0 3px 6px rgba(0,0,0,.5),0 1px 0 #fff;color:#1f2a1a;font-family:'Pixelify Sans',ui-monospace,Menlo,monospace;min-height:84px;display:grid;grid-template-rows:20px 1fr;text-align:right}#w20 .lcd .t{font-size:14px;opacity:.7;white-space:pre;overflow:hidden;align-self:start}#w20 .lcd .b{font-size:34px;line-height:1.05;align-self:end;overflow:hidden;white-space:pre}#w20 .lcd .f{font-size:11px;text-align:left;opacity:.75;letter-spacing:.1em;min-height:12px}"+
+ "#w20 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:22px;line-height:1;margin-left:4px}#w20 .fr i{font-style:normal;border-bottom:2px solid #1f2a1a;padding:0 3px 1px}#w20 .fr u{text-decoration:none;padding:1px 3px 0}"+
+ "#w20 .kp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}#w20 .kp button{min-height:48px;border-radius:10px;border:2px solid #5d6a86;background:linear-gradient(#fff,#cfd7e6);color:#16203a;font:800 18px system-ui;cursor:pointer;box-shadow:0 2px 0 #44506b;padding:0}#w20 .kp button:active{transform:translateY(1px);box-shadow:0 1px 0 #44506b}#w20 .kp button.fn{background:linear-gradient(#5b8ee8,#2f5fc2);color:#fff;border-color:#1e3f8a;font-size:14px;box-shadow:0 2px 0 #1e3f8a}#w20 .kp button.op{background:linear-gradient(#e6ebf5,#aab6cf)}#w20 .kp button.cl{background:linear-gradient(#ff8f7a,#d9482e);color:#fff;border-color:#8f2412;box-shadow:0 2px 0 #8f2412}#w20 .kp button.eq{grid-column:5;grid-row:span 2;min-height:104px;background:linear-gradient(#ffd27a,#f0a020);border-color:#9a640a;box-shadow:0 2px 0 #9a640a}#w20 .kp button:focus-visible{outline:3px solid #ff8a1f;outline-offset:2px}"+
+ "#w20 .x{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:48px;min-width:48px;padding:0 16px;border-radius:14px;border:2px solid #4a5568;background:rgba(10,14,22,.8);color:#eaf2ff;font:600 15px system-ui;cursor:pointer}#w20 .x:focus-visible{outline:3px solid #ffc547}";
+ document.head.appendChild(st);
+ const K=[["fn","n/d","FR"],["fn","U n/d","UN"],["fn","F↔D","FD"],["fn","x²","SQ"],["fn","√","SR"],["op","(","("],["op",")",")"],["op","%","%"],["fn","Ans","ANS"],["fn","π","PI"],["","7","7"],["","8","8"],["","9","9"],["op","÷","÷"],["cl","Del","D"],["","4","4"],["","5","5"],["","6","6"],["op","×","×"],["cl","Clear","C"],["","1","1"],["","2","2"],["","3","3"],["op","−","−"],["eq","Enter","="],["","0","0"],["","·","."],["","(−)","NEG"],["op","+","+"]];
+ const d=document.createElement("div");d.id="w20";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Calculator");
+ d.innerHTML='<div class="ti"><div class="hd"><span>TRIB3</span><b>TI-15 · EXPLORER</b><em>fraction</em></div><div class="lcd"><div class="t" id="w20t"></div><div class="b" id="w20b" role="status">0</div><div class="f" id="w20fl"></div></div><div class="kp">'+K.map(([c,l,v])=>`<button type="button" class="${c}" data-k="${v}" aria-label="${({"÷":"divide","×":"times","−":"minus","+":"plus","=":"equals","D":"delete","C":"clear","NEG":"negative","FR":"fraction bar","UN":"mixed number","FD":"fraction or decimal","SQ":"square","SR":"square root","ANS":"previous answer","PI":"pi","%":"percent","·":"decimal point"})[v]||l}">${l}</button>`).join("")+'</div></div><button class="x" id="w20x" type="button" aria-label="Close the calculator">✕ Close</button>';
+ document.body.appendChild(d);W20.el=d;d.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)w20Press(b.dataset.k)});d.querySelector("#w20x").onclick=w20Close;
+ addEventListener("keydown",e=>{if(!W20.open)return;const k=e.key;if(k==="Escape"){e.preventDefault();e.stopImmediatePropagation();w20Close();return}
+  if(document.activeElement&&document.activeElement.tagName==="BUTTON"&&(k==="Enter"||k===" "))return;
+  const m={"*":"×","/":"÷","-":"−","Enter":"=","=":"=","Backspace":"D","Delete":"C","c":"C","C":"C",".":".","p":"PI"}[k]||(/^[0-9+()%]$/.test(k)?k:null);if(m){e.preventDefault();e.stopImmediatePropagation();w20Press(m)}},true)}
+function w20Open(){if(!W20.on)return;w20Build();held.clear();W20.open=true;W20.el.hidden=false;w20Render();W20.el.querySelector('[data-k="="]').focus()}
+function w20Close(){W20.open=false;if(W20.el)W20.el.hidden=true;try{cv.focus({preventScroll:true})}catch(e){}}
+window.__w20={W20,open:w20Open,close:w20Close,press:w20Press,eval:w20Eval,fmt:w20Fmt};
+/* ---- notepad ---- */
+function w21Load(){try{W21.notes=JSON.parse(localStorage.getItem("trib3-w21notes")||"[]").filter(n=>n&&n.text)}catch(e){W21.notes=[]}}
+function w21Save(){try{localStorage.setItem("trib3-w21notes",JSON.stringify(W21.notes.slice(0,200)))}catch(e){W21.err="This browser would not save the note. Copy it somewhere safe."}}
+function w21Ago(t){const s=(Date.now()-t)/1000;return s<60?"just now":s<3600?Math.floor(s/60)+"m ago":s<86400?Math.floor(s/3600)+"h ago":new Date(t).toLocaleDateString()}
+function w21Live(){try{return !!(ideasLive()&&can())}catch(e){return false}}
+function w21Pump(){if(W21.sendId||!W21.notes.length)return;if(!w21Live())return;const n=[...W21.notes].reverse().find(x=>x.st==="pending");if(!n)return;n.st="sending";W21.sendId=n.id;
+ clearTimeout(W21.sendT);W21.sendT=setTimeout(()=>{if(W21.sendId===n.id){n.st="failed";W21.sendId=null;w21Save();w21Render()}},20000);
+ rsend({type:"idea_drop",text:(n.tag==="idea"?"IDEA (notepad): ":"NOTE (notepad, not a build ask): ")+n.text,venture:""});w21Save();w21Render()}
+function w21Saved(d){const n=W21.notes.find(x=>x.id===W21.sendId);if(!n)return false;clearTimeout(W21.sendT);W21.sendId=null;if(d.error){n.st="failed";n.err=String(d.error).slice(0,80)}else{n.st="synced";n.title=d.title||"";n.at=Date.now()}w21Save();w21Render();setTimeout(w21Pump,50);return true}
+function w21Add(){const t=W21.el.querySelector("#w21in"),txt=t.value.trim();if(txt.length<2){W21.err="Write a little more first.";return w21Render()}
+ const tag=W21.el.querySelector("#w21tag").value;W21.notes.unshift({id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),text:txt.slice(0,4000),tag,ts:Date.now(),st:"pending"});t.value="";W21.err="";w21Save();w21Pump();w21Render();t.focus()}
+function w21Render(){const d=W21.el;if(!d)return;const live=w21Live(),cap=(()=>{try{return can()}catch(e){return false}})();
+ const pend=W21.notes.filter(n=>n.st==="pending"||n.st==="failed"||n.st==="sending").length;
+ d.querySelector("#w21st").textContent=!cap?"Saved on this device only. Unlock as captain to sync with Notion.":live?(pend?"Connected to the Mac runner. "+pend+" waiting to sync.":"Connected to the Mac runner. Everything is synced."):(pend?"The Mac runner is not connected. "+pend+" note"+(pend>1?"s":"")+" saved here and waiting.":"The Mac runner is not connected. New notes are saved here and sync later.");
+ const L={synced:["✓","Synced to Notion","ok"],pending:["⏳","Pending · waiting to sync","pd"],sending:["↻","Sending…","pd"],failed:["⚠","Not synced · tap Sync now","bad"],local:["▪","This device only","pd"]};
+ const esc2=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ d.querySelector("#w21l").innerHTML=W21.notes.length?W21.notes.map(n=>{const s=(n.st==="pending"&&!cap)?L.local:(L[n.st]||L.local);return `<li class="${s[2]}"><div class="tx">${esc2(n.text)}</div><div class="mt"><span class="tg">${n.tag==="idea"?"💡 Idea":"📝 Note"}</span><span class="stt" title="${esc2(n.err||n.title||"")}">${s[0]} ${s[1]}</span><span>${w21Ago(n.ts)}</span><button type="button" data-del="${n.id}" aria-label="Delete this note from this device">Delete</button></div></li>`}).join(""):'<li class="em">No notes yet. Type one above.</li>';
+ d.querySelector("#w21e").textContent=W21.err;d.querySelector("#w21sy").hidden=!pend}
+function w21Build(){if(W21.el)return;const st=document.createElement("style");st.textContent="#w21{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 10%,rgba(255,214,120,.14),rgba(5,7,12,.95) 70%);display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));overflow:auto}#w21[hidden]{display:none}"+
+ "#w21 .pad{width:min(420px,96vw);max-height:92vh;display:flex;flex-direction:column;border-radius:16px;background:linear-gradient(#fff6c9,#fde89a);color:#2a2410;box-shadow:0 0 0 3px #b89a2f,0 14px 40px rgba(0,0,0,.6);font-family:system-ui,sans-serif;overflow:hidden}#w21 .ph{padding:12px 14px 6px;display:flex;justify-content:space-between;align-items:baseline;font:800 17px 'Pixelify Sans',system-ui;letter-spacing:.06em}#w21 .ph em{font:600 12px system-ui;font-style:normal;color:#6b5a1a}"+
+ "#w21 .stl{margin:0 14px 8px;font-size:14px;line-height:1.3;color:#4d4010}#w21 textarea{display:block;width:calc(100% - 28px);margin:0 14px;min-height:96px;resize:vertical;border:2px solid #b89a2f;border-radius:10px;background:#fffdf0;color:#2a2410;font:16px/1.4 system-ui;padding:8px 10px;box-sizing:border-box}#w21 .row{display:flex;gap:8px;margin:8px 14px;align-items:center}#w21 select,#w21 .row button,#w21 li button{min-height:44px;border-radius:10px;border:2px solid #8a7220;background:#fff;color:#2a2410;font:700 15px system-ui;padding:0 12px;cursor:pointer}#w21 .row .go{background:#ffb347;flex:1}#w21 .err{margin:0 14px;color:#a3200e;font-size:14px;min-height:0}"+
+ "#w21 ul{list-style:none;margin:6px 0 0;padding:0 14px 14px;overflow:auto;display:grid;gap:8px}#w21 li{background:#fffdf0;border:1px solid #d9c36a;border-left:5px solid #d9c36a;border-radius:10px;padding:8px 10px}#w21 li.ok{border-left-color:#2a9d5c}#w21 li.pd{border-left-color:#e0a020}#w21 li.bad{border-left-color:#d03b25}#w21 li.em{color:#6b5a1a;border:0;background:none}#w21 .tx{white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.35}#w21 .mt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:13px;color:#5b4c14}#w21 .mt .stt{font-weight:700}#w21 li button{min-height:36px;font-size:13px;padding:0 10px;margin-left:auto}#w21 button:focus-visible,#w21 select:focus-visible,#w21 textarea:focus-visible{outline:3px solid #ff8a1f;outline-offset:2px}"+
+ "#w21 .x{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:48px;min-width:48px;padding:0 16px;border-radius:14px;border:2px solid #4a5568;background:rgba(10,14,22,.8);color:#eaf2ff;font:600 15px system-ui;cursor:pointer}";
+ document.head.appendChild(st);const d=document.createElement("div");d.id="w21";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Notepad");
+ d.innerHTML='<div class="pad"><div class="ph"><span>📝 Notepad</span><em>syncs to Notion</em></div><p class="stl" id="w21st"></p><label class="sr" for="w21in">New note</label><textarea id="w21in" maxlength="4000" placeholder="An idea or a random note…"></textarea><div class="row"><label class="sr" for="w21tag">Kind</label><select id="w21tag"><option value="idea">💡 Idea</option><option value="note">📝 Note</option></select><button class="go" id="w21add" type="button">Save note</button><button id="w21sy" type="button" hidden>Sync now</button></div><p class="err" id="w21e" role="status"></p><ul id="w21l" aria-label="Saved notes"></ul></div><button class="x" id="w21x" type="button" aria-label="Close the notepad">✕ Close</button>';
+ document.body.appendChild(d);W21.el=d;d.querySelector("#w21add").onclick=w21Add;d.querySelector("#w21x").onclick=w21Close;
+ d.querySelector("#w21sy").onclick=()=>{W21.notes.forEach(n=>{if(n.st==="failed")n.st="pending"});W21.sendId=null;w21Pump();w21Render()};
+ d.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;W21.notes=W21.notes.filter(n=>n.id!==b.dataset.del);w21Save();w21Render()});
+ d.querySelector("#w21in").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();w21Add()}});
+ addEventListener("keydown",e=>{if(!W21.open)return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();w21Close();return}e.stopImmediatePropagation()},true)}
+function w21Open(){if(!W21.on)return;w21Load();w21Build();held.clear();W21.open=true;W21.err="";W21.el.hidden=false;try{jbConnect()}catch(e){}w21Render();W21.notes.forEach(n=>{if(n.st==="sending")n.st="pending"});W21.sendId=null;w21Pump();W21.el.querySelector("#w21in").focus()}
+function w21Close(){W21.open=false;if(W21.el)W21.el.hidden=true;try{cv.focus({preventScroll:true})}catch(e){}}
+setInterval(()=>{if(W21.on){if(!W21.notes.length)w21Load();w21Pump();if(W21.open)w21Render()}},15000);
+window.__w21={W21,open:w21Open,close:w21Close,add:w21Add,pump:w21Pump};
 
 function w6Keep(e){if(e.v==="run-club"&&w6Active()){if(e.tag&&e.tag.className!=="nt hide")e.tag.className="nt hide";return false}return true}
 if(w6Active()&&RLAB[W6.v]){const l=RLAB[W6.v];l.querySelector("b").textContent="TKO";l.querySelector("span").textContent="Takeoff"}/* overview plaque names the room */
@@ -5144,6 +5300,9 @@ const ROWS=[
  {id:"intro",g:"Ship",i:"▶️",t:"Replay the ship intro",s:"The opening flythrough",k:"intro replay start",el:"introbtn",run:clk("introbtn")},
  {id:"build",g:"Ship",i:"🧾",t:"Check this build",s:"Is everyone on the same version",k:"build version update reload stamp settings",el:"bld",run:clk("bld")},
  /* Crew */
+ {id:"mp3",g:"Crew",i:"🎧",t:"Loadout: MP3 player",s:"Portable Y2K player, same music as the jukebox",k:"mp3 player loadout portable music y2k ipod walkman headphones jukebox spotify song",when:()=>W19.on,run:()=>w19Open()},
+ {id:"calc",g:"Crew",i:"🧮",t:"Loadout: Calculator",s:"TI-15 style fraction calculator",k:"calculator calc ti-15 texas instruments math fraction loadout numbers",when:()=>W20.on,run:()=>w20Open()},
+ {id:"notes",g:"Crew",i:"📝",t:"Loadout: Notepad",s:"Ideas and notes that sync to Notion",k:"notepad notes note ideas notion sync write loadout memo",when:()=>W21.on,run:()=>w21Open()},
  {id:"window",g:"Crew",i:"🪟",t:"Look outside",s:"War room window: views of space",k:"window space view outside porthole stars planet nebula asteroid war room",run:()=>w14Open()},
  {id:"terminal",g:"Crew",i:"🖥️",t:"Ship log terminal",s:"Past, present and future of the ship and every room",k:"terminal log past present future build log ship rooms machines totem",run:()=>w18Open("ship")},
  {id:"takeoff",g:"Crew",i:"🛫",t:"TAKEOFF room",s:"House Bl3nd office x MyFlightTours series",k:"takeoff flight deck house bl3nd myflighttours airport party event gate runway",when:()=>W7.on,run:()=>{select("house-bl3nd")}},
@@ -5785,7 +5944,7 @@ function idmRenderTranslator(){const b=document.getElementById("idb");if(!b)retu
    ${top.length?top.map((x,i)=>idCard(x,i,live&&can())).join(""):'<p class="idempty">Nothing specced yet. Drop an idea in 🗣️ Say it.</p>'}
    ${sh.length?`<details class="idship"><summary>🚀 Shipped (${sh.length})</summary><ul>${sh.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}${x.shipped?` · ${esc(x.shipped)}`:""}</li>`).join("")}</ul></details>`:""}
    <p class="note">${live?"Live from Notion via the Mac runner.":`Snapshot${d.at?` from ${esc(idAgo(d.at))}`:""}. Connect captain mode on the runner to approve here, or set Decision in Notion.`} <a href="${esc((d.views&&d.views.buildNext)||IDEA_PAGE_URL)}" target="_blank" rel="noopener">Build Next in Notion ↗</a></p></div>`}
-function ideaSaved(d){clearTimeout(IDM.sendT);IDM.sending=false;if(d.error){IDM.err="Didn't save: "+d.error;IDM.saved=""}else{IDM.err="";IDM.saved=`Saved: "${d.title}". The translator specs it within the hour; you'll see it in 🏁 Build Next.`;IDM.draft="";const t=document.getElementById("idraw");if(t)t.value="";blip(880,.06,"triangle",.05);setTimeout(()=>blip(1320,.08,"triangle",.05),70);live("Idea saved")}if(IDM.open)idmRender()}
+function ideaSaved(d){if(W21.sendId&&w21Saved(d))return;clearTimeout(IDM.sendT);IDM.sending=false;if(d.error){IDM.err="Didn't save: "+d.error;IDM.saved=""}else{IDM.err="";IDM.saved=`Saved: "${d.title}". The translator specs it within the hour; you'll see it in 🏁 Build Next.`;IDM.draft="";const t=document.getElementById("idraw");if(t)t.value="";blip(880,.06,"triangle",.05);setTimeout(()=>blip(1320,.08,"triangle",.05),70);live("Idea saved")}if(IDM.open)idmRender()}
 function ideaDone(d){const pg=d.page||"";delete IDM.pend[pg];if(d.error){live("Couldn't save: "+d.error);event("Idea decision failed: "+d.error,null,true)}else{live(d.text||"Saved");if(IDM.noteFor===pg)IDM.noteFor=""}if(IDM.open)idmRender()}
 async function ideaSend(){const t=document.getElementById("idraw"),txt=(t?t.value:IDM.draft).trim(),ven=(document.getElementById("idven")||{}).value||"";IDM.draft=txt;IDM.ven=ven;IDM.err="";IDM.saved="";
   if(txt.length<3){IDM.err="Say a little more first.";return idmRender()}
@@ -5811,7 +5970,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"1888905",at:"2026-12-22T18:46:57Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"60f572b",at:"2026-12-22T18:48:34Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
