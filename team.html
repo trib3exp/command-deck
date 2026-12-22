@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 56c160c</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 109ec9b</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3276,7 +3276,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","56c160c"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","109ec9b"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3932,7 +3932,7 @@ function w8Floor(t){if(t-W8.fl<90&&W8.fl)return;W8.fl=t;const q=W8.fq,M=W8.M;q.s
   if(P3.on){P3F=true;try{animProps(t,q)}catch(e){P3.err=String(e)}P3F=false;q.globalAlpha=1;q.globalCompositeOperation="source-over";try{t1Draw(q,t,0,W,0,H)}catch(e){}try{fxrFlames(q,t,0,H)}catch(e){}}
   q.globalAlpha=1}
 /* z7 biomes */
-const BZon=!/[?&]nobiomes/.test(location.search),BZ={CW:768,PX:192,ch:new Map(),A:null,ab:0,cometT:0};
+/* z11 biomedrift */const BZon=!/[?&]nobiomes/.test(location.search),BZD=!/[?&]nobiomes/.test(location.search)&&!/[?&]nobiomedrift/.test(location.search),BZC=/[?&]biomecycle/.test(location.search),BZ={CW:768,PX:192,ch:new Map(),A:null,ab:0,cometT:0};
 function bzRng(a,b,k){let s=(a*73856093^b*19349663^(k.charCodeAt(0)*83492791))>>>0||1;return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const bzFr=(q,x,y,w,h,c)=>{q.fillStyle=c;q.fillRect(x|0,y|0,w|0||1,h|0||1)};
 function bzEll(q,cx,cy,rx,ry,c,ph){q.fillStyle=c;ph=ph||0;for(let dy=-ry;dy<=ry;dy++){const hw=Math.round(rx*Math.sqrt(1-(dy*dy)/(ry*ry+.01))*(1+.14*Math.sin(dy*.9+ph)));q.fillRect((cx-hw)|0,(cy+dy)|0,hw*2+1,1)}}
@@ -3975,14 +3975,18 @@ function bzPick(R,k){const L=BZW[k];let t=0;for(const e of L)t+=e[1];let r=R()*t
 function bzBake(k,cx,cy,full){const P=BZ.PX,c=document.createElement("canvas");c.width=c.height=P;const q=c.getContext("2d");q.imageSmoothingEnabled=false;if(k!=="space")q.drawImage(bioTex(k),0,0,P,P);
   const R=bzRng(cx,cy,k),an=[],n=(k==="desert"||k==="ice")?2+(R()*2|0):1+(R()*1.7|0),SS=(k==="desert"||k==="ice")?4:3,ox=cx*BZ.CW,oy=cy*BZ.CW;
   for(let i=0;i<n;i++){const f=bzPick(R,k),nb=f==="nebula",fx=nb?96:SS*18+R()*(P-SS*36),fy=nb?96:SS*18+R()*(P-SS*36),r=4+(R()*(SS>3?4:5)|0),wx=ox+fx*4,wy=oy+fy*4;
-    if(wx>-r*16-260&&wx<W+r*16+100&&wy>-r*16-120&&wy<H+r*16+120)continue;/* keep clear of the hull and engines */
+    if(!BZD&&wx>-r*16-260&&wx<W+r*16+100&&wy>-r*16-120&&wy<H+r*16+120)continue;/* keep clear of the hull and engines */
     q.save();q.translate(fx,fy);q.scale(SS,SS);BZF[k][f](q,0,0,r,R,an,wx,wy);q.restore()}
   return{c,an}}
 function bzChunk(k,cx,cy){const key=k+cx+","+cy,m=BZ.ch;let e=m.get(key);if(e){m.delete(key);m.set(key,e);return e}
   if(BZ.baked>=4)return null;BZ.baked++;e=bzBake(k,cx,cy);m.set(key,e);const cap=FB.coarse?80:150;while(m.size>cap)m.delete(m.keys().next().value);return e}
 function bzViewInHull(){const hw=VW/2/cam.z,hh=VH/2/cam.z;return cam.x-hw>36&&cam.x+hw<W*.78&&cam.y-hh>30&&cam.y+hh<H-30}
-function bzScene(g,t,dt){if(!BZon)return;const k=BIO.k;if(bzViewInHull())return;BZ.baked=0;const z=cam.z,C=BZ.CW,hw=VW/2/z,hh=VH/2/z,c0=Math.floor((cam.x-hw)/C),c1=Math.floor((cam.x+hw)/C),r0=Math.floor((cam.y-hh)/C),r1=Math.floor((cam.y+hh)/C);
-  if((c1-c0+1)*(r1-r0+1)>240)return;g.imageSmoothingEnabled=false;const sx=cam.x,sy=cam.y,tx=wx=>(wx-sx)*z+VW/2,ty=wy=>(wy-sy)*z+VH/2,sm=z<.5,items=[];
+function bzScene(g,t,dt){if(!BZon)return;bzScene1(g,t,dt,BIO.k);if(BZC)bzCycle(g,t,dt)}
+function bzCycle(g,t,dt){const ks=Object.keys(BIOMES),C=BZ.cy||(BZ.cy={next:t+80000,f:-1,from:BIO.k});if(C.from!==BIO.k){C.from=BIO.k;C.f=-1;C.next=t+80000}
+  if(C.f<0){if(t>C.next){C.f=t;C.to=ks[(ks.indexOf(BIO.k)+1)%ks.length]}return}
+  const p=Math.min(1,(t-C.f)/6000);if(C.to==='space'){g.fillStyle='rgba(4,6,10,'+p.toFixed(3)+')';g.fillRect(0,0,VW,VH)}g.globalAlpha=p;bzScene1(g,t,dt,C.to);g.globalAlpha=1;if(p>=1){const to=C.to;C.f=-1;bioSet(to);C.from=to;C.next=t+80000}}
+function bzScene1(g,t,dt,k){if(bzViewInHull())return;BZ.baked=0;const off=BZD&&!reduce?(t/1000)*30:0,z=cam.z,C=BZ.CW,hw=VW/2/z,hh=VH/2/z,c0=Math.floor((cam.x+off-hw)/C),c1=Math.floor((cam.x+off+hw)/C),r0=Math.floor((cam.y-hh)/C),r1=Math.floor((cam.y+hh)/C);
+  if((c1-c0+1)*(r1-r0+1)>240)return;g.imageSmoothingEnabled=false;const sx=cam.x+off,sy=cam.y,tx=wx=>(wx-sx)*z+VW/2,ty=wy=>(wy-sy)*z+VH/2,sm=z<.5,items=[];
   for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){const xa=tx(cx*C),xb=tx((cx+1)*C),ya=ty(cy*C),yb=ty((cy+1)*C),x0=Math.floor(xa),y0=Math.floor(ya),w=Math.ceil(xb)-x0,h=Math.ceil(yb)-y0;
     if(cx*C>W+C||(cx+1)*C<0||cy*C>H+C||(cy+1)*C<0||true){const e=bzChunk(k,cx,cy);if(e){g.drawImage(e.c,x0,y0,w,h);if(e.an.length)items.push(e.an)}else if(k!=="space")g.drawImage(bioTex(k),x0,y0,w,h)}}
   /* animated landmarks: only those on screen */
@@ -4017,15 +4021,15 @@ function bzSky(q,w,h){const k=BIO.k,r=bzRng(5,9,"s"),hz=h*.5;
   /* distant horizon band */
   q.fillStyle=k==="tropical"?"rgba(40,150,120,.5)":k==="desert"?"rgba(190,120,60,.45)":"rgba(240,250,255,.55)";q.beginPath();q.moveTo(0,hz);for(let x=0;x<=w;x+=w/40)q.lineTo(x,hz-h*(.012+.03*Math.abs(Math.sin(x/w*9+r()))*(k==="ice"?1.6:1)));q.lineTo(w,hz+h*.02);q.lineTo(0,hz+h*.02);q.fill();
   q.fillStyle=S[3];q.fillRect(0,hz+h*.02,w,h)}
-const BZA={CX0:-4,CX1:5,CY0:-4,CY1:4,SC:6};
+const BZA={CX0:0,CX1:9,CY0:0,CY1:8,SC:6};
 function bzApron(){const A=BZ.A,k=BIO.k;if(k==="space")return null;if(!A||A.k!==k){const cw=(BZA.CX1-BZA.CX0+1),ch=(BZA.CY1-BZA.CY0+1),cell=BZ.CW/BZA.SC,c=document.createElement("canvas");c.width=Math.round(cw*cell);c.height=Math.round(ch*cell);BZ.A={k,c,q:c.getContext("2d"),i:0,n:cw*ch,cw,cell,done:false};BZ.A.q.imageSmoothingEnabled=false}
   const a=BZ.A;if(!a.done){let n=0;while(a.i<a.n&&n<5){const cx=BZA.CX0+(a.i%a.cw),cy=BZA.CY0+((a.i/a.cw)|0),key=k+cx+","+cy;let e=BZ.ch.get(key)||bzBake(k,cx,cy);a.q.drawImage(e.c,Math.floor((cx-BZA.CX0)*a.cell),Math.floor((cy-BZA.CY0)*a.cell),Math.ceil(a.cell)+0,Math.ceil(a.cell)+0);a.i++;n++}if(a.i>=a.n)a.done=true}
   return a}
-function bzApron3(q,dw,dh,C,N){const a=bzApron();if(!a)return;const PS=C.PS,cs=C.cs,sn=C.sn,SC=BZA.SC,ox0=BZA.CX0*BZ.CW,oy0=BZA.CY0*BZ.CW,cx=cam.x,cy=cam.y;q.imageSmoothingEnabled=false;
+function bzApron3(q,dw,dh,C,N){const a=bzApron();if(!a||!a.done)return;if(!a.pat)a.pat=q.createPattern(a.c,"repeat");if(!a.pat)return;const PS=C.PS,cs=C.cs,sn=C.sn,SC=BZA.SC,off=BZD&&!reduce?((W8.last||0)/1000)*30:0,ox0=-off,oy0=0,cx=cam.x,cy=cam.y;q.imageSmoothingEnabled=false;q.fillStyle=a.pat;
   const n=Math.max(28,Math.round(N*(FB.coarse?.25:.4)));for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,tm=(t0+t1)/2,Y0=w8Y(t0,dh),Y1=w8Y(t1,dh),Ym=(Y0+Y1)/2,s=w8S(tm)*W8.Z,sy=(Y1-Y0)/((t1-t0)*dh),ryi=(tm-.5)*dh/PS,k=PS*s/2,ky=PS*sy/2;
     q.save();q.beginPath();q.rect(0,Y0,dw,Y1-Y0+1);q.clip();
     q.setTransform(2*k*SC*cs,-2*ky*SC*sn,2*k*SC*sn,2*ky*SC*cs,dw/2+2*k*(cs*(ox0-cx)+sn*(oy0-cy)),Ym+2*ky*(sn*(cx-ox0)-cs*(cy-oy0)-ryi));
-    q.drawImage(a.c,0,0);q.restore()}
+    q.fillRect(-60000,-60000,120000,120000);q.restore()}
   q.setTransform(1,0,0,1,0,0);q.imageSmoothingEnabled=true}
 function w8Space(dw,dh){if(W8.spc&&(!BZon||W8.spcK===BIO.k))return;const c=document.createElement("canvas");c.width=Math.round(dw*1.4);c.height=dh;const q=c.getContext("2d"),g=q.createLinearGradient(0,0,0,dh);g.addColorStop(0,"#03050b");g.addColorStop(.6,"#070d1c");g.addColorStop(1,"#0a1428");q.fillStyle=g;q.fillRect(0,0,c.width,dh);
   let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647;for(let i=0;i<260;i++){q.globalAlpha=.25+r()*.6;q.fillStyle=r()<.15?"#cfe0ff":"#e8eefc";const z=r()<.12?2:1;q.fillRect(r()*c.width,r()*dh,z,z)}
@@ -6794,7 +6798,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"56c160c",at:"2026-12-22T20:50:18Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"109ec9b",at:"2026-12-22T21:06:55Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
