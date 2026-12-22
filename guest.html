@@ -488,6 +488,29 @@ html.m2 header.bar>#inbtn .inct{font-size:14px}
 #m2p #gjb[hidden],#m2p [hidden]{display:none!important}
 #m2p .m2slot{width:100%;color:#aeb8c7;font-size:13px}
 @media(prefers-reduced-motion:no-preference){#m2p{animation:m2in .12s ease-out}@keyframes m2in{from{opacity:0;transform:translateY(-6px)}}}
+/* w13 ticker */
+html body .tick.tk3{display:flex;align-items:stretch;height:40px;line-height:40px;font-size:14px;box-sizing:content-box;background:#05080d;border-bottom:1px solid #24493a}
+html body .tick.tk3::before,html body .tick.tk3::after{display:none}
+.tk3 .tkpin{flex:none;display:flex;align-items:stretch;background:#05080d;border-right:1px solid #24493a;z-index:2}
+.tk3 .t3n{padding:0 10px;min-height:40px;gap:8px;font-size:14px}.tk3 .t3n.hot b{color:#ff8a80}.tk3 .t3n.ok b{color:#5fe3a1}
+.tk3 .tkp{flex:none;width:44px;min-height:40px;background:none;border:0;border-left:1px solid #1d3a30;color:#9fe8bd;font-size:15px;cursor:pointer}
+.tk3 .tkp:hover,.tk3 .tkp:focus-visible{background:#10261c;color:#fff;outline:2px solid #7fd7ff;outline-offset:-2px}
+.tk3 .tkview{position:relative;flex:1;min-width:0;overflow:hidden}
+.tk3 .tkview::before,.tk3 .tkview::after{content:"";position:absolute;top:0;bottom:0;width:22px;z-index:1;pointer-events:none}
+.tk3 .tkview::before{left:0;background:linear-gradient(90deg,#05080d,transparent)}.tk3 .tkview::after{right:0;background:linear-gradient(270deg,#05080d,transparent)}
+.tk3 .tkt{height:40px}.tk3 .tkr{height:40px}
+.tick.tkpaused .tkt,.tick.tk3:active .tkt{animation-play-state:paused}
+.tk3 .tki.t3{gap:7px;padding:0 12px;min-height:40px;border-left:3px solid var(--sv,#ffc857);color:#e8f4ec;font-weight:600}
+.tk3 .tki.t3 b{color:var(--tc,#9fe8bd);background:rgba(255,255,255,.07);padding:1px 6px;border-radius:4px;font-size:12px}
+.tk3 .sv-r{--sv:#ff6b6b}.tk3 .sv-a{--sv:#ffc857}
+.tk3 .sv{font-size:11px;font-weight:800;letter-spacing:.06em;padding:1px 5px;border-radius:3px;color:#0a0d12;background:var(--sv)}
+.tk3 .tt{max-width:46ch;overflow:hidden;text-overflow:ellipsis}
+.tk3 .ag{font-style:normal;font-size:12px;color:#8fa79a}.tk3 .nw{font-style:normal;font-size:10px;font-weight:800;color:#06210f;background:#5fe3a1;padding:1px 5px;border-radius:3px}
+.tk3 .tks{color:#2a5a44;font-size:8px;padding:0 6px}
+.tk3 .tki.clr{color:#bfe9cc;padding:0 14px}.tk3 .tki.clr b{color:#5fe3a1}
+.tick.tkempty .tkt{animation:none;width:auto}
+@media(max-width:760px){html body .tick.tk3{font-size:15px;height:40px}.tk3 .t3n b{font-size:12px}.tk3 .t3n{padding:0 8px;gap:5px}.tk3 .tkp{width:40px;font-size:12px}.tk3 .tt{max-width:34ch}.tk3 .tki.t3{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.tk3 .tkt{animation:none!important}.tk3 .tkview{overflow-x:auto}.tk3 .tkr[aria-hidden]{display:none}}
 </style>
 <style>/* Crew 24/7 (v16) */
 #shiftbtn{display:inline-flex;align-items:center;gap:6px;max-width:300px}#shiftbtn .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -833,7 +856,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 36b2ffa</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 1888905</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3169,7 +3192,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","36b2ffa"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","1888905"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -5275,7 +5298,23 @@ function wkFreeze(){if(RUN||!can())return;const w=S.settings.week;if(w&&w.key===
 function tkCode(v){return v==="trib3"?"TRIB3":(P[v]?.name||v).replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,7)}
 function needYou(){const T=Object.values(S.tasks).filter(t=>t.status==="approval"&&!llow(t)).length;return T+(RUN?outQ().length:0)}
 function renderTicker(){const el=document.getElementById("tick");if(!el||!WK)return;const w=curWeek(),it=[];
-  /* w12 ticker */
+  /* w13 ticker */
+  if(W10.n2&&!/[?&]no(ticker2|tick3)(&|=|$)/.test(location.search)){
+    el.classList.add("tk3");let L=[];try{L=w10Need(nbItems()||nbOffline())}catch(e){}
+    const now=Date.now(),ACT={approval:1,emails:1,email:1,outbound:1,reply:1,reply_needed:1};
+    const ag=t=>{if(!(t>0))return "";const m=Math.max(1,Math.round((now-t)/6e4));return m<60?m+"m":m<1440?Math.round(m/60)+"h":Math.round(m/1440)+"d"};
+    const sv=x=>ACT[x.kind]&&!(x.at>0&&now-x.at>3*864e5)?"r":"a";
+    const items=L.slice(0,14).map(x=>{const v=sv(x),a=ag(x.at),nw=x.at>0&&now-x.at<72e5;
+      return `<button class="tki t3 sv-${v}" data-tn="1" style="--tc:${esc(P[x.venture]?.color||"#9aa")}" aria-label="${v==="r"?"Act now":"Waiting"}: ${esc(tkCode(x.venture||"trib3"))} ${esc(clip(String(x.title||x.kind||""),80))}${a?", "+a+" old":""}"><span class="sv" aria-hidden="true">${v==="r"?"ACT":"WAIT"}</span><span aria-hidden="true">${esc(x.icon||"•")}</span><b>${esc(tkCode(x.venture||"trib3"))}</b><span class="tt">${esc(clip(String(x.title||x.kind||""),80))}</span>${nw?'<em class="nw">NEW</em>':""}${a?`<em class="ag">${a}</em>`:""}</button>`});
+    const brief=`<button class="tki wk" data-wk="1"><b>${esc(w.label||wkLabel())}</b><i>${w.brief?"Jarvis brief ▸":"Open brief ▸"}</i></button>`;
+    const ny=L.length,paused=el.classList.contains("tkpaused");
+    const pin=`<div class="tkpin"><button class="tki t3n ${ny?"hot":"ok"}" data-tn="1" aria-label="${ny?ny+" items need you, open inbox":"All clear"}"><b>NEED YOU</b><span class="${ny?"dn":"up"}">${ny?"▼"+ny:"▲0"}</span></button><button type="button" class="tkp" data-tp="1" aria-pressed="${paused}" aria-label="${paused?"Play":"Pause"} ticker">${paused?"▶":"❚❚"}</button></div>`;
+    const html=ny?[brief].concat(items).join('<span class="tks" aria-hidden="true">◆</span>'):`${brief}<span class="tks" aria-hidden="true">◆</span><span class="tki clr"><b>✓ ALL CLEAR</b>nothing is waiting on you</span>`;
+    const sig=pin+html+(paused?"p":"");if(sig===WK.sig)return;WK.sig=sig;
+    el.classList.toggle("tkempty",!ny);
+    el.innerHTML=pin+`<div class="tkview"><div class="tkt"><div class="tkr">${html}</div>${ny?`<div class="tkr" aria-hidden="true" inert>${html}</div>`:""}</div></div>`;
+    requestAnimationFrame(()=>{const r=el.querySelector(".tkr");if(r){const sp=matchMedia("(max-width:760px)").matches?36:44;el.style.setProperty("--tkd",Math.max(24,Math.round(r.scrollWidth/sp))+"s")}});
+    if(WK.open)renderWeek();return}
   if(W10.n2&&!/[?&]noticker2(&|=|$)/.test(location.search)){
     it.push(`<button class="tki wk" data-wk="1"><b>${esc(w.label||wkLabel())}</b><i>${w.brief?"Jarvis brief ▸":"Open brief ▸"}</i></button>`);
     let L=[];try{L=w10Need(nbItems()||nbOffline())}catch(e){}
@@ -5375,7 +5414,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElemen
 setTimeout(crewBtn,400);setInterval(crewBtn,30000);setTimeout(crewPoll,4000);setInterval(crewPoll,60000);
 function openWeek(){WK.open=true;const m=document.getElementById("wkm");m.hidden=false;renderWeek();document.getElementById("wkx").focus()}
 function closeWeek(){WK.open=false;document.getElementById("wkm").hidden=true}
-document.getElementById("tick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.wk)return openWeek();if(b.dataset.tn){const ib=document.getElementById("inbtn");if(ib)ib.click();return}if(b.dataset.tv&&P[b.dataset.tv])select(b.dataset.tv)});
+const el0=document.getElementById("tick");try{if(localStorage.getItem("trib3-tickpause")==="1")el0.classList.add("tkpaused")}catch(e){}
+el0.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tp){const on=el0.classList.toggle("tkpaused");try{localStorage.setItem("trib3-tickpause",on?"1":"0")}catch(x){}WK.sig="";renderTicker();return}if(b.dataset.wk)return openWeek();if(b.dataset.tn){const ib=document.getElementById("inbtn");if(ib)ib.click();return}if(b.dataset.tv&&P[b.dataset.tv])select(b.dataset.tv)});
 document.getElementById("wkm").addEventListener("click",e=>{if(e.target.id==="wkm"||e.target.id==="wkx")return closeWeek();if(e.target.id==="wkg")return wkBrief();if(e.target.id==="wkn")return wkNotion()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WK.open)closeWeek()});
 /* ================= crew v4: agent profiles ================= */
@@ -5771,7 +5811,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"36b2ffa",at:"2026-12-22T18:45:27Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"1888905",at:"2026-12-22T18:46:57Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
