@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 4bb42fa</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build cb3d4ca</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -4798,7 +4798,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"4bb42fa",at:"2026-12-22T15:47:32Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"cb3d4ca",at:"2026-12-22T16:20:26Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5529,6 +5529,185 @@ function render(){if(!tcCap())return `<p class="tbn">The ship log is for the Cap
 K.modal("tcd4","📜 Ship log",render);
 K.entry("tcd4b","📜","Ship log",()=>K.open("tcd4"));
 })();
+
+
+
+
+
+/* y1 brief */
+(function(){if(/[?&]nobrief(&|=|$)/.test(location.search)||!window.tbKit||!tbKit.ok())return;
+const BR=/*BRIEF_DATA*/{"enabled": true, "today": "2026-12-22", "history": [{"enabled": true, "date": "2026-12-22", "generated": "2026-12-22T16:18Z", "slides": [{"tag": "Briefing", "title": "Good morning, TRIB3. Tuesday Dec 22.", "sub": "The night, yesterday, outreach, and what is planned next.", "scene": "hello", "chips": [["ok", "28 overnight"], ["ok", "10 yesterday"], ["warn", "2 asks for you"]], "say": "Good morning, TRIB3. I'm Jarvis. Here is your Tuesday briefing: the night, yesterday, outreach, and what comes next.", "gesture": "wave"}, {"tag": "Overnight", "title": "Last night: builds, updates, maintenance", "bullets": ["Builds: ship A01 arcade pack: A01 arcade pack shipped build", "Builds: ship-gfx G07 G12 S01 (TRIB3 top-3 now): shipped G07 G12 S01 build to Pages + artifact + Mac auto-pull; gates smoke lock perf ok", "Builds: ship-gfx M01 media assembly line: shipped M01 media assembly line build (Pages+artifact+Mac pull); runner hook spec written", "Builds: ship-gfx M01b media station prop: shipped M01b media station prop build", "Updates: night 2026-12-22 06:47: health + queue check only; 0 rows worked; heartbeat fresh, gmail ready, 0 replies; send", "Updates: squad sync 07:18: daily refresh+catch-up: deck rebuilt , pushed , artifact updated; hb 3m", "Crew: night 2026-12-22 01:51: 16 Acorp Next Action rows refreshed (stale Dec 21 send actions replaced with dated steps)", "Crew: lead supply 04:53: lead supply 04:53 · replies 0 · reply prep 0 · DMs 0 · emails published 0 ·", "Crew: optimize-2026-12-22T0453 lease expiry space: lead supply 0456 · space fit notes 3 · lease ends 0 · no sources published reachable", "Crew: lead supply 04:53: reply prep 8, space fit 3, verify 0 (pool dry), lm2 2 qualified"], "clip": "ship", "scene": "night", "say": "That was 20 ship builds, 2 updates and maintenance checks, 6 crew jobs. Highlights: ship A01 arcade pack; ship-gfx G07 G12 S01 (TRIB3 top-3 now); ship-gfx M01 media assembly line. Here is the latest build running.", "gesture": "open"}, {"tag": "Yesterday", "title": "Yesterday's recap", "bullets": ["Builds: social batch-approve panel: Social Studio batch approve + weekly view shipped (build ); no auto-post", "Builds: DM Hub tile: DM Hub: api dm + dm on runner, deck button v31, shipped to Pages+artifact+Mac", "Updates: squad sync 15:18: squad sync catch-up + daily refresh: count-only Acorp outreach; deck pushed, artifact", "Crew: Morning briefing Mon Dec 21 (lean): lean briefing: Mon 15 approved firsts slotted 9:16 AM-3:54 PM, 0 replies, 1 new ask", "Crew: S3ssions desk 2026-12-21 desk: LEAN: 0 booking inquiries, 0 Sent ticks, 0 IG replies; DM Queue stocked (To send Needs OK", "Crew: Efficiency wave 1 (thread Pace crew usage and: Wave 1 of the efficiency plan: RUN-RULES section 9 (completion, quick exit, filler cap,", "Crew: Restore now (Dec 21 20:00Z): lean mode off,: Restore executed Dec 21 20:00Z: lean mode off (RUN-RULES, HOLD, schedule.json), 14 tasks"], "clip": "panels", "scene": "day", "say": "That was 2 ship builds, 1 updates and maintenance checks, 7 crew jobs. Highlights: social batch-approve panel; DM Hub tile.", "gesture": "open"}, {"tag": "Outreach", "title": "Outreach and leads enriched", "bullets": ["Emails out, Tue Dec 22 (send day 3, still sending): 9 sent, 9 delivered, 0 bounced (5 first touches, 4 follow-ups; 12 still on deck; plan 20 first, 35 total)", "Yesterday, Mon Dec 21 (final): 13 sent, 13 delivered, 0 bounced, 2 auto-replies", "Replies: 0 real replies today, 0 yesterday. Nothing waiting on a reply from you.", "1 opt-out today: Urban Legend (contact stopped, no more sends)", "Totals since Dec 18: 23 sent, 29 sequences active, 0 replies, 1 waiting on your OK", "Leads in the CRM: 187 (Hot 5, Active 40; Tier A 26, B 45)", "Lead work: batch-prep-2026-12-21: No new leads qualify for Tue Dec 22 batch: 60 unused Tier A B Lead-stage; 9 with verified", "Lead work: lead supply 04:53: lead supply 04:53 · replies 0 · reply prep 0 · DMs 0 · emails published 0 ·", "Lead work: lead supply 04:53: reply prep 8, space fit 3, verify 0 (pool dry), lm2 2 qualified"], "stats": [["Sent today", 9, "#4be39a"], ["Delivered", 9, "#3ee0ff"], ["Bounced", 0, "#ff6b7a"], ["Replies", 0, "#ffc552"]], "scene": "outreach", "say": "Outreach. Today so far 9 emails went out and 9 were delivered, 0 bounced. Yesterday 13 went out, 13 delivered. 0 replies so far. Nothing needs an urgent reply. 1 person opted out. The CRM holds 187 leads. 3 enrichment or reply prep jobs finished.", "gesture": "point"}, {"tag": "Coming up", "title": "Planned updates", "bullets": ["Thu Dec 24: Weekly usage resets 2 PM Detroit: efficiency overhaul starts (fresh thread per task, slim startup docs, cheaper routine runs).", "Fri Dec 25: Ship tranche T2: U06 S3ssions bookings panel (M)", "Tue Dec 29: Ship tranche T3: U08 Nucleus overview + F01 daily command view (M, reuses T1 data)", "Fri Jan 1: Ship tranche T4: F02 funnel + forecast (M)", "Tue Jan 5: Ship tranche T5: D03 milestones + D04 ship log + E01 Konami (3 x S)", "Fri Jan 8: Ship tranche T6: E04 Takeoff flight deck (M, must ship before Jan 16)", "Tue Jan 12: Ship tranche T7: F03 reply inbox + F12 Jarvis quick actions", "Fri Jan 15: Ship tranche T8: F04 content gallery (M)", "Sat Jan 16: Takeoff event (House Bl3nd with MyFlightTours): flight deck on the ship; the year still needs your confirmation.", "Tue Jan 19: Ship tranche T9: F05 tour/booking calendar (when first tour exists)"], "scene": "next", "say": "Coming up. Weekly usage resets 2 PM Detroit: efficiency overhaul starts (fresh thread per task, slim. Ship tranche T2: U06 S3ssions bookings panel (M). Ship tranche T3: U08 Nucleus overview + F01 daily command view (M, reuses T1 data).", "gesture": "point"}, {"tag": "Sign off", "title": "That is the briefing", "bullets": ["PDF and video saved with today's date", "Open past briefings from the portal"], "scene": "bye", "say": "That is all for now, TRIB3. I will brief you again tomorrow morning.", "gesture": "wave"}], "files": {"briefing.pdf": true, "briefing.mp4": true}}]}/*END_BRIEF_DATA*/;
+const MP4_URI=/*BRIEF_MP4*/""/*END_BRIEF_MP4*/,PDF_URI=/*BRIEF_PDF*/""/*END_BRIEF_PDF*/;
+if(!BR||!BR.enabled||!BR.history||!BR.history.length)return;
+/* Jarvis briefing scene: one deterministic canvas renderer, used by export (MP4) and by the ship portal.
+   BriefScene.create(canvas,{slides,tl,wav,sr,clips,date}) -> {draw(t), total}.  tl[i]={t0,t1}. wav: Float32Array mono -1..1 at sr.
+   Everything is a pure function of t (no per-frame state), so frames can be stepped and filmed. */
+(function(G){
+const PAL={hello:["#3ee0ff","#7a5cff"],night:["#8f7bff","#3ee0ff"],day:["#ffb454","#ff6b9a"],outreach:["#4be39a","#3ee0ff"],next:["#ff6bd6","#8f7bff"],bye:["#3ee0ff","#4be39a"]};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function h(n){n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)}
+function create(cv,O){const W=cv.width,H=cv.height,g=cv.getContext("2d"),S=O.slides,TL=O.tl,SR=O.sr||4000,WAV=O.wav,total=TL[TL.length-1].t1;
+ const K=W/1280;
+ function amp(t){if(O.ampFn)return O.ampFn(t);if(!WAV)return 0;const i=Math.floor(t*SR),n=Math.floor(SR*.045);let s=0,c=0;for(let k=i-n;k<i+n;k+=3){if(k>=0&&k<WAV.length){s+=WAV[k]*WAV[k];c++}}return c?Math.min(1,Math.sqrt(s/c)*3.2):0}
+ function samp(t){if(O.sampFn)return O.sampFn(t);if(!WAV)return 0;const i=Math.floor(t*SR);return i>=0&&i<WAV.length?WAV[i]:0}
+ function rr(x,y,w,hh,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+hh,r);g.arcTo(x+w,y+hh,x,y+hh,r);g.arcTo(x,y+hh,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+ function wrap(txt,mw){const out=[];let line="";for(const w of String(txt).split(" ")){const t=line?line+" "+w:w;if(g.measureText(t).width>mw&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+ function slideAt(t){for(let i=0;i<TL.length;i++)if(t<TL[i].t1)return i;return TL.length-1}
+ function bg(t,A,B){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#01030a");gr.addColorStop(.6,"#060d24");gr.addColorStop(1,"#0a1236");g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation="lighter";
+  [[.25,.35,.55,A,.16],[.8,.25,.5,B,.13],[.55,.9,.6,A,.1]].forEach((b,i)=>{const x=(b[0]+Math.sin(t*.05+i)*.03)*W,y=(b[1]+Math.cos(t*.04+i*2)*.03)*H,r=b[2]*W;const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,b[3]+Math.round(b[4]*255).toString(16).padStart(2,"0"));rg.addColorStop(1,"#00000000");g.fillStyle=rg;g.fillRect(0,0,W,H)});
+  for(let i=0;i<130;i++){const z=.2+h(i)*.8,x=((h(i+9)*W-t*6*z*K)%W+W)%W,y=h(i+99)*H*.72,tw=.5+.5*Math.sin(t*(1+h(i+3)*2)+i);g.fillStyle=`rgba(200,225,255,${.18+.5*tw*z})`;g.fillRect(x,y,z*2*K,z*2*K)}
+  /* perspective floor grid */
+  const hy=H*.72;g.strokeStyle=A+"55";g.lineWidth=1*K;
+  for(let i=-14;i<=14;i++){g.beginPath();g.moveTo(W/2+i*18*K,hy);g.lineTo(W/2+i*150*K,H);g.stroke()}
+  for(let j=0;j<9;j++){const f=((j+(t*.35)%1)/9),y=hy+(H-hy)*f*f;g.globalAlpha=.25+.5*f;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}g.globalAlpha=1;
+  const hg=g.createLinearGradient(0,hy-30*K,0,hy+10*K);hg.addColorStop(0,"#00000000");hg.addColorStop(.6,A+"44");hg.addColorStop(1,"#00000000");g.fillStyle=hg;g.fillRect(0,hy-30*K,W,40*K);
+  g.globalCompositeOperation="source-over"}
+ function jarvis(t,lt,A,B,a,sl){const cx=300*K,cy=330*K,s=K*1.0;g.save();g.translate(cx,cy);
+  /* portal ring */
+  g.save();g.translate(0,10*s);g.globalCompositeOperation="lighter";
+  for(let r=0;r<3;r++){const R=(215+r*20)*s;g.lineWidth=(3-r)*s;g.strokeStyle=(r==1?B:A)+(r==0?"cc":"66");g.beginPath();for(let k=0;k<24;k++){const a0=t*(.35+r*.2)*(r%2?-1:1)+k*Math.PI/12;if(k%3!=2){g.moveTo(Math.cos(a0)*R,Math.sin(a0)*R*.9);g.arc(0,0,R,a0,a0+.17,false)}}g.stroke()}
+  /* equalizer bars around the portal: driven by the voice */
+  for(let k=0;k<64;k++){const an=k/64*Math.PI*2,e=amp(t-(k%16)*.012)*(.5+h(k+Math.floor(t*14))*.8),L=(6+e*46)*s,R0=190*s;g.strokeStyle=A+"dd";g.lineWidth=3*s;g.beginPath();g.moveTo(Math.cos(an)*R0,Math.sin(an)*R0*.9);g.lineTo(Math.cos(an)*(R0+L),Math.sin(an)*(R0+L)*.9);g.stroke()}
+  g.restore();
+  /* floor reflection glow */
+  const fg=g.createRadialGradient(0,215*s,0,0,215*s,190*s);fg.addColorStop(0,A+"66");fg.addColorStop(1,"#00000000");g.fillStyle=fg;g.fillRect(-220*s,170*s,440*s,90*s);
+  const br=Math.sin(t*1.7)*3*s,sway=Math.sin(t*.6)*.025+(a-.1)*Math.sin(t*3)*.012,nod=(a>.35?Math.sin(t*5.2)*.012:0);
+  g.translate(0,br);
+  /* shoulders + torso */
+  const tg=g.createLinearGradient(-130*s,90*s,130*s,180*s);tg.addColorStop(0,"#1a2a55");tg.addColorStop(.5,"#2f4a8f");tg.addColorStop(1,"#101c3d");
+  g.fillStyle=tg;g.beginPath();g.moveTo(-150*s,185*s);g.quadraticCurveTo(-150*s,105*s,-70*s,92*s);g.lineTo(70*s,92*s);g.quadraticCurveTo(150*s,105*s,150*s,185*s);g.closePath();g.fill();
+  g.strokeStyle=A+"aa";g.lineWidth=2*s;g.stroke();
+  g.strokeStyle="#ffffff22";g.beginPath();g.moveTo(-120*s,118*s);g.quadraticCurveTo(-60*s,100*s,0,104*s);g.stroke();
+  g.fillStyle="#0a1430";rr(-34*s,118*s,68*s,50*s,14*s);g.fill();
+  const cp=.55+.45*Math.sin(t*3)+a*.6;const cg=g.createRadialGradient(0,143*s,0,0,143*s,34*s);cg.addColorStop(0,"#fff");cg.addColorStop(.25,A);cg.addColorStop(1,"#00000000");g.globalAlpha=clamp(cp,0,1);g.fillStyle=cg;g.fillRect(-40*s,100*s,80*s,86*s);g.globalAlpha=1;
+  /* neck cables */
+  g.strokeStyle="#5a76b8";g.lineWidth=5*s;g.lineCap="round";[-18,0,18].forEach((x,i)=>{g.beginPath();g.moveTo(x*s,96*s);g.quadraticCurveTo((x+Math.sin(t*2+i)*5)*s,82*s,x*.6*s,66*s);g.stroke()});
+  /* head */
+  g.save();g.translate(0,62*s);g.rotate(sway+nod);
+  const look=Math.sin(t*.7)*.5+Math.sin(t*1.9)*.25,lookY=Math.sin(t*.9+1)*.3;
+  const hgd=g.createLinearGradient(-90*s,-120*s,90*s,60*s);hgd.addColorStop(0,"#9fb4e8");hgd.addColorStop(.25,"#4a64a8");hgd.addColorStop(.6,"#1d2f66");hgd.addColorStop(1,"#0d1838");
+  g.fillStyle=hgd;g.beginPath();g.moveTo(-84*s,-20*s);g.bezierCurveTo(-92*s,-120*s,-40*s,-150*s,0,-150*s);g.bezierCurveTo(40*s,-150*s,92*s,-120*s,84*s,-20*s);g.bezierCurveTo(80*s,30*s,40*s,50*s,0,50*s);g.bezierCurveTo(-40*s,50*s,-80*s,30*s,-84*s,-20*s);g.fill();
+  g.strokeStyle=A;g.lineWidth=2.5*s;g.stroke();
+  /* specular streak */
+  const sp=g.createLinearGradient(-70*s,-130*s,-10*s,-70*s);sp.addColorStop(0,"#ffffff55");sp.addColorStop(1,"#ffffff00");g.fillStyle=sp;g.beginPath();g.ellipse(-44*s,-102*s,30*s,12*s,-.6,0,7);g.fill();
+  /* ear lights + antenna */
+  g.fillStyle=B;[-86,86].forEach(x=>{g.globalAlpha=.6+a*.4;rr((x-4)*s,-44*s,8*s,26*s,4*s);g.fill()});g.globalAlpha=1;
+  g.strokeStyle=A;g.lineWidth=2*s;g.beginPath();g.moveTo(0,-150*s);g.lineTo(0,-172*s);g.stroke();g.fillStyle=a>.05?"#4be39a":A;g.shadowColor=A;g.shadowBlur=14*s;g.beginPath();g.arc(0,-176*s,5*s,0,7);g.fill();g.shadowBlur=0;
+  /* face glass */
+  const fgl=g.createLinearGradient(0,-100*s,0,30*s);fgl.addColorStop(0,"#050b1e");fgl.addColorStop(1,"#0a1636");g.fillStyle=fgl;rr(-68*s,-96*s,136*s,120*s,34*s);g.fill();g.strokeStyle=A+"88";g.lineWidth=1.5*s;g.stroke();
+  /* brows (expressive: rise with loudness) */
+  const br2=-a*7*s+Math.sin(t*.8)*1.5*s;g.strokeStyle=A;g.lineWidth=4*s;g.lineCap="round";[-1,1].forEach(sd=>{g.beginPath();g.moveTo(sd*16*s,-64*s+br2);g.lineTo(sd*50*s,-65*s+br2-2*s*a);g.stroke()});
+  /* eyes: iris glow, gaze, blink */
+  const ph=t%4.3,bl=ph<.12?Math.abs(ph/.12-.5)*2:1,bl2=(t%7.1)<.1?0.1:1,op=Math.min(bl,bl2),ew=(a>.4?1.08:1);
+  [-1,1].forEach(sd=>{const ex=sd*34*s,ey=-36*s,w=22*s*ew,hh=Math.max(2*s,17*s*op*(1+a*.15));
+   g.fillStyle="#04101f";g.beginPath();g.ellipse(ex,ey,w,hh+3*s,0,0,7);g.fill();
+   const ix=ex+look*7*s,iy=ey+lookY*4*s,ig=g.createRadialGradient(ix,iy,0,ix,iy,15*s);ig.addColorStop(0,"#ffffff");ig.addColorStop(.25,A);ig.addColorStop(1,A+"00");
+   g.save();g.beginPath();g.ellipse(ex,ey,w,hh,0,0,7);g.clip();g.fillStyle=ig;g.fillRect(ex-w,ey-hh,w*2,hh*2);g.fillStyle="#fff";g.beginPath();g.arc(ix-3*s,iy-3*s,2.2*s,0,7);g.fill();g.restore();
+   g.strokeStyle=A+"99";g.lineWidth=1.5*s;g.beginPath();g.ellipse(ex,ey,w,hh,0,0,7);g.stroke()});
+  /* cheek + nose accents */
+  g.strokeStyle=B+"66";g.lineWidth=1.5*s;[-1,1].forEach(sd=>{g.beginPath();g.moveTo(sd*56*s,-6*s);g.lineTo(sd*46*s,6*s);g.stroke()});
+  /* MOUTH = audio waveform of the actual voice */
+  const mw=96*s,my=8*s;g.save();g.beginPath();g.rect(-mw/2-4*s,my-26*s,mw+8*s,52*s);g.clip();
+  g.shadowColor=A;g.shadowBlur=12*s;g.lineWidth=3*s;g.strokeStyle="#e8fdff";g.beginPath();
+  const N=64;for(let i=0;i<=N;i++){const x=-mw/2+i/N*mw,tt=t-(1-i/N)*.035+ (i/N-.5)*.02,env=Math.sin(i/N*Math.PI),v=samp(tt)*(.8+h(i+Math.floor(t*30))*.2);const y=my+clamp(v*5.5,-1,1)*22*s*env*(.35+a*1.2);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  g.shadowBlur=0;g.lineWidth=1*s;g.strokeStyle=A+"88";g.beginPath();g.moveTo(-mw/2,my);g.lineTo(mw/2,my);g.stroke();g.restore();
+  g.restore();g.restore()}
+ function panel(x,y,w,hh,A,t){g.save();g.fillStyle="rgba(8,16,40,.62)";rr(x,y,w,hh,14*K);g.fill();const gr=g.createLinearGradient(x,y,x+w,y+hh);gr.addColorStop(0,A+"cc");gr.addColorStop(.5,A+"22");gr.addColorStop(1,A+"99");g.strokeStyle=gr;g.lineWidth=1.6*K;g.stroke();
+  g.strokeStyle=A;g.lineWidth=3*K;const c=18*K;[[x,y,1,1],[x+w,y,-1,1],[x,y+hh,1,-1],[x+w,y+hh,-1,-1]].forEach(q=>{g.beginPath();g.moveTo(q[0],q[1]+q[3]*c);g.lineTo(q[0],q[1]);g.lineTo(q[0]+q[2]*c,q[1]);g.stroke()});
+  g.beginPath();g.rect(x,y,w,hh);g.clip();const sy=((t*50*K)%(hh+60*K))-30*K;const sg=g.createLinearGradient(0,y+sy-20*K,0,y+sy+20*K);sg.addColorStop(0,"#00000000");sg.addColorStop(.5,A+"22");sg.addColorStop(1,"#00000000");g.fillStyle=sg;g.fillRect(x,y+sy-20*K,w,40*K);g.restore()}
+ function draw(t){t=clamp(t,0,total);const i=slideAt(t),sl=S[i],lt=t-TL[i].t0,dur=TL[i].t1-TL[i].t0,P=PAL[sl.scene]||PAL.hello,A=P[0],B=P[1],a=amp(t);
+  g.setTransform(1,0,0,1,0,0);bg(t,A,B);jarvis(t,lt,A,B,a,sl);
+  /* HUD top */
+  g.font=`600 ${14*K}px system-ui,sans-serif`;g.letterSpacing=`${3*K}px`;g.fillStyle=A;g.textBaseline="middle";g.fillText("JARVIS // MORNING BRIEFING",36*K,34*K);g.fillStyle="#8fa0c8";g.textAlign="right";g.fillText((O.date||"").toUpperCase(),W-36*K,34*K);g.textAlign="left";g.letterSpacing="0px";
+  const sw=(W-72*K)/S.length;S.forEach((s2,k)=>{g.fillStyle=k<i?A:k==i?A:"#1b2a52";g.globalAlpha=k<i?.7:1;const f=k==i?clamp(lt/dur,0,1):k<i?1:0;g.fillRect(36*K+k*sw,56*K,sw-6*K,3*K);if(k==i){g.fillStyle="#ffffffcc";g.fillRect(36*K+k*sw,56*K,(sw-6*K)*f,3*K)}g.globalAlpha=1});
+  /* right holo panel */
+  const px=520*K,py=84*K,pw=W-px-40*K,ph=H-py-130*K,fin=ease(lt/.6);g.save();g.globalAlpha=fin;g.translate((1-fin)*30*K,0);panel(px,py,pw,ph,A,t);
+  g.fillStyle=B;g.font=`600 ${13*K}px system-ui,sans-serif`;g.letterSpacing=`${4*K}px`;g.fillText((sl.tag||"").toUpperCase()+"  ·  "+(i+1)+"/"+S.length,px+26*K,py+30*K);g.letterSpacing="0px";
+  g.fillStyle="#fff";g.font=`700 ${(sl.title.length>34?27:32)*K}px system-ui,sans-serif`;g.shadowColor=A;g.shadowBlur=14*K;const tl2=wrap(sl.title,pw-52*K);const nch=Math.floor(clamp((lt-.2)/.7,0,1)*sl.title.length);let used=0,ty=py+68*K;
+  tl2.forEach(l=>{const part=l.slice(0,Math.max(0,nch-used));used+=l.length+1;g.fillText(part,px+26*K,ty);ty+=38*K});g.shadowBlur=0;
+  let by=ty+8*K;const hasClip=sl.clip&&O.clips&&O.clips[sl.clip];
+  if(sl.chips){let cx2=px+26*K;g.font=`600 ${15*K}px system-ui,sans-serif`;sl.chips.forEach((c,k)=>{const col=c[0]=="ok"?"#4be39a":c[0]=="warn"?"#ffc552":"#ff6b7a",tx=c[1],tw=g.measureText(tx).width+28*K,al=ease((lt-.9-k*.25)/.4);g.globalAlpha=fin*al;g.strokeStyle=col;g.lineWidth=1.5*K;rr(cx2,by,tw,32*K,16*K);g.stroke();g.fillStyle=col;g.fillText(tx,cx2+14*K,by+17*K);cx2+=tw+10*K});g.globalAlpha=fin;by+=48*K}
+  if(sl.stats){const n=sl.stats.length,cw=(pw-52*K-(n-1)*12*K)/n;sl.stats.forEach((st,k)=>{const x=px+26*K+k*(cw+12*K),al=ease((lt-.8-k*.2)/.5),v=Math.round(st[1]*ease((lt-.8-k*.2)/1.2));g.globalAlpha=fin*al;g.fillStyle="rgba(255,255,255,.05)";rr(x,by,cw,84*K,10*K);g.fill();g.strokeStyle=(st[2]||A)+"88";g.lineWidth=1.2*K;g.stroke();g.fillStyle=st[2]||A;g.shadowColor=st[2]||A;g.shadowBlur=14*K;g.font=`700 ${38*K}px system-ui,sans-serif`;g.fillText(String(v),x+14*K,by+34*K);g.shadowBlur=0;g.fillStyle="#cfe0ff";g.font=`500 ${13*K}px system-ui,sans-serif`;g.fillText(st[0],x+14*K,by+66*K)});g.globalAlpha=fin;by+=98*K}
+  const bl=(sl.bullets||[]).slice(0,hasClip?3:(sl.stats?5:7));g.font=`500 ${(hasClip?15:17)*K}px system-ui,sans-serif`;
+  const bw=hasClip?pw*.5-40*K:pw-52*K;
+  bl.forEach((b,k)=>{const al=ease((lt-1.2-k*Math.min(1.6,dur/(bl.length+3)))/.5);if(al<=0)return;g.globalAlpha=fin*al;const lines=wrap(b,bw-24*K).slice(0,hasClip?3:2);g.fillStyle=A;g.fillRect(px+26*K,by+4*K,6*K,6*K);g.fillStyle="#dfe9ff";lines.forEach((l,q)=>{g.fillText(l,px+42*K,by+8*K+q*22*K+(1-al)*8*K)});by+=lines.length*22*K+10*K});g.globalAlpha=fin;
+  if(hasClip){const fr=O.clips[sl.clip],cwid=pw*.5-10*K,ch=cwid*9/16,cx3=px+pw-cwid-22*K,cy3=py+ph-ch-22*K,al=ease((lt-1)/.6);g.globalAlpha=fin*al;
+   const im=fr[Math.floor(lt*9)%fr.length];g.save();rr(cx3,cy3,cwid,ch,10*K);g.clip();try{g.drawImage(im,cx3,cy3,cwid,ch)}catch(e){}
+   g.fillStyle="rgba(0,0,0,.18)";for(let y=0;y<ch;y+=4*K)g.fillRect(cx3,cy3+y,cwid,1.5*K);g.restore();g.strokeStyle=A;g.lineWidth=2*K;rr(cx3,cy3,cwid,ch,10*K);g.stroke();
+   g.fillStyle=Math.floor(t*2)%2?"#ff4a5a":"#ff4a5a66";g.beginPath();g.arc(cx3+16*K,cy3+16*K,5*K,0,7);g.fill();g.fillStyle="#fff";g.font=`600 ${12*K}px system-ui,sans-serif`;g.letterSpacing=`${2*K}px`;g.fillText("REC · LATEST BUILD",cx3+28*K,cy3+17*K);g.letterSpacing="0px"}
+  g.restore();
+  /* caption */
+  const words=String(sl.say||"").split(" "),cwn=Math.floor(clamp((lt-.2)/Math.max(.5,dur-.9),0,1)*words.length);g.font=`500 ${19*K}px system-ui,sans-serif`;
+  const cap=wrap(words.join(" "),W-120*K);let wi=0,cy2=H-96*K;g.fillStyle="rgba(4,8,22,.7)";rr(36*K,H-120*K,W-72*K,92*K,12*K);g.fill();
+  cap.slice(0,3).forEach((l,q)=>{let x=56*K;l.split(" ").forEach(w=>{const on=wi<cwn;g.fillStyle=on?"#ffffff":"#5b6c96";g.fillText(w,x,cy2+q*28*K);x+=g.measureText(w+" ").width;wi++})});
+  /* vignette + grain + aberration */
+  const vg=g.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,W*.75);vg.addColorStop(0,"#00000000");vg.addColorStop(1,"#000000aa");g.fillStyle=vg;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(255,255,255,.05)";for(let k=0;k<35;k++){g.fillRect(h(k+Math.floor(t*24)*7)*W,h(k*3+Math.floor(t*24))*H,1.4*K,1.4*K)}
+  g.globalAlpha=1}
+ return {draw,total,amp}}
+G.BriefScene={create,PAL}})(typeof window!=="undefined"?window:globalThis);
+
+const $=id=>document.getElementById(id),e=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css=document.createElement("style");css.textContent=`
+#y1m{background:radial-gradient(1200px 700px at 20% 0%,#10183a,#03060f)}
+#y1m [hidden]{display:none!important}
+#y1m .y1w{max-width:1100px;margin:0 auto;padding:12px;display:grid;gap:12px}
+#y1m .y1d{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+#y1m .y1d button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #33405a;background:#101a30;color:#cfe0ff;font:600 14px system-ui,sans-serif}
+#y1m .y1d button[aria-pressed=true]{border-color:#3ee0ff;color:#fff;box-shadow:0 0 14px #3ee0ff55}
+#y1m .y1st{position:relative;border:1px solid #2c4a7f;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 30px #3ee0ff22}
+#y1m canvas,#y1m video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#y1m .y1c{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#y1m .y1tx{display:grid;gap:8px}#y1m .y1tx section{padding:10px 12px;border:1px solid #2c374b;border-left:3px solid #3ee0ff;border-radius:10px;background:#0c111a}
+#y1m .y1tx h3{margin:0 0 4px;font:700 16px "Pixelify Sans",system-ui,sans-serif;color:#ffe3a3}#y1m .y1tx ul{margin:.2em 0;padding-left:1.1em}#y1m .y1tx li{font-size:14px;margin:.2em 0}
+.y1nb{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:8px 0;padding:8px 14px;border-radius:12px;border:1px solid #3ee0ff;background:linear-gradient(90deg,#0b2a4a,#1a1450);color:#fff;font:700 15px system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 0 18px #3ee0ff44;position:relative;overflow:hidden}
+.y1nb i{flex:0 0 34px;height:34px;border-radius:50%;border:3px solid #3ee0ff;box-shadow:0 0 12px #3ee0ff,inset 0 0 10px #7a5cff;animation:y1sp 4s linear infinite;background:radial-gradient(circle,#fff 0 12%,#3ee0ff44 40%,#00000000 70%)}
+@keyframes y1sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.y1nb i{animation:none}}
+.y1nb span small{display:block;font:400 12px system-ui,sans-serif;color:#b8d6ff}`;document.head.appendChild(css);
+const m=document.createElement("div");m.id="y1m";m.className="tbm";m.hidden=true;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Briefing portal");
+m.innerHTML='<header><h2>🌀 Briefing portal</h2><button type="button" class="tbx">Close</button></header><div class="y1w"><div class="y1d" id="y1d" role="group" aria-label="Choose a briefing day"></div><div class="y1st"><canvas id="y1cv" width="1280" height="720" aria-label="Jarvis briefing, animated"></canvas><video id="y1v" controls playsinline hidden aria-label="Briefing video"></video></div><div class="y1c"><button type="button" class="tbbtn go" id="y1go">▶ Play</button><button type="button" class="tbbtn" id="y1pv" aria-label="Previous slide">‹</button><button type="button" class="tbbtn" id="y1nx" aria-label="Next slide">›</button><button type="button" class="tbbtn" id="y1mu" aria-pressed="true">🔊 Voice on</button><button type="button" class="tbbtn" id="y1md">🎞 Video</button><a class="tbbtn" id="y1pdf" hidden>⬇ PDF</a><a class="tbbtn" id="y1dl" hidden>⬇ MP4</a></div><p class="tbn" id="y1ft"></p><div class="y1tx" id="y1tx"></div></div>';
+document.body.appendChild(m);
+const cv=$("y1cv"),vd=$("y1v");let day=BR.history[0],sc=null,mode="live",playing=false,idx=0,t0=0,tm=0,raf=0,speaking=false,rid=0,voiceOn=true,blobs={};
+const syn=window.speechSynthesis;let voices=[];function lv(){if(syn)voices=syn.getVoices().filter(v=>/^en/i.test(v.lang))}if(syn){lv();syn.onvoiceschanged=lv}
+function pick(){return voices.find(v=>/Daniel|Alex|Google UK English Male|Aaron|Arthur|Male/i.test(v.name))||voices[0]}
+const est=s=>Math.max(4,String(s.say).split(/\s+/).length/2.5+1.4);
+function build(){const S=day.slides;let t=0;const tl=S.map(s=>{const d=est(s),o={t0:t,t1:t+d};t+=d;return o});
+ sc=BriefScene.create(cv,{slides:S,tl,date:day.date,ampFn:tt=>{if(!speaking)return 0;const k=Math.sin(tt*9)*.5+.5,j=Math.sin(tt*23.7+1)*.5+.5;return Math.min(1,.12+.55*k*j+.15*j)},sampFn:tt=>speaking?(Math.sin(tt*2*Math.PI*140)*.5+Math.sin(tt*2*Math.PI*310+1)*.3+Math.sin(tt*2*Math.PI*57)*.2)*(.3+.7*(Math.sin(tt*9)*.5+.5))*.28:0});sc.tl=tl}
+function stop(){rid++;speaking=false;if(syn)try{syn.cancel()}catch(x){}clearTimeout(tm)}
+function now(){const L=sc.tl[idx];return Math.min(L.t1-.01,L.t0+(performance.now()-t0)/1000)}
+function frame(){raf=0;if(m.hidden||mode!=="live")return;sc.draw(playing||speaking?now():sc.tl[idx].t0+1.6);raf=requestAnimationFrame(frame)}
+function go(i,auto){stop();idx=Math.max(0,Math.min(day.slides.length-1,i));t0=performance.now();if(!raf)raf=requestAnimationFrame(frame);
+ if(!auto)return;const id=rid,text=day.slides[idx].say,next=()=>{if(id!==rid)return;speaking=false;if(playing&&idx<day.slides.length-1)tm=setTimeout(()=>go(idx+1,true),500);else if(idx>=day.slides.length-1){playing=false;$("y1go").textContent="↻ Replay"}};
+ speaking=true;const fb=()=>{tm=setTimeout(next,est(day.slides[idx])*1000-600)};
+ if(!syn||!voiceOn||!voices.length){fb();return}
+ const u=new SpeechSynthesisUtterance(text);u.rate=1;u.pitch=.95;const v=pick();if(v)u.voice=v;u.onend=next;u.onerror=fb;try{syn.cancel();syn.speak(u)}catch(x){fb()}}
+function toBlob(uri,type){if(!uri)return null;if(blobs[uri.length])return blobs[uri.length];try{const b=atob(uri.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return blobs[uri.length]=URL.createObjectURL(new Blob([a],{type}))}catch(x){return null}}
+function vid(){return day.date===BR.today&&MP4_URI}
+function setMode(md){mode=md;stop();playing=false;$("y1go").textContent="▶ Play";const v=md==="video";cv.hidden=v;vd.hidden=!v;$("y1md").textContent=v?"✨ Live scene":"🎞 Video";$("y1go").hidden=v;$("y1pv").hidden=v;$("y1nx").hidden=v;$("y1mu").hidden=v;
+ if(v){const u=toBlob(MP4_URI,"video/mp4");if(u){vd.src=u;vd.currentTime=0}}else{vd.pause();idx=0;go(0,false)}}
+function pickDay(d){day=d;build();idx=0;stop();playing=false;$("y1go").textContent="▶ Play";const isT=d.date===BR.today;
+ $("y1d").innerHTML=BR.history.map(h=>`<button type="button" data-d="${e(h.date)}" aria-pressed="${h.date===d.date}">${h.date===BR.today?"Today · ":""}${e(new Date(h.date+"T12:00").toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))}</button>`).join("");
+ $("y1md").hidden=!vid();const pu=isT&&PDF_URI?toBlob(PDF_URI,"application/pdf"):null,mu=isT&&MP4_URI?toBlob(MP4_URI,"video/mp4"):null;
+ [["y1pdf",pu,"jarvis-briefing-"+d.date+".pdf"],["y1dl",mu,"jarvis-briefing-"+d.date+".mp4"]].forEach(([id,u,fn])=>{const a=$(id);a.hidden=!u;if(u){a.href=u;a.download=fn}});
+ $("y1ft").textContent=(isT?"Today's PDF and MP4 are saved with the briefing. ":"Replayed from the saved briefing text; the PDF and MP4 of this day are in the project's briefings folder. ")+"Generated "+(d.generated||d.date)+" from the run ledger and Notion send reports. Voice is your browser's speech. Nothing is sent or posted.";
+ $("y1tx").innerHTML=d.slides.map(s=>`<section><h3>${e(s.tag)}: ${e(s.title)}</h3>${s.bullets?"<ul>"+s.bullets.map(b=>`<li>${e(b)}</li>`).join("")+"</ul>":""}</section>`).join("");
+ setMode(vid()&&mode==="video"?"video":"live");go(0,false)}
+m.addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(b){pickDay(BR.history.find(h=>h.date===b.dataset.d))}});
+$("y1go").onclick=()=>{if(playing){playing=false;stop();$("y1go").textContent="▶ Resume";return}const rp=$("y1go").textContent.indexOf("Replay")>=0;playing=true;$("y1go").textContent="⏸ Pause";go(rp?0:idx,true)};
+$("y1nx").onclick=()=>go(idx+1,playing);$("y1pv").onclick=()=>go(idx-1,playing);
+$("y1mu").onclick=ev=>{voiceOn=!voiceOn;ev.target.textContent=voiceOn?"🔊 Voice on":"🔇 Captions only";ev.target.setAttribute("aria-pressed",voiceOn);if(!voiceOn&&syn)try{syn.cancel()}catch(x){}};
+$("y1md").onclick=()=>setMode(mode==="live"?"video":"live");
+function close(){stop();playing=false;try{vd.pause()}catch(x){}m.hidden=true}
+m.querySelector(".tbx").onclick=close;document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!m.hidden)close()});
+function open(){if(!can()){live("The briefing portal is for the Captain.");return}pickDay(BR.history[0]);if(vid())setMode("video");m.hidden=false;try{m.querySelector(".tbx").focus({preventScroll:true})}catch(x){}}
+window.y1Open=open;
+tbKit.entry("y1b","🌀","Briefing portal",open);
+/* Nucleus: portal button at the top of the Nucleus room panel */
+const pr=$("p-room");if(pr){const ins=()=>{if(S.sel!=="trib3"||!can()||pr.querySelector(".y1nb"))return;const sum=pr.querySelector(".sum");if(!sum)return;const b=document.createElement("button");b.type="button";b.className="y1nb";b.innerHTML='<i aria-hidden="true"></i><span>Briefing portal<small>Today\'s briefing and past days: video, PDF, live Jarvis</small></span>';b.onclick=open;sum.after(b)};
+ new MutationObserver(ins).observe(pr,{childList:true});ins()}
+})();
+/* /y1 brief */
 
 }
 </script>
