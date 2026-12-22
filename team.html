@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 37b6982</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 38d5862</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -4797,7 +4797,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"37b6982",at:"2026-12-22T09:46:36Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"38d5862",at:"2026-12-22T09:49:30Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5280,6 +5280,146 @@ pn.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&/^(zoom
 /* dock: single 44px button on the map */
 const st=$("stage");if(st){const d=mk("button","⚙",()=>{if(pn.hidden)mb.click();else mb.click()},null);d.id="s2dock";d.setAttribute("aria-label","Map controls: view, zoom, sound");d.title="Map controls";st.appendChild(d)}
 })();
+
+/* tb panels */
+if(!window.tbKit){window.tbKit=(function(){const $=id=>document.getElementById(id);
+const css=document.createElement("style");css.id="tbcss";css.textContent=`
+.tbm{position:fixed;inset:0;z-index:60;background:#0b0f17;color:#eef3fa;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 max(24px,env(safe-area-inset-bottom));font:15px/1.45 system-ui,sans-serif}
+.tbm[hidden]{display:none}
+.tbm>header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;background:#121826;border-bottom:1px solid #2c374b}
+.tbm>header h2{flex:1;margin:0;font:700 18px "Pixelify Sans",system-ui,sans-serif;color:#ffe3a3}
+.tbm .tbx{min-width:44px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #46556f;background:#1b2434;color:#f2f5fa;font:600 15px system-ui,sans-serif}
+.tbm .tbb{padding:12px;display:grid;gap:12px;max-width:980px;margin:0 auto}
+.tbm button:focus-visible,.tbm a:focus-visible{outline:2px solid #ffd56b;outline-offset:2px}
+.tbm .tbn{margin:0;font-size:12px;color:#b4bdcb}
+.tbm .tbk{display:grid;gap:10px;padding:12px;border:1px solid #2c374b;border-top:3px solid var(--vc,#6cc6ff);border-radius:12px;background:#0c111a}
+.tbm .tbk h3{margin:0;font:700 17px "Pixelify Sans",system-ui,sans-serif;color:#ffe3a3;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tbm .tbk h3 .note{font:400 12px system-ui,sans-serif;color:#b4bdcb}
+.tbm .tbbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #33405a;background:#141a24;color:#eef3fa;font:600 14px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.tbm .tbbtn[disabled]{opacity:.5;cursor:default}
+.tbm .tbbtn.go{background:#17402c;border-color:#2c6b4c;color:#baf5d3}
+.tbm .tbrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+`;document.head.appendChild(css);
+const M={};
+function modal(id,title,render,opts){opts=opts||{};let m=$(id);if(!m){m=document.createElement("div");m.id=id;m.className="tbm";m.hidden=true;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",title);
+ m.innerHTML='<header><h2></h2><button type="button" class="tbx">Close</button></header><div class="tbb"></div>';m.querySelector("h2").textContent=title;document.body.appendChild(m);
+ m.querySelector(".tbx").onclick=()=>close(id);m.addEventListener("click",e=>{if(opts.onclick)opts.onclick(e,m)});}
+ M[id]={m,render,last:"",t:0};return M[id]}
+function paint(id){const o=M[id];if(!o)return;const b=o.m.querySelector(".tbb");let h="";try{h=o.render()}catch(e){h='<p class="tbn">This panel could not load right now.</p>'}
+ if(h===o.last)return;const sc=[...b.querySelectorAll("[data-tbs]")].map(e=>e.scrollLeft);o.last=h;b.innerHTML=h;b.querySelectorAll("[data-tbs]").forEach((e,i)=>{e.scrollLeft=sc[i]||0});if(o.after)o.after(o.m)}
+function open(id){const o=M[id];if(!o)return;o.last="";o.m.hidden=false;paint(id);clearInterval(o.t);o.t=setInterval(()=>{if(o.m.hidden)clearInterval(o.t);else paint(id)},4000);try{o.m.querySelector(".tbx").focus({preventScroll:true})}catch(e){}}
+function close(id){const o=M[id];if(!o||o.m.hidden)return;o.m.hidden=true;clearInterval(o.t)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")Object.keys(M).forEach(close)});
+function entry(id,icon,label,fn){const g=$("m2g-panels");if(!g||$(id))return;const b=document.createElement("button");b.type="button";b.id=id;b.className="btn sm tbe";b.style.minHeight="44px";b.textContent=icon+" "+label;
+ b.onclick=()=>{const pn=$("m2p"),mb=$("m2b");if(pn&&!pn.hidden){pn.hidden=true;if(mb)mb.setAttribute("aria-expanded","false")}fn()};g.appendChild(b)}
+const ok=()=>!window.TRIB3_TEAM&&!window.TRIB3_GUEST;
+return {modal,paint,open,close,entry,ok,M}})()}
+
+/* f02 Forecast */
+(function(){if(/[?&]nof02(&|=|$)/.test(location.search)||!tbKit.ok())return;
+const K=tbKit,START="2026-12-17",dd=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+function reach(st,l){let t=0,on=false;for(const x of st){if(x.q)continue;if(x.l===l)on=true;if(on&&x.l!=="Lost")t+=+x.n||0}return t}
+function acorpSteps(o){const st=(o.pipe&&o.pipe.stages)||[],all=st.filter(x=>!x.q).reduce((a,x)=>a+(+x.n||0),0);
+ return [["Leads",all,"#6b7380"],["Replied",reach(st,"Replied"),"#b48cff"],["Tours",reach(st,"Tour"),"#ffc547"],["Proposals / LOIs",reach(st,"Proposal"),"#ff8a3d"],["Leases signed",reach(st,"Signed"),"#5fe3a1"]]}
+function steps(id,o){if(id==="acorp")return acorpSteps(o);const st=(o.pipe&&o.pipe.stages)||[];if(!st.length)return null;
+ return st.map((x,i)=>[x.l,st.slice(i).reduce((a,y)=>a+(+y.n||0),0),x.c])}
+function bars(S0){const top=Math.max(1,S0[0][1]);return `<ol class="tbf">${S0.map((x,i)=>{const n=x[1],pc=i&&S0[i-1][1]?Math.round(n/S0[i-1][1]*100):null,w=n?Math.max(3,Math.round(n/top*100)):0;
+ return `<li><span class="tbfl">${esc(x[0])}</span><span class="tbfb" role="img" aria-label="${esc(x[0])}: ${n}${pc!=null?", "+pc+" percent of the step before":""}"><i style="width:${w}%;background:${esc(x[2])}"></i></span><b>${n}</b><span class="tbfp">${pc==null?"":pc+"%"}</span></li>`}).join("")}</ol>`}
+function pace(g){const left=g.by?vDays(g.by):null;if(left==null)return "";
+ return g.items.map(x=>{const have=+x.v||0,t=+x.t||0,el=Math.max(1,dd(START,today())),rate=have/el,proj=Math.round(have+rate*Math.max(0,left)),need=left>0?Math.max(0,(t-have)/left*7):0,pc=Math.min(100,Math.round(have/Math.max(1,t)*100));
+  const word=have>=t?"Goal reached":left<0?"Past the date":proj>=t?"On pace":"Behind pace";
+  return `<div class="tbg"><div class="tbgh"><b>${esc(x.l)}</b><span>${have} of ${t}</span></div><div class="tbgb" role="img" aria-label="${esc(x.l)}: ${have} of ${t}, ${pc} percent"><i style="width:${pc}%"></i></div>
+   <p class="tbn"><b class="tbw">${word}.</b> ${left>=0?`${left} days left to ${esc(fmtD(g.by))}. Needs about ${need<1?need.toFixed(1):Math.round(need)} a week from here.`:""} Estimate: a straight line from ${esc(fmtD(START))} gives about ${proj} by then.</p></div>`}).join("")}
+const css=document.createElement("style");css.textContent=`
+.tbf{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tbf li{display:grid;grid-template-columns:minmax(92px,128px) 1fr 44px 44px;gap:8px;align-items:center;min-height:44px;font-size:14px}
+.tbfb{height:18px;border-radius:9px;background:#1b2434;overflow:hidden}.tbfb i{display:block;height:100%;border-radius:9px}.tbf b{text-align:right;font:700 18px "Pixelify Sans",system-ui,sans-serif;color:#ffd56b}.tbfp{font-size:12px;color:#b4bdcb;text-align:right}
+.tbg{display:grid;gap:6px;padding:10px;border-radius:10px;background:#141a24}.tbgh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.tbgb{height:14px;border-radius:7px;background:#1b2434;overflow:hidden}.tbgb i{display:block;height:100%;background:var(--vc,#6cc6ff)}.tbw{color:#ffe3a3}
+@media(max-width:480px){.tbf li{grid-template-columns:88px 1fr 40px 40px}}`;document.head.appendChild(css);
+function render(){const list=VEN.filter(on),cards=[],none=[];
+ list.forEach(id=>{const o=vData(id);if(o.locked)return;const p=P[id],S0=steps(id,o),g=o.goal;
+  if(!S0&&!g){none.push(p.name);return}
+  cards.push(`<section class="tbk" style="--vc:${esc(p.color)}" aria-label="${esc(p.name)} funnel and forecast"><h3>${esc(p.name)} <span class="note">${o.live?"live from the runner":o.asOf?"numbers as of "+esc(vAsOf(o.asOf)||o.asOf):"last squad sync"}</span></h3>${S0?bars(S0):""}${g?`<div class="vsub" style="margin:0;font-size:13px;color:#b4bdcb">${esc(g.label)}</div>${pace(g)}`:""}</section>`)});
+ return `<p class="tbn">Stage counts include everyone who reached that step or went further; the % is the share that moved on from the step before. Pace lines are a straight-line estimate, not a promise.</p>${cards.join("")||'<p class="tbn">No funnels yet.</p>'}${none.length?`<p class="tbn">No funnel stages yet for: ${esc(none.join(", "))}.</p>`:""}`}
+K.modal("tbf2","📈 Funnel + forecast",render);
+K.entry("tbf2b","📈","Forecast",()=>K.open("tbf2"));
+})();
+
+/* f04 Gallery */
+(function(){if(/[?&]nof04(&|=|$)/.test(location.search)||!tbKit.ok())return;
+const K=tbKit,G={f:"review",done:new Set()};
+const PRICE=/\$\s?\d|\bper\s*(sq|square)|\/\s?sf\b|\bpsf\b|\basking\b|\bfloor price\b|\blease rate\b|\brent(al)? rate\b/i,GUAR=/\bguarantee[sd]?\b|\bno risk\b|\b#1\b/i;
+function flags(r){const t=[r.hook,r.name,r.caption,r.hashtags,r.cta].filter(Boolean).join(" "),hits=[];if(PRICE.test(t))hits.push("price or rate wording");if(GUAR.test(t))hits.push("guarantee wording");return hits}
+function rows(){const D=soData(),T=today(),R=[...D.rows].sort((a,b)=>String(a.date||"9").localeCompare(String(b.date||"9")));
+ return {D,rev:R.filter(r=>r.status==="Ready for Review"),up:R.filter(r=>r.date>=T&&!["Skip","Posted"].includes(r.status))}}
+const css=document.createElement("style");css.textContent=`
+.tbsw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.tbcd{flex:0 0 100%;scroll-snap-align:center;display:grid;gap:10px;align-content:start;padding:12px;border:1px solid #2c374b;border-left:5px solid var(--sc,#ffd56b);border-radius:12px;background:#0c111a;box-sizing:border-box}
+.tbim{display:grid;place-items:center;text-align:center;min-height:150px;border-radius:10px;background:repeating-linear-gradient(45deg,#141a24 0 12px,#18202d 12px 24px);border:1px dashed #46556f;padding:10px}
+.tbim b{font:700 20px "Pixelify Sans",system-ui,sans-serif;color:#ffe3a3}.tbim span{font-size:14px;color:#cfd8e6}.tbim img{max-width:100%;max-height:260px;border-radius:8px}
+.tbcd h3{margin:0;font:700 19px/1.25 "Pixelify Sans",system-ui,sans-serif;color:#fff}
+.tbcap{white-space:pre-wrap;margin:0;font:15px/1.45 system-ui,sans-serif;color:#dfe6f1;max-height:220px;overflow:auto;padding:8px;border-radius:8px;background:#141a24}
+.tbch{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px;border-radius:99px;border:1px solid #33405a;font:600 13px system-ui,sans-serif;background:#141a24}
+.tbch.ok{border-color:#2c6b4c;color:#7debb3}.tbch.warn{border-color:#a8641c;color:#ffc27a}.tbch.st{color:var(--sc,#ffd56b);border-color:var(--sc,#33405a)}
+.tbnav{display:flex;gap:8px;align-items:center;justify-content:space-between}.tbnav .ct{font-size:14px;color:#cfd8e6}`;document.head.appendChild(css);
+function card(r,D,cp,n,i){const sc=SOC[r.status]||"#8a8f99",fl=flags(r),hasCap=!!(r.caption||r.hashtags||r.cta),isRev=r.status==="Ready for Review",done=G.done.has(r.id)||r.approved||/^(Approved|Scheduled|Posted)$/.test(r.status);
+ const cap=hasCap?[r.caption,r.hashtags,r.cta].filter(Boolean).join("\n\n"):"",thumb=/^https:\/\//.test(r.thumb||r.image||"")?(r.thumb||r.image):"";
+ const claims=!hasCap?`<span class="tbch">Caption not loaded yet: claims not checked</span>`:fl.length?`<span class="tbch warn">⚠ Check before approving: ${esc(fl.join(", "))}</span>`:`<span class="tbch ok">✓ No price, rate or guarantee words found</span>`;
+ const act=done?`<span class="tbch ok">✓ Approved. Post it by hand from Acorp's accounts.</span>`:isRev&&cp?`<button type="button" class="tbbtn go" data-f4a="${esc(r.id)}">✓ Approve (tick only)</button>`:isRev?`<span class="tbn">Approve works when the ship is linked to the runner.</span>`:`<span class="tbn">Not ready for review yet (${esc(r.status)}).</span>`;
+ return `<article class="tbcd" style="--sc:${esc(sc)}" aria-label="Post ${i+1} of ${n}"><div class="tbim">${thumb?`<img alt="Graphic for ${esc(r.hook||r.name)}" src="${esc(thumb)}" loading="lazy">`:`<div><b>${esc(SOPROP[r.property]||r.property||"Post")}</b><br><span>${esc(r.format||"Post")}${r.slides||r.graphics?" · "+(r.slides||r.graphics)+" slides":""}</span></div>`}</div>
+ <div class="tbrow"><span class="tbch st">${esc(r.status)}</span>${claims}</div>
+ <h3>${esc(r.hook||r.name)}</h3><p class="tbn">${esc(fmtD(r.date))} · ${esc(r.property||"")} · ${esc((r.platforms||[]).join(" / "))}</p>
+ ${cap?`<pre class="tbcap">${esc(cap)}</pre>`:""}
+ <p class="tbn">Source: approved property brief${r.planId?` (${esc(r.planId)})`:""} · <a href="${esc(r.url||D.cal)}" target="_blank" rel="noopener" style="color:#9fd0ff">Notion card ↗</a>${r.visualLink?` · <a href="${esc(r.visualLink)}" target="_blank" rel="noopener" style="color:#9fd0ff">Graphics ↗</a>`:""}</p>
+ <div class="tbrow">${act}</div></article>`}
+function render(){if(!can())return `<p class="tbn">The content gallery is for the Captain. Open the ship from your own link to review posts.</p>`;
+ const {D,rev,up}=rows(),cp=D.live,L=G.f==="review"?rev:up,n=L.length;
+ const tab=(k,l,c)=>`<button type="button" class="tbbtn" data-f4f="${k}" aria-pressed="${G.f===k}" style="${G.f===k?"border-color:#ffc547":""}">${l} (${c})</button>`;
+ return `<div class="tbrow">${tab("review","To review",rev.length)}${tab("up","All upcoming",up.length)}</div>
+ <p class="tbn">Approve only ticks "Approved to Post" in the Notion Content Calendar. Nothing is posted, sent or scheduled for you. ${D.live?"Live from the runner.":"Snapshot "+esc(String(D.asOf||""))+": captions and Approve go live when the runner is linked."}</p>
+ ${n?`<div class="tbnav"><button type="button" class="tbbtn" data-f4n="-1" aria-label="Previous post">‹ Prev</button><span class="ct" id="tbf4c">1 of ${n}</span><button type="button" class="tbbtn" data-f4n="1" aria-label="Next post">Next ›</button></div>
+ <div class="tbsw" data-tbs="1" id="tbf4s" tabindex="0" aria-label="Posts, swipe sideways">${L.map((r,i)=>card(r,D,cp,n,i)).join("")}</div>`:`<p class="tbn">${G.f==="review"?"Nothing waiting on you.":"No upcoming posts."}</p>`}`}
+const o=K.modal("tbf4","🖼 Content gallery",render,{onclick:(e,m)=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.f4f){G.f=b.dataset.f4f;o.last="";K.paint("tbf4");return}
+ if(b.dataset.f4n){const sw=m.querySelector("#tbf4s");if(sw)sw.scrollBy({left:(+b.dataset.f4n)*sw.clientWidth,behavior:"smooth"});return}
+ if(b.dataset.f4a&&can()){if(rsend({type:"social_update",id:b.dataset.f4a,patch:{approved_to_post:true}})){G.done.add(b.dataset.f4a);live("Approved (tick only). Post it from Acorp's accounts; nothing is posted for you.");o.last="";K.paint("tbf4")}}}});
+o.after=m=>{const sw=m.querySelector("#tbf4s"),c=m.querySelector("#tbf4c");if(sw&&c&&!sw.dataset.w){sw.dataset.w=1;sw.addEventListener("scroll",()=>{const n=sw.children.length,i=Math.min(n,Math.round(sw.scrollLeft/Math.max(1,sw.clientWidth))+1);c.textContent=i+" of "+n},{passive:true})}};
+K.entry("tbf4b","🖼","Content gallery",()=>K.open("tbf4"));
+})();
+
+/* u08 Command */
+(function(){if(/[?&]nou08(&|=|$)/.test(location.search)||!tbKit.ok())return;
+const K=tbKit;
+const css=document.createElement("style");css.textContent=`
+.tbvg{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tbv{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid #2c374b;border-left:5px solid var(--vc,#6cc6ff);background:#141a24;color:#eef3fa;text-align:left;font:14px/1.3 system-ui,sans-serif;cursor:pointer}
+.tbv b{display:block;font-size:15px}.tbv span.k{font-size:13px;color:#cfd8e6}.tbv .nd{font:700 13px system-ui,sans-serif;color:#ffd56b;white-space:nowrap}
+.tbl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tbl li{padding:8px 10px;border-radius:9px;background:#141a24;font-size:14px;min-height:44px;display:grid;gap:2px}.tbl li b{font-size:14px}.tbl li span{font-size:13px;color:#cfd8e6}`;document.head.appendChild(css);
+function render(){const cap=can(),L=VEN.filter(on);let ask=[],nd={};
+ L.forEach(id=>{const o=vData(id);nd[id]=o.needs.length});
+ const g=L.map(id=>{const p=P[id],o=vData(id);if(o.locked)return "";let k="";try{k=vKey(id,o)}catch(e){}
+  return `<button type="button" class="tbv" data-u8v="${esc(id)}" style="--vc:${esc(p.color)}" aria-label="${esc(p.name)}: ${esc(k)}${nd[id]?", "+nd[id]+" asks for you":""}. Opens the venture.">${swatch(id)}<span><b>${esc(p.name)}</b><span class="k">${esc(k||"No numbers yet")}</span></span>${nd[id]?`<span class="nd">${nd[id]} ask${nd[id]===1?"":"s"}</span>`:""}</button>`}).join("");
+ let h=`<section class="tbk"><h3>Ventures at a glance <span class="note">tap one to open it</span></h3><div class="tbvg">${g}</div></section>`;
+ if(!cap)return h+`<p class="tbn">Asks, crew pace and run reports show for the Captain only.</p>`;
+ let a5="";try{a5=u7View(true)}catch(e){}
+ h+=a5?a5:`<section class="tbk"><h3>Next 5 asks</h3><p class="tbn">Nothing waiting on you.</p></section>`;
+ const dm=document.getElementById("dmhubbtn");
+ h+=`<section class="tbk"><h3>DM Hub <span class="note">the count lives inside the hub</span></h3><div class="tbrow"><button type="button" class="tbbtn go" data-u8dm="1"${dm?"":" disabled"}>💬 Open DM Hub</button></div></section>`;
+ const pc=(CREW&&CREW.pacing)||{},lt=pc.latest||{},wk=lt.weekly;
+ h+=`<section class="tbk"><h3>Crew pace <span class="note">${lt.at?"reading from "+esc(bldFmt(Date.parse(lt.at))):"no reading yet"}</span></h3><p style="margin:0;font-size:15px">Weekly usage: <b>${wk==null?"unknown":wk+"%"}</b>${pc.weeklyTarget?` of a ${pc.band?esc(pc.band):"target of "+pc.weeklyTarget+"%"}`:""}.${lt.note?" "+esc(lt.note)+".":""}${pc.hold&&pc.hold.reason?` Hold: ${esc(pc.hold.reason)}.`:""}</p></section>`;
+ const runs=((CREW&&CREW.runs)||[]).filter(r=>r.summary&&r.end).sort((x,y)=>String(y.end).localeCompare(String(x.end))).slice(0,3);
+ h+=`<section class="tbk"><h3>Latest run reports</h3>${runs.length?`<ul class="tbl">${runs.map(r=>{let t=String(r.summary).replace(/\s+/g," ");if(t.length>150)t=t.slice(0,149)+"…";return `<li><b>${esc(r.label||r.task||r.id)} · ${esc(r.status||"done")} · ${esc(ago(Date.parse(r.end)))}</b><span>${esc(t)}</span></li>`}).join("")}</ul>`:'<p class="tbn">No finished runs in the last sync.</p>'}</section>`;
+ const top=[];try{const src=(nbLive()?nbItems():nbOffline())||[];if(src[0])top.push("Oldest ask: "+String(src[0].title||"").slice(0,80))}catch(e){}
+ try{const nx=L.map(id=>({id,n:vData(id).next})).filter(x=>x.n&&x.n.n>=0).sort((a,b)=>a.n.n-b.n.n)[0];if(nx)top.push(`Next date: ${nx.n.l} (${P[nx.id].name}, ${vWhen(nx.n.n).toLowerCase()})`)}catch(e){}
+ try{const n=soData().rows.filter(r=>r.status==="Ready for Review").length;if(n)top.push(`${n} post${n===1?"":"s"} waiting for your review in the content gallery`)}catch(e){}
+ h+=`<section class="tbk"><h3>Today's top 3</h3>${top.length?`<ol class="tbl" style="list-style:decimal inside">${top.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:'<p class="tbn">Nothing urgent found.</p>'}</section>`;
+ return h}
+const o=K.modal("tbu8","🧭 Command view",render,{onclick:(e,m)=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.u8v){K.close("tbu8");try{select(b.dataset.u8v,false)}catch(x){}return}
+ if(b.dataset.u8dm){K.close("tbu8");const d=document.getElementById("dmhubbtn");if(d)d.click()}}});
+K.entry("tbu8b","🧭","Command view",()=>K.open("tbu8"));
+})();
+
 }
 </script>
 <script>/* v31 dmhub */(function(){var b=document.getElementById("dmhubbtn");if(!b)return;b.addEventListener("click",function(){var h=location.hostname,u=(window.TRIB3_RUNNER||h.indexOf("ts.net")>-1||h==="localhost"||h==="127.0.0.1")?"/dm":"https://trib3s-mac-mini.tail7da576.ts.net/dm";window.open(u,"_blank","noopener")})})();</script></body>
