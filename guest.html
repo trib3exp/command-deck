@@ -833,7 +833,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d5fa949</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build e0b85d7</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -5076,7 +5076,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"d5fa949",at:"2026-12-22T17:45:27Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"e0b85d7",at:"2026-12-22T17:49:52Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -5846,6 +5846,7 @@ K.entry("tcd4b","📜","Ship log",()=>K.open("tcd4"));
 
 
 
+
 /* y1 brief */
 (function(){if(/[?&]nobrief(&|=|$)/.test(location.search)||!window.tbKit||!tbKit.ok())return;
 const BR=/*BRIEF_DATA*/{"enabled": false, "today": "", "history": []}/*END_BRIEF_DATA*/;
@@ -6080,17 +6081,31 @@ function go(i,auto){stop();idx=Math.max(0,Math.min(day.slides.length-1,i));t0=pe
  speaking=true;const fb=()=>{tm=setTimeout(next,est(day.slides[idx])*1000-600)};
  if(!syn||!voiceOn||!voices.length){fb();return}
  const u=new SpeechSynthesisUtterance(String(text).replace(/\bTRIB3\b/gi,"tribe").replace(/\bS3ssions\b/gi,"Sessions").replace(/\bBl3nd\b/gi,"Blend").replace(/\bAcorp\b/g,"A corp"));u.rate=1;u.pitch=1.05;const v=pick();if(v)u.voice=v;u.onend=next;u.onerror=fb;try{syn.cancel();syn.speak(u)}catch(x){fb()}}
-function toBlob(uri,type){if(!uri)return null;if(blobs[uri.length])return blobs[uri.length];try{const b=atob(uri.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return blobs[uri.length]=URL.createObjectURL(new Blob([a],{type}))}catch(x){return null}}
-function vid(){return day.date===BR.today&&MP4_URI}
+/* media: today's MP4/PDF are embedded in the artifact copy; every day is also an encrypted file on GitHub Pages (briefings/DATE.mp4.enc, key = the deck passphrase), fetched on demand */
+const ARCH={m:null,tried:false,key:null},MED={};
+function toBlob(uri,type){if(!uri)return null;try{const b=atob(uri.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type}))}catch(x){return null}}
+const onPages=()=>/^https:/.test(location.protocol)&&!/claude\.ai|claudeusercontent|anthropic/.test(location.host);
+async function manifest(){if(ARCH.tried)return ARCH.m;ARCH.tried=true;if(!onPages())return null;try{const r=await fetch("briefings/manifest.json",{cache:"no-cache"});if(r.ok)ARCH.m=await r.json()}catch(x){}return ARCH.m}
+async function akey(){if(ARCH.key)return ARCH.key;const m=await manifest();let pw=null;try{pw=sessionStorage.getItem("deck-pass-s")||localStorage.getItem("deck-pass")}catch(x){}if(!m||!pw)return null;
+ const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ return ARCH.key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(m.salt),iterations:m.it,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"])}
+async function pull(file,type){const k=await akey();if(!k)return null;const r=await fetch("briefings/"+file,{cache:"force-cache"});if(!r.ok)return null;const buf=new Uint8Array(await r.arrayBuffer());
+ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},k,buf.slice(12));return URL.createObjectURL(new Blob([pt],{type}))}
+async function loadMedia(d){if(MED[d])return MED[d];const o=MED[d]={mp4:null,pdf:null};
+ if(d===BR.today){o.mp4=toBlob(MP4_URI,"video/mp4");o.pdf=toBlob(PDF_URI,"application/pdf")}
+ const m=await manifest(),row=m&&(m.days||[]).find(x=>x.date===d);
+ try{if(!o.mp4&&row&&row.mp4)o.mp4=await pull(row.mp4,"video/mp4")}catch(x){}try{if(!o.pdf&&row&&row.pdf)o.pdf=await pull(row.pdf,"application/pdf")}catch(x){}return o}
 function setMode(md){mode=md;stop();playing=false;$("y1go").textContent="▶ Play";const v=md==="video";cv.hidden=v;vd.hidden=!v;$("y1md").textContent=v?"✨ Live scene":"🎞 Video";$("y1go").hidden=v;$("y1pv").hidden=v;$("y1nx").hidden=v;$("y1mu").hidden=v;
- if(v){const u=toBlob(MP4_URI,"video/mp4");if(u){vd.src=u;vd.currentTime=0}}else{vd.pause();idx=0;go(0,false)}}
+ if(v){const u=(MED[day.date]||{}).mp4;if(u){vd.src=u;vd.currentTime=0}}else{vd.pause();idx=0;go(0,false)}}
 function pickDay(d){day=d;build();idx=0;stop();playing=false;$("y1go").textContent="▶ Play";const isT=d.date===BR.today;
  $("y1d").innerHTML=BR.history.map(h=>`<button type="button" data-d="${e(h.date)}" aria-pressed="${h.date===d.date}">${h.date===BR.today?"Today · ":""}${e(new Date(h.date+"T12:00").toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))}</button>`).join("");
- $("y1md").hidden=!vid();const pu=isT&&PDF_URI?toBlob(PDF_URI,"application/pdf"):null,mu=isT&&MP4_URI?toBlob(MP4_URI,"video/mp4"):null;
- [["y1pdf",pu,"jarvis-briefing-"+d.date+".pdf"],["y1dl",mu,"jarvis-briefing-"+d.date+".mp4"]].forEach(([id,u,fn])=>{const a=$(id);a.hidden=!u;if(u){a.href=u;a.download=fn}});
- $("y1ft").textContent=(isT?"Today's PDF and MP4 are saved with the briefing. ":"Replayed from the saved briefing text; the PDF and MP4 of this day are in the project's briefings folder. ")+"Generated "+(d.generated||d.date)+" from the run ledger and Notion send reports. Voice is your browser's speech. Nothing is sent or posted.";
+ ["y1pdf","y1dl","y1md"].forEach(i=>$(i).hidden=true);$("y1ft").textContent="Loading this day's saved video and PDF… ";
+ setMode("live");
+ loadMedia(d.date).then(o=>{if(day!==d)return;const a=[["y1pdf",o.pdf,"jarvie-briefing-"+d.date+".pdf"],["y1dl",o.mp4,"jarvie-briefing-"+d.date+".mp4"]];a.forEach(([id,u,fn])=>{const el=$(id);el.hidden=!u;if(u){el.href=u;el.download=fn}});$("y1md").hidden=!o.mp4;
+  $("y1ft").textContent=(o.mp4?"":onPages()?"No saved video for this day, showing the live scene. ":"Older days' video and PDF play on the GitHub Pages deck; here they replay as the live scene. ")+"Generated "+(d.generated||d.date)+" from the run ledger and Notion send reports. Voice is Kokoro in the video, your browser's speech in the live scene. Nothing is sent or posted.";
+  if(o.mp4&&isT&&mode==="live"&&!playing)setMode("video")});
  $("y1tx").innerHTML=d.slides.map(s=>`<section><h3>${e(s.tag)}: ${e(s.title)}</h3>${s.bullets?"<ul>"+s.bullets.map(b=>`<li>${e(b)}</li>`).join("")+"</ul>":""}</section>`).join("");
- setMode(vid()&&mode==="video"?"video":"live");go(0,false)}
+ go(0,false)}
 m.addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(b){pickDay(BR.history.find(h=>h.date===b.dataset.d))}});
 $("y1go").onclick=()=>{if(playing){playing=false;stop();$("y1go").textContent="▶ Resume";return}const rp=$("y1go").textContent.indexOf("Replay")>=0;playing=true;$("y1go").textContent="⏸ Pause";go(rp?0:idx,true)};
 $("y1nx").onclick=()=>go(idx+1,playing);$("y1pv").onclick=()=>go(idx-1,playing);
@@ -6098,7 +6113,7 @@ $("y1mu").onclick=ev=>{voiceOn=!voiceOn;ev.target.textContent=voiceOn?"🔊 Voic
 $("y1md").onclick=()=>setMode(mode==="live"?"video":"live");
 function close(){stop();playing=false;try{vd.pause()}catch(x){}m.hidden=true}
 m.querySelector(".tbx").onclick=close;document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!m.hidden)close()});
-function open(){if(!can()){live("The briefing portal is for the Captain.");return}pickDay(BR.history[0]);if(vid())setMode("video");m.hidden=false;try{m.querySelector(".tbx").focus({preventScroll:true})}catch(x){}}
+function open(){if(!can()){live("The briefing portal is for the Captain.");return}pickDay(BR.history[0]);m.hidden=false;try{m.querySelector(".tbx").focus({preventScroll:true})}catch(x){}}
 window.y1Open=open;
 tbKit.entry("y1b","🌀","Briefing portal",open);
 /* Nucleus: portal button at the top of the Nucleus room panel */
