@@ -6,11 +6,11 @@ window.TRIB3_CONFIG={url:'https://YOUR-PROJECT.supabase.co',anonKey:'YOUR-ANON-K
 <script>(function(){var c=window.TRIB3_CONFIG,o='',cdn='';if(c&&c.url&&c.anonKey){try{o=new URL(c.url).origin;cdn=' https://cdn.jsdelivr.net'}catch(e){}}
 document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\''+cdn+'; style-src \'unsafe-inline\'; img-src data: blob: \'self\'; connect-src '+(o||"'none'")+(cdn?' https://cdn.jsdelivr.net':'')+'; manifest-src \'self\'; worker-src \'self\'; form-action \'none\'; base-uri \'none\'">')})();</script>
 <!-- PWA (from pwa/apple-meta.html). Serve manifest, sw.js and icons from the site root over HTTPS. -->
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c2561f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trib3"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>TRIB3 OS</title>
 <style>
 /* D1 tokens (inlined; Google Fonts import removed so the file works offline, system fonts fall back) */
@@ -108,9 +108,9 @@ footer.t3-foot{max-width:520px;margin:0 auto;padding:16px;text-align:center;font
 .facts dt{font:500 var(--t3-fs-xs)/1.2 var(--t3-font-mono);letter-spacing:var(--t3-ls-label);text-transform:uppercase;color:var(--t3-text-2);margin-bottom:4px}.facts dd{margin:0}.facts .soon{color:var(--t3-text-2)}
 .steps{padding:0 16px 0 40px;margin:0}.steps li{margin-bottom:10px}
 </style></head><body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" id="skip">Skip to content</a>
 <main id="main" tabindex="-1"></main>
-<footer class="t3-foot"><a href="/privacy">Privacy (DRAFT)</a><a href="/terms">Terms (DRAFT)</a></footer>
+<footer class="t3-foot"><a href="privacy.html">Privacy (DRAFT)</a><a href="terms.html">Terms (DRAFT)</a></footer>
 <nav class="t3-nav" id="tabs" aria-label="Main"></nav>
 <div id="toasts" role="status" aria-live="polite"></div>
 <script>
@@ -133,6 +133,7 @@ function createStore(key,initial={},storage=(()=>{try{return localStorage}catch{
  try{const raw=storage?.getItem(key);if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'&&!Array.isArray(p)){const ok={...initial};for(const k of Object.keys(initial)){const a=initial[k],b=p[k];if(Array.isArray(a)?Array.isArray(b):typeof a==='object'?(b&&typeof b==='object'&&!Array.isArray(b)):typeof b==='string')ok[k]=b}state=ok}}}catch{}
  const persist=()=>{if(!storage)return true;try{storage.setItem(key,JSON.stringify(state));return true}catch{return false}};
  return{get:()=>state,set(patch){const prev=state;state={...state,...(typeof patch==='function'?patch(state):patch)};if(!persist()){state=prev;return false}subs.forEach(f=>{try{f(state)}catch{}});return true},
+  reload(){try{const p=JSON.parse(storage.getItem(key)||'null');if(p&&typeof p==='object'&&!Array.isArray(p)){const ok={...initial};for(const k of Object.keys(initial)){const a=initial[k],b=p[k];if(Array.isArray(a)?Array.isArray(b):typeof a==='object'?(b&&typeof b==='object'&&!Array.isArray(b)):typeof b==='string')ok[k]=b}state=ok;subs.forEach(f=>{try{f(state)}catch{}})}}catch{}},
   reset(){state={...initial};try{storage?.removeItem(key)}catch{}subs.forEach(f=>{try{f(state)}catch{}});return state},subscribe(f){subs.add(f);return()=>subs.delete(f)}}}
 function toast(msg,ms=4000){const box=document.getElementById('toasts');const el=document.createElement('div');el.className='toast';el.textContent=String(msg);box.appendChild(el);setTimeout(()=>el.remove(),ms);return el}
 
@@ -176,25 +177,36 @@ const SB=(()=>{const K='trib3.os.sb',a={mode:CFG?'supabase':'local',user:null,qu
  try{const p=JSON.parse(localStorage.getItem(K)||'{}');if(Array.isArray(p.queue))a.queue=p.queue}catch{}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify({queue:a.queue}))}catch{}};
  const plain=e=>/failed to fetch|network|offline/i.test(String(e&&e.message||e))?'You are offline. We saved it and will send it when you are back.':/row-level|permission|42501|401|403/.test(String(e&&(e.code||e.message)||''))?'You need to sign in as a member to do that.':'Something went wrong. Try again.';
- a.init=async()=>{if(!CFG)return a;if(a.client)return a;try{const m=await import(CFG.cdn||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');a.client=(m.createClient||m.default.createClient)(CFG.url,CFG.anonKey,{auth:{persistSession:true,detectSessionInUrl:true}});
-  const{data}=await a.client.auth.getSession();a.user=data&&data.session?data.session.user:null;a.client.auth.onAuthStateChange((_e,x)=>{a.user=x?x.user:null;if(a.user)a.flush()});await a.flush()}catch(e){a.client=null;a.err=plain(e)}return a};
+ a.init=()=>{if(!CFG)return Promise.resolve(a);if(a.ready)return a.ready;return a.ready=(async()=>{try{const m=await import(CFG.cdn||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');a.client=(m.createClient||m.default.createClient)(CFG.url,CFG.anonKey,{auth:{persistSession:true,detectSessionInUrl:true}});
+  const{data}=await a.client.auth.getSession();a.user=data&&data.session?data.session.user:null;a.client.auth.onAuthStateChange((_e,x)=>{a.user=x?x.user:null;if(a.user)a.flush()});await a.flush()}catch(e){a.client=null;a.ready=null;a.err=plain(e)}return a})()};
  a.signIn=async email=>{if(!CFG)return{ok:false,message:'Sign in is not turned on yet.'};await a.init();if(!a.client)return{ok:false,message:a.err||plain('network')};if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email||''))return{ok:false,message:'Enter a valid email.'};
   const{error}=await a.client.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});return error?{ok:false,message:plain(error)}:{ok:true,message:'Check your email for the link.'}};
  a.signOut=async()=>{if(a.client)await a.client.auth.signOut();a.user=null};
  a.send=async j=>{const t=a.client.from('rsvps'),k={event_id:j.eventId,member_id:a.user.id};if(j.status!=='going'){const r=await t.update({status:j.status}).eq('event_id',j.eventId).eq('member_id',a.user.id);return r.error}
   const r=await t.insert({...k,status:'going'});if(r.error&&String(r.error.code)==='23505'){const u=await t.update({status:'going'}).eq('event_id',j.eventId).eq('member_id',a.user.id);return u.error}return r.error};
- a.flush=async()=>{while(a.client&&a.user&&a.queue.length&&navigator.onLine!==false){const j=a.queue[0];try{const error=await a.send(j);if(error)throw error}catch(e){if(/failed to fetch|network/i.test(String(e&&e.message)))break;a.err=plain(e)}a.queue.shift();save()}};
+ a.flush=()=>{if(a.flushing){a.again=true;return a.flushing}return a.flushing=(async()=>{try{do{a.again=false;while(a.client&&a.user&&a.queue.length&&navigator.onLine!==false){const j=a.queue[0];let error=null;try{error=await a.send(j)}catch(e){error=e}
+  if(error){const m=String(error&&error.message||error),c=String(error&&error.code||'');if(/failed to fetch|network|load failed/i.test(m)||/^5\d\d$/.test(String(error.status||''))){a.err=plain(error);break}
+   if(/row-level|permission|42501|401|403/.test(c+m)){a.err=plain(error);break}a.err=plain(error)}
+  if(a.queue[0]===j){a.queue.shift();save()}}}while(a.again)}finally{a.flushing=null}})()};
+ a.clear=()=>{a.queue=[];a.err='';try{localStorage.removeItem(K)}catch{}if(a.client)a.client.auth.signOut().catch(()=>{});a.user=null};
  a.rsvp=async(eventId,status='going')=>{if(!CFG)return{ok:true,local:true};a.queue=a.queue.filter(j=>j.eventId!==eventId).concat({eventId,status,at:Date.now()});save();a.init().then(a.flush);return{ok:true,queued:true}};
  addEventListener('online',()=>{if(CFG)a.flush()});if(CFG)a.init();return a})();
 const SHARE_TEXT=e=>e.title+', '+when(e)+(e.price?'. '+e.price:'')+'. See it on TRIB3.';
 
 /* ===== shared state: one store for every screen ===== */
-const todayStr=()=>new Date().toISOString().slice(0,10);
+const todayStr=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const S=createStore('trib3.os.v1',{name:'',email:'',made:todayStr(),clubs:{},rsvps:{},guests:{},interest:{},mems:[],custom:[]});
 /* drop stored memories that do not look like ones this app wrote (blocks tampered src/id) */
 (()=>{const m=S.get().mems,ok=m.filter(x=>x&&typeof x==='object'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.src)&&/^m[a-z0-9]+$/.test(x.id));if(ok.length!==m.length)S.set({mems:ok.map(x=>({id:x.id,src:x.src,tag:String(x.tag||'other'),cap:String(x.cap||'').slice(0,140),at:+x.at||0}))})})();
+/* sanitise stored shapes this app did not write (blocks tampered ids and bad shapes) */
+(()=>{const s=S.get(),isO=v=>v&&typeof v==='object'&&!Array.isArray(v),cid=new Set(COMMUNITIES.map(c=>c.id)),str=(v,n)=>String(v==null?'':v).slice(0,n);
+ const custom=s.custom.filter(e=>isO(e)&&/^[A-Za-z0-9_-]{1,40}$/.test(String(e.id))&&typeof e.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))).map(e=>({id:e.id,community:cid.has(e.community)?e.community:'run-club',title:str(e.title,120),date:e.date,place:str(e.place||'Details after RSVP',160),desc:str(e.desc,600),cap:Math.max(1,Math.min(9999,parseInt(e.cap)||1)),custom:true}));
+ const guests={};for(const k of Object.keys(s.guests)){if(Array.isArray(s.guests[k]))guests[k]=s.guests[k].filter(g=>isO(g)&&typeof g.name==='string').map(g=>({name:str(g.name,60),in:!!g.in,...(g.me?{me:true}:{}),...(typeof g.code==='string'?{code:str(g.code,40)}:{})}))}
+ const rsvps={};for(const k of Object.keys(s.rsvps)){const r=s.rsvps[k];if(isO(r)&&typeof r.name==='string'&&typeof r.code==='string')rsvps[k]={name:str(r.name,60),code:str(r.code,40),at:+r.at||0}}
+ const clubs={};for(const k of Object.keys(s.clubs))if(cid.has(k))clubs[k]=str(s.clubs[k],12);
+ const j=JSON.stringify([custom,guests,rsvps,clubs]);if(j!==JSON.stringify([s.custom,s.guests,s.rsvps,s.clubs]))S.set({custom,guests,rsvps,clubs})})();
 const st=()=>S.get();
-const ui={q:'',cat:'',mf:'all',seg:'going',confirm:'',editName:false,pend:null};
+const ui={q:'',cat:'',mf:'all',seg:'going',confirm:'',editName:false,pend:null,code:'',cres:null};
 const MAX_MEMS=20;
 const allEvents=()=>[...EVENTS,...st().custom];
 const evById=id=>allEvents().find(e=>e.id===id);
@@ -205,6 +217,46 @@ const isPast=e=>!!e.date&&!e.tentative&&e.date<todayStr();
 const sortEv=a=>a.slice().sort((x,y)=>(x.date||'9999')<(y.date||'9999')?-1:1);
 const upcoming=()=>sortEv(allEvents().filter(e=>!isPast(e)));
 const guestsOf=id=>st().guests[id]||[];
+// ---- tiny QR encoder: byte mode, ECC L, versions 1-5, mask 0 ----
+function qr(text){
+ const d=[...new TextEncoder().encode(text)],cap=[17,32,53,78,106],dc=[19,34,55,80,108],ec=[7,10,15,20,26];
+ const v=cap.findIndex(c=>d.length<=c);if(v<0)throw Error('too long');const N=17+4*(v+1),D=dc[v],E=ec[v];
+ let b=[];const put=(x,n)=>{for(let i=n-1;i>=0;i--)b.push((x>>i)&1)};
+ put(4,4);put(d.length,8);d.forEach(x=>put(x,8));put(0,Math.min(4,D*8-b.length));while(b.length%8)b.push(0);
+ const w=[];for(let i=0;i<b.length;i+=8)w.push(parseInt(b.slice(i,i+8).join(''),2));
+ for(let p=0xEC;w.length<D;p^=0xEC^0x11)w.push(p);
+ const ex=new Array(512),lg=new Array(256);for(let i=0,x=1;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x>255)x^=0x11d}for(let i=255;i<512;i++)ex[i]=ex[i-255];
+ const mul=(a,c)=>a&&c?ex[lg[a]+lg[c]]:0;let g=[1];
+ for(let i=0;i<E;i++){const n=new Array(g.length+1).fill(0);g.forEach((c,j)=>{n[j]^=c;n[j+1]^=mul(c,ex[i])});g=n}
+ const r=new Array(E).fill(0);w.forEach(x=>{const f=x^r.shift();r.push(0);g.slice(1).forEach((c,j)=>r[j]^=mul(c,f))});
+ const bits=[];[...w,...r].forEach(x=>{for(let i=7;i>=0;i--)bits.push((x>>i)&1)});
+ const m=Array.from({length:N},()=>new Array(N).fill(0)),fn=Array.from({length:N},()=>new Array(N).fill(false));
+ const set=(x,y,val)=>{if(x<0||y<0||x>=N||y>=N)return;m[y][x]=val?1:0;fn[y][x]=true};
+ const fin=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const k=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,k!=4&&k!=2)}};
+ fin(3,3);fin(N-4,3);fin(3,N-4);for(let i=8;i<N-8;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+ if(v>0){const a=N-7;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,a+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}
+ let f=8,rem=f;for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>9)*0x537);const fb=((f<<10)|rem)^0x5412,bt=i=>(fb>>i)&1;
+ for(let i=0;i<=5;i++)set(8,i,bt(i));set(8,7,bt(6));set(8,8,bt(7));set(7,8,bt(8));for(let i=9;i<15;i++)set(14-i,8,bt(i));
+ for(let i=0;i<8;i++)set(N-1-i,8,bt(i));for(let i=8;i<15;i++)set(8,N-15+i,bt(i));set(8,N-8,1);
+ let k=0;for(let x=N-1;x>=1;x-=2){if(x==6)x=5;const up=((x+1)&2)==0;for(let j=0;j<N;j++){const y=up?N-1-j:j;for(let c=0;c<2;c++){const xx=x-c;if(!fn[y][xx]){const bit=k<bits.length?bits[k]:0;k++;m[y][xx]=bit^((xx+y)%2==0?1:0)}}}}
+ return m}
+/* ===== W5 offline guest codes. Dry-run only: NOT secure tickets (no signature, anyone can make one). ===== */
+const CA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',CODE_NOTE='Dry-run codes are not secure tickets.';
+const ck=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).toUpperCase().padStart(2,'0')};
+function makeCode(eid,ticket,name){const bytes=[];for(const ch of name.replace(/[\u0000-\u001f\u007f]/g,'')){const b=[...new TextEncoder().encode(ch)];if(bytes.length+b.length>20)break;bytes.push(...b)}
+ const hex=bytes.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(),body=['T3D',eid.toUpperCase(),String(ticket).replace(/^T3-/,''),hex].join('.');return body+'.'+ck(body)}
+function parseCode(raw,eid){const t=String(raw).trim().toUpperCase();if(!t)return{err:'empty'};const p=t.split('.');
+ if(p.length!==5||p[0]!=='T3D')return{err:'not a TRIB3 dry-run code'};
+ if(p[4]!==ck(p.slice(0,4).join('.')))return{err:'check characters do not match (typo?)'};
+ if(p[1]!==eid.toUpperCase())return{err:'code is for a different event'};
+ if(!new RegExp('^['+CA+']{6}$').test(p[2]))return{err:'bad ticket part'};
+ if(!/^([0-9A-F]{2}){1,20}$/.test(p[3]))return{err:'bad name part'};
+ let name;try{name=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(p[3].match(/../g).map(h=>parseInt(h,16))))}catch{return{err:'bad name part'}}
+ name=name.replace(/[\u0000-\u001f\u007f]/g,'').trim();if(!name)return{err:'no name in code'};return{ok:1,name,ticket:p[2],raw:t}}
+function qrSvg(text){let m;try{m=qr(text)}catch{return''}const n=m.length,q=4;let d='';m.forEach((r,y)=>r.forEach((v,x)=>{if(v)d+='M'+(x+q)+' '+(y+q)+'h1v1h-1z'}));
+ return `<svg viewBox="0 0 ${n+2*q} ${n+2*q}" width="200" height="200" role="img" aria-label="QR code of your guest code" shape-rendering="crispEdges" style="background:#fff;display:block;margin:8px 0"><path d="${d}" fill="#000"/></svg>`}
+const codeOf=(eid,g)=>g.code||(g.me&&st().rsvps[eid]?String(st().rsvps[eid].code).replace(/^T3-/,''):'');
+
 const left=e=>e.cap?e.cap-guestsOf(e.id).length:null;
 const mk=(k,h)=>`data-k="${k}"${h?' '+h:''}`;
 
@@ -220,7 +272,7 @@ const tellMe=(id,label='Tell me when')=>`<button class="t3-btn ${st().interest[i
 
 /* ===== screens ===== */
 let doc='';
-const view=(title,html,after)=>{doc=title;document.body.classList.toggle('tk-on',/^takeoff/.test(title));$('#main').innerHTML=html;document.title='TRIB3 OS · '+title;if(after)after()};
+const view=(title,html,after,tk)=>{doc=title;document.body.classList.toggle('tk-on',!!tk);$('#main').innerHTML=html;document.title='TRIB3 OS · '+title;if(after)after()};
 
 function discoverList(){const q=ui.q.trim().toLowerCase();let L=upcoming();const cc=club(ui.cat);
  if(cc&&cc.soon)return empty(cc.name.replace('Trib3 ','')+' is coming soon.','Get a note when it starts.',tellMe(cc.id));
@@ -255,11 +307,11 @@ function takeoffView(e,cta,c){view('takeoff',`<div class="tk">${back('/clubs/hou
 <button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="takeoff"')}>Add to calendar</button><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(SHARE_TEXT(e))+'"')}>Share</button></section>
 <section class="tk-card" aria-label="RSVP"><h2>i'm coming</h2>${cta}<p class="tk-note">Free RSVP. Saved on this phone only.</p></section>
 <section class="tk-card" aria-label="Tickets"><h2>tickets</h2><div class="tk-big">Price TBD</div><div class="tk-tix" id="tix"></div><p class="tk-note">Prices are not set yet. Your free RSVP does not replace a ticket.</p></section>
-<div class="tk-foot">takeoff is a 21+ event. Valid government ID required at entry.<br>House Bl3nd x MyFlightTours</div></div>`,()=>renderTickets($('#tix'),TIERS))}
+<div class="tk-foot">takeoff is a 21+ event. Valid government ID required at entry.<br>House Bl3nd x MyFlightTours</div></div>`,()=>renderTickets($('#tix'),TIERS),true)}
 function vEvent(x){const e=evById(x.params.id);if(!e)return view('Event not found',hdr('Event not found')+empty('We cannot find that event.','','<a class="t3-btn" href="#/discover">See what is on</a>'));
  const c=club(e.community),r=st().rsvps[e.id],l=left(e),past=isPast(e),nm=ui.confirm==='cancel:'+e.id;
  let cta;if(past)cta='';else if(r)cta=nm?`<div role="group" aria-label="Cancel your RSVP?"><p><b>Cancel your RSVP?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('rv','data-a="cancel" data-id="'+e.id+'"')}>Cancel RSVP</button><button class="t3-btn" ${mk('rk','data-a="keep"')}>Keep it</button></div></div>`
-  :`<div class="t3-card"><b>You are in.</b><p class="muted" style="margin:4px 0">${esc(r.name)} · Ticket ${esc(r.code)}</p><p class="muted" style="margin:0 0 12px">Saved on this phone.</p><div class="stack"><button class="t3-btn t3-btn--ghost block" ${mk('rv','data-a="cancel1" data-id="'+e.id+'"')}>Going. Manage</button></div></div>`;
+  :`<div class="t3-card"><b>You are in.</b><p class="muted" style="margin:4px 0">${esc(r.name)} · Ticket ${esc(r.code)}</p><p class="muted" style="margin:0 0 12px">Saved on this phone.</p><div class="stack"><button class="t3-btn t3-btn--ghost block" ${mk('mc','data-a="mycode" data-id="'+e.id+'" aria-expanded="'+(ui.code===e.id)+'"')}>${ui.code===e.id?'Hide my guest code':'Show my guest code'}</button>${ui.code===e.id?(cd=>`<div role="group" aria-label="My guest code"><p class="muted" style="margin:0">Show this to the host at the door, or send it to them.</p>${qrSvg(cd)}<p><b style="word-break:break-all;user-select:all">${esc(cd)}</b></p><p class="muted" style="margin:0">${CODE_NOTE} Anyone can copy one.</p></div>`)(makeCode(e.id,r.code,r.name)):''}<button class="t3-btn t3-btn--ghost block" ${mk('rv','data-a="cancel1" data-id="'+e.id+'"')}>Going. Manage</button></div></div>`;
  else if(l!==null&&l<=0)cta=`<button class="t3-btn block" disabled>Full</button>`;
  else if(e.soon)cta=`<button class="t3-btn block ${st().interest[e.id]?'t3-btn--ghost':''}" ${mk('int-'+e.id,`data-a="int" data-id="${e.id}" aria-pressed="${!!st().interest[e.id]}"`)}>${st().interest[e.id]?'We will tell you':'Get notified'}</button>`;
  else if(e.tentative)cta=`<button class="t3-btn block ${st().interest[e.id]?'t3-btn--ghost':''}" ${mk('int-'+e.id,`data-a="int" data-id="${e.id}" aria-pressed="${!!st().interest[e.id]}"`)}>${st().interest[e.id]?'You are interested':'I\'m interested'}</button><p class="muted">Date is not final.</p>`;
@@ -270,7 +322,7 @@ function vEvent(x){const e=evById(x.params.id);if(!e)return view('Event not foun
 <p><b>${esc(when(e))}</b><br><span class="muted">${esc(e.place)}</span></p>${e.price?`<p><span class="pill warn">${esc(e.price)}</span></p>`:''}${e.ics?`<p><button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="'+esc(e.id)+'"')}>Add to calendar</button></p>`:''}${l!==null?`<p class="muted">${Math.max(l,0)} spots left</p>`:''}<p>${esc(e.desc)}</p>${cta}
 <div style="margin-top:12px"><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(SHARE_TEXT(e))+'"')}>Share invite</button></div></div>`)}
 
-function vRsvp(x){const e=evById(x.params.id);if(!e||e.soon||e.tentative||st().rsvps[e.id])return location.replace('#/events/'+encodeURIComponent(x.params.id));
+function vRsvp(x){const e=evById(x.params.id);if(!e||e.soon||e.tentative||isPast(e)||st().rsvps[e.id])return location.replace('#/events/'+encodeURIComponent(x.params.id));
  view('RSVP',back('/events/'+e.id,'Event')+hdr('Your details')+`<form class="pad" data-form="rsvp" data-id="${esc(e.id)}" novalidate><p class="muted">${esc(e.title)} · ${esc(when(e))}</p>
 <label for="rn">Name</label><input id="rn" aria-describedby="rerr" type="text" autocomplete="name" required value="${esc(st().name)}"><label for="re">Email (for event updates)</label><input id="re" aria-describedby="rerr" type="email" autocomplete="email" required value="${esc(st().email)}">
 <p class="err" id="rerr" role="alert"></p><button class="t3-btn block" type="submit">Confirm RSVP</button><p class="muted">Nothing is charged or emailed. Your details stay on this phone.</p></form>`)}
@@ -324,6 +376,7 @@ function vHostEv(x){const e=evById(x.params.id);if(!e)return view('Event not fou
  view(e.title,back('/profile/host','Host tools')+hdr(e.title)+`<div class="pad"><p class="muted">${esc(when(e))}</p>${e.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<p class="muted" id="counts">${n}${e.cap?' of '+e.cap+' spots taken':' RSVPs'} · ${ci} checked in${e.cap&&n>=e.cap?' · Full':''}</p>
 <form data-form="guest" data-id="${esc(e.id)}" novalidate><label for="gn">Guest name</label><input id="gn" aria-describedby="counts" type="text" maxlength="60"><button class="t3-btn block" style="margin-top:8px" type="submit">Add guest</button></form>
 <div style="margin-top:12px">${n?G.map((g,i)=>`<div class="guest"><span>${esc(g.name)}${g.me?' (you)':''}</span><button class="t3-btn ${g.in?'':'t3-btn--ghost'}" ${mk('ci'+i,`data-a="ci" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="${!!g.in}" aria-label="Check in ${esc(g.name)}"`)}>${g.in?'In':'Check in'}</button><button class="t3-btn t3-btn--ghost" ${mk('rm'+i,`data-a="rmg" data-id="${esc(e.id)}" data-i="${i}" aria-label="Remove ${esc(g.name)}"`)}><span aria-hidden="true">×</span></button></div>`).join(''):'<p class="muted">No RSVPs yet. Add guests as they sign up.</p>'}</div>
+<section aria-label="Offline guest codes" style="margin-top:16px"><h2 class="sec" style="padding-left:0">Offline guest codes</h2><p class="muted">${CODE_NOTE} For a dry run with no backend. Paste codes (one per line) or type one in.</p><form data-form="codes" data-id="${esc(e.id)}" novalidate><label for="gc">Guest codes</label><textarea id="gc" rows="3" spellcheck="false" autocapitalize="characters" autocomplete="off"></textarea><div class="pair" style="padding:0;margin-top:8px"><button class="t3-btn t3-btn--ghost" type="submit" value="add">Add to list</button><button class="t3-btn" type="submit" value="in">Add and check in</button></div></form><div id="cres" role="status" aria-live="polite">${ui.cres?`<p class="muted"><b>${esc(ui.cres.sum)}</b></p>${ui.cres.lines.map(l=>`<p class="muted" style="margin:2px 0">${esc(l)}</p>`).join('')}`:''}</div></section>
 <div class="stack" style="margin-top:16px"><button class="t3-btn t3-btn--ghost block" ${mk('csv','data-a="csv" data-id="'+esc(e.id)+'"')}>Download guest list (CSV)</button>${e.custom?(ui.confirm==='del:'+e.id?`<div role="group" aria-label="Delete this event?"><p><b>Delete this event?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('dv','data-a="delev" data-id="'+esc(e.id)+'"')}>Delete</button><button class="t3-btn" ${mk('dk','data-a="keep"')}>Keep it</button></div></div>`:`<button class="t3-btn t3-btn--ghost block" ${mk('dv','data-a="delev1" data-id="'+esc(e.id)+'"')}>Delete event</button>`):''}</div></div>`)}
 
 
@@ -360,7 +413,7 @@ const routes={'/':()=>vDiscover(),'/discover':()=>vDiscover(),'/clubs':()=>vClub
 const TAB={discover:'/',clubs:'/clubs',memories:'/memories',profile:'/profile'};
 const router=createRouter(Object.fromEntries(Object.entries(routes).map(([p,h])=>[p,ctx=>{
  const key=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.k,same=ctx.path===lastPath;
- if(!same)ui.confirm='';if(lastPath==='/welcome'&&ctx.path!=='/welcome'&&!onboarded())markOb('skipped');h(ctx);paintNav(ctx.path);
+ if(!same){ui.confirm='';ui.code='';ui.cres=null}if(lastPath==='/welcome'&&ctx.path!=='/welcome'&&!onboarded())markOb('skipped');h(ctx);paintNav(ctx.path);
  if(same&&key){const el=document.querySelector('[data-k="'+key+'"]');if(el)el.focus({preventScroll:true})}
  else if(!same){lastPath=ctx.path;scrollTo(0,0);const h1=$('#h1');if(h1)h1.focus({preventScroll:true})}}])));
 function paintNav(path){const seg=path.split('/')[1]||'discover';const on=seg==='events'?'discover':seg;
@@ -382,16 +435,17 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
  else if(a==='cancel1'){ui.confirm='cancel:'+id;redo()}
  else if(a==='cancel'){const r={...s.rsvps},g={...s.guests};delete r[id];g[id]=(g[id]||[]).filter(x=>!x.me);S.set({rsvps:r,guests:g});SB.rsvp(id,'cancelled');ui.confirm='';toast('RSVP cancelled.');redo()}
  else if(a==='ics'){const e=evById(id);if(!e||!e.date)return;const d=e.date.replace(/-/g,''),x=e.ics,ic=t=>String(t).replace(/[\\,;]/g,' ').replace(/[\r\n]+/g,' ');
-  dl('trib3-'+id+'.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRIB3//OS//EN','BEGIN:VEVENT','UID:'+id+'@trib3','DTSTAMP:'+d+'T000000',x?'DTSTART:'+d+'T'+x.from:'DTSTART;VALUE=DATE:'+d,x?'DTEND:'+d+'T'+x.to:'','SUMMARY:'+ic(e.title),x?'LOCATION:'+ic(x.loc):'','DESCRIPTION:'+ic(e.desc),'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n')+'\r\n');toast('Calendar file downloaded.')}
+  dl('trib3-'+id+'.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRIB3//OS//EN','BEGIN:VEVENT','UID:'+id+'@trib3','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z'),x?'DTSTART:'+d+'T'+x.from:'DTSTART;VALUE=DATE:'+d,x?'DTEND:'+d+'T'+x.to:'','SUMMARY:'+ic(e.title),x?'LOCATION:'+ic(x.loc):'','DESCRIPTION:'+ic(e.desc),'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n')+'\r\n');toast('Calendar file downloaded.')}
  else if(a==='share'){const t=b.dataset.t;(async()=>{try{if(navigator.share)await navigator.share({title:'TRIB3',text:t,url:location.href.split('#')[0]});else{await navigator.clipboard.writeText(t+' '+location.href.split('#')[0]);toast('Invite copied.')}}catch(err){if(err&&err.name==='AbortError')return;toast('Could not share. Try again.')}})()}
  else if(a==='delmem1'){ui.confirm='mem:'+id;redo()}
  else if(a==='delmem'){S.set({mems:s.mems.filter(m=>m.id!==id)});ui.confirm='';toast('Memory deleted.');router.go('/memories',1)}
  else if(a==='editname'){ui.editName=!ui.editName;redo()}
  else if(a==='export'){dl('trib3-my-data.json','application/json',JSON.stringify(s,null,2))}
- else if(a==='clear'){S.reset();try{localStorage.removeItem('trib3.onboarded');localStorage.removeItem(PENDING_KEY)}catch{}toast('Cleared from this phone.');router.go('/profile',1)}
+ else if(a==='clear'){S.reset();SB.clear();try{localStorage.removeItem('trib3.onboarded');localStorage.removeItem(PENDING_KEY)}catch{}toast('Cleared from this phone.');router.go('/profile',1)}
  else if(a==='ci'){const g=guestsOf(id).map((x,i)=>i==b.dataset.i?{...x,in:!x.in}:x);S.set({guests:{...s.guests,[id]:g}});redo()}
  else if(a==='rmg'){const g=guestsOf(id),x=g[b.dataset.i],r={...s.rsvps};if(x&&x.me)delete r[id];S.set({guests:{...s.guests,[id]:g.filter((_,i)=>i!=b.dataset.i)},rsvps:r});redo()}
- else if(a==='csv'){const e=evById(id),q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};dl(e.title.replace(/\W+/g,'-').toLowerCase()+'-rsvps.csv','text/csv',[['name','checked_in','event','date'],...guestsOf(id).map(g=>[g.name,g.in?'yes':'no',e.title,e.date])].map(r=>r.map(q).join(',')).join('\n'))}
+ else if(a==='csv'){const e=evById(id),q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};dl(e.title.replace(/\W+/g,'-').toLowerCase()+'-rsvps.csv','text/csv',[['name','checked_in','event','date','code'],...guestsOf(id).map(g=>[g.name,g.in?'yes':'no',e.title,e.date,codeOf(id,g)])].map(r=>r.map(q).join(',')).join('\n'))}
+ else if(a==='mycode'){ui.code=ui.code===id?'':id;redo()}
  else if(a==='delev1'){ui.confirm='del:'+id;redo()}
  else if(a==='delev'){const r={...s.rsvps},g={...s.guests};delete r[id];delete g[id];S.set({custom:s.custom.filter(e=>e.id!==id),rsvps:r,guests:g});ui.confirm='';toast('Event deleted.');router.go('/profile/host',1)}});
 document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-form]');if(!f)return;ev.preventDefault();const k=f.dataset.form,s=st(),v=i=>(document.getElementById(i)||{}).value||'';
@@ -399,7 +453,7 @@ document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-form]')
  if(k==='name'){const n=v('pn').trim();if(!n){$('#perr').textContent='Add your name.';$('#pn').setAttribute('aria-invalid','true');return}S.set({name:n});ui.editName=false;toast('Saved.');redo()}
  else if(k==='rsvp'){const e=evById(f.dataset.id),n=v('rn').trim(),m=v('re').trim(),er=$('#rerr');
   if(!n){er.textContent='Add your name.';$('#rn').focus();return}if(!/^\S+@\S+\.\S+$/.test(m)){er.textContent='Check your email address.';$('#re').focus();return}
-  const l=left(e);if(l!==null&&l<=0){er.textContent='This event just filled up.';return}
+  if(isPast(e)){er.textContent='This event has already happened.';return}const l=left(e);if(l!==null&&l<=0){er.textContent='This event just filled up.';return}
   const code='T3-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
   if(S.set({name:s.name||n,email:m,rsvps:{...s.rsvps,[e.id]:{name:n,code,at:Date.now()}},guests:{...s.guests,[e.id]:[...guestsOf(e.id),{name:n,in:false,me:true}]}})){SB.rsvp(e.id);toast('You are in. Saved on this phone.');router.go('/events/'+e.id,1)}else er.textContent='Could not save your RSVP. Try again.'}
  else if(k==='mem'){const er=$('#merr');if(s.mems.length>=MAX_MEMS){er.textContent='Limit of '+MAX_MEMS+' reached. Delete one first.';return}if(!ui.pend||!$('#mok').checked)return;
@@ -408,9 +462,21 @@ document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-form]')
  else if(k==='host'){const t=v('ht').trim(),d=v('hd'),er=$('#herr');if(!t){er.textContent='Add a title.';$('#ht').focus();return}if(!d){er.textContent='Pick a date.';$('#hd').focus();return}
   const e={id:'h'+Date.now().toString(36),community:v('hc'),title:t,date:d,place:'Details after RSVP',desc:v('hx').trim()||'Hosted on TRIB3.',cap:Math.max(1,+v('hn')||1),custom:true};
   if(S.set({custom:[...s.custom,e]})){toast('Event saved. It now shows in Discover.');router.go('/profile/host/'+e.id,1)}else er.textContent='Could not save. Try again.'}
+ else if(k==='codes'){const id=f.dataset.id,e=evById(id),mode=(ev.submitter&&ev.submitter.value)||'add',toks=v('gc').split(/[\s,;]+/).filter(Boolean),lines=[];let add=0,ins=0,bad=0,dup=0;
+  if(!e)return;if(!toks.length){ui.cres={sum:'Paste or type a code first.',lines:[]};redo();return}
+  let G=[...guestsOf(id)];const seen=new Set(G.map(g=>codeOf(id,g)).filter(Boolean));
+  toks.slice(0,300).forEach(t=>{const r=parseCode(t,id),sh=t.length>26?t.slice(0,24)+'...':t;
+   if(!r.ok){bad++;lines.push('Rejected '+sh+': '+r.err);return}
+   if(seen.has(r.ticket)){const i=G.findIndex(g=>codeOf(id,g)===r.ticket);if(mode==='in'&&i>=0&&!G[i].in){G[i]={...G[i],in:true};ins++;lines.push(r.name+': checked in');return}dup++;lines.push('Duplicate '+r.name+': already on the list');return}
+   if(e.cap&&G.length>=e.cap){bad++;lines.push('Rejected '+r.name+': event is full');return}
+   seen.add(r.ticket);G.push({name:r.name,in:mode==='in',code:r.ticket});add++;lines.push(r.name+(mode==='in'?': added and checked in':': added'))});
+  if(add||ins)S.set({guests:{...st().guests,[id]:G}});
+  ui.cres={sum:add+' added, '+ins+' checked in, '+dup+' duplicate, '+bad+' rejected.',lines:lines.slice(0,12)};redo()}
  else if(k==='guest'){const n=v('gn').trim(),id=f.dataset.id,e=evById(id);if(!n)return;if(e.cap&&guestsOf(id).length>=e.cap){$('#counts').textContent='This event is full.';return}
   S.set({guests:{...s.guests,[id]:[...guestsOf(id),{name:n,in:false}]}});redo()}});
 if(!onboarded()&&!st().name&&(location.hash===''||location.hash==='#/'))location.replace('#/welcome');
+addEventListener('storage',e=>{if(e.key==='trib3.os.v1'&&e.newValue&&S.reload){S.reload();redo()}});
 router.start();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').then(reg=>reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('Update ready. Reload to refresh.',8000)})})).catch(()=>{})});
+$('#skip').addEventListener('click',e=>{e.preventDefault();const m=$('#main');m.focus({preventScroll:false});m.scrollIntoView&&m.scrollIntoView()});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('Update ready. Reload to refresh.',8000)})})).catch(()=>{})});
 </script></body></html>
