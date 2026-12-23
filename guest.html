@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 96cae4d</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build c2b2cd3</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -3332,7 +3332,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","96cae4d"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","c2b2cd3"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -7288,7 +7288,31 @@ function acorpPanel(){const pd=pipeData(),q=outQ(),{o,em}=OUTD(),cap=+em.cap||25
   const body=!arr.length?`<p class="note">${{first_touch:"No sequences waiting. Marketing drafts 1 email plus up to 2 follow-ups per verified lead; approving a sequence covers exactly the emails shown.",reply:"No replies waiting. Every answer to a prospect needs your OK.",invite:"No tour invites waiting.",broker:"No broker blasts waiting. Every blast needs your OK.",proposal:"Nothing else waiting."}[cur[0]]}</p>`
     :Object.entries(groups).map(([bid,g])=>`<div class="batch"><div class="row" style="justify-content:space-between"><b>${bid?"Batch "+esc(bid):esc(GATES.find(x=>x[0]===cur[0])[1])} · ${g.length}</b>${cp&&cur[0]==="first_touch"&&g.length>1?`<button type="button" class="btn sm go" data-ob="${esc(g.map(a=>a.id).join(","))}">Approve batch (${g.length})</button>`:""}</div>${g.map(apCard).join("")}</div>`).join("");
   const trayH=`<h3>Approvals tray <span class="note">nothing goes out without your OK</span></h3>${signinBox()}<div class="gtabs" role="tablist">${tray.map(([k,a2])=>`<button type="button" role="tab" data-gt="${k}" aria-selected="${k===cur[0]}">${esc(GATES.find(x=>x[0]===k)[1])}${a2.length?` <span class="badge">${a2.length}</span>`:""}</button>`).join("")}</div>${cur[0]==="first_touch"?meter:""}${body}`;
-  return (RUN?movesToday()+targets+trayH+crmViews()+strip+sendQueueView()+funnel:`<h3>Acorp lead machine</h3><p class="note">The CRM views, outreach queue and replies inbox go live when you open the ship from your local runner, which talks to the Leasing CRM and Outlook.</p>`)+leadsBoard()}
+  return (RUN?movesToday()+targets+trayH+crmViews()+strip+sendQueueView()+funnel:`<h3>Acorp lead machine</h3><p class="note">The CRM views, outreach queue and replies inbox go live when you open the ship from your local runner, which talks to the Leasing CRM and Outlook.</p>`)+RPF_VIEW()+leadsBoard()}
+/* a30 replies feed: encrypted list on GitHub Pages, passcode deck only */
+const RPF={html:"",at:0,busy:false,key:null,upd:""};
+const rpfPages=()=>/^https:/.test(location.protocol)&&!/claude\.ai|claudeusercontent|anthropic/.test(location.host);
+function rpfWhen(d){try{return new Date(d).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(x){return d}}
+function rpfRender(F){const it=F.items||[];const col={"Meeting booked":"#4be39a","Interested":"#4be39a","Opted out":"#ff6b7a","Auto-reply":"#9fb0c8"};
+ const real=it.filter(x=>x.outcome!=="Auto-reply"&&x.outcome!=="Opted out").length;
+ return `<p class="note">${esc(String(it.length))} replies · ${esc(String(real))} real · updated ${esc(rpfWhen(F.updated))} · refreshes by itself</p><ul class="rpfl" style="list-style:none;margin:0;padding:0">`+it.map(x=>`<li style="margin:0 0 .6em;padding:.5em .6em;border:1px solid #2a3550;border-radius:8px${x.hot?";border-color:#4be39a":""}"><div><b>${x.hot?"🔥 ":""}${esc(x.from)}</b> <span class="note">${esc(x.org||"")} · ${esc(rpfWhen(x.date))}</span></div><div><span style="color:${col[x.outcome]||"#ffc552"};font-weight:600">${esc(x.outcome)}</span> · ${esc(x.subject)}</div><div class="note">${esc(x.snippet||"")}</div><div class="note">${/^https:\/\/app\.notion\.com\//.test(x.notion||"")?`<a href="${esc(x.notion)}" target="_blank" rel="noopener">Notion</a>`:""}${/^https:\/\/mail\.google\.com\//.test(x.gmail||"")?` · <a href="${esc(x.gmail)}" target="_blank" rel="noopener">Gmail</a>`:""}</div></li>`).join("")+"</ul>"}
+async function rpfLoad(){const el=document.getElementById("rpf");if(!el||RPF.busy)return;
+ if(!rpfPages()){el.innerHTML='<p class="note">The reply list shows on the passcode deck (trib3exp.github.io/command-deck). This copy only has counts.</p>';return}
+ RPF.busy=true;try{let pw=null;try{pw=sessionStorage.getItem("deck-pass-s")||localStorage.getItem("deck-pass")}catch(x){}
+  if(!pw){el.innerHTML='<p class="note">Enter the passcode to see replies.</p>';return}
+  const m=await (await fetch("replies/manifest.json?t="+Date.now(),{cache:"no-store"})).json();
+  if(m.updated!==RPF.upd||!RPF.html){const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+   const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+   const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(m.salt),iterations:m.it,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+   const buf=new Uint8Array(await (await fetch("replies/"+m.file+"?t="+encodeURIComponent(m.updated),{cache:"no-store"})).arrayBuffer());
+   const F=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},k,buf.slice(12))));
+   RPF.html=rpfRender(F);RPF.upd=m.updated}
+  RPF.at=Date.now();const e2=document.getElementById("rpf");if(e2)e2.innerHTML=RPF.html}
+ catch(x){const e2=document.getElementById("rpf");if(e2&&!RPF.html)e2.innerHTML='<p class="note">Replies could not load right now. Retrying.</p>'}
+ RPF.busy=false}
+function RPF_VIEW(){setTimeout(rpfLoad,40);return `<h3>Replies <span class="note">from both inboxes</span></h3><div id="rpf" aria-live="polite">${RPF.html||'<p class="note">Loading replies…</p>'}</div>`}
+setInterval(()=>{if(!document.hidden&&document.getElementById("rpf"))rpfLoad()},120000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)rpfLoad()});
 function acorpFill(){}
 function flushEdits(id){const a=S.rap[id];if(!a)return;}
 document.addEventListener("change",e=>{const t=e.target;if(!can())return;
@@ -8368,7 +8392,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"96cae4d",at:"2026-12-23T18:24:03Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"c2b2cd3",at:"2026-12-23T18:43:36Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
