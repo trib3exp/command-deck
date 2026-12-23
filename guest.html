@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d7d835a</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 6962409</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2858,7 +2858,22 @@ function fxrFlame(){if(FXR.fb)return FXR.fb;const N=6;return FXR.fb=FXR_ST.map((
     q.fillStyle="#ffc547";q.fillRect(40-Math.round(f*.46),y,Math.round(f*.46),2);q.fillStyle="#fff3cf";q.fillRect(40-Math.round(f*.22),y,Math.round(f*.22),2);
     const hs=((y*7+k*13+si*5)*2654435761>>>0)%97;if(hs<9&&f>10){q.fillStyle=hs<4?"#ffd27a":"#ff7a3d";q.fillRect(40-f-1-hs%4,y,1+hs%2,1)}}
   q.fillStyle="#fffbe8";q.fillRect(38,0,2,h);fr.push(c)}return fr})}
-function fxrFlames(g,t,y0,y1){if(!FXR.on.eng)return 0;const fb=fxrFlame(),k=reduce?0:Math.floor(t/(CALM.on?200:80))%6;FXR_ST.forEach(([a,b],i)=>{const Y=a*TS;if(Y>y1||b*TS<y0)return;g.drawImage(fb[i][k],-21,Y)});return 1}
+/* s3_plume (swarm Dec 23): stern thrusters as three tapered 3-band jets per nozzle instead of the block-column wall. Baked 16 frames; an edge ripple travels 1px outward per 250 ms (shape only, no brightness change). Reduced motion holds frame 0. ?noplume restores the old flames. Stays within x -23..19 (3D floor margin is 24). */
+const S3PL={on:!/[?&]noplume(&|=|$)/.test(location.search),L:42,X1:19,P:16,fr:null};
+function s3Bake(){return S3PL.fr=FXR_ST.map(([a,b],si)=>{const h=(b-a)*TS,L=S3PL.L,N=S3PL.P,jh=h/3,out=[];
+ for(let k=0;k<N;k++){const c=document.createElement("canvas");c.width=L;c.height=h;const q=c.getContext("2d");
+  for(let j=0;j<3;j++){const cy=Math.round(jh*(j+.5)),len=j===1?L:L-6,hw=jh/2-2;
+   for(let d=0;d<len;d++){const u=d/len,tip=u<.7?1:Math.sqrt(Math.max(0,(1-u)/.3)),rip=Math.sin((d-k)*2*Math.PI/N+j*2.1+si)*2*Math.min(1,u*1.6),w=Math.max(0,hw*(1-.4*u)*tip+rip*tip),x=L-1-d,
+     band=(f,col)=>{const r=Math.round(f);if(r<1)return;q.clearRect(x,cy-r,1,r*2);q.fillStyle=col;q.fillRect(x,cy-r,1,r*2)};
+    band(w,"rgba(184,64,26,.5)");
+    if(u<.74)band(w*.8*Math.sqrt(1-u/.74),"#ff9a2e");
+    if(u<.4)band(w*.55*Math.sqrt(1-u/.4),"#fff2c0")}}
+  q.fillStyle="#ff9a2e";for(const [ex,ey] of [[2,.19],[5,.35],[1,.64],[4,.83]])q.fillRect(ex,Math.round(h*ey),2,2);
+  out.push(c)}
+ return out})}
+function s3Plume(g,t,y0,y1){const fr=S3PL.fr||s3Bake(),k=reduce?0:Math.floor(t/((typeof CALM!=="undefined"&&CALM.on)?500:250))%S3PL.P;for(let i=0;i<FXR_ST.length;i++){const a=FXR_ST[i][0]*TS,b=FXR_ST[i][1]*TS;if(a>y1||b<y0)continue;g.drawImage(fr[i][k],S3PL.X1-S3PL.L,a)}return 1}
+window.__s3pl=S3PL;
+function fxrFlames(g,t,y0,y1){if(!FXR.on.eng)return 0;if(S3PL.on)return s3Plume(g,t,y0,y1);const fb=fxrFlame(),k=reduce?0:Math.floor(t/(CALM.on?200:80))%6;FXR_ST.forEach(([a,b],i)=>{const Y=a*TS;if(Y>y1||b*TS<y0)return;g.drawImage(fb[i][k],-21,Y)});return 1}
 function fxrHazeTile(rgb,seed,sc){sc=sc||1;const w=Math.round(160*sc),h=Math.round(80*sc),c=document.createElement("canvas");c.width=w;c.height=h;const q=c.getContext("2d");let s=seed;const rnd=()=>(s=s*16807%2147483647)/2147483647;
   for(let i=0;i<16;i++){const x=rnd()*w,y=rnd()*h,rx=(18+rnd()*26)*sc,ry=rx*(.35+rnd()*.25),a=.4+rnd()*.4;
     for(const dx of[-w,0,w])for(const dy of[-h,0,h]){const X=x+dx,Y=y+dy;if(X+rx<0||X-rx>w||Y+ry<0||Y-ry>h)continue;q.save();q.translate(X,Y);q.scale(1,ry/rx);const gr=q.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,`rgba(${rgb},${a})`);gr.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=gr;q.fillRect(-rx,-rx,rx*2,rx*2);q.restore()}}
@@ -3276,7 +3291,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","d7d835a"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","6962409"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3530,7 +3545,57 @@ function wv2Tile(c,r){if(!WV2.vt){const m=new Map();for(const v of VEN){const M=
 function wv2Mix(b,v,a){return [b[0]+(v[0]-b[0])*a,b[1]+(v[1]-b[1])*a,b[2]+(v[2]-b[2])*a]}
 if(WV2.chips){const st=document.createElement("style");st.textContent="#stage.v3d .rl.rl{display:flex}#stage.v3d .rl.hide{display:none}";document.head.appendChild(st)}
 
-function wneDraw(g,t,x0,x1,y0,y1){try{wv1Draw(g,t,x0,x1,y0,y1)}catch(e){}if(!WNE.on)return;const PD=WNE.PAD;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const sp=WNE.spr[v]||(WNE.spr[v]=wneBake(v)),k=on(v)?1:.6,pu=reduce?.5:.5+.5*Math.sin(t/(CALM.on?1700:3100)+vi*.9);WNE.n++;g.save();g.imageSmoothingEnabled=true;g.globalCompositeOperation="lighter";g.globalAlpha=(CALM.on?.55+.04*pu:.55+.3*pu)*k;g.drawImage(sp.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);g.restore()}g.globalAlpha=1}
+/* s1 hullrim (studio sprint seat 1): planet-lit 3-tone hull edge (2px: blue toward the planet = down/right, navy shadow away), tile seam + highlight on exterior plates, faint planet bounce, rim + bounce on the wings. Baked once into one offscreen canvas, 2D only (3D edge is s5's). ?nohullrim */
+const S1R={on:!/[?&]nohullrim(&|=|$)/.test(location.search),c:null,n:0,err:null,S:2,Y0:-340};
+function s1Bake(){const S=S1R.S,Y0=S1R.Y0,cw=W*S,ch=(H-2*Y0)*S,oy=-Y0*S,N=cw*ch,c=document.createElement("canvas");c.width=cw;c.height=ch;const q=c.getContext("2d");
+  const mask=draw=>{q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cw,ch);q.setTransform(S,0,0,S,0,oy);draw();q.setTransform(1,0,0,1,0,0);const d=q.getImageData(0,0,cw,ch).data,m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=d[i*4+3]>128?1:0;return m};
+  const hull=mask(()=>q.drawImage(bgHD,0,0,W,H));
+  let wing=null;if(typeof WNG!=="undefined"&&WNG.on){if(!WNG.c)wngBake();wing=mask(()=>{const w=WNG.x1-WNG.x0,h=WNG.y1-WNG.y0;q.drawImage(WNG.c,WNG.x0,WNG.y0,w,h);q.translate(0,H);q.scale(1,-1);q.drawImage(WNG.c,WNG.x0,WNG.y0,w,h)})}
+  /* exterior plating: bow tiles, outer wall band, and anything painted outside the tile map (dorsal bars, engine blocks). Rooms, corridors, cockpit are never touched. */
+  const ext=new Uint8Array(COLS*ROWS);for(let r=0;r<ROWS;r++)for(let k=0;k<COLS;k++){const v=G[K(k,r)];ext[K(k,r)]=v===0||v===7||(v===1&&(r<=3||r>=ROWS-4||k<=4))?1:0}
+  const im=q.createImageData(cw,ch),out=im.data,T=TS*S;
+  const put=(i,r,g,b,a)=>{const j=i*4,ba=out[j+3]/255,na=a+ba*(1-a);if(na<=0)return;out[j]=(r*a+out[j]*ba*(1-a))/na;out[j+1]=(g*a+out[j+1]*ba*(1-a))/na;out[j+2]=(b*a+out[j+2]*ba*(1-a))/na;out[j+3]=na*255};
+  const paint=(m,skip,isHull)=>{const G0=48*S,dist=new Uint8Array(N).fill(255);
+    /* distance to open space going right / down = toward the planet */
+    for(let y=0;y<ch;y++){let d=0;for(let x=cw-1;x>=0;x--){const i=y*cw+x;if(!m[i]){d=0;continue}if(d<255)d++;if(d<dist[i])dist[i]=d}}
+    for(let x=0;x<cw;x++){let d=0;for(let y=ch-1;y>=0;y--){const i=y*cw+x;if(!m[i]){d=0;continue}if(d<255)d++;if(d<dist[i])dist[i]=d}}
+    const open=(x,y)=>x<0||y<0||x>=cw||y>=ch||!m[y*cw+x],R=2*S;
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=y*cw+x;if(!m[i]||(skip&&skip[i]))continue;
+      let e=1;if(isHull){const wy=y-oy,in_=wy>=0&&wy<H*S;e=in_?ext[((wy/T)|0)*COLS+((x/T)|0)]:1;
+        if(e){const tx=x%T,ty=((wy%T)+T)%T;if(tx<S||ty<S)put(i,11,15,24,.5);else if(tx<2*S||ty<2*S){/* additive-looking highlight: the spec tone is darker than the plate, so lift it */put(i,122,140,180,.26)}}}
+      if(e&&dist[i]<=G0)put(i,74,139,255,.12*(1-(dist[i]-1)/G0));
+      /* 2px rim */
+      let lit=false,dark=false;for(let n=1;n<=R&&!lit;n++)lit=open(x+n,y)||open(x,y+n)||open(x+n,y+n);
+      if(!lit)for(let n=1;n<=R&&!dark;n++)dark=open(x-n,y)||open(x,y-n)||open(x-n,y-n)||open(x+n,y-n)||open(x-n,y+n);
+      if(lit){out[i*4+3]=0;put(i,159,196,255,.55)}else if(dark){out[i*4+3]=0;put(i,28,36,54,.6)}}};
+  if(wing)paint(wing,hull,false);paint(hull,null,true);
+  q.clearRect(0,0,cw,ch);q.putImageData(im,0,0);return c}
+function s1Draw(g,t,x0,x1,y0,y1){if(!S1R.on||S1R.err)return;if(typeof W8!=="undefined"&&g===W8.fq)return;
+  try{if(!S1R.c)S1R.c=s1Bake();const S=S1R.S,Y0=S1R.Y0,ax=Math.max(0,Math.floor(x0)),bx=Math.min(W,Math.ceil(x1)),ay=Math.max(Y0,Math.floor(y0)),by=Math.min(H-Y0,Math.ceil(y1));if(bx<=ax||by<=ay)return;
+  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.drawImage(S1R.c,ax*S,(ay-Y0)*S,(bx-ax)*S,(by-ay)*S,ax,ay,bx-ax,by-ay);g.imageSmoothingEnabled=sm;S1R.n++}catch(e){S1R.err=String(e)}}
+window.__s1r={state:()=>({draws:S1R.n,baked:!!S1R.c,err:S1R.err}),S1R};
+/* s2 thrustglow (Dec 23 studio swarm, LIGHTING): baked warm spill on the hull behind each engine nozzle and wing thruster (#FF7A1A a.22->0, r 96, stepped, 'lighter', clipped to hull cells so space and rooms stay unlit), plus a faint warm lounge floor fill. Calm/reduced: static; else 2% breathe over 10 s. ?nothrustglow */
+const S2T={on:!/[?&]nothrustglow(&|=|$)/.test(location.search),R:96,src:null,n:0,err:null};
+/* hull = wall/hull cells, the stern nozzle housings and the top/bottom engine cowl strips that paintBG draws */
+function s2tMask(q){for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const v=G[r*COLS+c];if(v===1||v===7)q.rect(c*TS,r*TS,TS,TS)}
+  for(const [a,b] of ENGR)q.rect(4*TS-13,a*TS-3,13,(b-a)*TS+6);
+  for(let i=0;i<2;i++){const x=(12+i*5)*TS,w=62*TS-x;q.rect(x,(2-i)*TS,w,TS);q.rect(x,(ROWS-3+i)*TS,w,TS)}}
+function s2tBake(){const R=S2T.R,P=ENGR.map(([a,b])=>[4*TS-6,(a+b)/2*TS]);
+  if(typeof WNG!=="undefined"&&WNG.on){const N=WNG.POD,x=N[0]-14,y=(N[1]+N[3])/2;P.push([x,y],[x,H-y])}
+  S2T.src=P.map(([x,y])=>{const X=Math.round(x)-R,Y=Math.round(y)-R,c=document.createElement("canvas");c.width=c.height=R*2;const q=c.getContext("2d");q.translate(-X,-Y);
+    q.beginPath();s2tMask(q);q.clip();
+    const g=q.createRadialGradient(x,y,0,x,y,R);/* stepped falloff: short soft risers between flat bands */
+    [[0,.22],[.22,.21],[.27,.165],[.44,.155],[.49,.11],[.64,.1],[.69,.06],[.82,.05],[.87,.022],[1,0]].forEach(([s,a])=>g.addColorStop(s,"rgba(255,122,26,"+a+")"));
+    q.fillStyle=g;q.fillRect(X,Y,R*2,R*2);return{c,x:X,y:Y}})}
+function s2tDraw(g,t,x0,x1,y0,y1){if(!S2T.on)return;if(!S2T.src)s2tBake();const D=S2T.R*2;g.save();
+  /* lounge floor: rect(21,25+CY,35,38+CY) */
+  const lx=21*TS,ly=(25+CY)*TS,lw=15*TS,lh=14*TS;if(lx<x1&&lx+lw>x0&&ly<y1&&ly+lh>y0){g.globalCompositeOperation="source-over";g.fillStyle="rgba(255,176,112,.06)";g.fillRect(lx,ly,lw,lh);S2T.n++}
+  g.globalCompositeOperation="lighter";g.imageSmoothingEnabled=false;g.globalAlpha=(reduce||CALM.on)?.99:.99+.01*Math.sin(t*Math.PI/5000);
+  for(const s of S2T.src){if(s.x+D<x0||s.x>x1||s.y+D<y0||s.y>y1)continue;g.drawImage(s.c,s.x,s.y);S2T.n++}
+  g.restore()}
+window.__s2t={state:()=>({draws:S2T.n,baked:S2T.src?S2T.src.length:0,err:S2T.err}),S2T};
+
+function wneDraw(g,t,x0,x1,y0,y1){try{s2tDraw(g,t,x0,x1,y0,y1)}catch(e){S2T.err=String(e)}s1Draw(g,t,x0,x1,y0,y1);try{wv1Draw(g,t,x0,x1,y0,y1)}catch(e){}if(!WNE.on)return;const PD=WNE.PAD;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const sp=WNE.spr[v]||(WNE.spr[v]=wneBake(v)),k=on(v)?1:.6,pu=reduce?.5:.5+.5*Math.sin(t/(CALM.on?1700:3100)+vi*.9);WNE.n++;g.save();g.imageSmoothingEnabled=true;g.globalCompositeOperation="lighter";g.globalAlpha=(CALM.on?.55+.04*pu:.55+.3*pu)*k;g.drawImage(sp.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);g.restore()}g.globalAlpha=1}
 window.__wne={on:WNE.on,state:()=>({draws:WNE.n,baked:Object.keys(WNE.spr).length}),WNE};
 
 /* t1 guided tour: Jarvie walks the ship room to room in 3D with voiceover + captions. Flag ?notour. Own rAF only while running. Sound only after a tap. */
@@ -4466,6 +4531,82 @@ P3.build2=function(){const L=P3.L,hk=P3.hk,sk=(c,r)=>{hk[r*COLS+c]=.01},add=(cx,
   for(let c=22;c<=26;c++)sk(c,26+CY);add(24.5*TS,(26+CY)*TS+4,24,()=>p3Bar());
   for(let c=66;c<=68;c++)sk(c,31+CY);add(67.5*TS,(31+CY)*TS+4,14,()=>p3Desk())};
 {const _b=P3.build;P3.build=function(){_b();P3.build2()}}
+/* s6 props2 (Dec 23 studio sprint, TRIB3: "3d table in war room and items on it could be improved, audit totem assets"). 3D view only.
+   War room Tet table: pedestal + rim, items as small volumes, globe on a base ring. Seat consoles and wall display as volumes with lit faces. acorp / sandbox / noi totems: plinth + body + emblem (from the W13F 2D art).
+   ?noprops2 restores the p3 versions. Static in CALM. */
+const S6={on:P3.on&&!/[?&]noprops2(&|=|$)/.test(location.search),mat:null,tbl:null,tot:["acorp","sandbox","noi"]};
+if(S6.on){
+const s6Quad=(x0,y0,x1,y1,z,f,al)=>p3Poly([p3P(x0,y0,z),p3P(x1,y0,z),p3P(x1,y1,z),p3P(x0,y1,z)],f,al);
+const s6Ring=(x,y,z,r,col,lw,ry)=>{const p=p3Ring(x,y,z,r,18,ry);p.push(p[0]);p3Line(p,col,lw)};
+const s6Mat=()=>{const K=10,c=document.createElement("canvas");c.width=18*K;c.height=13*K;const q=c.getContext("2d");q.fillStyle="#c9242c";q.fillRect(0,0,180,130);q.strokeStyle="#e8c35a";q.lineWidth=5;q.strokeRect(3,3,174,124);
+  const ic=document.createElement("canvas");ic.width=ic.height=48;for(let i=0;i<6;i++){const x=9+(i%3)*55,y=10+((i/3)|0)*57;q.fillStyle="#fff3dc";q.fillRect(x,y,52,53);bcIcon(ic,i);q.drawImage(ic,x+3,y+3,46,47)}return c};
+/* ---- table items, each drawn back-to-front ---- */
+const s6Plate=(x,y)=>{p3Cyl(x,y,8,9.3,6,[205,199,188],"#f4efe6",16);s6Ring(x,y,9.35,5.9,"#3a74c4",.35);s6Ring(x,y,9.4,4.4,"rgba(58,116,196,.45)",.25);
+  [[-2.2,-1.2,11.1],[2.2,-1.2,11.1],[-2.1,1.9,11.1],[2.1,1.9,11.1],[0,.3,13.4]].forEach(([a,b,z])=>p3Ball(x+a,y+b,z,2.1,"#ffd08a","#d96404"));p3Poly([p3P(x,y+.3,15.3),p3P(x+2.6,y-.4,16.2),p3P(x+1,y+1,15.4)],"#3fa24a")};
+const s6Tet=()=>{const q=(x0,y0,x1,y1)=>{p3Box(x0,y0,x1,y1,8.6,11.8,[46,128,58],"#4fae5e");const m=(x0+x1)/2;p3Box(m-1.5,y0-.15,m+1.5,y1+.15,8.6,12,[196,44,44],"#d8403a");s6Quad(x0+1,y0+.7,m-2.2,y0+1.5,11.85,"#8fe09a");[x0+2.2,x1-2.6].forEach(a=>s6Quad(a,y0,a+.5,y1,11.9,"#e8d9a0"))};
+  p3Box(656,311.5,672,323.5,8,8.6,[205,199,188],"#f4efe6");q(657,313,671,317);q(657,318,671,322)};
+const s6Globe=(T,calm)=>{const cx=678,cy=309,gz=20,R=6.5,ph=calm?.5:T/2600,q=P3.Q;
+  /* soft static cyan glow disc + base ring */
+  p3Poly(p3Ring(cx,cy,8.1,10,20),"#39d5e6",.14);p3Poly(p3Ring(cx,cy,8.12,7.5,20),"#39d5e6",.18);p3Glow(cx,cy,8.5,11,"#39d5e6",.22);
+  p3Cyl(cx,cy,8,9.6,4.8,[48,86,104],"#12303c",16);s6Ring(cx,cy,9.7,4.8,"#7ff0ff",.55);s6Ring(cx,cy,9.7,2.4,"rgba(127,240,255,.6)",.35);p3Cyl(cx,cy,9.6,13.4,.9,[110,140,160],null,8);
+  p3Ball(cx,cy,gz,R,"rgba(150,240,255,.75)","rgba(12,60,96,.82)");
+  for(let j=0;j<3;j++){const pts=[],a=ph+j*1.047,ca=Math.cos(a),sa=Math.sin(a);for(let i=0;i<=20;i++){const u=i/20*6.2832;pts.push(p3P(cx+R*Math.sin(u)*ca,cy+R*Math.sin(u)*sa,gz+R*Math.cos(u)))}p3Line(pts,"rgba(190,255,255,.7)",.3)}
+  s6Ring(cx,cy,gz,R,"rgba(190,255,255,.85)",.35);p3Gyro(cx,cy,gz,R+2.4,.45,.3,"rgba(255,197,71,.85)",.35,.9);p3Glow(cx,cy,gz,13,"#39d5e6",.18)};
+const s6Bau=()=>{const x0=698.5,y0=303,x1=716.5,y1=316;p3Box(x0,y0,x1,y1,8,9.4,[120,24,30],null);const m=S6.mat||(S6.mat=s6Mat());p3Img(p3P(x0,y0,9.4),p3P(x1,y0,9.4),p3P(x0,y1,9.4),m,0,0,m.width,m.height)};
+const S6PIP=[[[0,0]],[[-.8,-.8],[.8,.8]],[[-.85,-.85],[0,0],[.85,.85]]];
+const s6Die=(x,y,n)=>{p3Box(x,y,x+3.2,y+3.2,8,11.2,[214,214,222],"#ffffff");for(const [a,b] of S6PIP[n])s6Quad(x+1.6+a-.4,y+1.6+b-.4,x+1.6+a+.4,y+1.6+b+.4,11.25,n?"#1a1a22":"#c9242c")};
+const s6Bowl=()=>{p3Cyl(712.5,321,8,10.6,3,[190,190,200],"#3a74c4",14);p3Poly(p3Ring(712.5,321,10.65,2.3,14),"#fff");p3Poly(p3Ring(712.5,321,10.7,1.2,14),"#d8d4ca")};
+S6.items=[[649,310,()=>s6Plate(649,310)],[664,317,s6Tet],[678,309,null],[692,314,()=>s6Plate(691.5,313)],[707,309,s6Bau],[699,321,()=>s6Die(697.4,319.2,0)],[703,322,()=>s6Die(701.8,320.4,1)],[708,320,()=>s6Die(706,318.6,2)],[712,322,s6Bowl]].map(([x,y,d])=>({x,y,d,k:0}));
+p3Table=function(T,calm){const X0=640,X1=720,Y0=298,Y1=326;
+  s6Quad(X0-1,Y0+3,X1+4,Y1+5,.15,"#000",.28);
+  /* pedestal: foot, waisted column with a cyan seam, capital */
+  p3Box(652,303,708,321,0,1.6,[52,36,26],"#3a2818");p3Box(664,306,696,318,1.6,5.2,[78,50,32],null);p3Box(663.6,305.6,696.4,318.4,2.9,3.6,[60,170,196],null);p3Box(650,301,710,323,5.2,6,[64,42,28],"#4a3020");
+  p3Box(X0,Y0,X1,Y1,6,8,[150,98,56],"#7c4c2a");for(const y of[303,321])s6Quad(X0+2,y,X1-2,y+.35,8.02,"#a8703f");
+  s6Quad(643,304,717,320,8.05,"#a81c26");for(const y of[304.6,318.6])s6Quad(643,y,717,y+.8,8.08,"#e8c35a");for(let x=646;x<714;x+=8)s6Quad(x,305.8,x+2,306.4,8.08,"#e8c35a",.7);
+  /* raised rim: far rails first */
+  const rail=(a,b,c,d)=>{p3Box(a,b,c,d,8,9.2,[176,116,62],"#d3a06a")},C=P3.C,near=C.cs>=0;
+  rail(X0,near?Y0:Y1-1.4,X1,near?Y0+1.4:Y1);rail(X0,Y0+1.4,X0+1.4,Y1-1.4);rail(X1-1.4,Y0+1.4,X1,Y1-1.4);
+  for(const it of S6.items)it.k=-it.x*C.sn+it.y*C.cs;S6.items.sort((a,b)=>a.k-b.k);for(const it of S6.items)it.d?it.d():s6Globe(T,calm);
+  rail(X0,near?Y1-1.4:Y0,X1,near?Y1:Y0+1.4)};
+/* ---- war room seat consoles: a small volume with a lit face + lit top strip ---- */
+const s6Seat=(c,r,north,T,calm)=>{const x=c*TS,y=r*TS,y0=north?y+.4:y+5,z=north?4:3,lit=calm||((T/1600+c*.37+r)%2)<1.6,col=(c+r)%3?"#5fe3a1":"#ffc547";
+  p3Box(x+1.2,y0,x+6.8,y0+2.6,0,z,[50,60,82],"#59688a");const fy=north?y0+2.6:y0;if(p3Vis(0,north?1:-1,x+4,fy))p3Poly([p3P(x+2,fy,1.2),p3P(x+6,fy,1.2),p3P(x+6,fy,z-.6),p3P(x+2,fy,z-.6)],lit?col:"#2c4a50");
+  s6Quad(x+2,y0+.6,x+6,y0+1.9,z+.05,lit?col:"#2c4a50");if(lit)p3Glow(x+4,y0+1.3,z+.3,3.4,col,.3)};
+/* war room wall display: framed slab with depth, same live art on the lit face */
+p3Display=function(){const x0=79*TS,w=11*TS,y=(24+CY)*TS,yf=y+TS;
+  p3Box(x0-1,y+3,x0+w+1,yf,0,2.4,[52,62,86],"#66769a");p3Box(x0,y+3.5,x0+w,yf-.6,2.4,11.6,[38,46,66],"#7a8cb0");
+  if(p3Vis(0,1,x0+w/2,yf)){const TL=p3P(x0+1,yf-.55,10.8),TR=p3P(x0+w-1,yf-.55,10.8),BL=p3P(x0+1,yf-.55,3);p3Poly([TL,TR,p3P(x0+w-1,yf-.55,3),BL],"#0b2230");p3Fl(TL,TR,BL,x0,y,w,TS);p3Line([BL,p3P(x0+w-1,yf-.55,3)],"#7ff0ff",.5,.8)}
+  for(let i=1;i<4;i++)p3Box(x0+i*22-.6,y+3,x0+i*22+.6,yf,2.4,12.4,[90,104,136],"#9fb2d8")};
+/* ---- totems ---- */
+const s6Plinth=(cx,by,acc)=>{p3Poly(p3Ring(cx,by-4,.2,12,16,6),"#000",.3);p3Box(cx-9,by-9,cx+9,by+.5,0,4,[40,48,64],"#2c3646");p3Box(cx-7,by-8,cx+7,by-.5,4,6,[52,62,82],"#3b475c");
+  p3Box(cx-9.2,by-9.2,cx+9.2,by+.7,2.6,3.4,acc,null);s6Ring(cx,by-4.2,6.05,5.6,p3Rgb(acc,1),.5,3)};
+const S6T={
+ acorp(cx,by,T,calm){s6Plinth(cx,by,[90,200,220]);const y=by-4.5;
+  const tower=(x0,x1,d,z1)=>{p3Box(x0,y-d,x1,y+d,6,z1,[40,132,160],"#8cf2ff");for(const [fy,ny] of[[y+d,1],[y-d,-1]]){if(!p3Vis(0,ny,(x0+x1)/2,fy))continue;for(let z=8,i=0;z<z1-1.5;z+=3,i++)for(let x=x0+.8,k=0;x<x1-1.2;x+=2.2,k++)if((i*7+k*3+(x0|0))%5)p3Poly([p3P(x,fy,z),p3P(x+1.3,fy,z),p3P(x+1.3,fy,z+1.7),p3P(x,fy,z+1.7)],"#d5fbff",.85)}};
+  tower(cx-8,cx-4.6,2,14);tower(cx-4,cx+4,3.4,27);tower(cx+4.6,cx+8,2,11);
+  p3Box(cx-2.6,y-2.2,cx+2.6,y+2.2,27,30,[60,160,190],"#d5fbff");p3Line([p3P(cx,y,30),p3P(cx,y,36)],"#eaffff",.7);p3Ball(cx,y,36,1.1,"#fff","#7ff0ff");p3Glow(cx,y,22,16,"#7ff0ff",.22)},
+ sandbox(cx,by,T,calm){s6Plinth(cx,by,[255,179,71]);const y=by-4.5;
+  p3Cyl(cx,y,6,8,4.6,[70,62,60],"#ff8a3d",12);p3Glow(cx,y,8,10,"#ff8a3d",.4);
+  p3Cyl(cx,y,8,14,6.4,[138,147,158],null,16);p3Cyl(cx,y,10,11,6.6,[90,100,112],null,16);p3Box(cx-9,y-1,cx-6.2,y+1,11,12.4,[42,45,51],"#2a2d33");p3Box(cx+6.2,y-1,cx+9,y+1,11,12.4,[42,45,51],"#2a2d33");
+  p3Cyl(cx,y,14,15.1,7.2,[190,197,204],"#cfd5db",16);p3Poly(p3Ring(cx,y,15.15,5.6,16),"#ff9a3a");p3Poly(p3Ring(cx-1,y-.6,15.2,2.6,10),"#ffc547");
+  [[-2,17.5,1.1,.55],[.8,19.3,1.4,.4],[-1,21.3,1.6,.25]].forEach(([a,z,r,al])=>{P3.Q.globalAlpha=al;p3Ball(cx+a,y,z,r,"#ffffff","#c5d2de");P3.Q.globalAlpha=1});
+  /* maker gear */const gx=cx+5,gz=20.5,rot=calm?.2:T/2400,out=[];for(let i=0;i<32;i++){const a=rot+i/32*6.2832,r=(i%4<2)?4.6:3.4;out.push(p3P(gx+Math.cos(a)*r,y+1,gz+Math.sin(a)*r))}
+  p3Poly(out,"#e6b93c");out.push(out[0]);p3Line(out,"#8a6414",.45);p3Ball(gx,y+1,gz,2,"#3a3020","#0d1018");p3Glow(gx,y+1,gz,9,"#ffc547",.2)},
+ noi(cx,by,T,calm){s6Plinth(cx,by,[95,227,161]);const y=by-4.5,sw=calm?.4:Math.sin(T/2400);
+  p3Cyl(cx,y,6,8.6,7,[42,106,140],"#2a6a8c",18);p3Cyl(cx,y,8.6,11,5.4,[190,170,125],"#d9c8a0",16);
+  p3Box(cx-4.6,y-1.6,cx-.4,y+2.2,11,15,[138,106,58],"#8a6a3a");const rz=15;p3Poly([p3P(cx-5.4,y+2.8,rz),p3P(cx+.4,y+2.8,rz),p3P(cx-2.5,y+.3,rz+3.4)],"#c34a2e");p3Poly([p3P(cx-5.4,y-2.2,rz),p3P(cx-5.4,y+2.8,rz),p3P(cx-2.5,y+.3,rz+3.4)],"#9c3820");
+  p3Box(cx+2,y-.7,cx+3.4,y+.7,11,18,[106,74,42],null);p3Box(cx+2.5,y-.7,cx+3.9,y+.7,18,24,[116,82,46],null);const tx=cx+3.4,tz=24;
+  for(const [a,dz,ya] of[[-7,-3,0],[-4.5,2,-1.5],[0,4,1],[4.5,2,-1],[6.5,-3,.5],[-2,-4,2.5]])p3Poly([p3P(tx,y,tz),p3P(tx+a*.5+sw*.4,y+ya,tz+dz*.5+2.2),p3P(tx+a+sw,y+ya*1.6,tz+dz),p3P(tx+a*.45,y+ya,tz+dz*.5-.2)],ya>0?"#56d67c":"#3aa85c");
+  p3Ball(tx,y+.6,tz-.6,1.2,"#c89a5a","#6a4a2a");p3Ball(cx-6,y,27,2.6,"#fff3c0","#ffc547");p3Glow(cx-6,y,27,9,"#ffc547",.35);
+  for(const a of[0,1.5708]){const pts=[];for(let i=0;i<=16;i++){const u=i/16*3.1416;pts.push(p3P(cx+Math.cos(u)*9*Math.cos(a),y+Math.cos(u)*6*Math.sin(a),8.6+Math.sin(u)*24))}p3Line(pts,"rgba(201,244,224,.55)",.35)}}};
+const s6Tot0=p3Totem;p3Totem=function(v){const f=S6T[v];if(!f)return s6Tot0(v);const M=MOD[v];f((M.x+12)*TS,(M.ly+5.85)*TS,P3.T,P3.calm)};
+/* in 3D the flat floor art of replaced props is not painted under the models */
+for(const v of S6.tot){const f=W13F[v];if(f)W13F[v]=function(g,t,cx,by,col){if(!W8.v)return f(g,t,cx,by,col)}}
+{const f=wtDraw;wtDraw=function(g,t,x0,x1,y0,y1){if(!W8.v)return f(g,t,x0,x1,y0,y1)}}
+{const b=P3.build;P3.build=function(){b();for(let c=80;c<=88;c++)for(let r=30;r<=33;r++)P3.hk[(r+CY)*COLS+c]=0;/* skip the slab tiles: drawn after the table they covered its front half */for(const [c,r] of WARSEATS){const north=r===29+CY;P3.L.push({cx:c*TS+4,cy:r*TS+(north?1.7:6.3),r:8,d:()=>s6Seat(c,r,north,P3.T,P3.calm)})}};P3.L=null}
+}
+window.__s6={on:S6.on};
+
 /* p3c (Dec 22 2026): Jarvie dais + holo pad, briefing portal ring (new 2D art + 3D volumes), neon room borders raised as thin rails in 3D. Flags: ?nostation (dais + portal), rails follow ?no3dprops. Calm: slow pulse only. */
 const ST3={on:!/[?&]nostation(&|=|$)/.test(location.search),dx:47.5*TS,dy:(34.5+CY)*TS,px:51.5*TS,py:(34.5+CY)*TS};
 function st3Art2D(g,t){if(!ST3.on||P3F)return;const calm=reduce||(typeof CALM!=="undefined"&&CALM.on),k=calm?.6:.5+.5*Math.sin(t/1400),R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
@@ -4491,6 +4632,41 @@ P3.ensure=function(){if(!P3.on||P3.L)return;try{P3.build()}catch(e){P3.err=Strin
 P3.collect=function(items,C,dw,dh,t){if(!P3.on||!P3.L)return;const pad=60;for(const m of P3.L){const p=w8P(C,m.cx,m.cy,0),rr=m.r*C.PS*p[2]*1.6+pad;if(p[0]<-rr||p[0]>dw+rr||p[1]<-rr-30||p[1]>dh+rr)continue;items.push({ry:p[3]+.02,pr:m})}};
 P3.draw=function(q,C,m,t){P3.Q=q;P3.C=C;P3.T=reduce?2200:t;P3.calm=reduce||(typeof CALM!=="undefined"&&CALM.on);q.imageSmoothingEnabled=true;try{m.d();P3.n++}catch(e){P3.err=String(e)}q.globalAlpha=1;q.globalCompositeOperation="source-over";q.setTransform(1,0,0,1,0,0)};
 window.__p3=P3;
+/* s5 hull3d (Dec 22 studio swarm, seat 5): 3D view only. The outer hull and wings get thickness: the outer edge extrudes 6px down (#141A28), a 1px lip (#5A6A8A a.7) and a ground shadow (#000 a.25). Edge list is built once; per frame only in-view segments are projected into scratch numbers (no allocation). Sides and shadow are painted under the floor so the deck always covers them. ?nohull3d */
+const S5H={on:!/[?&]nohull3d(&|=|$)/.test(location.search),D:6,SX:3,SY:3.6,seg:null,n:0,vis:0,err:null,P:new Float64Array(8),V:new Uint8Array(0)};
+/* segment = x0,y0,x1,y1,nx,ny,wing */
+function s5Build(){const out=[],space=(c,r)=>c<0||r<0||c>=COLS||r>=ROWS||!G[r*COLS+c],MAX=8;
+  for(const [nx,ny] of [[0,1],[0,-1],[1,0],[-1,0]]){const along=ny!==0,A=along?ROWS:COLS,B=along?COLS:ROWS;
+    for(let a=0;a<A;a++){let st=-1;for(let b=0;b<=B;b++){const c=along?b:a,r=along?a:b,edge=b<B&&!space(c,r)&&space(c+nx,r+ny);
+      if(st>=0&&(!edge||b-st>=MAX)){const f=(a+(nx+ny>0?1:0))*TS,u=st*TS,v=b*TS;out.push(along?u:f,along?f:u,along?v:f,along?f:v,nx,ny,0);st=-1}
+      if(edge&&st<0)st=b}}}
+  if(typeof WNG!=="undefined"&&WNG.on){const P=WNG.P;for(let s=0;s<2;s++){let cx=0,cy=0;for(const p of P){cx+=p[0]/P.length;cy+=wngY(p[1],s)/P.length}
+    /* the last edge is the wing root, under the hull */
+    for(let i=0;i<P.length-1;i++){const x0=P[i][0],y0=wngY(P[i][1],s),x1=P[i+1][0],y1=wngY(P[i+1][1],s),l=Math.hypot(x1-x0,y1-y0)||1;let nx=(y1-y0)/l,ny=-(x1-x0)/l;if(nx*((x0+x1)/2-cx)+ny*((y0+y1)/2-cy)<0){nx=-nx;ny=-ny}out.push(x0,y0,x1,y1,nx,ny,1)}}}
+  S5H.seg=new Float32Array(out);S5H.n=out.length/7;S5H.V=new Uint8Array(S5H.n)}
+/* same maths as w8P, written into scratch slot i */
+function s5P(C,wx,wy,h,i){const dx=wx-cam.x,dy=wy-cam.y,rx=dx*C.cs+dy*C.sn,ry=-dx*C.sn+dy*C.cs,t=Math.max(-.6,Math.min(1.7,.5+ry*C.PS/C.dh)),s=w8S(t)*W8.Z;S5H.P[i]=C.dw/2+rx*C.PS*s;S5H.P[i+1]=w8Y(t,C.dh)-h*C.PS*s}
+function s5Quad(q){const P=S5H.P;q.moveTo(P[0],P[1]);q.lineTo(P[2],P[3]);q.lineTo(P[4],P[5]);q.lineTo(P[6],P[7]);q.closePath()}
+/* under the floor: shadow (one path, so overlaps do not stack), then sides. Also records which segments face the camera and are on screen. */
+function s5Under(q,C,dw,dh){if(!S5H.on)return;try{if(!S5H.seg)s5Build();const S=S5H.seg,P=S5H.P,V=S5H.V,D=S5H.D,cs=C.cs,sn=C.sn;S5H.vis=0;
+  for(let i=0,j=0;i<S5H.n;i++,j+=7){const x0=S[j],y0=S[j+1],x1=S[j+2],y1=S[j+3],nx=S[j+4],ny=S[j+5];
+    s5P(C,x0,y0,0,0);s5P(C,x1,y1,0,2);s5P(C,x0+S5H.SX,y0+S5H.SY,-D,4);s5P(C,x1+S5H.SX,y1+S5H.SY,-D,6);
+    const m=D*C.PS*2;if(Math.max(P[0],P[2],P[4],P[6])<-m||Math.min(P[0],P[2],P[4],P[6])>dw+m||Math.max(P[1],P[3],P[5],P[7])<-m||Math.min(P[1],P[3],P[5],P[7])>dh+m){V[i]=0;continue}
+    const fx=(x0+x1)/2-cam.x,fy=(y0+y1)/2-cam.y,face=(nx*cs+ny*sn)*(0-(fx*cs+fy*sn))+(-nx*sn+ny*cs)*(150-(-fx*sn+fy*cs))>0;
+    V[i]=face?3:1;S5H.vis++}
+  q.beginPath();
+  for(let i=0,j=0;i<S5H.n;i++,j+=7){if(!V[i]||S[j+4]*S5H.SX+S[j+5]*S5H.SY<=0)continue;
+    s5P(C,S[j],S[j+1],-D,0);s5P(C,S[j+2],S[j+3],-D,2);s5P(C,S[j+2]+S5H.SX,S[j+3]+S5H.SY,-D,4);s5P(C,S[j]+S5H.SX,S[j+1]+S5H.SY,-D,6);s5Quad(q)}
+  q.fillStyle="rgba(0,0,0,.25)";q.fill("nonzero");
+  q.beginPath();
+  for(let i=0,j=0;i<S5H.n;i++,j+=7){if(V[i]!==3)continue;s5P(C,S[j],S[j+1],0,0);s5P(C,S[j+2],S[j+3],0,2);s5P(C,S[j+2],S[j+3],-D,4);s5P(C,S[j],S[j+1],-D,6);
+    q.beginPath();s5Quad(q);q.fillStyle="#141A28";q.fill()}
+  }catch(e){S5H.err=String(e)}}
+/* over the floor (its dark 1px outline would hide the lip), before wings and solids */
+function s5Lip(q,C){if(!S5H.on||!S5H.seg)return;try{const S=S5H.seg,P=S5H.P,V=S5H.V;q.beginPath();
+  for(let i=0,j=0;i<S5H.n;i++,j+=7){if(V[i]!==3)continue;s5P(C,S[j],S[j+1],0,0);s5P(C,S[j+2],S[j+3],0,2);q.moveTo(P[0],P[1]);q.lineTo(P[2],P[3])}
+  q.strokeStyle="rgba(90,106,138,.7)";q.lineWidth=Math.max(1,Math.min(3,C.PS*.6));q.stroke()}catch(e){S5H.err=String(e)}}
+window.__s5={state:()=>({segs:S5H.n,vis:S5H.vis,err:S5H.err}),S5H};
 function w8Post(t,dt){
   if(!W8.v)return;
   const q=W8.q;w8Size();const dw=W8.c.width,dh=W8.c.height;
@@ -4507,11 +4683,12 @@ function w8Post(t,dt){
   const N=Math.min(160,Math.round(dh/3));
   if(BZon&&!W8.low){bzCycTick(t);const F=BZ.fade;if(F&&BZC){q.globalAlpha=F.p;q.drawImage(bzSkyC(F.to,dw,dh),-dw*.2-W8.yaw*dw*.08,0);q.globalAlpha=1}
     if(BIO.k!=="space")bzApron3(q,dw,dh,C,N,BIO.k,F&&F.to==="space"?1-F.p:1);if(F&&F.to!=="space")bzApron3(q,dw,dh,C,N,F.to,F.p)}
+  s5Under(q,C,dw,dh);
   for(let i=0;i<N;i++){const t0=i/N,t1=(i+1)/N,tm=(t0+t1)/2,Y0=w8Y(t0,dh),Y1=w8Y(t1,dh),Ym=(Y0+Y1)/2,s=w8S(tm)*W8.Z,sy=(Y1-Y0)/((t1-t0)*dh),ryi=(tm-.5)*dh/PS,k=PS*s/2,ky=PS*sy/2;
     q.save();q.beginPath();q.rect(0,Y0,dw,Y1-Y0+.6);q.clip();
     q.setTransform(k*cs,-ky*sn,k*sn,ky*cs,dw/2-2*k*(cs*ax+sn*ay),Ym+2*ky*(sn*ax-cs*ay-ryi));
     q.drawImage(W8.FL,0,0);q.restore()}
-  q.setTransform(1,0,0,1,0,0);wngA(q,C,dw,dh,t);
+  q.setTransform(1,0,0,1,0,0);s5Lip(q,C);wngA(q,C,dw,dh,t);
   /* solids and crew, far to near */
   P3.ensure();const hm=w8Hm(),items=[],R=Math.min(120,Math.ceil(Math.max(dw,dh)/PS/TS*.95)),cc=Math.floor(cam.x/TS),rc=Math.floor(cam.y/TS),nf=1;
   for(let r=Math.max(0,rc-R);r<=Math.min(ROWS-1,rc+R);r++)for(let c=Math.max(0,cc-R);c<=Math.min(COLS-1,cc+R);c++){
@@ -4782,6 +4959,35 @@ addEventListener("keydown",e=>{if(e.key!=="\\"||e.metaKey||e.ctrlKey)return;cons
 try{const lo=localStorage.getItem("trib3-lanes-open");if(lo==="1")document.getElementById("lanesec").classList.add("open");document.getElementById("lhd").setAttribute("aria-expanded",lo==="1");if(localStorage.getItem("trib3-side-open")==="0")queueMicrotask(()=>sideToggle(false))}catch(e){}
 addEventListener("blur",()=>{held.clear();RUNKEY=false;JOY.on=false});
 function useNear(){if(nearTerm())openTerm(nearTerm());else if(nearFun())useFun(nearFun());else if(nearArch())openLibrary(nearArch(),true);else if(nearScribe())openLibrary(S.sel==="trib3"?"all":S.sel);else{live("Nothing to use here. Walk up to a terminal, the Scribe, the arcade or the jukebox.")}}
+/* s4 labelfix (Dec 23): (a) every 500 ms, not per frame, overlapping (>4px) lower-priority name tags are lifted in 14px steps (ME > approval/working > others); a tag only comes back down once the lower slot has been clear by >=10px for 1 s. The lift is a CSS var on transform, so per-frame positioning is untouched. (b) phone tag pill with role-colour border. (c) readable hint bar, shown above the D-pad on phones. ?nolabelfix */
+(function(){if(/[?&]nolabelfix(&|=|$)/.test(location.search))return;
+const STEP=14,MAX=4,PH="@media (max-width:760px),(pointer:coarse){";
+const css=document.createElement("style");css.id="s4css";
+css.textContent=".nt{transform:translate(-50%,calc(-100% - var(--lf,0px)))}"
+ +"body .stage .hint{font-size:12px;line-height:1.35;color:#E6EDF7;background:rgba(11,16,32,.85)}"
+ +PH+".nt:not(.me){font-size:12px;color:#fff;background:rgba(14,19,32,.85);border:1px solid var(--ring,#5a6680)}.nt.guest:not(.me){background:rgba(14,19,32,.85)}.nt.me{font-size:12px;border:1px solid var(--ring,#ff6a4d)}"
+ +"body .stage .hint:not([hidden]){display:block;left:10px;right:10px;bottom:154px;width:fit-content;max-width:calc(100% - 20px);pointer-events:none}}";
+document.head.appendChild(css);
+/* phone hint auto-hide: fade after 9 s or on the first move/tap, show again briefly on request (lead fix after QA) */(function(){const h=document.getElementById("hint");if(!h)return;let done=0;const hide=()=>{if(done)return;done=1;h.style.transition="opacity .6s";h.style.opacity="0";setTimeout(()=>{h.hidden=true},700)};setTimeout(hide,9000);for(const ev of ["pointerdown","keydown","touchstart"])addEventListener(ev,hide,{once:true,passive:true,capture:true})})();
+const mem=new WeakMap();let passes=0;
+const hit=(a,l,t,r,b,m)=>Math.min(a.r,r)-Math.max(a.l,l)>m&&Math.min(a.b,b)-Math.max(a.t,t)>m;
+function pass(){const box=document.getElementById("tags");if(!box||document.hidden)return;passes++;const now=performance.now(),list=[];let i=0;
+  for(const el of box.querySelectorAll(".nt")){i++;let s=mem.get(el);if(!s){s={lv:0,since:0};mem.set(el,s)}
+    if(!s.ring){const m=/rgba?\([^)]*\)|#[0-9a-f]{3,8}/i.exec(el.style.boxShadow);if(m){s.ring=m[0];el.style.setProperty("--ring",s.ring)}}
+    const R=el.classList.contains("hide")?null:el.getBoundingClientRect();
+    if(!R||!R.width){if(s.lv){s.lv=0;el.style.removeProperty("--lf")}s.since=0;continue}
+    const c=el.classList,pr=c.contains("me")?2:c.contains("approval")||c.contains("working")?1:0;
+    list.push({el,s,pr,i,l:R.left,r:R.right,t:R.top+s.lv*STEP,b:R.bottom+s.lv*STEP})}
+  list.sort((a,b)=>b.pr-a.pr||a.i-b.i);const done=[];
+  for(const n of list){const s=n.s,free=(lv,m)=>!done.some(d=>hit(d,n.l,n.t-lv*STEP,n.r,n.b-lv*STEP,m));let lv=s.lv;
+    if(!free(lv,4)){let k=0;while(k<MAX&&!free(k,4))k++;lv=k;s.since=0}
+    else if(lv){let k=0;while(k<lv&&!free(k,-10))k++;
+      if(k<lv){if(!s.since)s.since=now;else if(now-s.since>=1000){lv=k;s.since=0}}else s.since=0}
+    if(lv!==s.lv){s.lv=lv;if(lv)n.el.style.setProperty("--lf",lv*STEP+"px");else n.el.style.removeProperty("--lf")}
+    done.push({l:n.l,r:n.r,t:n.t-lv*STEP,b:n.b-lv*STEP})}}
+setInterval(pass,500);
+window.__labelfix={state:()=>({passes,lifted:[...document.querySelectorAll("#tags .nt")].filter(e=>e.style.getPropertyValue("--lf")).length})};
+})();
 const JOY={on:false,dirs:[],run:false};let RUNKEY=false;
 function keyStep(){const run=JOY.on?JOY.run:RUNKEY;ME.speed=run?0.1:0.058;if(ME.path.length)return;
   let dirs=JOY.on&&JOY.dirs.length?JOY.dirs:held.size?[...held].reverse():null;if(!dirs)return;if(W8.v)dirs=dirs.map(w8Map);const V={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
@@ -6959,7 +7165,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"d7d835a",at:"2026-12-23T01:57:06Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"6962409",at:"2026-12-23T01:58:12Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
