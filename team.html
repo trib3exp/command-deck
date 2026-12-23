@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 8dea575</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 96cae4d</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2406,6 +2406,7 @@ function bioBack(g,t,dt){const tex=bioTex(BIO.k),S_=3,TW=192*S_,off=reduce?0:(t*
     if(BIO.k==="ice"){g.fillStyle="rgba(255,255,255,.85)";g.fillRect(p.x|0,p.y|0,p.v>1?2:1,p.v>1?2:1)}
     else if(BIO.k==="desert"){g.fillStyle="rgba(255,226,170,.5)";g.fillRect(p.x|0,p.y|0,3,1)}
     else{const f=Math.floor(t/180+p.p)%2;g.fillStyle="#102a2a";g.fillRect(p.x|0,p.y|0,1,1);g.fillRect((p.x|0)-1-f,(p.y|0)-1+f,1,1);g.fillRect((p.x|0)+1+f,(p.y|0)-1+f,1,1)}});
+  try{kk5Back(g,t,dt)}catch(e){}
   const gr=g.createLinearGradient(0,0,0,VH);gr.addColorStop(0,BIO.k==="desert"?"rgba(255,190,110,.18)":BIO.k==="ice"?"rgba(190,225,255,.16)":"rgba(120,220,255,.10)");gr.addColorStop(1,"rgba(0,0,0,.18)");g.fillStyle=gr;g.fillRect(0,0,VW,VH)}
 function bioSet(k){BIO.k=k;BIO.parts=[];BIO.clouds=null;try{localStorage.setItem("trib3-biome",k)}catch(e){}const b=document.getElementById("biome");if(b){b.textContent=BIOMES[k][1]+" "+BIOMES[k][0];b.setAttribute("aria-label","Biome: "+BIOMES[k][0]+". Tap to change.")}if(typeof live==="function")live("Biome: "+BIOMES[k][0])}
 function bioNext(){if(typeof BZ!=="undefined")BZ.paused=true;const ks=Object.keys(BIOMES);bioSet(ks[(ks.indexOf(BIO.k)+1)%ks.length])}
@@ -2809,7 +2810,7 @@ function tick(){if(!W4.on||!W4.master&&quiet())return;
   const x=ME.x,y=ME.y,mv=Math.hypot(x-W4.px,y-W4.py);W4.px=x;W4.py=y;const now=performance.now();
   const g=G[K(ME.c|0,ME.r|0)];
   if(g===5&&!W4.indoor){W4.indoor=1;play("door")}else if(g!==5)W4.indoor=0;
-  if(mv>.25&&g!==5){const run=mv>1.4;if(now-W4.lastFoot>(run?190:300)){W4.lastFoot=now;play("foot",MIDX[g]||"hall")}}}
+  if(mv>.25&&g!==5){const run=mv>1.4;if(now-W4.lastFoot>(run?190:300)){W4.lastFoot=now;if(!window.K7OWN)play("foot",MIDX[g]||"hall")}}}
 function arm(){clearInterval(W4.iv);W4.iv=0;if(W4.on&&!document.hidden)W4.iv=setInterval(tick,110)}
 function enable(){W4.on=true;LS("deck-sound","1");build();arm();tick();syncBtn();play("open")}
 function disable(){W4.on=false;LS("deck-sound","0");clearInterval(W4.iv);W4.iv=0;teardown(true);syncBtn()}
@@ -3331,7 +3332,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","8dea575"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","96cae4d"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3740,7 +3741,7 @@ function u5Bg(){if(!U5.on)return;const q=bgHD.getContext("2d");q.save();q.setTra
   U5.spr=[];for(const Rm of u5Rooms()){const s=u5Bake(Rm);q.drawImage(s.c,s.X,s.Y,s.W,s.H);s.c.width=s.c.height=0;U5.baked++}q.restore();
   const K2=U5.K;for(const [px,py] of u5Plants()){const cc=Math.floor(px/TS),r=Math.floor(py/TS),Rm=u5Rooms().find(R=>cc>=R.c0&&cc<=R.c1&&r>=R.r0&&r<=R.r1);if(!Rm)continue;
     const c=document.createElement("canvas");c.width=20*K2;c.height=22*K2;const p=c.getContext("2d");p.scale(K2,K2);p.translate(6-px,9-py);(u5Hash(px,py)>>>8)%2?u5PlantA(p,px,py,Rm.col):u5PlantB(p,px,py,Rm.col);U5.spr.push({c,X:px-6,Y:py-9})}}
-function u5Draw(g,t,x0,x1,y0,y1){if(!U5.on||!U5.spr||(typeof W8!=="undefined"&&W8.v))return;for(const s of U5.spr){if(s.X+20<x0||s.X>x1||s.Y+22<y0||s.Y>y1)continue;U5.n++;g.drawImage(s.c,s.X,s.Y,20,22)}}
+function u5Draw(g,t,x0,x1,y0,y1){if(!U5.on||!U5.spr||(typeof W8!=="undefined"&&W8.v))return;for(const s of U5.spr){if(s.X+20<x0||s.X>x1||s.Y+22<y0||s.Y>y1)continue;U5.n++;if(K3.on)K3.draw(g,t,s);else g.drawImage(s.c,s.X,s.Y,20,22)}}
 window.__u5={state:()=>({on:U5.on,draws:U5.n,baked:U5.baked,plants:U5.pl.length+U5.xp.length,rug:U5.rug,err:U5.err}),U5};
 
 /* u6 atmo (Dec 23, studio swarm 2 seat 6): (a) depth haze by ship row in overview / wide zoom only; (b) static CSS vignette; (c) two extra star layers panning at .15 / .3 of the camera, recomposited only when cam.x/y/z change; (d) .10 accent light pools under each neon title. All static, no timers. Flag ?noatmo. */
@@ -5151,7 +5152,7 @@ function frame(t){
   if(DEST){if(!ME.path.length&&ME.c===DEST.c&&ME.r===DEST.r)DEST=null;else if(B6.on)B6.draw(g,t);else{const k=(t-DEST.t)%900/900,x=DEST.c*TS,y=DEST.r*TS;g.strokeStyle=rgba("#ffd56b",0.9-k*0.6);g.lineWidth=1;const m=Math.round(k*3);g.strokeRect(x+1.5-m,y+1.5-m,TS-3+m*2,TS-3+m*2);g.fillStyle="#ffd56b";g.fillRect(x+TS/2-1,y+TS/2-1,2,2)}}
   const all=[...Object.values(E),ME,...rtcGhosts(t),...pplEnts(t)].filter(w6Keep).filter(e=>!ecoSkip(e,t)).sort((a,b)=>a.y-b.y);W8.all=all;fxGloss(g,all,VX0,VX1,VY0,VY1,PS);
   all.forEach(e=>{if(W8.v)return;if(e.x<VX0||e.x>VX1||e.y<VY0||e.y>VY1)return;if(e.state==="off")g.globalAlpha=0.4;else if(e.state==="standby")g.globalAlpha=0.6;else if(W5on&&cam.z<1.6&&e.state==="idle"&&AG[e.id]&&AG[e.id].role!=="lead")g.globalAlpha=0.8;
-    {const ex=Math.round(e.x),ey=Math.round(e.y);g.fillStyle="rgba(0,0,0,0.35)";g.fillRect(ex-4,ey,9,2);g.fillRect(ex-3,ey+2,7,1);
+    {const ex=Math.round(e.x),ey=Math.round(e.y);if(!(KK4.on&&KK4.draw(g,e,ex,ey))){g.fillStyle="rgba(0,0,0,0.35)";g.fillRect(ex-4,ey,9,2);g.fillRect(ex-3,ey+2,7,1);}
      if(e.L.ring&&e.state!=="off"){g.fillStyle=rgba(e.L.ring,0.75);g.fillRect(ex-5,ey,1,2);g.fillRect(ex+5,ey,1,2);g.fillRect(ex-4,ey-1,9,1);g.fillRect(ex-4,ey+2,1,1);g.fillRect(ex+4,ey+2,1,1);g.fillRect(ex-3,ey+3,7,1)}}
     const moving=e.path.length>0,fr=moving?Math.floor(e.walk/110):-1;
     drawSprite(g,e.L.hd?e.x-6:Math.round(e.x)-6,e.L.hd?e.y-15:Math.round(e.y)-15,e.L,e.dir,fr,!moving&&e.state==="working",t);g.globalAlpha=1});
@@ -5786,6 +5787,408 @@ function sched(){if(!tmr)tmr=setTimeout(run,300)}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#k12g button");if(!b)return;setTimeout(()=>{const L=document.getElementById("live");if(!L)return;const on=b.getAttribute("aria-pressed")==="true";L.textContent=(b.getAttribute("aria-label")||"")+(on?" on":" off")},50)},{passive:true});
 run();
 new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+/* k1 flames (Dec 23 swarm4): engine-room thruster flames as a pre-baked 6-frame flipbook (200 ms/frame; CALM or reduced motion: 2 frames, 500 ms) drawn instead of the s3 plume / w2 flames through a guard on fxrFlames (old code untouched), plus 2 steam vents at the engine pipes (4-frame puffs, a.25; static in CALM). All art baked at load into offscreen canvases; draw = one blit per nozzle + 4 per frame for steam. Flag ?nok1 */
+const KK1={on:!/[?&]nok1(&|=|$)/.test(location.search),L:42,X:-23,F:null,S:null,
+ vents:[[47,256,1],[47,208,1]],/* x px, y px relative to engine-room top (+CY*TS), drift dir */
+ bake(){const L=KK1.L,N=6;
+  const rnd=(a,b,c)=>{const h=((a*73856093)^(b*19349663)^(c*83492791))>>>0;return (h%1000)/1000};
+  KK1.F=ENGR.map(([a,b],si)=>{const h=(b-a)*TS,jh=h/3,out=[];
+   for(let k=0;k<N;k++){const c=document.createElement("canvas");c.width=L;c.height=h;const q=c.getContext("2d"),ph=k/N*Math.PI*2;
+    for(let j=0;j<3;j++){const cy=Math.round(jh*(j+.5)),hw=jh/2-1.5,len0=j===1?L:L-7;
+     const len=len0*(.86+.14*Math.sin(ph+j*2.3+si));/* tongue length flicker, loops over 6 frames */
+     for(let d=0;d<len;d+=1){const u=d/len,tip=u<.72?1:Math.sqrt(Math.max(0,(1-u)/.28)),x=L-1-d,
+       wob=Math.sin(d*.5-ph*1+j*1.7+si)*1.6*Math.min(1,u*2)+Math.sin(d*1.1+ph*2+si*2)*.7*u,
+       w=Math.max(0,hw*(1-.45*u)*tip+wob*tip),
+       band=(f,col,off)=>{const r=Math.round(f);if(r<1)return;q.fillStyle=col;q.fillRect(x,Math.round(cy-r+(off||0)),1,r*2)};
+      band(w,"rgba(255,74,42,.5)");
+      if(u<.8)band(w*.82*Math.sqrt(1-u/.8),"#ff7a2a");
+      if(u<.58)band(w*.62*Math.sqrt(1-u/.58),"#ffc547");
+      if(u<.34)band(w*.38*Math.sqrt(1-u/.34),"#fff6d6")}
+     /* embers: 3 per tongue, position stepped by frame */
+     for(let e=0;e<3;e++){const ex=L-9-Math.floor(rnd(k,j*3+e,si)*(L-12)),ey=cy+Math.round((rnd(k+9,j*3+e,si)-.5)*hw*1.8);q.fillStyle=e?"#ff9a2e":"#ffd27a";q.fillRect(ex,ey,2,1)}}
+    q.fillStyle="#fff6d6";q.fillRect(L-2,0,2,h);/* nozzle hot lip */
+    out.push(c)}
+   return out})
+  /* steam puffs: 4 frames 16x16, stepped pixel discs growing and fading, a.25 peak */
+  KK1.S=[0,1,2,3].map(k=>{const c=document.createElement("canvas");c.width=c.height=16;const q=c.getContext("2d"),r=3+k*1.4,al=[.25,.25,.18,.1][k];
+   for(const [rr,m] of [[r,.5],[r*.72,.8],[r*.42,1]]){q.fillStyle="rgba(216,236,255,"+(al*m).toFixed(3)+")";for(let y=-8;y<8;y++)for(let x=-8;x<8;x++){const dx=x+.5+(k%2?.6:-.4)*0,dy=y+.5;if(dx*dx+dy*dy<=rr*rr)q.fillRect(8+x,8+y,1,1)}}
+   return c})},
+ flames(g,t,y0,y1){const F=KK1.F,slow=CALM.on||reduce,k=slow?(Math.floor(t/500)&1)*3:Math.floor(t/200)%6;
+  for(let i=0;i<ENGR.length;i++){const a=ENGR[i][0]*TS,b=ENGR[i][1]*TS;if(a>y1||b<y0)continue;g.drawImage(F[i][k],KK1.X,a)}return 1},
+ steam(g,t,x0,x1,y0,y1){if(x0>120)return;const S=KK1.S,st=CALM.on||reduce,oy=CY*TS;
+  for(let i=0;i<KK1.vents.length;i++){const v=KK1.vents[i],vy=oy+v[1];if(vy<y0||vy-24>y1)continue;
+   for(let p=0;p<2;p++){const f=st?(p?2:0):(Math.floor(t/300)+p*2+i)&3,k=f&3;/* rise 3 px per frame, drift 1 px */
+    g.drawImage(S[k],v[0]-8+k*v[2],vy-8-k*5-(p?0:0))}}}};
+if(KK1.on){KK1.bake();const w=fxrFlames;KK1.old=w;fxrFlames=function(g,t,y0,y1){if(!FXR.on.eng)return w(g,t,y0,y1);return KK1.flames(g,t,y0,y1)};
+ const wd=wneDraw;wneDraw=function(g,t,x0,x1,y0,y1){wd(g,t,x0,x1,y0,y1);try{KK1.steam(g,t,x0,x1,y0,y1)}catch(e){}}}
+window.__kk1=KK1;
+/* k2 glints (Dec 23 swarm4): specular sheen on desk monitors + war-room holo-table glass. Every ~9 s one 300 ms diagonal sweep (a.18), baked sprite sheets, one drawImage per target, only during the sweep window. CALM: a static 1 px highlight, nothing moves. 2D via a wrapper on wneDraw (main canvas only, never the bakes); 3D via P3.L entries (monitor faces) + holo glass quad. Flag ?nok2 */
+const KK2={on:!/[?&]nok2(&|=|$)/.test(location.search),P:9000,D:300,F:null,n:0,err:null,fix:null};
+const k2Bake=()=>{/* monitor sheet: 6 frames of 7x4 (the whole monitor body, face at 2..4,1..2) (band slides left->right, slanted 1 px); holo sheet: 5 frames 56x18 clipped to the glass ellipse */
+  const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c},M=mk(42,4),mq=M.getContext("2d");
+  for(let f=0;f<6;f++)for(let y=0;y<4;y++)for(let x=0;x<7;x++){const cx=-1+f*1.8-(y-1.5)*.7,a=Math.max(0,1-Math.abs(x-cx)/1.6);if(a>0){mq.fillStyle="rgba(255,255,255,"+a.toFixed(3)+")";mq.fillRect(f*7+x,y,1,1)}}
+  const Hh=mk(56*5,18),hq=Hh.getContext("2d");
+  for(let f=0;f<5;f++){const s=mk(56,18),q=s.getContext("2d"),x0=-10+f*(76/4);q.translate(x0,0);q.transform(1,0,-.7,1,0,0);const g=q.createLinearGradient(0,0,12,0);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,1)");g.addColorStop(1,"rgba(255,255,255,0)");q.fillStyle=g;q.fillRect(0,0,12,18);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="destination-in";q.beginPath();q.ellipse(28,9,26,8,0,0,6.2832);q.fill();hq.drawImage(s,f*56,0)}
+  /* static CALM highlights: monitor top-left px, holo glass rim arc */
+  const S=mk(1,1);S.getContext("2d").fillStyle="#fff";S.getContext("2d").fillRect(0,0,1,1);
+  const R=mk(56,18),rq=R.getContext("2d");rq.strokeStyle="rgba(255,255,255,1)";rq.lineWidth=1;rq.beginPath();rq.ellipse(28,9,25.5,7.5,0,Math.PI*1.12,Math.PI*1.55);rq.stroke();
+  /* 3D holo-table glass: 5 frames 24x24, band clipped to a disc; static rim arc */
+  const G=mk(120,24),gq=G.getContext("2d");for(let f=0;f<5;f++){const s=mk(24,24),q=s.getContext("2d");q.translate(-8+f*(32/4),0);q.transform(1,0,-.7,1,0,0);const g=q.createLinearGradient(0,0,7,0);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,1)");g.addColorStop(1,"rgba(255,255,255,0)");q.fillStyle=g;q.fillRect(0,0,7,24);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="destination-in";q.beginPath();q.arc(12,12,11,0,6.2832);q.fill();gq.drawImage(s,f*24,0)}
+  const R3=mk(24,24),r3=R3.getContext("2d");r3.strokeStyle="#fff";r3.lineWidth=1;r3.beginPath();r3.arc(12,12,10.5,Math.PI*1.1,Math.PI*1.5);r3.stroke();
+  KK2.F={M,H:Hh,S,R,G,R3}};
+/* progress 0..1 inside the sweep window for a phase offset, else -1 */
+const k2Ph=(t,off)=>{if(KK2.fix!=null)return KK2.fix;const u=(t+off)%KK2.P;return u<KK2.D?u/KK2.D:-1};
+const k2Frame=(p,n)=>Math.min(n-1,(p*n)|0);
+/* war-room holo glass: the ellipse centred (676,256) in the wne art */
+const K2H={x:676,y:256};
+const k2Mons=[];/* [x,y,vi] screen origins in world px, built once from MOD/DESKS/TEAM like b1 */
+const k2Build=()=>{if(k2Mons.built)return;k2Mons.built=1;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M||!TEAM[v]||!P[v])continue;DESKS.forEach(([dx,dy],i)=>{if(i>=TEAM[v].length-1)return;k2Mons.push([(M.x+dx)*TS+7,(M.ty+dy)*TS-2,vi,v])})}};
+if(KK2.on){const w=wneDraw;wneDraw=function(g,t,x0,x1,y0,y1){w(g,t,x0,x1,y0,y1);
+  try{if(g!==GMAIN||(W8.on&&W8.v))return;if(!KK2.F)k2Bake();k2Build();const F=KK2.F,calm=CALM.on,sm=g.imageSmoothingEnabled;g.save();g.imageSmoothingEnabled=false;
+   for(let i=0;i<k2Mons.length;i++){const m=k2Mons[i],x=m[0],y=m[1];if(x<x0-4||x>x1||y<y0-4||y>y1||!on(m[3]))continue;
+    if(calm){g.globalAlpha=.3;g.drawImage(F.S,x,y,1,1)}else{const p=k2Ph(t,m[2]*410);if(p<0)continue;g.globalAlpha=.22;g.drawImage(F.M,k2Frame(p,6)*7,0,7,4,x-2,y-1,7,4);KK2.n++}}
+   const hx=K2H.x-28,hy=K2H.y-9;if(hx+56>=x0&&hx<=x1&&hy+18>=y0&&hy<=y1){g.imageSmoothingEnabled=true;if(calm){g.globalAlpha=.3;g.drawImage(F.R,hx,hy)}else{const p=k2Ph(t,4500);if(p>=0){g.globalAlpha=.18;const f=k2Frame(p,5);g.drawImage(F.H,f*56,0,56,18,hx,hy,56,18);KK2.n++}}}
+   g.restore()}catch(e){KK2.err=String(e)}}}
+/* 3D: monitor-face sheen (south face of the p3 desk monitor box) + a flat sheen on the war-room table glass; entries only exist when KK2.on */
+if(KK2.on&&P3.on){const b=P3.build;P3.build=function(){b();if(!P3.L)return;k2Build();
+  for(const m of k2Mons){if(!on(m[3]))continue;const X=m[0]-7,Y=m[1]+2,o=m[2]*410;/* desk origin from the screen origin */
+   P3.L.push({cx:X+8,cy:Y+3.6,r:9,d:()=>k2Mon3(X,Y,o)})}
+  P3.L.push({cx:678,cy:303,r:12,d:()=>k2Holo3()})}}
+const k2Mon3=(x,y,o)=>{try{if(!KK2.F)k2Bake();const F=KK2.F,calm=CALM.on,t=P3.T;let p=-1;if(!calm){p=k2Ph(t,o);if(p<0)return}
+  const A=p3P(x+5,y+2.45,14.6),B=p3P(x+12,y+2.45,14.6),D=p3P(x+5,y+2.45,8);
+  if(calm){p3Img(A,[A[0]+(B[0]-A[0])/7,A[1]+(B[1]-A[1])/7],[A[0]+(D[0]-A[0])/6.6,A[1]+(D[1]-A[1])/6.6],F.S,0,0,1,1,.3);return}
+  p3Img(A,B,D,F.M,k2Frame(p,6)*7,0,7,4,.22);KK2.n++}catch(e){KK2.err=String(e)}};
+const k2Holo3=()=>{try{if(!KK2.F)k2Bake();const F=KK2.F,cx=678,cy=309,z=8.25,A=p3P(cx-12,cy-12,z),B=p3P(cx+12,cy-12,z),D=p3P(cx-12,cy+12,z);
+  if(CALM.on){p3Img(A,B,D,F.R3,0,0,24,24,.3);return}
+  const p=k2Ph(P3.T,4500);if(p<0)return;p3Img(A,B,D,F.G,k2Frame(p,5)*24,0,24,24,.2);KK2.n++}catch(e){KK2.err=String(e)}};
+window.__k2={state:()=>({on:KK2.on,n:KK2.n,err:KK2.err,mons:k2Mons.length}),KK2,mons:k2Mons};
+/* k3 sway (Dec 23 swarm4): room plants (u5 sprites) lean 1 px at the top on a 6 s sine. Two extra lean frames (left/right) are baked lazily ONCE per plant from the u5 sprite (top 5 units shift 1 px, next 4 units 0.5 px, pot never moves); centre frame = the original sprite. Per frame: one drawImage per visible plant, same as u5. CALM / reduced motion = centre frame only. No DOM, no listeners. Flag ?nok3 */
+const K3={on:!/[?&]nok3(&|=|$)/.test(location.search),n:0,baked:0,err:null};
+function k3Frames(s){const K=U5.K,W=s.c.width,H=s.c.height,F=[];
+  for(const d of[-1,1]){const c=document.createElement("canvas");c.width=W;c.height=H;const q=c.getContext("2d");q.imageSmoothingEnabled=false;
+    q.drawImage(s.c,0,0,W,H,0,0,W,H);q.clearRect(0,0,W,9*K);/* redraw top as bands */
+    q.drawImage(s.c,0,0,W,5*K,d*K,0,W,5*K);q.drawImage(s.c,0,5*K,W,4*K,d*K/2,5*K,W,4*K);F.push(c);K3.baked++}
+  s.k3=F}
+K3.draw=function(g,t,s){if(CALM.on||reduce){g.drawImage(s.c,s.X,s.Y,20,22);return}
+  if(!s.k3)k3Frames(s);const v=Math.sin(t*.0010472+s.X*1.7+s.Y*.9);/* 2pi/6000 */
+  K3.n++;g.drawImage(v<-.38?s.k3[0]:v>.38?s.k3[1]:s.c,s.X,s.Y,20,22)};
+window.__k3={state:()=>({on:K3.on,draws:K3.n,baked:K3.baked,err:K3.err}),K3};
+/* k4 lightshadow (Dec 23 swarm4): 2D crew shadows follow the nearest lit desk screen within 6 tiles (offset away from it, length by distance); none in range = the old straight-down shadow. Lights = lit desk screens of non-parked rooms (same spots b1 lights), rebuilt only when a room's on/parked state changes. Per-crew offset recomputed only when its tile changes. One 9x3 baked sprite, one blit each. Crew art untouched. Flag ?nok4 */
+const KK4={on:!/[?&]nok4(&|=|$)/.test(location.search),L:[],sig:-1,gen:0,spr:null,lt:-1e9,n:0,
+ lights(t){if(t-KK4.lt<500)return;KK4.lt=t;let s=0,i=0;for(const v of VEN){if(on(v))s|=1<<i;i++}if(s===KK4.sig)return;KK4.sig=s;KK4.gen++;const L=KK4.L;L.length=0;for(const v of VEN){const M=MOD[v];if(!M||!TEAM[v]||!P[v]||!on(v))continue;DESKS.forEach(([dx,dy],j)=>{if(j>=TEAM[v].length-1)return;L.push((M.x+dx)*TS+8.5,(M.ty+dy)*TS-1)})}},
+ draw(g,e,ex,ey){const t=performance.now();KK4.lights(t);if(!KK4.spr){const c=document.createElement("canvas");c.width=9;c.height=3;const q=c.getContext("2d");q.fillStyle="rgba(0,0,0,0.35)";q.fillRect(0,0,9,2);q.fillRect(1,2,7,1);KK4.spr=c}
+  const c=(ex/TS)|0,r=(ey/TS)|0;let k=e.k4;if(!k)k=e.k4={c:-9,r:-9,gen:-1,ox:0,oy:0};
+  if(k.c!==c||k.r!==r||k.gen!==KK4.gen){k.c=c;k.r=r;k.gen=KK4.gen;k.ox=0;k.oy=0;const L=KK4.L,px=c*TS+4,py=r*TS+4;let bd=2304,bi=-1;for(let i=0;i<L.length;i+=2){const dx=px-L[i],dy=py-L[i+1],d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i}}
+   if(bi>=0){const d=Math.sqrt(bd)||1,len=1+3*(1-d/48);k.ox=Math.round((px-L[bi])/d*len*2.2);k.oy=Math.round((py-L[bi+1])/d*len*.8)}}
+  if(!k.ox&&!k.oy)return false;const w=9+Math.abs(k.ox);g.drawImage(KK4.spr,k.ox<0?ex-4+k.ox:ex-4,ey+k.oy,w,3);return true}};
+/* k5 weather (Dec 23 swarm4): quiet biome extras in the 2D biome backdrop. Ice = sparse snowfall (<=40 flakes, 1px, a.5, 12 px/s, pooled typed array, no alloc per frame). Tropical = faint caustic ripple on water (4 baked frames, a.08, 800 ms), masked by the biome water texture. Desert/space = nothing (no haze). CALM.on: flakes drift 6 px/s, caustics hold frame 0. Flag ?nok5 */
+const KK5={on:!/[?&]nok5(&|=|$)/.test(location.search),N:40,fl:null,fr:null,flakes:0,blits:0,err:null};
+function kk5Frames(){/* bake once: 4 caustic frames from the tropical water mask (one-time getImageData at bake, never in a frame) */
+  const tex=bioTex("tropical"),N=192,src=tex.getContext("2d").getImageData(0,0,N,N).data,out=[];
+  for(let f=0;f<4;f++){const c=document.createElement("canvas");c.width=c.height=N;const q=c.getContext("2d"),im=q.createImageData(N,N),D=im.data,ph=f*Math.PI/2;
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4;if(src[i]>40||src[i+2]<90)continue;/* water only: dark blues (not shore/sand/land) */
+      const a=Math.sin(x*.2945+Math.sin(y*.2454+ph)*1.6),b=Math.sin(y*.2618+Math.sin(x*.1963-ph)*1.6),v=Math.abs(a+b);
+      if(v<.2){D[i]=225;D[i+1]=255;D[i+2]=255;D[i+3]=255}}
+    q.putImageData(im,0,0);out.push(c)}
+  return out}
+function kk5Back(g,t,dt){if(!KK5.on)return;const k=BIO.k;if(k!=="ice"&&k!=="tropical")return;if(bzViewInHull())return;
+  const calm=CALM.on||reduce;
+  if(k==="ice"){let F=KK5.fl;if(!F){F=KK5.fl=new Float32Array(KK5.N*3);for(let i=0;i<KK5.N;i++){F[i*3]=Math.random()*VW;F[i*3+1]=Math.random()*VH;F[i*3+2]=Math.random()*6.283}}
+    const sp=(calm?6:12)*Math.min(dt,100)/1000;g.fillStyle="rgba(255,255,255,.5)";
+    for(let i=0;i<KK5.N;i++){const o=i*3;if(!reduce){F[o+1]+=sp;F[o]+=Math.sin(t/1900+F[o+2])*sp*.35}if(F[o+1]>VH){F[o+1]=-1;F[o]=Math.random()*VW}if(F[o]<0)F[o]=VW;else if(F[o]>VW)F[o]=0;g.fillRect(F[o]|0,F[o+1]|0,1,1)}
+    KK5.flakes=KK5.N;return}
+  if(!KK5.fr){try{KK5.fr=kk5Frames()}catch(e){KK5.err=String(e);KK5.on=false;return}}
+  const fr=KK5.fr[calm?0:((t/800)|0)&3],z=cam.z,C=BZ.CW,hw=VW/2/z,hh=VH/2/z,c0=Math.floor((cam.x-hw)/C),c1=Math.floor((cam.x+hw)/C),r0=Math.floor((cam.y-hh)/C),r1=Math.floor((cam.y+hh)/C);
+  if((c1-c0+1)*(r1-r0+1)>240)return;g.imageSmoothingEnabled=false;g.globalAlpha=.08;
+  for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){const x0=Math.floor((cx*C-cam.x)*z+VW/2),y0=Math.floor((cy*C-cam.y)*z+VH/2);g.drawImage(fr,x0,y0,Math.ceil(((cx+1)*C-cam.x)*z+VW/2)-x0,Math.ceil(((cy+1)*C-cam.y)*z+VH/2)-y0);KK5.blits++}
+  g.globalAlpha=1}
+window.__k5=KK5;
+/* k6 camfeel (Dec 23 swarm4): 2D follow camera feel. Look-ahead 0.8 tile in the walking direction (eased 350 ms; CALM max 0.5 tile), critically damped follow (omega 8, exact integrator, no overshoot), zoom eased over ~200 ms. Wraps w1Cam (reassigned, old code untouched); falls back to the original for tour, overview, reduced motion, nocam. No DOM, no draws, no allocation per frame. Flag ?nok6 */
+const KK6={on:!/[?&]nok6(&|=|$)/.test(location.search),lx:0,ly:0,sx:0,sy:0,z:0,has:0,mv:"",
+ la(){return(CALM.on?.5:.8)*TS},
+ step(tx,ty,dt,hw,hh){const M=ME,fol=cam.mode==="follow",s=Math.max(.001,Math.min(.05,dt/1000));
+  /* look-ahead target: unit vector toward the next path tile centre while walking, else 0 */
+  let ux=0,uy=0;if(fol&&M.path.length){const p=M.path[0],dx=p[0]*TS+TS/2-M.x,dy=p[1]*TS+TS/2-M.y,d=Math.hypot(dx,dy);if(d>.01){ux=dx/d;uy=dy/d}}
+  const L=KK6.la(),k=1-Math.exp(-dt/117);/* ~350 ms to settle */
+  KK6.lx+=(ux*L-KK6.lx)*k;KK6.ly+=(uy*L-KK6.ly)*k;
+  const X=W<=hw*2?W/2:Math.max(hw,Math.min(W-hw,tx+KK6.lx)),Y=H<=hh*2?H/2:Math.max(hh,Math.min(H-hh,ty+KK6.ly)),w=8,e=Math.exp(-w*s);
+  const ddx=cam.x-X,ddy=cam.y-Y;if(Math.abs(ddx)>900||Math.abs(ddy)>900){cam.x=X;cam.y=Y;KK6.sx=0;KK6.sy=0;return}
+  const vx=KK6.sx,vy=KK6.sy;cam.x=X+(ddx+(vx+w*ddx)*s)*e;cam.y=Y+(ddy+(vy+w*ddy)*s)*e;
+  KK6.sx=(vx-(vx+w*ddx)*w*s)*e;KK6.sy=(vy-(vy+w*ddy)*w*s)*e;
+  if(Math.abs(cam.x-X)<.01&&Math.abs(KK6.sx)<.01){cam.x=X;KK6.sx=0}if(Math.abs(cam.y-Y)<.01&&Math.abs(KK6.sy)<.01){cam.y=Y;KK6.sy=0}},
+ zoom(dt){const zt=zTarget();
+  /* frame() already moved cam.z by its own 0.12 ease; replace with a dt-based ~200 ms ease from our own state */
+  if(Math.abs(zt-KK6.z)<.004)KK6.z=zt;else KK6.z+=(zt-KK6.z)*(1-Math.exp(-dt/67));cam.z=KK6.z}};
+if(KK6.on){const w0=w1Cam;w1Cam=function(tx,ty,dt,hw,hh){
+  if(TOURON||reduce||!W1.fcam){KK6.has=0;KK6.lx=KK6.ly=KK6.sx=KK6.sy=0;return w0(tx,ty,dt,hw,hh)}
+  if(cam.mode!=="follow"){KK6.has=0;KK6.lx=KK6.ly=KK6.sx=KK6.sy=0;return w0(tx,ty,dt,hw,hh)}
+  try{if(!KK6.has){KK6.z=cam.z;KK6.has=1}KK6.zoom(dt);KK6.step(tx,ty,dt,hw,hh)}catch(e){KK6.on=false;return w0(tx,ty,dt,hw,hh)}}}
+/* k7 footsteps (Dec 23 swarm4): opt-in footsteps + room ambience, WebAudio synth only. Works ONLY while the existing w4 sound toggle (#w4s) is on: with sound off there is no timer, no audio node and this code never calls actx() (it borrows the context w4 already made). Footstep tick on every 2nd step by floor type (metal corridor / carpet rooms / deck engine); quiet engine hum scaled by distance to the Engine room; lounge murmur by distance to the Lounge. Own master gain .15 x w4 volume, ducked while any modal/panel/tour/arcade is open. Replaces w4's own footstep puff while on (one call-site flag, window.K7OWN). Flag ?nok7 */
+const K7={on:!/[?&]nok7(&|=|$)/.test(location.search),iv:0,m:null,hum:null,mur:null,px:0,py:0,lastStep:0,n:0,dk:1,ex:0,ey:0,lx:0,ly:0,nb:null,cnt:0,
+ live:new Set(),
+ snd(){const b=document.getElementById("w4s");return !!b&&b.getAttribute("aria-pressed")==="true"},
+ quiet(){try{if(document.hidden)return true;if(ARC.open||STK.open||window.__pko)return true}catch(e){}try{if(RTC.on)return true}catch(e){}return false},
+ duck(){try{if(TOURON)return true}catch(e){}return !!document.querySelector(".modal:not([hidden]),#m2p:not([hidden])")},
+ reg(n){K7.live.add(n);return n},
+ gone(...a){for(const n of a){try{n.disconnect()}catch(e){}K7.live.delete(n)}},
+ noise(a){if(K7.nb&&K7.nb.sampleRate===a.sampleRate)return K7.nb;const n=a.sampleRate*2|0,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return K7.nb=b},
+ centers(){let e=[0,0,0],l=[0,0,0];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const v=G[K(c,r)];if(v===6){e[0]+=c;e[1]+=r;e[2]++}else if(v===10){l[0]+=c;l[1]+=r;l[2]++}}K7.ex=e[2]?e[0]/e[2]*TS:-1e9;K7.ey=e[2]?e[1]/e[2]*TS:-1e9;K7.lx=l[2]?l[0]/l[2]*TS:-1e9;K7.ly=l[2]?l[1]/l[2]*TS:-1e9},
+ vol(){let v=2;try{v=Math.min(3,Math.max(1,+localStorage.getItem("deck-sound-vol")||2))}catch(e){}return [0,.55,1,1.7][v]},
+ build(){if(K7.m||typeof AC==="undefined"||!AC||AC.state!=="running")return;const a=AC;const m=K7.reg(a.createGain());m.gain.value=0;m.connect(a.destination);K7.m=m;
+  const hg=K7.reg(a.createGain());hg.gain.value=0;hg.connect(m);const hf=K7.reg(a.createBiquadFilter());hf.type="lowpass";hf.frequency.value=150;hf.connect(hg);
+  for(const [t,f,g] of [["sawtooth",55,.5],["sine",41,.7]]){const o=K7.reg(a.createOscillator()),v=K7.reg(a.createGain());o.type=t;o.frequency.value=f;v.gain.value=g;o.connect(v);v.connect(hf);o.start()}
+  K7.hum=hg;
+  const mg=K7.reg(a.createGain());mg.gain.value=0;mg.connect(m);const s=K7.reg(a.createBufferSource()),bf=K7.reg(a.createBiquadFilter());s.buffer=K7.noise(a);s.loop=true;bf.type="bandpass";bf.frequency.value=520;bf.Q.value=.7;s.connect(bf);bf.connect(mg);s.start();
+  const lo=K7.reg(a.createOscillator()),lg=K7.reg(a.createGain());lo.frequency.value=.13;lg.gain.value=.25;lo.connect(lg);lg.connect(mg.gain);lo.start();K7.mur=mg},
+ teardown(){clearInterval(K7.iv);K7.iv=0;K7.live.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}});K7.live.clear();K7.m=K7.hum=K7.mur=null;K7.cur=undefined;K7.hv=K7.lv=0/* pf2: rebuild after sound off->on must re-set gains */},
+ sync(){if(K7.snd()){if(!K7.iv){K7.px=ME.x;K7.py=ME.y;K7.iv=setInterval(K7.tick,100)}}else K7.teardown()},
+ floor(g){return g===6?"deck":(g===10||g===11||g===12||g===4||g===2||g===9)?"carpet":"metal"},
+ step(kind){const a=AC,m=K7.m;if(!a||!m)return;const t=a.currentTime,s=K7.reg(a.createBufferSource()),f=K7.reg(a.createBiquadFilter()),g=K7.reg(a.createGain());s.buffer=K7.noise(a);let d=.05,v=.5,fq=2400,q=2,th=0;
+  if(kind==="carpet"){fq=450;q=.7;d=.07;v=.55;f.type="lowpass"}else{f.type="bandpass";if(kind==="deck"){fq=1300;q=1.2;d=.06;th=70}}
+  fq*=.92+Math.random()*.16;f.frequency.value=fq;f.Q.value=q;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(m);s.start(t,Math.random());s.stop(t+d+.03);
+  let o=null,og=null;if(th){o=K7.reg(a.createOscillator());og=K7.reg(a.createGain());o.frequency.setValueAtTime(th,t);o.frequency.exponentialRampToValueAtTime(40,t+.08);og.gain.setValueAtTime(.7,t);og.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(og);og.connect(m);o.start(t);o.stop(t+.1)}
+  else if(kind==="metal"){o=K7.reg(a.createOscillator());og=K7.reg(a.createGain());o.type="triangle";o.frequency.setValueAtTime(1100,t);o.frequency.exponentialRampToValueAtTime(700,t+.03);og.gain.setValueAtTime(.12,t);og.gain.exponentialRampToValueAtTime(.0001,t+.035);o.connect(og);og.connect(m);o.start(t);o.stop(t+.05)}
+  const end=s;s.onended=()=>{K7.gone(s,f,g);if(o)K7.gone(o,og)}},
+ tick(){if(!K7.snd()){K7.teardown();return}if(typeof AC==="undefined"||!AC)return;if(!K7.m){K7.build();if(!K7.m)return}
+  const a=AC,t=a.currentTime,quiet=K7.quiet(),dk=quiet||K7.duck();
+  const x=ME.x,y=ME.y,mv=Math.hypot(x-K7.px,y-K7.py);K7.px=x;K7.py=y;
+  const mg=.15*K7.vol()*(quiet?0:dk?.1:1);if(Math.abs(mg-K7.cur)>.002||K7.cur===undefined){K7.cur=mg;K7.m.gain.setTargetAtTime(mg,t,.12)}
+  const de=Math.hypot(x-K7.ex,y-K7.ey)/TS,dl=Math.hypot(x-K7.lx,y-K7.ly)/TS;
+  const hv=Math.pow(Math.max(0,1-de/40),2)*.35,lv=Math.pow(Math.max(0,1-dl/28),2)*.5;
+  if(Math.abs(hv-(K7.hv||0))>.01){K7.hv=hv;K7.hum.gain.setTargetAtTime(hv,t,.4)}if(Math.abs(lv-(K7.lv||0))>.01){K7.lv=lv;K7.mur.gain.setTargetAtTime(lv,t,.5)}
+  if(mv>.12&&!quiet){const run=mv>1.4,now=performance.now();if(now-K7.lastStep>(run?190:290)){K7.lastStep=now;K7.n++;K7.cnt++;if(K7.n%2===0){const g=G[K(ME.c|0,ME.r|0)];if(g!==5)K7.step(K7.floor(g))}}}else if(mv<=.12)K7.n=0}};
+if(K7.on){window.K7OWN=true;try{K7.centers()}catch(e){}
+ const b=document.getElementById("w4s");if(b){try{new MutationObserver(K7.sync).observe(b,{attributes:true,attributeFilter:["aria-pressed"]})}catch(e){}K7.sync()}
+ window.__k7={state(){return{iv:!!K7.iv,master:!!K7.m,live:K7.live.size,steps:K7.cnt,hv:K7.hv,lv:K7.lv,cur:K7.cur,ex:K7.ex,lx:K7.lx}},tick(){K7.tick()},sync(){K7.sync()}}}
+/* k8 quests (Dec 23 swarm4): "Captain's day" panel in the More sheet Panels group. 4 quests from existing local state only (needs-you count, rooms entered, arcade played, tour/terminal opened). Streak + day state in localStorage trib3-k8, reset at local midnight. No network, no money numbers. Flag ?nok8. Poll 4 Hz, DOM only on change */
+const KK8={on:!/[?&]nok8(&|=|$)/.test(location.search)&&!window.TRIB3_GUEST,n:0};
+window.KK8=KK8;
+(function(){if(!KK8.on)return;
+const $=id=>document.getElementById(id),LS="trib3-k8",NEED=4;
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
+let st={d:"",rooms:[],arc:0,tt:0,hi:0,last:"",streak:0};
+try{const o=JSON.parse(localStorage.getItem(LS)||"null");if(o&&typeof o==="object")st=Object.assign(st,o)}catch(e){}
+function roll(){const t=ymd(new Date());if(st.d===t)return;st.d=t;st.rooms=[];st.arc=0;st.tt=0;st.hi=0;if(st.last!==t&&st.last!==yest())st.streak=0;save()}
+function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+const CN={};try{const ck={4:0,11:1,12:2,10:3,6:4};for(const k in ck)CN[k]=CORE[ck[k]][1]}catch(e){}
+function roomNow(){try{const i=K(ME.c,ME.r),k=G[i];if(k===2||k===9){const v=RM[i];return v&&P[v]?v:null}return CN[k]?"core"+k:null}catch(e){return null}}
+function roomName(key){if(key.startsWith("core"))return CN[key.slice(4)]||"";return P[key]?P[key].name:""}
+function needs(){try{if(!nbLive())return null;return nbCount()}catch(e){return null}}
+let sig="",box=null,nd=null,tk=0;
+function rows(){const n=needs(),r=st.rooms.length,out=[];
+ if(n===null)out.push(["Clear needs you",0,"Waiting for ship link"]);
+ else{const c=Math.max(0,st.hi-n),dn=n===0||c>0;out.push(["Clear needs you",dn?1:0,n===0?"All clear":dn?c+" cleared, "+n+" left":n+" waiting"])}
+ out.push(["Visit "+NEED+" rooms",r>=NEED?1:0,Math.min(r,NEED)+" of "+NEED+(r?" · latest "+roomName(st.rooms[r-1]):"")]);
+ out.push(["Play one arcade game",st.arc?1:0,st.arc?"Played today":"Not yet"]);
+ out.push(["Open a tour or terminal",st.tt?1:0,st.tt?"Opened today":"Not yet"]);
+ return out}
+function paint(){if(!box)return;const R=rows(),done=R.filter(x=>x[1]).length,sk=(st.last===ymd(new Date())||st.last===yest())?st.streak:0;
+ const s=R.map(x=>x.join("|")).join("#")+"|"+sk;if(s===sig)return;sig=s;KK8.n++;
+ box.replaceChildren();
+ const h=document.createElement("div");h.className="k8h";h.textContent="Captain's day · "+done+" of 4";box.appendChild(h);
+ if(!done&&!st.rooms.length){const e=document.createElement("div");e.className="k8e";e.textContent="Nothing done yet. Go walk the ship.";box.appendChild(e)}
+ const ul=document.createElement("ul");ul.className="k8l";
+ R.forEach(x=>{const li=document.createElement("li");if(x[1])li.className="k8d";const c=document.createElement("b");c.setAttribute("aria-hidden","true");c.textContent=x[1]?"\u2713":"\u25CB";
+  const t=document.createElement("span");t.className="k8t";t.textContent=x[0];const w=document.createElement("em");w.textContent=x[2];li.append(c,t,w);ul.appendChild(li)});
+ box.appendChild(ul);
+ const f=document.createElement("div");f.className="k8f";f.textContent=sk?"Streak: "+sk+(sk===1?" day":" days")+" in a row":"Streak: none yet";box.appendChild(f);
+ box.setAttribute("aria-label","Captain's day: "+done+" of 4 quests done")}
+function tick(){try{roll();let ch=0;
+ const rk=roomNow();if(rk&&st.rooms.indexOf(rk)<0){st.rooms.push(rk);ch=1}
+ if(!st.arc&&((typeof ARC!=="undefined"&&ARC.open&&ARC.st==="play")||(typeof PK!=="undefined"&&PK.open&&PK.st==="play"))){st.arc=1;ch=1}
+ if(!st.tt){const a=$("tourbar"),b=$("termm");if((a&&!a.hidden)||(b&&!b.hidden)){st.tt=1;ch=1}}
+ if((tk++&3)===0){const n=needs();if(n!==null&&n>st.hi){st.hi=n;ch=1}}
+ const R=rows();if(R.some(x=>x[1])&&st.last!==st.d){st.streak=(st.last===yest()?st.streak:0)+1;st.last=st.d;ch=1}
+ if(ch)save();
+ if(box&&box.isConnected)paint()}catch(e){}}
+const css=document.createElement("style");css.id="k8css";
+css.textContent=`#k8p{flex:1 1 100%;width:100%;box-sizing:border-box;background:var(--s1,#141927);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font:12px/1.35 system-ui,sans-serif;color:#c9cfdc}
+#k8p .k8h{font:600 13px/1.2 system-ui,sans-serif;color:#e6eaf2;margin-bottom:6px}
+#k8p .k8e{color:#aab2c3;margin-bottom:6px}
+#k8p .k8l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+#k8p li{display:flex;align-items:center;gap:8px;min-height:32px}
+#k8p li b{flex:0 0 18px;text-align:center;font:700 14px/1 system-ui,sans-serif;color:#9aa3b5}
+#k8p li.k8d b{color:#5fe3a1}
+#k8p .k8t{flex:1 1 auto;color:#e6eaf2}
+#k8p li em{font-style:normal;color:#aab2c3;text-align:right}
+#k8p .k8f{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08);color:#aab2c3}`;
+document.head.appendChild(css);
+let n=0;const put=()=>{try{const g=$("m2g-panels");if(g){if(!$("k8p")){box=document.createElement("div");box.id="k8p";box.setAttribute("role","group");g.appendChild(box)}else box=$("k8p");roll();paint();return}}catch(e){}
+ if(++n<40)setTimeout(put,250)};
+put();setInterval(tick,250);
+})();
+/* k9 prompts (Dec 23 swarm4): interaction prompts. Nearest usable thing (the exact thing E would use: terminal, machine, totem, window, arcade, jukebox, archive, Scribe) gets a baked corner-bracket outline sprite + a baked bubble "E  <name>" above it (desk, 2D close view); phone gets a 44px "Use <name>" button above the pad that calls useNear() (same action as E / #abtn). Names come from the existing #useT label, so nothing about what E does changes. Bubble sprites baked once per name; per frame: one outline blit + one bubble blit only while something is in reach; DOM touched only when the target changes. No animation, so CALM needs no special case. Flag ?nok9 */
+const KK9={on:!/[?&]nok9(&|=|$)/.test(location.search),tgt:null,key:"",bub:{},ol:null,btn:null,ph:false,
+ bakeOl(){const c=document.createElement("canvas");c.width=c.height=TS*4;const q=c.getContext("2d");q.fillStyle="#ffd56b";const S=c.width,L=6;for(const [x,y,dx,dy] of [[0,0,1,1],[S,0,-1,1],[0,S,1,-1],[S,S,-1,-1]]){q.fillRect(dx>0?x:x-L,dy>0?y:y-1,L,1);q.fillRect(dx>0?x:x-1,dy>0?y:y-L,1,L)}KK9.ol=c},
+ bakeBub(n){const f='700 13px system-ui,sans-serif',m=KK9.mc2||(KK9.mc2=document.createElement("canvas").getContext("2d"));/* pf2: one shared measure ctx */m.font=f;const w=Math.ceil(m.measureText(n).width)+44,h=26,c=document.createElement("canvas");c.width=w*2;c.height=(h+6)*2;const q=c.getContext("2d");q.scale(2,2);q.fillStyle="rgba(10,14,22,.94)";q.strokeStyle="#ffd56b";q.lineWidth=1.5;q.beginPath();q.roundRect(1,1,w-2,h-2,7);q.fill();q.stroke();q.beginPath();q.moveTo(w/2-5,h-1);q.lineTo(w/2,h+5);q.lineTo(w/2+5,h-1);q.fill();q.stroke();q.fillStyle="#ffd56b";q.beginPath();q.roundRect(7,5,18,16,4);q.fill();q.fillStyle="#1a1200";q.font='800 12px ui-monospace,Menlo,monospace';q.textAlign="center";q.fillText("E",16,17);q.fillStyle="#f4f7ff";q.font=f;q.textAlign="left";q.fillText(n,32,18);const o={c,w,h:h+6};KK9.bub[n]=o;return o},
+ find(){/* same predicates E uses, so the bubble never lies */
+  const nt=nearTerm();if(nt){const t=MOD[nt].term;return {c:t[0],r:t[1]}}
+  const nf=nearFun();if(nf){let b=null,bd=9;for(const f of FUN)if(f.k===nf){const d=Math.abs(ME.c-f.c)+Math.abs(ME.r-f.r);if(d<bd){bd=d;b=f}}if(b)return {c:b.c,r:b.r}}
+  const av=nearArch();if(av){const a=MOD[av].arch;return {c:a[0],r:a[1]}}
+  if(nearScribe()){const s=E["trib3.scribe"];return {c:s.c,r:s.r}}return null},
+ sync(){/* only when ME tile changes */
+  const ub=document.getElementById("useT");let t=null,nm="";if(ub&&!ub.hidden){t=KK9.find();nm=(ub.textContent||"").replace(/^Press E\s*·\s*/,"").replace(/^open /i,"").replace(/^./,x=>x.toUpperCase())}
+  const key=t?t.c+","+t.r+"|"+nm:"";if(key===KK9.key)return;KK9.key=key;KK9.tgt=t?{c:t.c,r:t.r,n:nm}:null;
+  if(t&&!KK9.bub[nm])KK9.bake(nm);
+  const b=KK9.btn;if(b){b.hidden=!t;if(t){b.textContent="Use "+nm;b.setAttribute("aria-label","Use "+nm)}}},
+ bake(n){KK9.bakeBub(n)},
+ draw(g,t,x0,x1,y0,y1){if(x0===0&&x1===W&&y0===0&&y1===H)return;/* skip overview bake */
+  if(cam.mode==="overview")return;
+  if(KK9.mc!==ME.c||KK9.mr!==ME.r||KK9.dirty){KK9.mc=ME.c;KK9.mr=ME.r;KK9.dirty=0;KK9.sync()}
+  const T=KK9.tgt;if(!T)return;if(!KK9.ol)KK9.bakeOl();
+  const px=T.c*TS,py=T.r*TS;if(px<x0-16||px>x1+16||py<y0-16||py>y1+16)return;
+  g.drawImage(KK9.ol,px-TS*1.5,py-TS*1.5,TS*4,TS*4);
+  if(!KK9.ph){const o=KK9.bub[T.n];if(!o)return;const k=1/(cam.z*(typeof RSC==="number"?RSC:1)),w=o.w*k,h=o.h*k;g.imageSmoothingEnabled=true;g.drawImage(o.c,px+TS/2-w/2,py-TS*1.5-h,w,h);g.imageSmoothingEnabled=false}}};
+if(KK9.on){
+ KK9.ph=matchMedia("(max-width:760px),(pointer:coarse)").matches;
+ const st=document.createElement("style");st.id="k9css";
+ st.textContent="#k9b{position:absolute;left:10px;bottom:152px;z-index:7;min-width:120px;max-width:calc(100% - 100px);min-height:44px;padding:8px 14px;border:2px solid #ffd56b;border-radius:10px;background:rgba(10,14,22,.94);color:#f4f7ff;font:700 14px system-ui,sans-serif;text-align:left;touch-action:manipulation}#k9b[hidden]{display:none}#k9b:active{background:#ffd56b;color:#1a1200}@media(max-width:760px),(pointer:coarse){#useT{display:none!important}}#stage:not(.v3d) #useT{display:none!important}@media(min-width:761px) and (pointer:fine){#k9b{display:none!important}}";
+ document.head.appendChild(st);
+ const stage=document.getElementById("stage");
+ if(stage){const b=document.createElement("button");b.type="button";b.id="k9b";b.hidden=true;b.onclick=()=>{try{useNear()}catch(e){}};stage.appendChild(b);KK9.btn=b}
+ const w0=wneDraw;wneDraw=function(g,t,x0,x1,y0,y1){w0(g,t,x0,x1,y0,y1);try{KK9.draw(g,t,x0,x1,y0,y1)}catch(e){KK9.err=String(e)}};
+ /* useT text can change without ME moving (e.g. arch picks); mark dirty on modal/panel close cheaply via keyup */
+ addEventListener("keyup",()=>{KK9.dirty=1},{passive:true})}
+/* k10 fasttravel (Dec 23 swarm4): "Go to room" list in the More sheet + minimap long-press (touch) / double-click (desk) auto-walk the captain via the same go()+DEST call tap-to-move uses. Cancels on any key/tap. Parked rooms listed greyed (still walkable). Arrival detected by a 200 ms poll that only runs while travelling; no rAF, no per-frame work, listeners only while travelling. Flag ?nok10 */
+const K10={on:!/[?&]nok10(&|=|$)/.test(location.search),n:0,trav:null,arrived:0,last:"",el:null};
+window.K10=K10;
+(function(){if(!K10.on)return;
+const $=id=>document.getElementById(id);
+const CM={4:0,11:1,12:2,10:3,6:4};
+function near(c,r){const seen=new Set();let q=[[c,r]];for(let d=0;d<14;d++){const nq=[];for(const [a,b] of q){if(walk(a,b))return [a,b];for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(a+x)+","+(b+y);if(!seen.has(k)){seen.add(k);nq.push([a+x,b+y])}}}q=nq}return null}
+function destOf(id){if(id.indexOf("c:")===0){const C=CORE[+id.slice(2)];return C?near(C[4][0],C[4][1]):null}const M=MOD[id];return M?near(M.x+7,M.ty+((M.th/2)|0)):null}
+function nameOf(id){if(id.indexOf("c:")===0)return CORE[+id.slice(2)][1];return (P[id]&&(P[id].name||P[id].title))||id}
+function idAt(c,r){if(c<0||r<0||c>=COLS||r>=ROWS)return null;const i=K(c,r),k=G[i],v=RM[i];if(v&&MOD[v]&&(k===2||k===9))return v;if(k in CM)return "c:"+CM[k];return null}
+let live=null;
+function say(t){if(!live){live=document.createElement("div");live.id="k10live";live.setAttribute("role","status");live.setAttribute("aria-live","polite");live.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";document.body.appendChild(live)}live.textContent=t}
+let iv=0;
+function stop(arrived){const T=K10.trav;if(!T)return;K10.trav=null;clearInterval(iv);iv=0;removeEventListener("keydown",cancel,true);removeEventListener("pointerdown",cancel,true);if(arrived){K10.arrived++;say("Arrived: "+T.name)}else{say("Travel cancelled")}}
+function cancel(e){if(!K10.trav)return;if(e&&e.type==="keydown"&&/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key))return;if(e&&e.target&&e.target.closest&&e.target.closest("#k10row"))return;try{ME.path=[];DEST=null}catch(x){}stop(false)}
+function poll(){const T=K10.trav;if(!T)return;if(!ME.path.length){stop(ME.c===T.c&&ME.r===T.r)}}
+function travel(id){const t=destOf(id);if(!t)return false;try{if(cam.mode!=="follow")setCam("follow");stop(false);if(!go(ME,t))return false;DEST={c:t[0],r:t[1],t:performance.now()};K10.last=id}catch(e){return false}
+ K10.trav={id,name:nameOf(id),c:t[0],r:t[1]};say("Walking to "+K10.trav.name);
+ addEventListener("keydown",cancel,true);addEventListener("pointerdown",cancel,true);iv=setInterval(poll,200);try{cv.focus({preventScroll:true})}catch(e){}return true}
+K10.go=travel;K10.dest=destOf;K10.core=CORE;
+/* ---- More sheet list ---- */
+const css=document.createElement("style");css.id="k10css";
+css.textContent=`#k10row{display:flex;flex-wrap:wrap;gap:6px}
+html #m2p #k10row button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:var(--s2,#232a3d);color:#e6eaf2;font:600 13px system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+html #m2p #k10row button i{display:inline-block;width:3px;height:14px;border-radius:1px}
+html #m2p #k10row button[aria-disabled=true]{opacity:.6;color:#b4bccd;background:var(--s1,#141927)}
+html #m2p #k10row button:focus-visible{outline:2px solid #7fd8ff;outline-offset:2px}
+#m2p h2.k10h{margin-top:12px}`;
+document.head.appendChild(css);
+let n=0;const put=()=>{try{const pn=$("m2p");if(pn&&!$("k10row")){const h=document.createElement("h2");h.className="k10h";h.textContent="Go to room";const g=document.createElement("div");g.className="m2g";g.id="k10row";
+  const add=(id,col,park)=>{const b=document.createElement("button");b.type="button";b.dataset.k10=id;if(park)b.setAttribute("aria-disabled","true");const i=document.createElement("i");i.style.background=col;b.append(i,document.createTextNode(nameOf(id)+(park?" (parked)":"")));g.appendChild(b)};
+  CORE.forEach((C,i)=>add("c:"+i,C[3],false));VEN.forEach(v=>add(v,on(v)?P[v].color:"#5a6274",!on(v)));
+  g.addEventListener("click",e=>{const b=e.target.closest("button[data-k10]");if(!b)return;if(travel(b.dataset.k10)){pn.hidden=true;const mb=$("m2b");if(mb)mb.setAttribute("aria-expanded","false")}});
+  const pg=$("m2g-panels");if(pg&&pg.nextSibling)pn.insertBefore(h,pg.nextSibling),pn.insertBefore(g,h.nextSibling);else{pn.appendChild(h);pn.appendChild(g)}K10.el=g;return}
+ if(pn&&$("k10row"))return}catch(e){}
+ if(++n<40)setTimeout(put,250)};
+put();
+/* ---- minimap gestures (b12): touch long-press 500 ms, desk double-click ---- */
+let mm=0;const hook=()=>{const b=window.B12&&B12.el;if(!b){if(++mm<40)setTimeout(hook,250);return}
+ const tileAt=ev=>{const r=b.getBoundingClientRect();return [Math.floor((ev.clientX-r.left)/r.width*COLS),Math.floor((ev.clientY-r.top)/r.height*ROWS)]};
+ const act=ev=>{const [c,r]=tileAt(ev),id=idAt(c,r);if(id)return travel(id);const t=near(c,r);if(!t)return false;try{if(cam.mode!=="follow")setCam("follow");stop(false);if(!go(ME,t))return false;DEST={c:t[0],r:t[1],t:performance.now()};K10.trav={id:"",name:"here",c:t[0],r:t[1]};addEventListener("keydown",cancel,true);addEventListener("pointerdown",cancel,true);iv=setInterval(poll,200)}catch(e){return false}return true};
+ let lp=0,lpd=0,ptype="mouse",pend=0,pass=0,x0=0,y0=0;
+ b.addEventListener("pointerdown",e=>{ptype=e.pointerType;lpd=0;if(e.pointerType==="mouse")return;x0=e.clientX;y0=e.clientY;clearTimeout(lp);lp=setTimeout(()=>{lpd=1;act({clientX:x0,clientY:y0})},500)});
+ const end=()=>clearTimeout(lp);b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);b.addEventListener("pointerleave",end);
+ b.addEventListener("pointermove",e=>{if(lp&&Math.hypot(e.clientX-x0,e.clientY-y0)>8)end()});
+ b.addEventListener("click",e=>{if(pass){pass=0;return}
+  if(lpd){lpd=0;e.stopImmediatePropagation();e.preventDefault();return}
+  if(ptype!=="mouse")return;/* touch tap passes straight to b12 */
+  e.stopImmediatePropagation();e.preventDefault();
+  if(pend){clearTimeout(pend);pend=0;act(e);return}
+  pend=setTimeout(()=>{pend=0;pass=1;b.click()},260)},true);
+};hook();
+})();
+/* k11 coach (Dec 23 swarm4): first-run coach marks, 4 steps (move, E to use, minimap/overview, menu) as one small bottom-centre card with a 2px accent ring on the control. Shown once (localStorage trib3-k11); "Replay tips" in the More sheet. Never in tour/overview or while a panel is open. Flag ?nok11 */
+const KK11={on:!/[?&]nok11(&|=|$)/.test(location.search),n:0,step:-1};
+window.KK11=KK11;
+(function(){if(!KK11.on)return;
+const $=id=>document.getElementById(id);let seen=0;try{seen=localStorage.getItem("trib3-k11")==="1"}catch(e){}
+const css=document.createElement("style");css.id="k11css";
+css.textContent=`#k11c{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:58;box-sizing:border-box;width:300px;max-width:calc(100vw - 24px);background:var(--s1,#141927);border:1px solid rgba(255,255,255,.08);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);padding:10px 12px;color:#e6eaf2;font:13px/1.4 system-ui,sans-serif;opacity:1;transition:opacity .2s linear}
+#k11c[hidden],#k11r[hidden]{display:none}#k11c.k11x{opacity:0;pointer-events:none}
+#k11c .k11t{font-weight:700;color:#ffd56b;font-size:12px;letter-spacing:.04em;margin-bottom:2px}
+#k11c .k11b{display:flex;gap:8px;margin-top:8px;justify-content:flex-end;align-items:center}#k11c .k11n{flex:1;font-size:12px;color:#c9cfdc}
+#k11c button{min-height:44px;min-width:64px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:var(--s2,#1e2638);color:#f2f5fa;font:600 13px system-ui,sans-serif;cursor:pointer}
+#k11c button.k11p{background:#ffd56b;color:#141927;border-color:#ffd56b}#k11c button:focus-visible{outline:2px solid #7fd8ff;outline-offset:2px}
+#k11r{position:fixed;z-index:57;pointer-events:none;box-sizing:border-box;border:2px solid #ffd56b;border-radius:8px}
+html.t1on #k11c,html.t1on #k11r{display:none!important}`;
+document.head.appendChild(css);
+const card=document.createElement("div");card.id="k11c";card.hidden=true;card.setAttribute("role","group");card.setAttribute("aria-label","Quick tips");
+card.innerHTML='<div class="k11t"></div><div class="k11x2"></div><div class="k11b"><span class="k11n"></span><button type="button" class="k11s">Skip</button><button type="button" class="k11p">Next</button></div>';
+const ring=document.createElement("div");ring.id="k11r";ring.hidden=true;ring.setAttribute("aria-hidden","true");
+document.body.append(card,ring);
+const tt=card.querySelector(".k11t"),bd=card.querySelector(".k11x2"),nn=card.querySelector(".k11n"),bs=card.querySelector(".k11s"),bp=card.querySelector(".k11p");
+const phone=()=>innerWidth<700||matchMedia("(pointer:coarse)").matches;
+const ST=[
+ ["1 of 4 · Move",()=>phone()?"Drag the pad to walk, or tap the map to walk there.":"Walk with the arrow keys or W A S D. Click the map to walk there.",()=>phone()?($("pad")||$("joy")):$("hint")],
+ ["2 of 4 · Use things",()=>phone()?"Stand next to a machine, terminal or arcade and press the A button.":"Stand next to a machine, terminal or arcade and press E.",()=>phone()?$("abtn"):$("hint")],
+ ["3 of 4 · Map",()=>"The small map shows where you are. Tap it, or press M, for the overview.",()=>$("b12map")],
+ ["4 of 4 · Menu",()=>"The cog opens map controls, panels and Replay tips.",()=>$("s2dock")]];
+let shown=false,run=false,tm=0;
+function blocked(){try{if(document.documentElement.classList.contains("t1on"))return true;if(cam.mode!=="follow")return true;
+ for(const id of ["m2p","s2dd","lgd","chatp"]){const el=$(id);if(el&&!el.hidden&&getComputedStyle(el).display!=="none")return true}
+ if(document.querySelector(".modal:not([hidden])"))return true;const iv=$("intro");if(iv&&!iv.hidden&&getComputedStyle(iv).display!=="none")return true}catch(e){return true}return false}
+function place(){const t=ST[KK11.step][2]();let r=null;
+ if(t&&!t.hidden&&!t.classList.contains("b11off")){const b=t.getBoundingClientRect();if(b.width>4&&b.height>4)r=b}
+ if(r){ring.hidden=false;ring.style.left=(r.left-4)+"px";ring.style.top=(r.top-4)+"px";ring.style.width=(r.width+8)+"px";ring.style.height=(r.height+8)+"px"}else ring.hidden=true;
+ let bot=phone()?200:120;if(phone()){const p=$("pad");if(p){const b=p.getBoundingClientRect();if(b.height>20)bot=Math.round(innerHeight-b.top+10)}}
+ {const k9=$("k9b");if(k9&&!k9.hidden&&phone()){const b=k9.getBoundingClientRect();if(b.height>20)bot=Math.max(bot,Math.round(innerHeight-b.top+8))}}/* qa1: stay above the k9 Use button */
+ /* keep the card off the ringed control: if they overlap, lift the card above it */
+ {const sg=$("stage");if(sg&&!phone()){const sb=sg.getBoundingClientRect();card.style.left=Math.round(sb.left+sb.width/2)+"px"}else card.style.left="50%"}
+ card.style.bottom=bot+"px";if(r){const cb=card.getBoundingClientRect();if(cb.top<r.bottom+4&&cb.bottom>r.top-4&&cb.left<r.right&&cb.right>r.left)card.style.bottom=Math.round(innerHeight-r.top+12)+"px"}}
+function render(){const s=ST[KK11.step];tt.textContent=s[0];bd.textContent=s[1]();nn.textContent="";bp.textContent=KK11.step===3?"Done":"Next";card.hidden=false;card.classList.remove("k11x");place();KK11.n++}
+function hideAll(){card.hidden=true;ring.hidden=true;shown=false}
+function finish(){run=false;KK11.step=-1;hideAll();try{localStorage.setItem("trib3-k11","1")}catch(e){}seen=1;if(tm){clearInterval(tm);tm=0}}
+function start(){run=true;KK11.step=0;if(!tm)tm=setInterval(tick,250);tick()}
+function tick(){if(!run)return;const b=blocked();if(b){if(shown)hideAll();return}
+ if(!shown){shown=true;render()}else place()}
+bs.onclick=finish;
+bp.onclick=()=>{if(KK11.step>=3){finish();return}KK11.step++;render()};
+card.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();finish()}});
+addEventListener("resize",()=>{if(shown)place()},{passive:true});
+document.addEventListener("click",e=>{const dock=e.target.closest&&e.target.closest("#s2dock");if(!dock)return;setTimeout(()=>{const dd=$("s2dd");if(!dd||dd.querySelector(".k11m"))return;
+ const b=document.createElement("button");b.type="button";b.className="k11m";b.textContent="\u2753 Replay tips";b.onclick=()=>{dock.click();start()};dd.appendChild(b)},0)},{passive:true,capture:true});
+if(!seen)setTimeout(start,1200);
+})();
+/* k12 comfort (Dec 23 swarm4): "Comfort" group in the More sheet: Calm lights (mirrors wcalm CALM.on, no second state), Reduce camera motion (trib3-k12, read by k6 via window.__k12.reduceCam()), Larger tags (+2px), High-contrast tags. Flag ?nok12 = no DOM, no listeners. DOM built once; state refreshed only when the sheet opens/clicks. */
+const KK12={on:!/[?&]nok12(&|=|$)/.test(location.search)};
+(function(){if(!KK12.on)return;
+const KEY="trib3-k12";let S={cam:0,big:0,hc:0};
+try{const j=JSON.parse(localStorage.getItem(KEY)||"{}");S={cam:j.cam?1:0,big:j.big?1:0,hc:j.hc?1:0}}catch(e){}
+const de=document.documentElement,save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const apply=()=>{de.classList.toggle("k12big",!!S.big);de.classList.toggle("k12hc",!!S.hc);de.classList.toggle("k12cam",!!S.cam)};apply();
+window.__k12={reduceCam:()=>!!S.cam,state:()=>({...S,calm:!!(window.__calm&&window.__calm.CALM.on)})};
+const css=document.createElement("style");css.id="k12css";
+css.textContent=`html.k12big .nt,html.k12big .nt:not(.me){font-size:14px!important}
+html.k12big .nt .u11b{font-size:14px!important}
+html.k12big .nt i{width:9px;height:9px}
+html.k12hc .nt,html.k12hc .nt:not(.me),html.k12hc .nt.guest:not(.me){background:#000!important;color:#fff!important;border:2px solid #fff!important}
+html.k12hc .nt.me,html.k12hc .nt.me:not(.guest){background:#ffe14d!important;color:#000!important;border:2px solid #000!important}
+html.k12hc .nt .u11b.gold{color:#ffe14d!important;text-shadow:none!important}
+html.k12hc .nt .u11b.silver{color:#fff!important}
+#m2p #k12g .btn.sm{min-height:44px;font-size:15px}`;
+document.head.appendChild(css);
+const rows=[["calm","🌙 Calm lights","Calm lights"],["cam","🎥 Reduce camera motion","Reduce camera motion"],["big","🔠 Larger tags","Larger tags"],["hc","◐ High-contrast tags","High-contrast tags"]];
+const btn={};const get=k=>k==="calm"?!!(window.__calm&&window.__calm.CALM.on):!!S[k];
+const sync=()=>{for(const r of rows){const b=btn[r[0]],on=get(r[0]);b.setAttribute("aria-pressed",on);b.textContent=r[1]+": "+(on?"on":"off")}};
+let n=0;const put=()=>{const pn=document.getElementById("m2p");
+ if(!pn){if(++n<40)setTimeout(put,250);return}
+ if(document.getElementById("k12g"))return;
+ const h=document.createElement("h2");h.textContent="Comfort";h.id="k12h";
+ const g=document.createElement("div");g.className="m2g";g.id="k12g";g.setAttribute("role","group");g.setAttribute("aria-labelledby","k12h");
+ for(const r of rows){const b=document.createElement("button");b.type="button";b.className="btn sm";b.dataset.k12=r[0];b.setAttribute("aria-label",r[2]);btn[r[0]]=b;
+  b.onclick=()=>{const k=r[0];if(k==="calm"){try{window.__calm.toggle()}catch(e){}}else{S[k]=S[k]?0:1;save();apply();try{live(r[2]+(S[k]?" on":" off"))}catch(e){}}sync()};g.appendChild(b)}
+ const close=[...pn.children].reverse().find(e=>e.tagName==="BUTTON"&&e.textContent==="Close");
+ pn.insertBefore(h,close||null);pn.insertBefore(g,close||null);sync();
+ const mb=document.getElementById("m2b");if(mb)mb.addEventListener("click",()=>setTimeout(sync,0));
+};
+put();
 })();
 const JOY={on:false,dirs:[],run:false};let RUNKEY=false;
 function keyStep(){const run=JOY.on?JOY.run:RUNKEY;ME.speed=run?0.1:0.058;if(ME.path.length)return;
@@ -7965,7 +8368,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"8dea575",at:"2026-12-23T18:22:57Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"96cae4d",at:"2026-12-23T18:24:03Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
