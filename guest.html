@@ -525,6 +525,12 @@ html body .tick.tk3::before,html body .tick.tk3::after{display:none}
 #shb .oxq li{grid-template-columns:78px minmax(0,1fr) auto}#shb .oxq .who{white-space:normal}#shb .oxq .who span{color:var(--dim)}
 @media (max-width:760px){#shb .wkg{grid-template-columns:1fr}#shiftbtn{max-width:none}}
 </style>
+<style>/* hs1 "Hyperspace sign-in" (display only; class set by script, ?nohs1 = off) */
+.hs1c{position:fixed;left:0;top:0;z-index:0;pointer-events:none;image-rendering:-moz-crisp-edges;image-rendering:pixelated;background:#070a12}
+#lockm.hs1{background:#070a12;-webkit-backdrop-filter:none;backdrop-filter:none;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+body #lockm.hs1 .box{position:relative;z-index:1;width:min(440px,100%);height:auto;min-height:0;max-height:100%;border:1px solid #3d4c68;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 0 0 3px #05070c,0 0 48px 20px rgba(5,7,12,.8)}
+#lockm.hs1 .btn,#lockm.hs1 input{min-height:44px}
+</style>
 <style>/* Captain lock fix (v18a) */
 #lockm{z-index:60}#lockm .pwrow{display:flex;gap:6px;align-items:stretch}#lockm .pwrow input{flex:1;min-width:0}#lockm .pwrow .btn{margin:0;flex:none;min-width:64px}
 </style>
@@ -872,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 09b408a</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build fd79f2a</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -6890,7 +6896,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","09b408a"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","fd79f2a"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -11171,6 +11177,73 @@ document.addEventListener("submit",async e=>{const f=e.target;if(f.id==="tsf")re
     if(db)await db.doc("lock/captain").set({salt,hash}).catch(()=>{});lastSig="";renderAll();live("Passcode saved")}
 });
 document.getElementById("lkc").onclick=()=>{document.getElementById("lockm").hidden=true};
+/* hs1 "Hyperspace sign-in": backdrop for the Captain lock; runs only while the lock is open */
+(()=>{if(/[?&]nohs1(&|=|$)/.test(location.search))return;try{
+function hs1Mount(host,opt){
+ opt=opt||{};
+ const cv=document.createElement("canvas");cv.className="hs1c";cv.setAttribute("aria-hidden","true");
+ host.insertBefore(cv,host.firstChild);
+ const g=cv.getContext("2d");if(!g)return null;
+ const rgb=h=>{const n=parseInt(h.slice(1),16);return (255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0};
+ /* ship palette: --bg/--p1 navy, --sky, --ink, --sun, --coral; three shades each (far, mid, near) */
+ const RAMP=[["#17404a","#2f9aa0","#63e6d6"],["#3a4862","#aeb8c7","#f2f5fa"],["#17404a","#2f9aa0","#63e6d6"],["#1d3a5c","#3d7fb8","#6cc6ff"],["#5a3a1c","#c0782c","#ffa94d"],["#5c2a22","#b84a38","#ff6a4d"]].map(r=>r.map(rgb));
+ const BG=["#2f9aa0","#1f6570","#17404a","#102a3a","#0c1a2a","#090f1c","#070a12","#05070c"].map(rgb),INK=rgb("#f2f5fa"),SKY=rgb("#63e6d6");
+ const RING=[rgb("#123540"),rgb("#1f6570"),rgb("#2f9aa0")];
+ const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ let w=0,h=0,S=4,cx=0,cy=0,rmax=1,img=null,px=null,bg=null,stars=[],F=120,still=false,raf=0,t0=0,last=-1,cur=0;
+ function px1(x,y,c){if(x>=0&&y>=0&&x<w&&y<h)px[y*w+x]=c}
+ function size(){
+  const W=Math.max(1,innerWidth),H=Math.max(1,innerHeight);
+  S=Math.max(3,Math.round(Math.max(W,H)/240));w=Math.ceil(W/S);h=Math.ceil(H/S);
+  cv.width=w;cv.height=h;cv.style.width=w*S+"px";cv.style.height=h*S+"px";
+  cx=w>>1;cy=h>>1;rmax=Math.hypot(cx,cy)+3;
+  img=g.createImageData(w,h);px=new Uint32Array(img.data.buffer);bg=new Uint32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){ /* dithered glow: brightest at the vanishing point */
+   const d=Math.hypot(x-cx,y-cy)/rmax,v=Math.min(6.999,Math.pow(d,.42)*8.6),i=v|0,fr=v-i;
+   bg[y*w+x]=BG[fr*16>BAYER[(y&3)*4+(x&3)]?i+1:i]}
+  let s=0x9e3779b9;const R=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const n=Math.max(90,Math.min(760,w*h/66|0));stars=[];
+  for(let i=0;i<n;i++){const a=R()*Math.PI*2;stars.push({c:Math.cos(a),s:Math.sin(a),k:[1,1,1,2,2,3][R()*6|0],ph:R()*4096|0,col:R()*6|0,big:R()<.22})}
+ }
+ const rad=u=>2+rmax*1.04*u*u*Math.sqrt(u);
+ function draw(f){
+  f=Math.floor(f);px.set(bg);
+  if(!still){ /* tunnel rings: dashed, each turns by one dash per loop */
+   const NR=3;
+   for(let i=0;i<NR;i++){const u=((f%F)/F+i/NR)%1,r=rmax*1.1*Math.pow(u,1.9);if(r<4)continue;
+    const col=RING[u>.6?2:u>.28?1:0],th=u>.6?3:u>.28?2:1,st=Math.ceil(r*7);
+    for(let j=0;j<st;j++){const a=j/st*Math.PI*2,c=Math.cos(a),sn=Math.sin(a);
+     for(let d=0;d<th;d++){const x=Math.round(cx+c*(r+d)),y=Math.round(cy+sn*(r+d));if(d===0||((x+y)&1))px1(x,y,col)}}}}
+  for(const o of stars){ /* integer phase maths: exact repeat every F frames */
+   const u=(((f*o.k)%F)*4096/F+o.ph)%4096/4096,r1=rad(u),R3=RAMP[o.col];
+   if(still){const x=Math.round(cx+o.c*r1),y=Math.round(cy+o.s*r1),c=R3[u>.6?2:u>.25?1:0];px1(x,y,c);if(o.big&&u>.6){px1(x+1,y,R3[1]);px1(x-1,y,R3[1]);px1(x,y+1,R3[1]);px1(x,y-1,R3[1])}continue}
+   const u0=Math.max(0,u-(o.k+2)*5/F*(F>120?2:1)),r0=rad(u0),top=u>.45?2:u>.18?1:0;
+   let x=Math.round(cx+o.c*r0),y=Math.round(cy+o.s*r0);const x1=Math.round(cx+o.c*r1),y1=Math.round(cy+o.s*r1);
+   if((x1<0&&x<0)||(y1<0&&y<0)||(x1>=w&&x>=w)||(y1>=h&&y>=h))continue;
+   const dx=Math.abs(x1-x),dy=Math.abs(y1-y),sx=x<x1?1:-1,sy=y<y1?1:-1,n=Math.max(dx,dy)||1;let e=dx-dy;
+   for(let j=0;j<=n;j++){const q=j/n;px1(x,y,R3[Math.min(top,q>.75?2:q>.35?1:0)]);if(x===x1&&y===y1)break;const e2=2*e;if(e2>-dy){e-=dy;x+=sx}if(e2<dx){e+=dx;y+=sy}}
+   if(top===2&&o.big)px1(x1,y1,INK)}
+  /* core: a small four-point star at the vanishing point, pulsing four times a loop */
+  const p=still?2:[2,3,4,3][Math.floor((f%F)/(F/16))%4];
+  for(let yy=-p-2;yy<=p+2;yy++)for(let xx=-p-2;xx<=p+2;xx++){const m=Math.abs(xx)+Math.abs(yy);if(m<=p-1)px1(cx+xx,cy+yy,INK);else if(m<=p+1||((xx===0||yy===0)&&m<=p+2))px1(cx+xx,cy+yy,SKY)}
+  g.putImageData(img,0,0);cur=f}
+ function tick(now){raf=0;
+  if(!cv.isConnected||document.hidden||(opt.on&&!opt.on()))return;
+  const f=Math.floor((now-t0)/(1000/30));if(f!==last){last=f;draw(f)}
+  raf=requestAnimationFrame(tick)}
+ function start(){
+  if(!cv.isConnected)return;
+  still=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  F=opt.slow&&opt.slow()?240:120;
+  if(!w)size();
+  if(still||(opt.on&&!opt.on())||document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;if(still)draw(41);return}
+  if(!raf){t0=performance.now()-cur*(1000/30);last=-1;raf=requestAnimationFrame(tick)}}
+ let rz=0;addEventListener("resize",()=>{if(!cv.isConnected)return;clearTimeout(rz);rz=setTimeout(()=>{size();draw(still?41:cur);},120)});
+ document.addEventListener("visibilitychange",start);
+ try{matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",start)}catch(e){}
+ cv.__hs1={draw,start,get F(){return F},get still(){return still},get running(){return !!raf},get frame(){return cur},get scale(){return S},stop(){if(raf)cancelAnimationFrame(raf);raf=0},data(){return g.getImageData(0,0,w,h).data}};
+ start();return cv.__hs1}
+const m=document.getElementById("lockm"),H=hs1Mount(m,{on:()=>!m.hidden,slow:()=>{try{return !!CALM.on}catch(e){return false}}});if(!H)return;m.classList.add("hs1");new MutationObserver(()=>H.start()).observe(m,{attributes:true,attributeFilter:["hidden"]})}catch(e){}})();
 function openLock(){const m=document.getElementById("lockm"),i=document.getElementById("lkp"),was=!m.hidden;m.hidden=false;if(!was||document.activeElement!==i)i.focus({preventScroll:true})}
 document.getElementById("lks").onclick=e=>{const i=document.getElementById("lkp"),on=i.type==="password";i.type=on?"text":"password";e.currentTarget.textContent=on?"Hide":"Show";e.currentTarget.setAttribute("aria-pressed",on);i.focus({preventScroll:true})};
 /* Focus the map only when nothing else wants the keyboard (a typed passcode must never end up moving the captain) */
@@ -12873,7 +12946,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"09b408a",at:"2026-12-23T23:15:37Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"fd79f2a",at:"2026-12-23T23:25:56Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
