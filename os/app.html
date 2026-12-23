@@ -1,8 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="theme-color" content="#08080f"><meta name="apple-mobile-web-app-capable" content="yes">
+<script id="trib3-config">/* OPTIONAL Supabase mode. Default is localStorage only. To turn on, set before the app loads:
+window.TRIB3_CONFIG={url:'https://YOUR-PROJECT.supabase.co',anonKey:'YOUR-ANON-KEY'}; */</script>
+<script>(function(){var c=window.TRIB3_CONFIG,o='',cdn='';if(c&&c.url&&c.anonKey){try{o=new URL(c.url).origin;cdn=' https://cdn.jsdelivr.net'}catch(e){}}
+document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\''+cdn+'; style-src \'unsafe-inline\'; img-src data: blob: \'self\'; connect-src '+(o||"'none'")+(cdn?' https://cdn.jsdelivr.net':'')+'; manifest-src \'self\'; worker-src \'self\'; form-action \'none\'; base-uri \'none\'">')})();</script>
+<!-- PWA (from pwa/apple-meta.html). Serve manifest, sw.js and icons from the site root over HTTPS. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c2561f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trib3"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="/icons/icon-192.png">
 <title>TRIB3 OS</title>
 <style>
 /* D1 tokens (inlined; Google Fonts import removed so the file works offline, system fonts fall back) */
@@ -22,14 +30,15 @@ h1{font-size:var(--t3-fs-2xl)}h2{font-size:var(--t3-fs-xl)}h3{font-size:var(--t3
 input,select,textarea{font-size:16px}button,a,[role=button]{touch-action:manipulation}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 button,[role=button],a.t3-btn,input[type=checkbox]{min-height:var(--t3-tap);min-width:var(--t3-tap)}
 .t3-card{background:var(--t3-card);border:1px solid var(--t3-border);border-radius:var(--t3-r-md);padding:var(--t3-s-4)}
-.t3-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--t3-s-2);padding:0 var(--t3-s-5);border:0;border-radius:var(--t3-r-pill);cursor:pointer;background:var(--t3-violet);color:var(--t3-on-accent);font:500 var(--t3-fs-sm)/1 var(--t3-font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform var(--t3-dur) var(--t3-ease)}
+.t3-btn{white-space:normal;text-align:center;padding-top:10px;padding-bottom:10px;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:var(--t3-s-2);padding:0 var(--t3-s-5);border:0;border-radius:var(--t3-r-pill);cursor:pointer;background:var(--t3-violet);color:var(--t3-on-accent);font:500 var(--t3-fs-sm)/1.2 var(--t3-font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform var(--t3-dur) var(--t3-ease)}
 .t3-btn:active{transform:scale(.97)}
 .t3-btn--ghost{background:var(--t3-fill);color:var(--t3-text);border:1px solid var(--t3-edge)}
 .t3-btn--live{background:var(--t3-red)}
 .t3-chip{min-height:var(--t3-tap);padding:0 var(--t3-s-4);border-radius:var(--t3-r-pill);background:var(--t3-fill);color:var(--t3-text);font:inherit;font-size:var(--t3-fs-sm);display:inline-flex;align-items:center;border:1px solid var(--t3-edge);flex:none;cursor:pointer}
 .t3-chip[aria-pressed=true]{background:var(--t3-violet);color:var(--t3-on-accent);border-color:var(--t3-violet)}
 .t3-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;display:flex;background:var(--t3-surface);border-top:1px solid var(--t3-border);padding-bottom:var(--t3-safe-b);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);z-index:5}
-.t3-nav>a{flex:1;min-height:var(--t3-nav-h);display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;color:var(--t3-text-2);font:500 var(--t3-fs-xs)/1 var(--t3-font-mono);text-decoration:none}
+.t3-nav>a{flex:1;min-width:44px;overflow:hidden;min-height:var(--t3-nav-h);display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;color:var(--t3-text-2);font:500 var(--t3-fs-xs)/1 var(--t3-font-mono);text-decoration:none}
+@media (max-width:260px){.t3-nav>a{font-size:0}.t3-nav>a>span{font-size:20px}}
 .t3-nav>a[aria-current=page]{color:var(--t3-violet-text)}
 .t3-avatar{width:56px;height:56px;border-radius:50%;background:var(--t3-grad-avatar);color:#fff;display:grid;place-items:center;font:800 var(--t3-fs-lg) var(--t3-font-display);flex:none}
 .t3-label{font:500 var(--t3-fs-xs)/1.2 var(--t3-font-mono);letter-spacing:var(--t3-ls-label);text-transform:uppercase;color:var(--t3-text-2)}
@@ -74,9 +83,34 @@ label{display:block;margin:14px 0 6px;font-size:var(--t3-fs-sm);color:var(--t3-t
 .pair{display:flex;gap:8px;padding:0 16px;margin-top:12px}.pair>*{flex:1}
 .toast{background:#111;color:#fff;border:1px solid var(--t3-edge);padding:12px 16px;border-radius:12px;font:var(--t3-fs-sm) var(--t3-font-body);max-width:90%}
 #toasts{position:fixed;left:0;right:0;bottom:calc(var(--t3-nav-h) + var(--t3-safe-b) + 12px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:9999}
+/* takeoff theme (matches H-takeoff.html) */
+body.tk-on,body.tk-on html{background:#c24a14}html:has(body.tk-on){background:#c24a14}
+body.tk-on{background-color:#c24a14;background-image:radial-gradient(120% 60% at 20% 0,#c64e17 0,transparent 60%),radial-gradient(100% 50% at 90% 40%,#b8420f 0,transparent 60%);background-attachment:fixed;color:#fff}
+.tk{padding:0 22px 8px;color:#fff}.tk .back{color:#fff;padding:0;margin-left:-4px}
+.tk-top{text-align:center;font-weight:800;letter-spacing:.02em;font-size:15px}.tk-top span{margin:0 8px}
+.tk-pres{text-align:center;letter-spacing:.35em;font-size:13px;margin:18px 0 6px}
+.tk h1.tk-h{font:800 clamp(44px,22vw,92px)/1 -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;text-align:center;letter-spacing:-.04em;text-shadow:0 0 24px #fff6,0 4px 14px #0003}
+.tk-tag{text-align:center;letter-spacing:.24em;font-size:11px;text-transform:uppercase;margin:10px 0 18px}
+.tk .bp{width:100%;display:block;margin:8px 0;filter:drop-shadow(0 0 4px #fffa)}.tk .bp *{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tk-card{border:1.5px solid #fffc;border-radius:14px;padding:16px;margin:16px 0;background-color:#c8501c40;background-image:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:22px 22px}
+.tk-card h2{font:700 12px/1.2 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px}
+.tk-big{font-size:24px;font-weight:800;text-shadow:0 0 12px #fff8}.tk-row{margin-top:6px;font-size:16px;line-height:1.4}
+.tk-pill{display:inline-block;border:1.5px solid #fff;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700;margin-top:10px}
+.tk .t3-btn{background:#fff;color:#c24a14;border:1.5px solid #fff;font-family:inherit;font-weight:800;text-transform:none;letter-spacing:0;font-size:16px;margin-top:8px}
+.tk .t3-btn--ghost{background:transparent;color:#fff}.tk .t3-btn:disabled{opacity:1;color:#fff;background:transparent}
+.tk .muted,.tk-note{color:#fff;font-size:13px;line-height:1.4;margin-top:8px}.tk .t3-card{background:transparent;border-color:#fff8}
+.tk-tix>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #fff5}.tk-tix>div:first-child{border-top:0}
+.tk-foot{text-align:center;font-size:12px;margin:22px 0 8px;line-height:1.5}
+.tk h2,.tk p{color:#fff}
+@media (forced-colors:active){body.tk-on{background:Canvas;color:CanvasText}}
+footer.t3-foot{max-width:520px;margin:0 auto;padding:16px;text-align:center;font-size:var(--t3-fs-sm)}footer.t3-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--t3-violet-text)}body.tk-on footer.t3-foot a{color:#fff}
+.facts{margin:0;padding:0 16px;display:grid;gap:10px}.facts div{background:var(--t3-card);border:1px solid var(--t3-border);border-radius:12px;padding:10px 14px}
+.facts dt{font:500 var(--t3-fs-xs)/1.2 var(--t3-font-mono);letter-spacing:var(--t3-ls-label);text-transform:uppercase;color:var(--t3-text-2);margin-bottom:4px}.facts dd{margin:0}.facts .soon{color:var(--t3-text-2)}
+.steps{padding:0 16px 0 40px;margin:0}.steps li{margin-bottom:10px}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main" tabindex="-1"></main>
+<footer class="t3-foot"><a href="/privacy">Privacy (DRAFT)</a><a href="/terms">Terms (DRAFT)</a></footer>
 <nav class="t3-nav" id="tabs" aria-label="Main"></nav>
 <div id="toasts" role="status" aria-live="polite"></div>
 <script>
@@ -113,11 +147,52 @@ const EVENTS=[
  {id:'takeoff',community:'house-bl3nd',title:'House Bl3nd x MyFlightTours: takeoff',date:'2027-01-16',when:'Sat Jan 16, 2-9 PM',place:'11745 Conner St, Detroit MI 48213. Fully indoors.',price:'Price TBD',ics:{from:'140000',to:'210000',loc:'11745 Conner St, Detroit MI 48213'},desc:'An aviation-themed party. 21+. higher altitude. same energy.'},
  {id:'run-apr',community:'run-club',title:'Run Club: next run',date:'2027-04-24',when:'Late April, date TBD',tentative:true,place:'Location to be announced.',desc:'Run Club is back in late April. The date is not set yet. Tap interested and you hear first.'},
  {id:'s3-first',community:'s3ssions',title:'S3ssions',date:'',when:'Sets coming soon',soon:true,place:'Russell Industrial Center, Detroit.',desc:'S3ssions is coming soon. Sets will show here when they are set.'}];
+
+/* ===== real club text (from club-content.json, inlined). 'unknown' fields show as Coming soon. ===== */
+const CLUB_CONTENT={"run_club":{"source_url":"https://app.notion.com/p/3c18aa5376aa8174af5af02b247699ca","description":{"value":"Community running series. Run #1 and Run #2 are complete. Facilitated by Kyle Cabanas with Move Detroit (Notion, Dec 22 note).","source":"https://app.notion.com/p/3c18aa5376aa8174af5af02b247699ca"},"past_events":[{"name":"Run #1, 5K Royal Oak","date":"Sun Aug 23","cap":50,"attendance":"unknown for display (Notion says about 35; not an exact log, do not show without TRIB3 OK)","source":"https://app.notion.com/p/3c18aa5376aa8174af5af02b247699ca"},{"name":"Run #2, Move Detroit, Royal Oak","date":"Sun Oct 18, 9:00 AM","cap":100,"rain_or_shine":true,"rsvp":"Partiful","attendance":"unknown (not logged yet)","source":"https://app.notion.com/p/3c18aa5376aa8174af5af02b247699ca"}],"next_event":{"value":"unknown (late April per BRIEF; date TBD)","source":"BRIEF.md"},"what_to_bring":{"value":"unknown","source":null},"how_to_join":{"value":"Past runs used Partiful RSVP. No current link or process on the page. Show 'Next run late April, details soon'.","source":"https://app.notion.com/p/3c18aa5376aa8174af5af02b247699ca"},"sponsors":{"value":"LMNT confirmed at last update (Oct 14); final line-up never recorded. Do not show others.","source":"https://app.notion.com/p/3c18aa5376aa8174af5af02b247699ca"}},"house_bl3nd":{"source_url":"https://app.notion.com/p/3c18aa5376aa8166adccfbc643b8046a","description":{"value":"Events, community pop-ups, and a growing partner network across Metro Detroit.","source":"https://app.notion.com/p/3c18aa5376aa8166adccfbc643b8046a"},"past_events":[{"name":"Thanksgiving Eve (with Mady / Marrow)","date":"Wed Nov 25","outcome":"unknown, not logged","source":"https://app.notion.com/p/3c18aa5376aa8166adccfbc643b8046a"},{"name":"Marrow and Midnight Temple events","date":"Sept 12 (profit-share mentioned only)","details":"unknown","source":"https://app.notion.com/p/3c18aa5376aa8166adccfbc643b8046a"},{"note":"Full history lives in the Event Archive subpage, not fetched here","source":"https://app.notion.com/p/3c18aa5376aa81a98b5ae7b01698aab0"}],"next_event":{"name":"takeoff, with MyFlightTours","date":"Sat Jan 16","time":"2-9 PM per BRIEF","place":"11745 Conner St, Detroit (per BRIEF and page)","age":"21+","cap":"300-500, final cap not set","status":"date confirmed with MyFlightTours; hours and cap still being set","source":"https://app.notion.com/p/3c18aa5376aa8166adccfbc643b8046a"},"what_to_bring":{"value":"unknown (21+ means bring ID; this is inference, confirm with TRIB3)","source":null},"how_to_join":{"value":"unknown. No ticket link or signup on the page; prices TBD.","source":null}}};
+const SOON='Coming soon';
+const known=v=>{const t=String(v&&v.value!==undefined?v.value:v??'').trim();return(!t||/^unknown/i.test(t))?null:t};
+const noCite=t=>t.replace(/\s*\((?:Notion|per )[^)]*\)/gi,'').trim();
+function clubFacts(id){const k={'run-club':'run_club','house-bl3nd':'house_bl3nd'}[id],C=k&&CLUB_CONTENT[k],F=[];
+ const past=C?C.past_events.filter(p=>p.name).map(p=>p.name+(p.date?' ('+p.date.replace(/ \(.*$/,'')+')':'')):[];
+ if(id==='run-club'){F.push(['Next run','Late April. Date coming soon.'],['Past runs',past.join('; ')||SOON],['What to bring',known(C.what_to_bring)],['How to join','Next run late April, details soon.'],['Sponsors','LMNT'])}
+ else if(id==='house-bl3nd'){const n=C.next_event;F.push(['Next event',n.name+', '+n.date+', 2-9 PM, 11745 Conner St, Detroit. '+n.age+'.'],['Past events',past.slice(0,2).join('; ')||SOON],['What to bring','A valid ID for 21+ events.'],['How to join',known(C.how_to_join)])}
+ else F.push(['What to bring',null],['How to join',null]);
+ return F}
+const factsHtml=id=>`<h2 class="sec">Details</h2><dl class="facts">${clubFacts(id).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd class="${b?'':'soon'}">${esc(b||SOON)}</dd></div>`).join('')}</dl>`;
+/* ===== tickets (paid-tickets.js inlined). Prices are only recommended, no payment links set, so every tier shows Price TBD. ===== */
+const TIERS=[{name:'Tier 1',price_cents:null,payment_link_url:'',cap:0},{name:'Tier 2',price_cents:null,payment_link_url:'',cap:0},{name:'Tier 3',price_cents:null,payment_link_url:'',cap:0},{name:'Tier 4',price_cents:null,payment_link_url:'',cap:0}];
+const PENDING_KEY='trib3_pending_purchases';
+const isLive=t=>typeof t.payment_link_url==='string'&&/^https:\/\//.test(t.payment_link_url.trim());
+const priceLabel=t=>{if(!isLive(t))return'Price TBD';const c=t.price_cents;if(!Number.isInteger(c)||c<0)return'Price TBD';return c%100===0?'$'+c/100:'$'+(c/100).toFixed(2)};
+function recordPending(t){let l=[];try{l=JSON.parse(localStorage.getItem(PENDING_KEY)||'[]')}catch{l=[]}l.push({tier:t.name,price_cents:t.price_cents??null,status:'pending purchase',at:new Date().toISOString()});try{localStorage.setItem(PENDING_KEY,JSON.stringify(l))}catch{}}
+function renderTickets(box,tiers){box.textContent='';tiers.forEach(t=>{const row=document.createElement('div'),lb=document.createElement('span'),b=document.createElement('button');lb.textContent=t.name+' \u00b7 '+priceLabel(t)+(t.cap?' \u00b7 cap '+t.cap:'');b.type='button';
+ if(isLive(t)){b.textContent='Buy ticket';b.className='t3-btn';b.addEventListener('click',()=>{recordPending(t);const w=window.open(t.payment_link_url.trim(),'_blank','noopener,noreferrer');if(w)w.opener=null})}else{b.textContent='Price TBD';b.className='t3-btn t3-btn--ghost';b.disabled=true}
+ row.append(lb,b);box.append(row)})}
+
+/* ===== optional Supabase mode (adapter interface: init, signIn, signOut, rsvp, flush). Off unless window.TRIB3_CONFIG is set. ===== */
+const CFG=(window.TRIB3_CONFIG&&window.TRIB3_CONFIG.url&&window.TRIB3_CONFIG.anonKey)?window.TRIB3_CONFIG:null;
+const SB=(()=>{const K='trib3.os.sb',a={mode:CFG?'supabase':'local',user:null,queue:[],err:'',client:null};
+ try{const p=JSON.parse(localStorage.getItem(K)||'{}');if(Array.isArray(p.queue))a.queue=p.queue}catch{}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify({queue:a.queue}))}catch{}};
+ const plain=e=>/failed to fetch|network|offline/i.test(String(e&&e.message||e))?'You are offline. We saved it and will send it when you are back.':/row-level|permission|42501|401|403/.test(String(e&&(e.code||e.message)||''))?'You need to sign in as a member to do that.':'Something went wrong. Try again.';
+ a.init=async()=>{if(!CFG)return a;if(a.client)return a;try{const m=await import(CFG.cdn||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');a.client=(m.createClient||m.default.createClient)(CFG.url,CFG.anonKey,{auth:{persistSession:true,detectSessionInUrl:true}});
+  const{data}=await a.client.auth.getSession();a.user=data&&data.session?data.session.user:null;a.client.auth.onAuthStateChange((_e,x)=>{a.user=x?x.user:null;if(a.user)a.flush()});await a.flush()}catch(e){a.client=null;a.err=plain(e)}return a};
+ a.signIn=async email=>{if(!CFG)return{ok:false,message:'Sign in is not turned on yet.'};await a.init();if(!a.client)return{ok:false,message:a.err||plain('network')};if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email||''))return{ok:false,message:'Enter a valid email.'};
+  const{error}=await a.client.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});return error?{ok:false,message:plain(error)}:{ok:true,message:'Check your email for the link.'}};
+ a.signOut=async()=>{if(a.client)await a.client.auth.signOut();a.user=null};
+ a.send=async j=>{const t=a.client.from('rsvps'),k={event_id:j.eventId,member_id:a.user.id};if(j.status!=='going'){const r=await t.update({status:j.status}).eq('event_id',j.eventId).eq('member_id',a.user.id);return r.error}
+  const r=await t.insert({...k,status:'going'});if(r.error&&String(r.error.code)==='23505'){const u=await t.update({status:'going'}).eq('event_id',j.eventId).eq('member_id',a.user.id);return u.error}return r.error};
+ a.flush=async()=>{while(a.client&&a.user&&a.queue.length&&navigator.onLine!==false){const j=a.queue[0];try{const error=await a.send(j);if(error)throw error}catch(e){if(/failed to fetch|network/i.test(String(e&&e.message)))break;a.err=plain(e)}a.queue.shift();save()}};
+ a.rsvp=async(eventId,status='going')=>{if(!CFG)return{ok:true,local:true};a.queue=a.queue.filter(j=>j.eventId!==eventId).concat({eventId,status,at:Date.now()});save();a.init().then(a.flush);return{ok:true,queued:true}};
+ addEventListener('online',()=>{if(CFG)a.flush()});if(CFG)a.init();return a})();
 const SHARE_TEXT=e=>e.title+', '+when(e)+(e.price?'. '+e.price:'')+'. See it on TRIB3.';
 
 /* ===== shared state: one store for every screen ===== */
 const todayStr=()=>new Date().toISOString().slice(0,10);
 const S=createStore('trib3.os.v1',{name:'',email:'',made:todayStr(),clubs:{},rsvps:{},guests:{},interest:{},mems:[],custom:[]});
+/* drop stored memories that do not look like ones this app wrote (blocks tampered src/id) */
+(()=>{const m=S.get().mems,ok=m.filter(x=>x&&typeof x==='object'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.src)&&/^m[a-z0-9]+$/.test(x.id));if(ok.length!==m.length)S.set({mems:ok.map(x=>({id:x.id,src:x.src,tag:String(x.tag||'other'),cap:String(x.cap||'').slice(0,140),at:+x.at||0}))})})();
 const st=()=>S.get();
 const ui={q:'',cat:'',mf:'all',seg:'going',confirm:'',editName:false,pend:null};
 const MAX_MEMS=20;
@@ -145,7 +220,7 @@ const tellMe=(id,label='Tell me when')=>`<button class="t3-btn ${st().interest[i
 
 /* ===== screens ===== */
 let doc='';
-const view=(title,html,after)=>{doc=title;$('#main').innerHTML=html;document.title='TRIB3 OS · '+title;if(after)after()};
+const view=(title,html,after)=>{doc=title;document.body.classList.toggle('tk-on',/^takeoff/.test(title));$('#main').innerHTML=html;document.title='TRIB3 OS · '+title;if(after)after()};
 
 function discoverList(){const q=ui.q.trim().toLowerCase();let L=upcoming();const cc=club(ui.cat);
  if(cc&&cc.soon)return empty(cc.name.replace('Trib3 ','')+' is coming soon.','Get a note when it starts.',tellMe(cc.id));
@@ -163,16 +238,24 @@ function vClubs(){const A=COMMUNITIES.filter(c=>!c.soon),mine=A.filter(c=>st().c
  view('Clubs',hdr('Clubs')+`<h2 class="sec">Your clubs</h2>`+(mine.length?`<ul class="grid2">${mine.map(c=>`<li><a class="card clubc" href="#/clubs/${c.id}"><span class="dot" style="background:${c.color}" aria-hidden="true">${c.emoji}</span><b>${esc(c.name)}</b><span class="muted">${esc(c.blurb)}</span>${pill('Joined','ok')}</a></li>`).join('')}</ul>`:empty('You have not joined a club.','Pick one below to get updates and invites.'))+
  `<h2 class="sec">All clubs</h2><ul class="list">${A.map(clubRow).join('')}${COMMUNITIES.filter(c=>c.soon).map(c=>`<li class="card row" style="opacity:.9"><span class="dot" style="background:${c.color}" aria-hidden="true">${c.emoji}</span><span class="grow"><b>${esc(c.name)}</b><span class="muted">Coming soon</span></span>${tellMe(c.id)}</li>`).join('')}</ul>`)}
 
+const clubAbout=c=>{const k={'run-club':'run_club','house-bl3nd':'house_bl3nd'}[c.id],d=k&&known(CLUB_CONTENT[k].description);return d?noCite(d):c.about};
 function vClub(x){const c=club(x.params.id);if(!c)return view('Club not found',hdr('Club not found')+empty('We cannot find that club.','','<a class="t3-btn" href="#/clubs">Go to Clubs</a>'));
  const j=st().clubs[c.id],evs=upcoming().filter(e=>e.community===c.id),ms=st().mems.filter(m=>m.tag===c.id).slice(0,6);
  let cta;if(c.soon)cta=tellMe(c.id);else if(j&&ui.confirm==='leave:'+c.id)cta=`<div role="group" aria-label="Leave ${esc(c.name)}?"><p><b>Leave ${esc(c.name)}?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('cj','data-a="leave" data-id="'+c.id+'"')}>Leave</button><button class="t3-btn" ${mk('cs','data-a="keep"')}>Stay</button></div></div>`;
  else cta=`<button class="t3-btn block ${j?'t3-btn--ghost':''}" ${mk('cj',`data-a="${j?'leave1':'join'}" data-id="${c.id}" aria-pressed="${!!j}"`)}>${j?'Joined':'Join '+esc(c.name)}</button>`;
  view(c.name,back('/clubs','Clubs')+`<div class="art" style="background:linear-gradient(135deg,${c.color},#08080f);min-height:120px;margin:0 16px;border-radius:16px"><span aria-hidden="true" style="font-size:40px">${c.emoji}</span></div>
 <div class="hd"><h1 id="h1" tabindex="-1">${esc(c.name)}</h1></div><p class="pad muted" style="margin:0 0 12px">${esc(c.blurb)}</p><div class="pad">${cta}</div>
-<h2 class="sec">About</h2><p class="pad" style="margin:0">${esc(c.about)}</p>
+<h2 class="sec">About</h2><p class="pad" style="margin:0">${esc(clubAbout(c))}</p>${factsHtml(c.id)}
 ${c.soon?'':`<h2 class="sec">Upcoming</h2>`+(evs.length?`<ul class="list">${evs.map(e=>evCard(e)).join('')}</ul>`:empty('No events scheduled.','Join to hear first.'))+`<h2 class="sec">Past memories</h2>`+(ms.length?`<ul class="strip">${ms.map(m=>`<li><a href="#/memories/${m.id}"><img src="${m.src}" alt="${esc(m.cap||'Memory')}"></a></li>`).join('')}</ul>`:empty('No memories yet.','Photos from events will show up here.'))}
 <div class="pad" style="margin-top:16px"><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(c.name+' on TRIB3')+'"')}>Share</button></div>`)}
 
+const HELI='<svg class="bp" viewBox="0 0 400 110" role="img" aria-label="Helicopter blueprint"><ellipse cx="105" cy="55" rx="58" ry="26"/><path d="M60 40q40-14 90 0M70 66q35 10 70 0"/><line x1="20" y1="48" x2="300" y2="48"/><path d="M160 52L350 58M350 52v14M330 40l36 8-36 6"/><line x1="75" y1="88" x2="150" y2="88"/><path d="M88 80v8M135 80v8M105 29v-8M60 21h90"/><circle cx="105" cy="55" r="5"/><path d="M345 40v34"/></svg>';
+function takeoffView(e,cta,c){view('takeoff',`<div class="tk">${back('/clubs/house-bl3nd','House Bl3nd')}<div class="tk-top">HOUSE BL3ND<span>x</span>MYFLIGHTTOURS</div><div class="tk-pres">presents</div><h1 id="h1" class="tk-h" tabindex="-1">takeoff</h1><div class="tk-tag">higher altitude. same energy.</div>${HELI}
+<section class="tk-card" aria-label="Flight details"><h2>flight details</h2><div class="tk-big">Saturday, January 16</div><div class="tk-row">2-9 PM</div><div class="tk-row">11745 Conner St<br>Detroit, MI 48213</div><div class="tk-row">Fully indoors. An aviation-themed party.</div><span class="tk-pill">21+ only. Bring a valid ID.</span>
+<button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="takeoff"')}>Add to calendar</button><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(SHARE_TEXT(e))+'"')}>Share</button></section>
+<section class="tk-card" aria-label="RSVP"><h2>i'm coming</h2>${cta}<p class="tk-note">Free RSVP. Saved on this phone only.</p></section>
+<section class="tk-card" aria-label="Tickets"><h2>tickets</h2><div class="tk-big">Price TBD</div><div class="tk-tix" id="tix"></div><p class="tk-note">Prices are not set yet. Your free RSVP does not replace a ticket.</p></section>
+<div class="tk-foot">takeoff is a 21+ event. Valid government ID required at entry.<br>House Bl3nd x MyFlightTours</div></div>`,()=>renderTickets($('#tix'),TIERS))}
 function vEvent(x){const e=evById(x.params.id);if(!e)return view('Event not found',hdr('Event not found')+empty('We cannot find that event.','','<a class="t3-btn" href="#/discover">See what is on</a>'));
  const c=club(e.community),r=st().rsvps[e.id],l=left(e),past=isPast(e),nm=ui.confirm==='cancel:'+e.id;
  let cta;if(past)cta='';else if(r)cta=nm?`<div role="group" aria-label="Cancel your RSVP?"><p><b>Cancel your RSVP?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('rv','data-a="cancel" data-id="'+e.id+'"')}>Cancel RSVP</button><button class="t3-btn" ${mk('rk','data-a="keep"')}>Keep it</button></div></div>`
@@ -181,6 +264,7 @@ function vEvent(x){const e=evById(x.params.id);if(!e)return view('Event not foun
  else if(e.soon)cta=`<button class="t3-btn block ${st().interest[e.id]?'t3-btn--ghost':''}" ${mk('int-'+e.id,`data-a="int" data-id="${e.id}" aria-pressed="${!!st().interest[e.id]}"`)}>${st().interest[e.id]?'We will tell you':'Get notified'}</button>`;
  else if(e.tentative)cta=`<button class="t3-btn block ${st().interest[e.id]?'t3-btn--ghost':''}" ${mk('int-'+e.id,`data-a="int" data-id="${e.id}" aria-pressed="${!!st().interest[e.id]}"`)}>${st().interest[e.id]?'You are interested':'I\'m interested'}</button><p class="muted">Date is not final.</p>`;
  else cta=`<a class="t3-btn block" href="#/events/${esc(e.id)}/rsvp">RSVP</a>`;
+ if(e.id==='takeoff')return takeoffView(e,cta,c);
  view(e.title,back(c?'/clubs/'+c.id:'/discover',c?c.name:'Discover')+`<div class="art" style="background:linear-gradient(135deg,${c?c.color:'#1a0d36'},#08080f);min-height:120px;margin:0 16px;border-radius:16px"><span aria-hidden="true" style="font-size:40px">${c?c.emoji:''}</span></div>
 <div class="hd"><h1 id="h1" tabindex="-1">${esc(e.title)}</h1></div><div class="pad">${c?pill(c.name):''}${e.tentative?pill('Tentative','warn'):''}${past?pill('Past'):''}
 <p><b>${esc(when(e))}</b><br><span class="muted">${esc(e.place)}</span></p>${e.price?`<p><span class="pill warn">${esc(e.price)}</span></p>`:''}${e.ics?`<p><button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="'+esc(e.id)+'"')}>Add to calendar</button></p>`:''}${l!==null?`<p class="muted">${Math.max(l,0)} spots left</p>`:''}<p>${esc(e.desc)}</p>${cta}
@@ -193,7 +277,7 @@ function vRsvp(x){const e=evById(x.params.id);if(!e||e.soon||e.tentative||st().r
 
 function vMemories(){const A=COMMUNITIES.filter(c=>!c.soon),L=st().mems.filter(m=>ui.mf==='all'||m.tag===ui.mf);
  view('Memories',hdr('Memories','<a class="t3-btn" href="#/memories/new">Add a memory</a>')+`<div class="chips" role="group" aria-label="Filter memories"><button class="t3-chip" ${mk('mf-all','data-a="mf" data-id="all" aria-pressed="'+(ui.mf==='all')+'"')}>All</button>${A.map(c=>`<button class="t3-chip" ${mk('mf-'+c.id,`data-a="mf" data-id="${c.id}" aria-pressed="${ui.mf===c.id}"`)}>${esc(c.name)}</button>`).join('')}</div>`+
- (L.length?`<p class="pad muted">Only you can see these on this phone.</p><ul class="photos">${L.map(m=>`<li><a href="#/memories/${m.id}" aria-label="${esc((m.cap||'Memory')+', '+(club(m.tag)||{name:'Other'}).name)}"><img src="${m.src}" alt=""></a></li>`).join('')}</ul>`
+ (L.length?`<p class="pad muted">Only you can see these on this phone. Add TRIB3 to your Home Screen to keep them.</p><ul class="photos">${L.map(m=>`<li><a href="#/memories/${m.id}" aria-label="${esc((m.cap||'Memory')+', '+(club(m.tag)||{name:'Other'}).name)}"><img src="${m.src}" alt=""></a></li>`).join('')}</ul>`
   :st().mems.length?empty('No '+(club(ui.mf)||{name:''}).name+' memories yet.',''):empty('No memories yet.','Photos and clips from TRIB3 events live here.','<a class="t3-btn" href="#/memories/new">Add a memory</a>')))}
 function vMemNew(){ui.pend=null;view('Add a memory',back('/memories','Memories')+hdr('Add a memory')+`<div class="pad"><p class="muted">Only you can see this on this phone.</p>
 <button class="t3-btn t3-btn--ghost block" id="pick" type="button">Choose photo</button><input type="file" id="file" accept="image/*" hidden><div id="prev" style="margin-top:12px"></div>
@@ -202,11 +286,11 @@ function vMemNew(){ui.pend=null;view('Add a memory',back('/memories','Memories')
 <label style="display:flex;gap:10px;align-items:flex-start;color:var(--t3-text)"><input type="checkbox" id="mok"><span>I took this photo or have permission to use it, and the people in it are OK with it.</span></label>
 <p class="err" id="merr" role="alert"></p><button class="t3-btn block" id="msave" type="submit" disabled>Save memory</button></form></div>`,()=>{
  const chk=()=>$('#msave').disabled=!(ui.pend&&$('#mok').checked);$('#mok').onchange=chk;$('#pick').onclick=()=>$('#file').click();
- $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){$('#merr').textContent='Please choose a photo.';return}
+ $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){$('#merr').textContent='Please choose a photo.';return}
   if(f.size>25e6){$('#merr').textContent='That file is too big. Max 25 MB.';return}
   const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
    c.getContext('2d').drawImage(im,0,0,c.width,c.height);ui.pend=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(url);$('#prev').innerHTML=`<img class="big" style="max-height:260px" src="${ui.pend}" alt="Preview of your photo">`;$('#merr').textContent='';chk()};
-  im.onerror=()=>{$('#merr').textContent='Could not read that photo. Try another.'};im.src=url}})}
+  im.onerror=()=>{URL.revokeObjectURL(url);$('#merr').textContent='Could not read that photo. Try another.'};im.src=url}})}
 function vMem(x){const all=st().mems,i=all.findIndex(m=>m.id===x.params.id),m=all[i];if(!m)return view('Memory not found',back('/memories','Memories')+hdr('Memory not found')+empty('That memory is gone.','','<a class="t3-btn" href="#/memories">See memories</a>'));
  const c=club(m.tag),n=all.length;view('Memory',back('/memories','Memories')+hdr(m.cap||'Memory')+`<div class="pad"><img class="big" src="${m.src}" alt="${esc(m.cap||'Memory from '+(c?c.name:'TRIB3'))}"><p class="muted">${esc(c?c.name:'Other')} · ${new Date(m.at).toLocaleDateString()}</p>
 <div class="pair" style="padding:0"><a class="t3-btn t3-btn--ghost" href="#/memories/${all[(i+n-1)%n].id}">Previous</a><a class="t3-btn t3-btn--ghost" href="#/memories/${all[(i+1)%n].id}">Next</a></div>
@@ -224,8 +308,9 @@ function vProfile(){const s=st(),ini=(s.name.trim()[0]||'?').toUpperCase();
  `<h2 class="sec">Settings</h2><ul class="list"><li><a class="card row" href="#/profile/host"><span class="grow"><b>Host tools</b><span class="muted">Create events, manage guests</span></span></a></li>
 <li><button class="card row t3-btn--ghost" style="width:100%;text-align:left;font:inherit;color:inherit" ${mk('en','data-a="editname"')}><span class="grow"><b>Edit name</b></span></button></li>
 <li><button class="card row" style="width:100%;text-align:left;font:inherit;color:inherit" ${mk('ex','data-a="export"')}><span class="grow"><b>Download my data</b></span></button></li>
-<li><a class="card row" href="#/profile/clear"><span class="grow"><b>Clear data on this phone</b></span></a></li></ul>
-<p class="pad muted">Your details stay on this phone.<br>About TRIB3: a membership app for TRIB3 communities. Version 0.2 MVP.</p>`)}
+<li><a class="card row" href="#/profile/install"><span class="grow"><b>Install on your phone</b><span class="muted">Add TRIB3 to your Home Screen</span></span></a></li>
+${SB.mode==='supabase'?`<li><form class="card row" data-form="signin" novalidate><span class="grow"><label for="se" class="sr">Email to sign in</label><input id="se" type="email" autocomplete="email" placeholder="Email to sign in"><span class="err" id="serr" role="alert"></span></span><button class="t3-btn" type="submit">Sign in</button></form></li>`:''}<li><a class="card row" href="#/profile/clear"><span class="grow"><b>Clear data on this phone</b></span></a></li></ul>
+<p class="pad muted">Your details stay on this phone.<br>About TRIB3: a membership app for TRIB3 communities. Version 0.3 MVP.</p>`)}
 function vClear(){view('Clear data',back('/profile','Profile')+hdr('Clear data')+`<p class="pad">Delete your RSVPs and memories from this phone?</p><div class="pair"><button class="t3-btn t3-btn--ghost" ${mk('cl','data-a="clear"')}>Delete</button><a class="t3-btn" href="#/profile">Cancel</a></div>`)}
 
 /* host tools */
@@ -237,28 +322,55 @@ function vHost(){const E=sortEv(allEvents());
 function vHostEv(x){const e=evById(x.params.id);if(!e)return view('Event not found',back('/profile/host','Host tools')+hdr('Event not found'));
  const G=guestsOf(e.id),n=G.length,ci=G.filter(g=>g.in).length,pct=e.cap?Math.min(100,Math.round(n/e.cap*100)):0;
  view(e.title,back('/profile/host','Host tools')+hdr(e.title)+`<div class="pad"><p class="muted">${esc(when(e))}</p>${e.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<p class="muted" id="counts">${n}${e.cap?' of '+e.cap+' spots taken':' RSVPs'} · ${ci} checked in${e.cap&&n>=e.cap?' · Full':''}</p>
-<form data-form="guest" data-id="${esc(e.id)}" novalidate><label for="gn">Guest name</label><input id="gn" aria-describedby="counts" type="text"><button class="t3-btn block" style="margin-top:8px" type="submit">Add guest</button></form>
+<form data-form="guest" data-id="${esc(e.id)}" novalidate><label for="gn">Guest name</label><input id="gn" aria-describedby="counts" type="text" maxlength="60"><button class="t3-btn block" style="margin-top:8px" type="submit">Add guest</button></form>
 <div style="margin-top:12px">${n?G.map((g,i)=>`<div class="guest"><span>${esc(g.name)}${g.me?' (you)':''}</span><button class="t3-btn ${g.in?'':'t3-btn--ghost'}" ${mk('ci'+i,`data-a="ci" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="${!!g.in}" aria-label="Check in ${esc(g.name)}"`)}>${g.in?'In':'Check in'}</button><button class="t3-btn t3-btn--ghost" ${mk('rm'+i,`data-a="rmg" data-id="${esc(e.id)}" data-i="${i}" aria-label="Remove ${esc(g.name)}"`)}><span aria-hidden="true">×</span></button></div>`).join(''):'<p class="muted">No RSVPs yet. Add guests as they sign up.</p>'}</div>
 <div class="stack" style="margin-top:16px"><button class="t3-btn t3-btn--ghost block" ${mk('csv','data-a="csv" data-id="'+esc(e.id)+'"')}>Download guest list (CSV)</button>${e.custom?(ui.confirm==='del:'+e.id?`<div role="group" aria-label="Delete this event?"><p><b>Delete this event?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('dv','data-a="delev" data-id="'+esc(e.id)+'"')}>Delete</button><button class="t3-btn" ${mk('dk','data-a="keep"')}>Keep it</button></div></div>`:`<button class="t3-btn t3-btn--ghost block" ${mk('dv','data-a="delev1" data-id="'+esc(e.id)+'"')}>Delete event</button>`):''}</div></div>`)}
+
+
+/* Install help sheet (text from pwa/INSTALL.md) */
+function vInstall(){const on=window.navigator.standalone===true;
+ view('Install',back('/profile','Profile')+hdr('Put Trib3 on your Home Screen')+`<div class="pad">${on?'<p><b>You are already using TRIB3 from your Home Screen.</b></p>':''}<ol class="steps" style="padding-left:20px"><li>Open this page in Safari. Opened from Instagram or a chat? Tap the compass or the three dots, then "Open in Safari".</li><li>Tap the Share button at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Keep "Open as Web App" on, then tap <b>Add</b>.</li></ol>
+<p>Open Trib3 from your Home Screen. Notifications only work from there.</p><p class="muted">If the Share list is long, swipe up in the sheet to find Add to Home Screen. Other iOS browsers also use Share, then Add to Home Screen (iOS 16.4 and up). Safari is the safest.</p></div>`)}
+
+/* First-run onboarding (same keys as I-onboarding: trib3.os.v1 + trib3.onboarded) */
+const OB_CL=[['run-club','Run Club'],['house-bl3nd','House Bl3nd'],['s3ssions','S3ssions'],['pilates','Pilates',1],['golf','Golf',1]];
+const ob={step:0,name:'',sel:new Set(),rem:false};
+const onboarded=()=>{try{return!!localStorage.getItem('trib3.onboarded')}catch{return true}};
+const markOb=v=>{try{localStorage.setItem('trib3.onboarded',v)}catch{}};
+function vWelcome(){const n=ob.step,b=(t,a,id,x='')=>`<button class="t3-btn block ${x}" ${mk('ob'+a+(id||''),`data-a="${a}"${id!==undefined?` data-id="${id}"`:''}`)}>${t}</button>`;let h;
+ if(n===0)h=`<h1 id="h1" tabindex="-1">Welcome to TRIB3</h1><p class="muted">Run, dance, move, play. Join the clubs you're into.</p><div class="stack">${b('Get started','obgo',1)}${b('Just looking? Browse first','obskip','','t3-btn--ghost')}</div>`;
+ else if(n===1)h=`<h1 id="h1" tabindex="-1">What should we call you?</h1><p class="muted">Just a first name is fine. You can change it later.</p><label for="obn">Your name</label><input id="obn" type="text" autocomplete="given-name" maxlength="40" placeholder="First name" value="${esc(ob.name)}"><p class="err" id="oerr" role="alert"></p>${b('Next','obnext')}`;
+ else if(n===2)h=`<h1 id="h1" tabindex="-1">Pick your clubs</h1><p class="muted">Choose any. Leave anytime.</p><div class="chips" style="flex-wrap:wrap;padding:0 0 12px">${OB_CL.map(([id,nm,soon])=>`<button class="t3-chip" ${mk('oc'+id,`data-a="obchip" data-id="${id}" aria-pressed="${ob.sel.has(id)}"`)}>${esc(nm)}${soon?' (soon)':''}</button>`).join('')}</div>${b('Next','obgo',3)}${b('Skip for now','obgo',3,'t3-btn--ghost')}`;
+ else if(n===3)h=`<h1 id="h1" tabindex="-1">Event reminders</h1><p class="muted">Off unless you say yes. Only for clubs you join.</p><div class="t3-card row"><span class="grow"><b>Remind me about events</b><span class="muted">Only your clubs. Never spam.</span></span><button class="t3-btn t3-btn--ghost" ${mk('obrem','data-a="obrem" aria-pressed="'+ob.rem+'" aria-label="Reminders"')}>${ob.rem?'On':'Off'}</button></div><div class="stack" style="margin-top:16px">${b('Join on this phone','obfin')}${b('Back','obgo',1,'t3-btn--ghost')}</div>`;
+ else h=`<h1 id="h1" tabindex="-1">You're in, ${esc(ob.name)}.</h1><p class="muted">${ob.sel.size?'You joined '+[...ob.sel].map(i=>OB_CL.find(x=>x[0]===i)[1]).join(', ')+'.':'Browse clubs any time.'}</p><a class="t3-btn block" href="#/discover">Open TRIB3</a>`;
+ view('Welcome',`<div class="pad" style="padding-top:28px"><div class="bar" aria-hidden="true"><i style="width:${Math.min(n,3)*33+1}%"></i></div>${h}</div>`)}
+function obAct(a,id,b){const rd=()=>{const el=document.getElementById('obn');if(el)ob.name=el.value};rd();
+ if(a==='obgo'){ob.step=+id}else if(a==='obskip'){markOb('skipped');router.go('/discover');return}
+ else if(a==='obnext'){if(!ob.name.trim()){document.getElementById('oerr').textContent='Add a name to continue, or go back and browse first.';return}ob.step=2}
+ else if(a==='obchip'){ob.sel.has(id)?ob.sel.delete(id):ob.sel.add(id)}else if(a==='obrem'){ob.rem=!ob.rem}
+ else if(a==='obfin'){const s=st(),clubs={...s.clubs},interest={...s.interest};ob.sel.forEach(i=>{const c=OB_CL.find(x=>x[0]===i);if(c[2])interest[i]=true;else clubs[i]=todayStr()});if(ob.rem)interest._reminders=true;
+  if(!S.set({name:ob.name.trim().slice(0,40),made:s.made||todayStr(),clubs,interest})){toast('Could not save on this phone.');return}markOb('1');ob.step=4}
+ redo()}
 
 /* ===== router + focus handling ===== */
 let lastPath=null;
 const notFound=()=>view('Not found',hdr('Not found')+empty('That page does not exist.','','<a class="t3-btn" href="#/discover">Go to Discover</a>'));
 const routes={'/':()=>vDiscover(),'/discover':()=>vDiscover(),'/clubs':()=>vClubs(),'/clubs/:id':vClub,'/events/:id':vEvent,'/events/:id/rsvp':vRsvp,'/memories':()=>vMemories(),'/memories/new':()=>vMemNew(),'/memories/:id':vMem,
- '/profile':()=>vProfile(),'/profile/clear':()=>vClear(),'/profile/host':()=>vHost(),'/profile/host/:id':vHostEv,'*':notFound};
+ '/profile':()=>vProfile(),'/profile/clear':()=>vClear(),'/profile/install':()=>vInstall(),'/welcome':()=>vWelcome(),'/profile/host':()=>vHost(),'/profile/host/:id':vHostEv,'*':notFound};
 const TAB={discover:'/',clubs:'/clubs',memories:'/memories',profile:'/profile'};
 const router=createRouter(Object.fromEntries(Object.entries(routes).map(([p,h])=>[p,ctx=>{
  const key=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.k,same=ctx.path===lastPath;
- if(!same)ui.confirm='';h(ctx);paintNav(ctx.path);
+ if(!same)ui.confirm='';if(lastPath==='/welcome'&&ctx.path!=='/welcome'&&!onboarded())markOb('skipped');h(ctx);paintNav(ctx.path);
  if(same&&key){const el=document.querySelector('[data-k="'+key+'"]');if(el)el.focus({preventScroll:true})}
  else if(!same){lastPath=ctx.path;scrollTo(0,0);const h1=$('#h1');if(h1)h1.focus({preventScroll:true})}}])));
 function paintNav(path){const seg=path.split('/')[1]||'discover';const on=seg==='events'?'discover':seg;
  $('#tabs').innerHTML=[['discover','Discover','🧭'],['clubs','Clubs','👥'],['memories','Memories','📷'],['profile','Profile','🙂']].map(([k,l,i])=>`<a href="#${TAB[k]==='/'?'/discover':TAB[k]}" ${on===k?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</a>`).join('')}
 const redo=()=>router.run();
-const dl=(name,type,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
+const dl=(name,type,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 
 /* ===== actions ===== */
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,s=st();
+ if(a.startsWith('ob')){obAct(a,id,b);return}
  if(a==='cat'){ui.cat=ui.cat===id?'':id;redo()}
  else if(a==='clearq'){ui.q='';redo()}
  else if(a==='mf'){ui.mf=id;redo()}else if(a==='seg'){ui.seg=id;redo()}
@@ -268,7 +380,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
  else if(a==='leave1'){ui.confirm='leave:'+id;redo()}
  else if(a==='leave'){const c={...s.clubs};delete c[id];S.set({clubs:c});ui.confirm='';toast('You left '+club(id).name+'.');redo()}
  else if(a==='cancel1'){ui.confirm='cancel:'+id;redo()}
- else if(a==='cancel'){const r={...s.rsvps},g={...s.guests};delete r[id];g[id]=(g[id]||[]).filter(x=>!x.me);S.set({rsvps:r,guests:g});ui.confirm='';toast('RSVP cancelled.');redo()}
+ else if(a==='cancel'){const r={...s.rsvps},g={...s.guests};delete r[id];g[id]=(g[id]||[]).filter(x=>!x.me);S.set({rsvps:r,guests:g});SB.rsvp(id,'cancelled');ui.confirm='';toast('RSVP cancelled.');redo()}
  else if(a==='ics'){const e=evById(id);if(!e||!e.date)return;const d=e.date.replace(/-/g,''),x=e.ics,ic=t=>String(t).replace(/[\\,;]/g,' ').replace(/[\r\n]+/g,' ');
   dl('trib3-'+id+'.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRIB3//OS//EN','BEGIN:VEVENT','UID:'+id+'@trib3','DTSTAMP:'+d+'T000000',x?'DTSTART:'+d+'T'+x.from:'DTSTART;VALUE=DATE:'+d,x?'DTEND:'+d+'T'+x.to:'','SUMMARY:'+ic(e.title),x?'LOCATION:'+ic(x.loc):'','DESCRIPTION:'+ic(e.desc),'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n')+'\r\n');toast('Calendar file downloaded.')}
  else if(a==='share'){const t=b.dataset.t;(async()=>{try{if(navigator.share)await navigator.share({title:'TRIB3',text:t,url:location.href.split('#')[0]});else{await navigator.clipboard.writeText(t+' '+location.href.split('#')[0]);toast('Invite copied.')}}catch(err){if(err&&err.name==='AbortError')return;toast('Could not share. Try again.')}})()}
@@ -276,19 +388,20 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
  else if(a==='delmem'){S.set({mems:s.mems.filter(m=>m.id!==id)});ui.confirm='';toast('Memory deleted.');router.go('/memories',1)}
  else if(a==='editname'){ui.editName=!ui.editName;redo()}
  else if(a==='export'){dl('trib3-my-data.json','application/json',JSON.stringify(s,null,2))}
- else if(a==='clear'){S.reset();toast('Cleared from this phone.');router.go('/profile',1)}
+ else if(a==='clear'){S.reset();try{localStorage.removeItem('trib3.onboarded');localStorage.removeItem(PENDING_KEY)}catch{}toast('Cleared from this phone.');router.go('/profile',1)}
  else if(a==='ci'){const g=guestsOf(id).map((x,i)=>i==b.dataset.i?{...x,in:!x.in}:x);S.set({guests:{...s.guests,[id]:g}});redo()}
  else if(a==='rmg'){const g=guestsOf(id),x=g[b.dataset.i],r={...s.rsvps};if(x&&x.me)delete r[id];S.set({guests:{...s.guests,[id]:g.filter((_,i)=>i!=b.dataset.i)},rsvps:r});redo()}
  else if(a==='csv'){const e=evById(id),q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};dl(e.title.replace(/\W+/g,'-').toLowerCase()+'-rsvps.csv','text/csv',[['name','checked_in','event','date'],...guestsOf(id).map(g=>[g.name,g.in?'yes':'no',e.title,e.date])].map(r=>r.map(q).join(',')).join('\n'))}
  else if(a==='delev1'){ui.confirm='del:'+id;redo()}
  else if(a==='delev'){const r={...s.rsvps},g={...s.guests};delete r[id];delete g[id];S.set({custom:s.custom.filter(e=>e.id!==id),rsvps:r,guests:g});ui.confirm='';toast('Event deleted.');router.go('/profile/host',1)}});
 document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-form]');if(!f)return;ev.preventDefault();const k=f.dataset.form,s=st(),v=i=>(document.getElementById(i)||{}).value||'';
+ if(k==='signin'){SB.signIn(v('se').trim()).then(r=>{if(r.ok)toast(r.message);else $('#serr').textContent=r.message});return}
  if(k==='name'){const n=v('pn').trim();if(!n){$('#perr').textContent='Add your name.';$('#pn').setAttribute('aria-invalid','true');return}S.set({name:n});ui.editName=false;toast('Saved.');redo()}
  else if(k==='rsvp'){const e=evById(f.dataset.id),n=v('rn').trim(),m=v('re').trim(),er=$('#rerr');
   if(!n){er.textContent='Add your name.';$('#rn').focus();return}if(!/^\S+@\S+\.\S+$/.test(m)){er.textContent='Check your email address.';$('#re').focus();return}
   const l=left(e);if(l!==null&&l<=0){er.textContent='This event just filled up.';return}
   const code='T3-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
-  if(S.set({name:s.name||n,email:m,rsvps:{...s.rsvps,[e.id]:{name:n,code,at:Date.now()}},guests:{...s.guests,[e.id]:[...guestsOf(e.id),{name:n,in:false,me:true}]}})){toast('You are in. Saved on this phone.');router.go('/events/'+e.id,1)}else er.textContent='Could not save your RSVP. Try again.'}
+  if(S.set({name:s.name||n,email:m,rsvps:{...s.rsvps,[e.id]:{name:n,code,at:Date.now()}},guests:{...s.guests,[e.id]:[...guestsOf(e.id),{name:n,in:false,me:true}]}})){SB.rsvp(e.id);toast('You are in. Saved on this phone.');router.go('/events/'+e.id,1)}else er.textContent='Could not save your RSVP. Try again.'}
  else if(k==='mem'){const er=$('#merr');if(s.mems.length>=MAX_MEMS){er.textContent='Limit of '+MAX_MEMS+' reached. Delete one first.';return}if(!ui.pend||!$('#mok').checked)return;
   const m={id:'m'+Date.now().toString(36),src:ui.pend,tag:v('mt'),cap:v('mc').trim(),at:Date.now()};
   if(S.set({mems:[m,...s.mems]})){ui.pend=null;toast('Saved on this phone.');router.go('/memories',1)}else er.textContent='Not enough storage on this phone. Delete a memory and retry.'}
@@ -297,5 +410,7 @@ document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-form]')
   if(S.set({custom:[...s.custom,e]})){toast('Event saved. It now shows in Discover.');router.go('/profile/host/'+e.id,1)}else er.textContent='Could not save. Try again.'}
  else if(k==='guest'){const n=v('gn').trim(),id=f.dataset.id,e=evById(id);if(!n)return;if(e.cap&&guestsOf(id).length>=e.cap){$('#counts').textContent='This event is full.';return}
   S.set({guests:{...s.guests,[id]:[...guestsOf(id),{name:n,in:false}]}});redo()}});
+if(!onboarded()&&!st().name&&(location.hash===''||location.hash==='#/'))location.replace('#/welcome');
 router.start();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').then(reg=>reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('Update ready. Reload to refresh.',8000)})})).catch(()=>{})});
 </script></body></html>
