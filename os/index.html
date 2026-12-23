@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1020"><meta name="robots" content="noindex">
+<title>TRIB3 OS (MVP)</title>
+<style>
+:root{--bg:#0f1020;--card:#1a1b30;--ink:#f1f1f8;--mute:#9a9cb8;--acc:#6366f1;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:84px}
+header{padding:18px 16px 6px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}.tag{font-size:11px;color:var(--mute)}
+main{padding:8px 16px;max-width:560px;margin:auto}
+h2{font-size:15px;color:var(--mute);margin:20px 0 8px;font-weight:600}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:8px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.on{background:var(--ok);color:#052}.ghost{background:transparent;border:1px solid #33355a;color:var(--mute)}
+small{color:var(--mute)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid div{background:var(--card);border-radius:12px;padding:18px 6px;text-align:center;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#14152a;border-top:1px solid #26284a;padding:6px 0 max(8px,env(safe-area-inset-bottom))}
+nav a{flex:1;text-align:center;font-size:11px;color:var(--mute);text-decoration:none;padding:4px}nav a.cur{color:#fff}nav span{display:block;font-size:20px}
+.src{margin-top:18px;font-size:13px}.src a{color:#a5b4fc}
+</style></head><body>
+<header><h1>TRIB3 OS</h1><span class="tag">MVP · local preview</span></header>
+<main id="v"></main>
+<nav id="n"></nav>
+<script>
+// Content mirrors the Notion "Trib3 OS — App Mockup" (screens: Discover, Communities, Experiences, Memories, Profile).
+const N="https://app.notion.com/p/";
+const MOCK=N+"3c78aa5376aa81f3b94ddb1204c7f5d0";
+const S={
+ discover:{i:"🏠",t:"Discover",n:N+"3c78aa5376aa819cbd66d1d892d34a09"},
+ clubs:{i:"🫂",t:"Clubs",n:N+"3c78aa5376aa81fdab98d36da3959a1d"},
+ exp:{i:"🎟️",t:"Events",n:N+"3c78aa5376aa81e1887bc406f87837fb"},
+ mem:{i:"🎥",t:"Memories",n:N+"3c78aa5376aa815c9b94c22f1a22cddc"},
+ me:{i:"👤",t:"Profile",n:N+"3c78aa5376aa81e5b7f1c6bf66e19aea"}};
+const EVENTS=[
+ {id:"rc2",i:"🏃",t:"Run Club #2",d:"Sun Oct 18, 9:00 AM · Move Detroit, Royal Oak · free · cap 100",a:"RSVP"},
+ {id:"hb",i:"🏠",t:"House Bl3nd — Lunar New Year",d:"Feb 6, 2027 (tentative)",a:"Interested"},
+ {id:"s3",i:"🎙️",t:"S3ssions — Intimate Sets",d:"Coming soon at Russell",a:"Get notified"}];
+const CLUBS=[{id:"run",i:"🏃",t:"Run Club"},{id:"hb",i:"🏠",t:"House Bl3nd Community"},{id:"pil",i:"🧘",t:"Trib3 Pilates",soon:1},{id:"golf",i:"⛳",t:"Trib3 Golf",soon:1}];
+const MEM=["📸 House Bl3nd 001","📸 House Bl3nd 002","📸 House Bl3nd 003","🎞️ Unsanctioned","🎞️ Run Club #1","➕ More"];
+let st=JSON.parse(localStorage.t3os||'{"ev":{},"cl":{"run":1}}');
+const save=()=>localStorage.t3os=JSON.stringify(st);
+const el=(h)=>h;const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function view(k){let h="";
+ if(k=="discover"){h+="<h2>✨ Happening soon</h2>"+EVENTS.map(e=>card(e)).join("")+
+  "<h2>🏷️ Browse</h2><div class=grid><div>🎉 Events</div><div>✈️ Travel</div><div>🏃 Run Club</div><div>🧘 Pilates</div><div>⛳ Golf</div></div>";}
+ if(k=="clubs"){h+="<h2>Your clubs</h2>"+CLUBS.map(c=>`<div class="card row"><span>${c.i} <b>${esc(c.t)}</b>${c.soon?" <small>coming soon</small>":""}</span>${c.soon?"":`<button data-c="${c.id}" class="${st.cl[c.id]?"on":""}">${st.cl[c.id]?"Joined":"Join"}</button>`}</div>`).join("");}
+ if(k=="exp"){h+="<h2>Upcoming</h2>"+EVENTS.map(e=>card(e)).join("")+"<h2>My RSVPs</h2>"+(EVENTS.filter(e=>st.ev[e.id]).map(e=>`<div class=card>${e.i} ${esc(e.t)}</div>`).join("")||"<small>None yet.</small>")+
+  "<div class=card><small>Ticketing and host tools are concept only. RSVPs run on Partiful today.</small></div>";}
+ if(k=="mem"){h+="<h2>360 storytelling</h2><div class=grid>"+MEM.map(m=>`<div>${m}</div>`).join("")+"</div><div class=card><small>Backed by the Trib3 Media branch. Real event media is not connected yet.</small></div>";}
+ if(k=="me"){h+=`<div class=card><b>Member</b><br><small>Founding member</small></div><div class=grid><div><b>${Object.keys(st.cl).length}</b><br>Clubs</div><div><b>${Object.keys(st.ev).length}</b><br>Events</div><div><b>0</b><br>Memories</div></div><h2>Badges (concept)</h2><div class=grid><div>🏅 First 5K</div><div>🔥 Streak</div><div>🌟 Founding</div></div><p><button class=ghost id=rs>Reset local data</button></p>`;}
+ h+=`<div class=src>Mockup in Notion: <a href="${S[k].n}" target=_blank rel=noopener>${S[k].t} screen</a> · <a href="${MOCK}" target=_blank rel=noopener>App Mockup hub</a></div>`;
+ return h}
+function card(e){const on=st.ev[e.id];return `<div class=card><div class=row><div>${e.i} <b>${esc(e.t)}</b><br><small>${esc(e.d)}</small></div><button data-e="${e.id}" class="${on?"on":""}">${on?"✓ "+e.a:e.a}</button></div></div>`}
+function go(){const k=(location.hash||"#discover").slice(1);const key=S[k]?k:"discover";
+ v.innerHTML=view(key);n.innerHTML=Object.entries(S).map(([x,o])=>`<a href="#${x}" class="${x==key?"cur":""}"><span>${o.i}</span>${o.t}</a>`).join("");}
+document.addEventListener("click",ev=>{const b=ev.target;
+ if(b.dataset.e){st.ev[b.dataset.e]=!st.ev[b.dataset.e]||undefined;if(!st.ev[b.dataset.e])delete st.ev[b.dataset.e];save();go()}
+ if(b.dataset.c){st.cl[b.dataset.c]?delete st.cl[b.dataset.c]:st.cl[b.dataset.c]=1;save();go()}
+ if(b.id=="rs"){st={ev:{},cl:{}};save();go()}});
+addEventListener("hashchange",go);go();
+</script></body></html>
