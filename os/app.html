@@ -107,9 +107,17 @@ footer.t3-foot{max-width:520px;margin:0 auto;padding:16px;text-align:center;font
 .facts{margin:0;padding:0 16px;display:grid;gap:10px}.facts div{background:var(--t3-card);border:1px solid var(--t3-border);border-radius:12px;padding:10px 14px}
 .facts dt{font:500 var(--t3-fs-xs)/1.2 var(--t3-font-mono);letter-spacing:var(--t3-ls-label);text-transform:uppercase;color:var(--t3-text-2);margin-bottom:4px}.facts dd{margin:0}.facts .soon{color:var(--t3-text-2)}
 .steps{padding:0 16px 0 40px;margin:0}.steps li{margin-bottom:10px}
+/* W6 night status lines */
+#bars{position:sticky;top:0;z-index:15}#bars>div{max-width:520px;margin:0 auto}#bars .on{display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:var(--t3-fs-sm);line-height:1.4;background:var(--t3-amber);color:#08080f;border-bottom:1px solid #08080f}
+#bars #net.on{background:#e2e2f0}#bars .on:first-child,#bars #nosave:not(.on)+#net.on{padding-top:calc(10px + var(--t3-safe-t))}#bars span{flex:1}#bars button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid #08080f;background:transparent;color:#08080f;font:700 var(--t3-fs-sm) var(--t3-font-body);cursor:pointer}#bars :focus-visible{outline-color:#08080f}
+/* W7: long words wrap instead of pushing the page sideways */
+main{overflow-wrap:break-word}.empty p,.row b,.grow,.guest span,.hd h1,.cbody h3,.t3-card p,.tk-card p,#cres p,.toast,dd,label,.pad p{overflow-wrap:anywhere}.hd h1,.list>li,.grid2>li{min-width:0}.guest small{display:block;color:var(--t3-text-2)}
+[aria-invalid=true]{border-color:#ff8a9e!important;border-width:2px!important}
 </style></head><body>
 <a class="skip" href="#main" id="skip">Skip to content</a>
-<main id="main" tabindex="-1"></main>
+<div id="bars"><div id="nosave" role="alert"></div><div id="net" role="status" aria-live="polite"></div></div>
+<main id="main" tabindex="-1"><p class="pad" id="boot" role="status" style="padding-top:40px">Loading TRIB3...</p><noscript><p class="pad">TRIB3 needs JavaScript. Turn it on and reload.</p></noscript></main>
+<script>setTimeout(function(){var b=document.getElementById('boot');if(b)b.textContent='Slow connection. Still loading. If this stays here, reload the page.'},6000)</script>
 <footer class="t3-foot"><a href="privacy.html">Privacy (DRAFT)</a><a href="terms.html">Terms (DRAFT)</a></footer>
 <nav class="t3-nav" id="tabs" aria-label="Main"></nav>
 <div id="toasts" role="status" aria-live="polite"></div>
@@ -129,13 +137,36 @@ function createRouter(routes,win=window){const patterns=Object.keys(routes).filt
   return{handler:routes['*']||null,ctx:{path:loc.path,params:{},query:loc.query,pattern:'*'}}}
  function run(){const{handler,ctx}=resolve(win.location.hash||'');if(handler)handler(ctx);return ctx}
  return{resolve,run,start(){win.addEventListener('hashchange',run);return run()},go(path,replace){const h=path.startsWith('#')?path:'#'+path;replace?win.location.replace(h):win.location.hash=h}}}
-function createStore(key,initial={},storage=(()=>{try{return localStorage}catch{return null}})()){let state={...initial};const subs=new Set();
- try{const raw=storage?.getItem(key);if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'&&!Array.isArray(p)){const ok={...initial};for(const k of Object.keys(initial)){const a=initial[k],b=p[k];if(Array.isArray(a)?Array.isArray(b):typeof a==='object'?(b&&typeof b==='object'&&!Array.isArray(b)):typeof b==='string')ok[k]=b}state=ok}}}catch{}
- const persist=()=>{if(!storage)return true;try{storage.setItem(key,JSON.stringify(state));return true}catch{return false}};
- return{get:()=>state,set(patch){const prev=state;state={...state,...(typeof patch==='function'?patch(state):patch)};if(!persist()){state=prev;return false}subs.forEach(f=>{try{f(state)}catch{}});return true},
-  reload(){try{const p=JSON.parse(storage.getItem(key)||'null');if(p&&typeof p==='object'&&!Array.isArray(p)){const ok={...initial};for(const k of Object.keys(initial)){const a=initial[k],b=p[k];if(Array.isArray(a)?Array.isArray(b):typeof a==='object'?(b&&typeof b==='object'&&!Array.isArray(b)):typeof b==='string')ok[k]=b}state=ok;subs.forEach(f=>{try{f(state)}catch{}})}}catch{}},
-  reset(){state={...initial};try{storage?.removeItem(key)}catch{}subs.forEach(f=>{try{f(state)}catch{}});return state},subscribe(f){subs.add(f);return()=>subs.delete(f)}}}
+/* W7: three-way merge. base = what this tab last read or wrote, ours = this tab, theirs = what is stored now. Only our own changes go on top of theirs. */
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),sameJ=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function merge3(base,ours,theirs){if(sameJ(ours,base))return theirs;if(sameJ(theirs,base))return ours;
+ if(Array.isArray(ours)&&Array.isArray(theirs)){const keyed=a=>{const n={},m=new Map();(Array.isArray(a)?a:[]).forEach(x=>{const k=isObj(x)?(x.id?'i'+x.id:x.me?'me':x.code?'c'+x.code:'n'+x.name):'v'+JSON.stringify(x);n[k]=(n[k]||0)+1;m.set(k+'#'+n[k],x)});return m};
+  const B=keyed(base),O=keyed(ours),T=keyed(theirs),out=[];for(const[k,x]of T){if(!O.has(k)){if(!B.has(k))out.push(x)}else out.push(B.has(k)?merge3(B.get(k),O.get(k),x):O.get(k))}
+  const add=[];for(const[k,x]of O)if(!T.has(k)&&(!B.has(k)||!sameJ(x,B.get(k))))add.push(x);return add.length&&isObj(add[0])&&add[0].src?[...add,...out]:[...out,...add]}
+ if(isObj(ours)&&isObj(theirs)){const b=isObj(base)?base:{},out={};for(const k of new Set([...Object.keys(theirs),...Object.keys(ours)])){const v=k in ours?(k in theirs?merge3(b[k],ours[k],theirs[k]):(k in b?(sameJ(ours[k],b[k])?undefined:Array.isArray(ours[k])?merge3(b[k],ours[k],[]):ours[k]):ours[k])):(k in b?undefined:theirs[k]);if(v!==undefined)out[k]=v}return out}
+ return ours}
+/* set() keeps the change in memory when the phone will not save, flags it dirty and returns false. set(patch,true) undoes it instead. */
+function createStore(key,initial={},storage=(()=>{try{return localStorage}catch{return null}})(),onSave=()=>{},onWiped=()=>{}){let state={...initial},raw=null,dirty=false;const subs=new Set();
+ const shape=t=>{const p=JSON.parse(t),ok={...initial};if(p&&typeof p==='object'&&!Array.isArray(p))for(const k of Object.keys(initial)){const a=initial[k],b=p[k];if(Array.isArray(a)?Array.isArray(b):typeof a==='object'?(b&&typeof b==='object'&&!Array.isArray(b)):typeof b==='string')ok[k]=b}return ok};
+ const read=t=>{try{return t?shape(t):{...initial}}catch{return{...initial}}};
+ try{raw=storage?.getItem(key)??null;state=read(raw)}catch{}
+ const persist=()=>{if(!storage)return false;try{const n=storage.getItem(key),wiped=n===null&&raw!==null,next=n===raw?state:merge3(read(raw),state,read(n)),j=JSON.stringify(next);if(wiped)onWiped();storage.setItem(key,j);raw=j;state=next;return true}catch{return false}},tell=()=>subs.forEach(f=>{try{f(state)}catch{}});
+ return{get:()=>state,dirty:()=>dirty,set(patch,hard){const prev=state;state={...state,...(typeof patch==='function'?patch(state):patch)};const ok=persist();if(!ok&&hard){state=prev;return false}dirty=!ok;onSave(ok);tell();return ok},
+  retry(){const ok=persist();if(ok)dirty=false;onSave(ok);return ok},
+  /* pick up changes from another tab. Never drops unsaved work. A key that was stored before and is now missing means another tab cleared the data. */
+  reload(){if(dirty||!storage)return false;try{const n=storage.getItem(key);if(n===raw)return false;state=n?shape(n):{...initial};if(n===null)onWiped();raw=n;tell();return true}catch{return false}},
+  reset(){state={...initial};dirty=false;raw=null;try{storage?.removeItem(key)}catch{}tell();return state},subscribe(f){subs.add(f);return()=>subs.delete(f)}}}
 function toast(msg,ms=4000){const box=document.getElementById('toasts');const el=document.createElement('div');el.className='toast';el.textContent=String(msg);box.appendChild(el);setTimeout(()=>el.remove(),ms);return el}
+
+/* ===== W6 status lines: storage and connection ===== */
+let blocked=(()=>{try{localStorage.setItem('trib3.probe','1');localStorage.removeItem('trib3.probe');return false}catch{return true}})(),sideFail=false,swWait=null;
+const setBar=(id,text,btn)=>{const el=document.getElementById(id),k=text+(btn?btn[0]:'');if((el.dataset.t||'')===k)return;el.dataset.t=k;el.textContent='';el.classList.toggle('on',!!text);if(!text)return;
+ const sp=document.createElement('span');sp.textContent=text;el.append(sp);if(btn){const b=document.createElement('button');b.type='button';b.textContent=btn[1];b.dataset.a=btn[0];b.dataset.k='bar-'+btn[0];el.append(b)}};
+function bars(){const d=S.dirty()||sideFail;
+ setBar('nosave',d?'Not saved. This phone is not letting us save. Keep this page open and screenshot your guest code.':blocked?'This phone is not saving (private browsing or no space). RSVPs and check-ins will be lost when you close this page.':'',d?['resave','Try again']:null);
+ setBar('net',navigator.onLine===false?(CFG?'You are offline. We keep RSVPs on this phone and send them when you are back.':'You are offline. RSVPs and check-ins still work on this phone.'):swWait&&!d?'Update ready.':'',navigator.onLine!==false&&swWait&&!d?['upd','Update now']:null)}
+const notSaved=()=>{sideFail=true;bars()};
+addEventListener('online',()=>bars());addEventListener('offline',()=>bars());
 
 /* ===== data (core SEED shape, extended). Placeholder only; times and venues are not invented. ===== */
 const COMMUNITIES=[
@@ -165,37 +196,51 @@ const factsHtml=id=>`<h2 class="sec">Details</h2><dl class="facts">${clubFacts(i
 const TIERS=[{name:'Tier 1',price_cents:null,payment_link_url:'',cap:0},{name:'Tier 2',price_cents:null,payment_link_url:'',cap:0},{name:'Tier 3',price_cents:null,payment_link_url:'',cap:0},{name:'Tier 4',price_cents:null,payment_link_url:'',cap:0}];
 const PENDING_KEY='trib3_pending_purchases';
 const isLive=t=>typeof t.payment_link_url==='string'&&/^https:\/\//.test(t.payment_link_url.trim());
+const hasPrice=t=>Number.isInteger(t.price_cents)&&t.price_cents>=0,canBuy=t=>isLive(t)&&hasPrice(t);
 const priceLabel=t=>{if(!isLive(t))return'Price TBD';const c=t.price_cents;if(!Number.isInteger(c)||c<0)return'Price TBD';return c%100===0?'$'+c/100:'$'+(c/100).toFixed(2)};
-function recordPending(t){let l=[];try{l=JSON.parse(localStorage.getItem(PENDING_KEY)||'[]')}catch{l=[]}l.push({tier:t.name,price_cents:t.price_cents??null,status:'pending purchase',at:new Date().toISOString()});try{localStorage.setItem(PENDING_KEY,JSON.stringify(l))}catch{}}
-function renderTickets(box,tiers){box.textContent='';tiers.forEach(t=>{const row=document.createElement('div'),lb=document.createElement('span'),b=document.createElement('button');lb.textContent=t.name+' \u00b7 '+priceLabel(t)+(t.cap?' \u00b7 cap '+t.cap:'');b.type='button';
- if(isLive(t)){b.textContent='Buy ticket';b.className='t3-btn';b.addEventListener('click',()=>{recordPending(t);const w=window.open(t.payment_link_url.trim(),'_blank','noopener,noreferrer');if(w)w.opener=null})}else{b.textContent='Price TBD';b.className='t3-btn t3-btn--ghost';b.disabled=true}
- row.append(lb,b);box.append(row)})}
+function recordPending(t){let l=[];try{l=JSON.parse(localStorage.getItem(PENDING_KEY)||'[]')}catch{}if(!Array.isArray(l))l=[];l.push({tier:t.name,price_cents:t.price_cents??null,status:'pending purchase',at:new Date().toISOString()});try{localStorage.setItem(PENDING_KEY,JSON.stringify(l))}catch{notSaved()}}
+function renderTickets(box,tiers){box.textContent='';let last=-1e9;const er=document.createElement('p');er.className='err';er.id='tixerr';er.setAttribute('role','alert');tiers.forEach(t=>{const row=document.createElement('div'),lb=document.createElement('span'),b=document.createElement('button');lb.textContent=t.name+' \u00b7 '+priceLabel(t)+(t.cap?' \u00b7 cap '+t.cap:'');b.type='button';
+ if(canBuy(t)){b.textContent='Buy ticket';b.className='t3-btn';b.setAttribute('aria-label','Buy ticket, '+t.name);b.addEventListener('click',ev=>{if(navigator.onLine===false){sayErr(er,'You are offline. The ticket page needs a connection. Try again when you are back.');return}er.textContent='';
+  /* one tap, one ticket page: ignore repeat taps on any tier for 2 seconds */if(ev.timeStamp-last<2000)return;last=ev.timeStamp;recordPending(t);const w=window.open(t.payment_link_url.trim(),'_blank','noopener,noreferrer');if(w)w.opener=null})}else{b.textContent='Price TBD';b.className='t3-btn t3-btn--ghost';b.disabled=true}
+ row.append(lb,b);box.append(row)});box.after(er)}
 
 /* ===== optional Supabase mode (adapter interface: init, signIn, signOut, rsvp, flush). Off unless window.TRIB3_CONFIG is set. ===== */
 const CFG=(window.TRIB3_CONFIG&&window.TRIB3_CONFIG.url&&window.TRIB3_CONFIG.anonKey)?window.TRIB3_CONFIG:null;
-const SB=(()=>{const K='trib3.os.sb',a={mode:CFG?'supabase':'local',user:null,queue:[],err:'',client:null};
- try{const p=JSON.parse(localStorage.getItem(K)||'{}');if(Array.isArray(p.queue))a.queue=p.queue}catch{}
- const save=()=>{try{localStorage.setItem(K,JSON.stringify({queue:a.queue}))}catch{}};
- const plain=e=>/failed to fetch|network|offline/i.test(String(e&&e.message||e))?'You are offline. We saved it and will send it when you are back.':/row-level|permission|42501|401|403/.test(String(e&&(e.code||e.message)||''))?'You need to sign in as a member to do that.':'Something went wrong. Try again.';
+const SB=(()=>{const K='trib3.os.sb',a={mode:CFG?'supabase':'local',user:null,queue:[],failed:{},err:'',client:null,notify(){}};
+ /* the app's short ids and the slugs seeded in B1-schema-v3.sql. rsvps.event_id is a uuid, so look it up by slug. */
+ const SLUG={takeoff:'house-bl3nd-takeoff','run-apr':'run-club-april-2027','s3-first':'s3ssions-next'},ids={};
+ try{const p=JSON.parse(localStorage.getItem(K)||'{}');if(Array.isArray(p.queue))a.queue=p.queue.filter(j=>j&&typeof j.eventId==='string');if(p.failed&&typeof p.failed==='object'&&!Array.isArray(p.failed))a.failed=p.failed}catch{}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify({queue:a.queue,failed:a.failed}))}catch{notSaved()}};a.save=save;
+ const plain=e=>/failed to fetch|network|offline|load failed/i.test(String(e&&e.message||e))?'You are offline. We saved it and will send it when you are back.':/event full/i.test(String(e&&e.message))?'This event is full.':/paid event/i.test(String(e&&e.message))?'This event needs a ticket.':/event not (open|found)/i.test(String(e&&e.message))?'This event is not open for RSVPs yet.':/row-level|permission|42501|401|403/.test(String(e&&(e.code||e.message)||''))?'You need to sign in as a member to do that.':'Something went wrong. Try again.';
  a.init=()=>{if(!CFG)return Promise.resolve(a);if(a.ready)return a.ready;return a.ready=(async()=>{try{const m=await import(CFG.cdn||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');a.client=(m.createClient||m.default.createClient)(CFG.url,CFG.anonKey,{auth:{persistSession:true,detectSessionInUrl:true}});
-  const{data}=await a.client.auth.getSession();a.user=data&&data.session?data.session.user:null;a.client.auth.onAuthStateChange((_e,x)=>{a.user=x?x.user:null;if(a.user)a.flush()});await a.flush()}catch(e){a.client=null;a.ready=null;a.err=plain(e)}return a})()};
+  const{data}=await a.client.auth.getSession();a.user=data&&data.session?data.session.user:null;a.client.auth.onAuthStateChange((_e,x)=>{a.user=x?x.user:null;if(a.user)a.flush();a.notify()});await a.flush()}catch(e){a.client=null;a.ready=null;a.err=plain(e)}a.notify();return a})()};
  a.signIn=async email=>{if(!CFG)return{ok:false,message:'Sign in is not turned on yet.'};await a.init();if(!a.client)return{ok:false,message:a.err||plain('network')};if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email||''))return{ok:false,message:'Enter a valid email.'};
   const{error}=await a.client.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});return error?{ok:false,message:plain(error)}:{ok:true,message:'Check your email for the link.'}};
  a.signOut=async()=>{if(a.client)await a.client.auth.signOut();a.user=null};
- a.send=async j=>{const t=a.client.from('rsvps'),k={event_id:j.eventId,member_id:a.user.id};if(j.status!=='going'){const r=await t.update({status:j.status}).eq('event_id',j.eventId).eq('member_id',a.user.id);return r.error}
-  const r=await t.insert({...k,status:'going'});if(r.error&&String(r.error.code)==='23505'){const u=await t.update({status:'going'}).eq('event_id',j.eventId).eq('member_id',a.user.id);return u.error}return r.error};
- a.flush=()=>{if(a.flushing){a.again=true;return a.flushing}return a.flushing=(async()=>{try{do{a.again=false;while(a.client&&a.user&&a.queue.length&&navigator.onLine!==false){const j=a.queue[0];let error=null;try{error=await a.send(j)}catch(e){error=e}
-  if(error){const m=String(error&&error.message||error),c=String(error&&error.code||'');if(/failed to fetch|network|load failed/i.test(m)||/^5\d\d$/.test(String(error.status||''))){a.err=plain(error);break}
-   if(/row-level|permission|42501|401|403/.test(c+m)){a.err=plain(error);break}a.err=plain(error)}
-  if(a.queue[0]===j){a.queue.shift();save()}}}while(a.again)}finally{a.flushing=null}})()};
- a.clear=()=>{a.queue=[];a.err='';try{localStorage.removeItem(K)}catch{}if(a.client)a.client.auth.signOut().catch(()=>{});a.user=null};
- a.rsvp=async(eventId,status='going')=>{if(!CFG)return{ok:true,local:true};a.queue=a.queue.filter(j=>j.eventId!==eventId).concat({eventId,status,at:Date.now()});save();a.init().then(a.flush);return{ok:true,queued:true}};
- addEventListener('online',()=>{if(CFG)a.flush()});if(CFG)a.init();return a})();
-const SHARE_TEXT=e=>e.title+', '+when(e)+(e.price?'. '+e.price:'')+'. See it on TRIB3.';
+ const errOf=r=>r.error?{code:r.error.code,message:r.error.message,status:r.error.status||r.status}:null;
+ a.eventId=async id=>{const slug=SLUG[id];if(!slug)return{id};if(ids[id])return{id:ids[id]};const r=await a.client.from('events').select('id').eq('slug',slug).maybeSingle();if(r.error)return{error:errOf(r)};if(!r.data)return{error:{message:'event not found'}};return{id:ids[id]=r.data.id}};
+ a.send=async j=>{const ev=await a.eventId(j.eventId);if(ev.error)return ev.error;const uid=a.user.id,upd=async s=>errOf(await a.client.from('rsvps').update({status:s}).eq('event_id',ev.id).eq('member_id',uid));
+  if(j.status!=='going')return upd(j.status);const e=errOf(await a.client.from('rsvps').insert({event_id:ev.id,member_id:uid,status:'going'}));return e&&String(e.code)==='23505'?upd('going'):e};
+ /* no signal, a busy server or an expired sign-in: keep the job and stop. Anything else is a refusal of that one RSVP: note it and go on. */
+ const wait=e=>e.status===0||/failed to fetch|network|load failed/i.test(String(e.message||e))||e.status===401||e.status===408||e.status===429||e.status>=500||/^PGRST30[0-3]$/.test(String(e.code||''));
+ a.flush=()=>{if(a.flushing){a.again=true;return a.flushing}
+  const run=(async()=>{do{a.again=false;while(a.client&&a.user&&a.queue.length&&navigator.onLine!==false){const j=a.queue[0];let error=null;try{error=await a.send(j)}catch(e){error=e||{}}
+   if(error){a.err=plain(error);if(wait(error))break}
+   if(a.queue[0]===j){a.queue.shift();if(error&&j.status==='going'){a.failed[j.eventId]=a.err;toast('Your RSVP was not accepted. '+a.err,8000)}save();a.notify()}}}while(a.again)})();
+  /* clear the marker only after it is set: with an empty queue the work above ends before this line */
+  return a.flushing=run.finally(()=>{a.flushing=null;if(a.again){a.again=false;return a.flush()}})};
+ /* '' = nothing to say, else signin | sending | refused */
+ a.state=id=>!CFG?'':a.failed[id]?'refused':a.queue.some(j=>j.eventId===id&&j.status==='going')?(a.user||!a.client?'sending':'signin'):'';
+ a.forget=()=>{a.queue=[];a.failed={};a.err=''};
+ a.clear=()=>{a.forget();try{localStorage.removeItem(K);/* a saved sign-in, even if the client never loaded */if(CFG)Object.keys(localStorage).filter(k=>/^sb-.+-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}if(a.client)a.client.auth.signOut().catch(()=>{});a.user=null};
+ a.rsvp=async(eventId,status='going')=>{if(!CFG||st().custom.some(e=>e.id===eventId))return{ok:true,local:true};delete a.failed[eventId];a.queue=a.queue.filter(j=>j.eventId!==eventId).concat({eventId,status,at:Date.now()});save();a.init().then(a.flush);a.notify();return{ok:true,queued:true}};
+ addEventListener('online',()=>{if(CFG)a.init().then(a.flush)});if(CFG)a.init();return a})();
+const SHARE_TEXT=e=>e.title+', '+when(e)+(e.price&&!(e.id==='takeoff'&&TIERS.some(canBuy))?'. '+e.price:'')+'. See it on TRIB3.';
 
+const DK='trib3.draft',DF=['rn','re','gn','gc','ht','hd','hc','hn','hx'];let drafts={};
 /* ===== shared state: one store for every screen ===== */
 const todayStr=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const S=createStore('trib3.os.v1',{name:'',email:'',made:todayStr(),clubs:{},rsvps:{},guests:{},interest:{},mems:[],custom:[]});
+const S=createStore('trib3.os.v1',{name:'',email:'',made:todayStr(),clubs:{},rsvps:{},guests:{},interest:{},mems:[],custom:[]},undefined,ok=>{blocked=blocked&&!ok;bars()},()=>{drafts={};try{sessionStorage.removeItem(DK)}catch{}SB.forget()});
 /* drop stored memories that do not look like ones this app wrote (blocks tampered src/id) */
 (()=>{const m=S.get().mems,ok=m.filter(x=>x&&typeof x==='object'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.src)&&/^m[a-z0-9]+$/.test(x.id));if(ok.length!==m.length)S.set({mems:ok.map(x=>({id:x.id,src:x.src,tag:String(x.tag||'other'),cap:String(x.cap||'').slice(0,140),at:+x.at||0}))})})();
 /* sanitise stored shapes this app did not write (blocks tampered ids and bad shapes) */
@@ -216,6 +261,8 @@ const when=e=>e.when||(e.date?fmtDate(e.date):'Date TBA');
 const isPast=e=>!!e.date&&!e.tentative&&e.date<todayStr();
 const sortEv=a=>a.slice().sort((x,y)=>(x.date||'9999')<(y.date||'9999')?-1:1);
 const upcoming=()=>sortEv(allEvents().filter(e=>!isPast(e)));
+/* event times are always Detroit time; say so when the phone is set to another zone */
+const awayTz=()=>{try{const f=z=>new Intl.DateTimeFormat('en-US',{timeZone:z,dateStyle:'short',timeStyle:'short'}).format(new Date('2027-01-16T19:00:00Z'));return f(undefined)!==f('America/Detroit')}catch{return false}};
 const guestsOf=id=>st().guests[id]||[];
 // ---- tiny QR encoder: byte mode, ECC L, versions 1-5, mask 0 ----
 function qr(text){
@@ -243,7 +290,10 @@ function qr(text){
 /* ===== W5 offline guest codes. Dry-run only: NOT secure tickets (no signature, anyone can make one). ===== */
 const CA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',CODE_NOTE='Dry-run codes are not secure tickets.';
 const ck=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).toUpperCase().padStart(2,'0')};
-function makeCode(eid,ticket,name){const bytes=[];for(const ch of name.replace(/[\u0000-\u001f\u007f]/g,'')){const b=[...new TextEncoder().encode(ch)];if(bytes.length+b.length>20)break;bytes.push(...b)}
+const nameBytes=name=>{const bytes=[];for(const ch of name.replace(/[\u0000-\u001f\u007f]/g,'')){const b=[...new TextEncoder().encode(ch)];if(bytes.length+b.length>20)break;bytes.push(...b)}return bytes};
+/* the name as a code carries it: first 20 bytes */
+const codeName=name=>new TextDecoder().decode(new Uint8Array(nameBytes(name))).trim();
+function makeCode(eid,ticket,name){const bytes=nameBytes(name);
  const hex=bytes.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(),body=['T3D',eid.toUpperCase(),String(ticket).replace(/^T3-/,''),hex].join('.');return body+'.'+ck(body)}
 function parseCode(raw,eid){const t=String(raw).trim().toUpperCase();if(!t)return{err:'empty'};const p=t.split('.');
  if(p.length!==5||p[0]!=='T3D')return{err:'not a TRIB3 dry-run code'};
@@ -253,6 +303,13 @@ function parseCode(raw,eid){const t=String(raw).trim().toUpperCase();if(!t)retur
  if(!/^([0-9A-F]{2}){1,20}$/.test(p[3]))return{err:'bad name part'};
  let name;try{name=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(p[3].match(/../g).map(h=>parseInt(h,16))))}catch{return{err:'bad name part'}}
  name=name.replace(/[\u0000-\u001f\u007f]/g,'').trim();if(!name)return{err:'no name in code'};return{ok:1,name,ticket:p[2],raw:t}}
+/* find codes in pasted chat text. Words around a code are ignored. Something that looks like a broken code is kept, so it gets rejected out loud. */
+function findCodes(text){const out=[];let skipped=0;for(const line of String(text).split(/[\r\n]+/)){const words=line.split(/[\s,;]+/).filter(Boolean),hits=[];
+  for(const w of words){const m=w.match(/T3D\.[A-Z0-9._-]*/gi),bare=w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'');
+   if(m){const c=m.map(x=>x.replace(/[._-]+$/,''));c.length===1&&c[0].split('.').length!==5?hits.push(bare):hits.push(...c)}
+   else if(/T3D[^A-Z]?[A-Z0-9]/i.test(w)||bare.split('.').length>=4)hits.push(bare)}
+  if(hits.length)out.push(...hits);else if(words.length===1&&/[A-Za-z0-9]/.test(words[0]))out.push(words[0]);else if(words.length)skipped++}
+ return{codes:out,skipped}}
 function qrSvg(text){let m;try{m=qr(text)}catch{return''}const n=m.length,q=4;let d='';m.forEach((r,y)=>r.forEach((v,x)=>{if(v)d+='M'+(x+q)+' '+(y+q)+'h1v1h-1z'}));
  return `<svg viewBox="0 0 ${n+2*q} ${n+2*q}" width="200" height="200" role="img" aria-label="QR code of your guest code" shape-rendering="crispEdges" style="background:#fff;display:block;margin:8px 0"><path d="${d}" fill="#000"/></svg>`}
 const codeOf=(eid,g)=>g.code||(g.me&&st().rsvps[eid]?String(st().rsvps[eid].code).replace(/^T3-/,''):'');
@@ -281,9 +338,9 @@ function discoverList(){const q=ui.q.trim().toLowerCase();let L=upcoming();const
  if(!L.length)return q?empty('No match for "'+ui.q.trim()+'".','Try a club name or a category.',`<button class="t3-btn t3-btn--ghost" ${mk('clr','data-a="clearq"')}>Clear search</button>`)
   :empty('Nothing on the calendar yet.','New events land here first.','<a class="t3-btn" href="#/clubs">See clubs</a>');
  return `<ul class="list">${evCard(L[0],1)}</ul><h2 class="sec">Happening soon</h2><ul class="list">${L.slice(1).map(e=>evCard(e)).join('')||''}</ul>${L.length<2?'<p class="pad muted">That is everything for now.</p>':''}`}
-function vDiscover(){view('Discover',hdr('Discover')+`<div class="pad"><label class="sr" for="q">Search events and clubs</label><input id="q" type="search" placeholder="Search events or clubs" autocomplete="off" value="${esc(ui.q)}"></div>
+function vDiscover(){view('Discover',hdr('Discover')+`<div class="pad"><label class="sr" for="q">Search events and clubs</label><input id="q" type="search" maxlength="60" placeholder="Search events or clubs" autocomplete="off" value="${esc(ui.q)}"></div>
 <div class="chips" role="group" aria-label="Filter by club">${COMMUNITIES.map(c=>`<button class="t3-chip" ${mk('cat-'+c.id,`data-a="cat" data-id="${c.id}" aria-pressed="${ui.cat===c.id}"`)}>${esc(c.name.replace('Trib3 ',''))}</button>`).join('')}</div><div id="dlist" aria-live="polite">${discoverList()}</div>`,()=>{
- let t;$('#q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{ui.q=e.target.value;$('#dlist').innerHTML=discoverList()},150)})})}
+ let t;$('#q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{if(!e.target.isConnected)return;ui.q=e.target.value;$('#dlist').innerHTML=discoverList()},150)})})}
 
 function clubRow(c){const j=st().clubs[c.id];return `<li><a class="card row" href="#/clubs/${c.id}"><span class="dot" style="background:${c.color}" aria-hidden="true">${c.emoji}</span><span class="grow"><b>${esc(c.name)}</b><span class="muted">${esc(c.blurb)}</span></span>${pill(j?'Joined':'Join',j?'ok':'')}</a></li>`}
 function vClubs(){const A=COMMUNITIES.filter(c=>!c.soon),mine=A.filter(c=>st().clubs[c.id]);
@@ -299,33 +356,33 @@ function vClub(x){const c=club(x.params.id);if(!c)return view('Club not found',h
 <div class="hd"><h1 id="h1" tabindex="-1">${esc(c.name)}</h1></div><p class="pad muted" style="margin:0 0 12px">${esc(c.blurb)}</p><div class="pad">${cta}</div>
 <h2 class="sec">About</h2><p class="pad" style="margin:0">${esc(clubAbout(c))}</p>${factsHtml(c.id)}
 ${c.soon?'':`<h2 class="sec">Upcoming</h2>`+(evs.length?`<ul class="list">${evs.map(e=>evCard(e)).join('')}</ul>`:empty('No events scheduled.','Join to hear first.'))+`<h2 class="sec">Past memories</h2>`+(ms.length?`<ul class="strip">${ms.map(m=>`<li><a href="#/memories/${m.id}"><img src="${m.src}" alt="${esc(m.cap||'Memory')}"></a></li>`).join('')}</ul>`:empty('No memories yet.','Photos from events will show up here.'))}
-<div class="pad" style="margin-top:16px"><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(c.name+' on TRIB3')+'"')}>Share</button></div>`)}
+<div class="pad" style="margin-top:16px"><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-h="/clubs/'+esc(c.id)+'" data-t="'+esc(c.name+' on TRIB3')+'"')}>Share</button></div>`)}
 
 const HELI='<svg class="bp" viewBox="0 0 400 110" role="img" aria-label="Helicopter blueprint"><ellipse cx="105" cy="55" rx="58" ry="26"/><path d="M60 40q40-14 90 0M70 66q35 10 70 0"/><line x1="20" y1="48" x2="300" y2="48"/><path d="M160 52L350 58M350 52v14M330 40l36 8-36 6"/><line x1="75" y1="88" x2="150" y2="88"/><path d="M88 80v8M135 80v8M105 29v-8M60 21h90"/><circle cx="105" cy="55" r="5"/><path d="M345 40v34"/></svg>';
-function takeoffView(e,cta,c){view('takeoff',`<div class="tk">${back('/clubs/house-bl3nd','House Bl3nd')}<div class="tk-top">HOUSE BL3ND<span>x</span>MYFLIGHTTOURS</div><div class="tk-pres">presents</div><h1 id="h1" class="tk-h" tabindex="-1">takeoff</h1><div class="tk-tag">higher altitude. same energy.</div>${HELI}
-<section class="tk-card" aria-label="Flight details"><h2>flight details</h2><div class="tk-big">Saturday, January 16</div><div class="tk-row">2-9 PM</div><div class="tk-row">11745 Conner St<br>Detroit, MI 48213</div><div class="tk-row">Fully indoors. An aviation-themed party.</div><span class="tk-pill">21+ only. Bring a valid ID.</span>
-<button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="takeoff"')}>Add to calendar</button><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(SHARE_TEXT(e))+'"')}>Share</button></section>
-<section class="tk-card" aria-label="RSVP"><h2>i'm coming</h2>${cta}<p class="tk-note">Free RSVP. Saved on this phone only.</p></section>
-<section class="tk-card" aria-label="Tickets"><h2>tickets</h2><div class="tk-big">Price TBD</div><div class="tk-tix" id="tix"></div><p class="tk-note">Prices are not set yet. Your free RSVP does not replace a ticket.</p></section>
-<div class="tk-foot">takeoff is a 21+ event. Valid government ID required at entry.<br>House Bl3nd x MyFlightTours</div></div>`,()=>renderTickets($('#tix'),TIERS),true)}
+function takeoffView(e,cta,c,past){view('takeoff',`<div class="tk">${back('/clubs/house-bl3nd','House Bl3nd')}<div class="tk-top">HOUSE BL3ND<span>x</span>MYFLIGHTTOURS</div><div class="tk-pres">presents</div><h1 id="h1" class="tk-h" tabindex="-1">takeoff</h1><div class="tk-tag">higher altitude. same energy.</div>${HELI}
+<section class="tk-card" aria-label="Flight details"><h2>flight details</h2><div class="tk-big">Saturday, January 16</div><div class="tk-row">2-9 PM${awayTz()?' Detroit time':''}</div><div class="tk-row">11745 Conner St<br>Detroit, MI 48213</div><div class="tk-row">Fully indoors. An aviation-themed party.</div><span class="tk-pill">21+ only. Bring a valid ID.</span>${past?' <span class="tk-pill">Past</span>':`
+<button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="takeoff"')}>Add to calendar</button>`}<button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-h="/events/'+esc(e.id)+'" data-t="'+esc(SHARE_TEXT(e))+'"')}>Share</button></section>
+${past?`<section class="tk-card" aria-label="RSVP"><h2>that's a wrap</h2>${cta}</section>`:`<section class="tk-card" aria-label="RSVP"><h2>i'm coming</h2>${cta}<p class="tk-note">Free RSVP. ${S.dirty()||blocked?'This phone is not saving it.':CFG?'Saved on this phone.':'Saved on this phone only.'}</p></section>
+<section class="tk-card" aria-label="Tickets"><h2>tickets</h2>${TIERS.some(canBuy)?'':'<div class="tk-big">Price TBD</div>'}<div class="tk-tix" id="tix"></div><p class="tk-note">${TIERS.some(canBuy)?(TIERS.every(canBuy)?'':'Some tiers are not on sale yet. '):'Prices are not set yet. '}Your free RSVP does not replace a ticket.</p></section>`}
+<div class="tk-foot">takeoff is a 21+ event. Valid government ID required at entry.<br>House Bl3nd x MyFlightTours</div></div>`,()=>{if($('#tix'))renderTickets($('#tix'),TIERS)},true)}
 function vEvent(x){const e=evById(x.params.id);if(!e)return view('Event not found',hdr('Event not found')+empty('We cannot find that event.','','<a class="t3-btn" href="#/discover">See what is on</a>'));
  const c=club(e.community),r=st().rsvps[e.id],l=left(e),past=isPast(e),nm=ui.confirm==='cancel:'+e.id;
- let cta;if(past)cta='';else if(r)cta=nm?`<div role="group" aria-label="Cancel your RSVP?"><p><b>Cancel your RSVP?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('rv','data-a="cancel" data-id="'+e.id+'"')}>Cancel RSVP</button><button class="t3-btn" ${mk('rk','data-a="keep"')}>Keep it</button></div></div>`
-  :`<div class="t3-card"><b>You are in.</b><p class="muted" style="margin:4px 0">${esc(r.name)} · Ticket ${esc(r.code)}</p><p class="muted" style="margin:0 0 12px">Saved on this phone.</p><div class="stack"><button class="t3-btn t3-btn--ghost block" ${mk('mc','data-a="mycode" data-id="'+e.id+'" aria-expanded="'+(ui.code===e.id)+'"')}>${ui.code===e.id?'Hide my guest code':'Show my guest code'}</button>${ui.code===e.id?(cd=>`<div role="group" aria-label="My guest code"><p class="muted" style="margin:0">Show this to the host at the door, or send it to them.</p>${qrSvg(cd)}<p><b style="word-break:break-all;user-select:all">${esc(cd)}</b></p><p class="muted" style="margin:0">${CODE_NOTE} Anyone can copy one.</p></div>`)(makeCode(e.id,r.code,r.name)):''}<button class="t3-btn t3-btn--ghost block" ${mk('rv','data-a="cancel1" data-id="'+e.id+'"')}>Going. Manage</button></div></div>`;
+ let cta;if(past)cta=`<div class="t3-card"><b>This event is over.</b>${r?`<p class="muted" style="margin:4px 0 0">${esc(r.name)} · Ticket ${esc(r.code)}</p>`:''}</div>`;else if(r)cta=nm?`<div role="group" aria-label="Cancel your RSVP?"><p><b>Cancel your RSVP?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('rv','data-a="cancel" data-id="'+e.id+'"')}>Cancel RSVP</button><button class="t3-btn" ${mk('rk','data-a="keep"')}>Keep it</button></div></div>`
+  :`<div class="t3-card"><b>${({refused:'Your RSVP was not accepted.',signin:'Almost in. Sign in to send your RSVP.',sending:'Saved. Not sent to TRIB3 yet.'})[SB.state(e.id)]||'You are in.'}</b>${SB.state(e.id)==='signin'?'<p style="margin:4px 0">TRIB3 does not have your RSVP yet.</p><a class="t3-btn block" href="#/profile">Sign in</a>':SB.state(e.id)==='refused'?`<p style="margin:4px 0">${esc(SB.failed[e.id])}</p><button class="t3-btn block" ${mk('rs','data-a="resend" data-id="'+esc(e.id)+'"')}>Try again</button>`:''}<p class="muted" style="margin:4px 0">${esc(r.name)} · Ticket ${esc(r.code)}</p><p class="muted" style="margin:0 0 12px">${S.dirty()?'Not saved on this phone. Screenshot your guest code.':'Saved on this phone.'}</p><div class="stack"><button class="t3-btn t3-btn--ghost block" ${mk('mc','data-a="mycode" data-id="'+e.id+'" aria-expanded="'+(ui.code===e.id)+'"')}>${ui.code===e.id?'Hide my guest code':'Show my guest code'}</button>${ui.code===e.id?(cd=>`<div role="group" aria-label="My guest code"><p class="muted" style="margin:0">Show this to the host at the door, or send it to them.</p>${qrSvg(cd)}<p><b style="word-break:break-all;user-select:all">${esc(cd)}</b></p><p class="muted" style="margin:0">${CODE_NOTE} Anyone can copy one.</p></div>`)(makeCode(e.id,r.code,r.name)):''}<button class="t3-btn t3-btn--ghost block" ${mk('rv','data-a="cancel1" data-id="'+e.id+'"')}>Going. Manage</button></div></div>`;
  else if(l!==null&&l<=0)cta=`<button class="t3-btn block" disabled>Full</button>`;
  else if(e.soon)cta=`<button class="t3-btn block ${st().interest[e.id]?'t3-btn--ghost':''}" ${mk('int-'+e.id,`data-a="int" data-id="${e.id}" aria-pressed="${!!st().interest[e.id]}"`)}>${st().interest[e.id]?'We will tell you':'Get notified'}</button>`;
  else if(e.tentative)cta=`<button class="t3-btn block ${st().interest[e.id]?'t3-btn--ghost':''}" ${mk('int-'+e.id,`data-a="int" data-id="${e.id}" aria-pressed="${!!st().interest[e.id]}"`)}>${st().interest[e.id]?'You are interested':'I\'m interested'}</button><p class="muted">Date is not final.</p>`;
  else cta=`<a class="t3-btn block" href="#/events/${esc(e.id)}/rsvp">RSVP</a>`;
- if(e.id==='takeoff')return takeoffView(e,cta,c);
+ if(e.id==='takeoff')return takeoffView(e,cta,c,past);
  view(e.title,back(c?'/clubs/'+c.id:'/discover',c?c.name:'Discover')+`<div class="art" style="background:linear-gradient(135deg,${c?c.color:'#1a0d36'},#08080f);min-height:120px;margin:0 16px;border-radius:16px"><span aria-hidden="true" style="font-size:40px">${c?c.emoji:''}</span></div>
 <div class="hd"><h1 id="h1" tabindex="-1">${esc(e.title)}</h1></div><div class="pad">${c?pill(c.name):''}${e.tentative?pill('Tentative','warn'):''}${past?pill('Past'):''}
-<p><b>${esc(when(e))}</b><br><span class="muted">${esc(e.place)}</span></p>${e.price?`<p><span class="pill warn">${esc(e.price)}</span></p>`:''}${e.ics?`<p><button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="'+esc(e.id)+'"')}>Add to calendar</button></p>`:''}${l!==null?`<p class="muted">${Math.max(l,0)} spots left</p>`:''}<p>${esc(e.desc)}</p>${cta}
-<div style="margin-top:12px"><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(SHARE_TEXT(e))+'"')}>Share invite</button></div></div>`)}
+<p><b>${esc(when(e))}</b><br><span class="muted">${esc(e.place)}</span></p>${e.price?`<p><span class="pill warn">${esc(e.price)}</span></p>`:''}${e.ics&&!past?`<p><button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="'+esc(e.id)+'"')}>Add to calendar</button></p>`:''}${l!==null?`<p class="muted">${Math.max(l,0)} spots left</p>`:''}<p>${esc(e.desc)}</p>${cta}
+${e.custom?'<p class="muted">This event is only on this phone, so there is no link to share.</p>':`<div style="margin-top:12px"><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-h="/events/'+esc(e.id)+'" data-t="'+esc(SHARE_TEXT(e))+'"')}>Share invite</button></div>`}</div>`)}
 
 function vRsvp(x){const e=evById(x.params.id);if(!e||e.soon||e.tentative||isPast(e)||st().rsvps[e.id])return location.replace('#/events/'+encodeURIComponent(x.params.id));
  view('RSVP',back('/events/'+e.id,'Event')+hdr('Your details')+`<form class="pad" data-form="rsvp" data-id="${esc(e.id)}" novalidate><p class="muted">${esc(e.title)} · ${esc(when(e))}</p>
-<label for="rn">Name</label><input id="rn" aria-describedby="rerr" type="text" autocomplete="name" required value="${esc(st().name)}"><label for="re">Email (for event updates)</label><input id="re" aria-describedby="rerr" type="email" autocomplete="email" required value="${esc(st().email)}">
-<p class="err" id="rerr" role="alert"></p><button class="t3-btn block" type="submit">Confirm RSVP</button><p class="muted">Nothing is charged or emailed. Your details stay on this phone.</p></form>`)}
+<label for="rn">Name</label><input id="rn" aria-describedby="rerr" type="text" maxlength="60" autocomplete="name" required value="${esc(st().name)}"><label for="re">Email (for event updates)</label><input id="re" aria-describedby="rerr" type="email" maxlength="254" autocomplete="email" required value="${esc(st().email)}">
+<p class="err" id="rerr" role="alert"></p><button class="t3-btn block" type="submit">Confirm RSVP</button><p class="muted">Nothing is charged or emailed. ${CFG?'Your RSVP is sent to TRIB3 once you sign in. ':''}${blocked?'This phone is not saving, so screenshot your guest code after you confirm.':CFG?'Your name and email stay on this phone.':'Your details stay on this phone.'}</p></form>`)}
 
 function vMemories(){const A=COMMUNITIES.filter(c=>!c.soon),L=st().mems.filter(m=>ui.mf==='all'||m.tag===ui.mf);
  view('Memories',hdr('Memories','<a class="t3-btn" href="#/memories/new">Add a memory</a>')+`<div class="chips" role="group" aria-label="Filter memories"><button class="t3-chip" ${mk('mf-all','data-a="mf" data-id="all" aria-pressed="'+(ui.mf==='all')+'"')}>All</button>${A.map(c=>`<button class="t3-chip" ${mk('mf-'+c.id,`data-a="mf" data-id="${c.id}" aria-pressed="${ui.mf===c.id}"`)}>${esc(c.name)}</button>`).join('')}</div>`+
@@ -337,14 +394,14 @@ function vMemNew(){ui.pend=null;view('Add a memory',back('/memories','Memories')
 <label for="mc">Caption (140 characters)</label><input id="mc" aria-describedby="merr" type="text" maxlength="140">
 <label style="display:flex;gap:10px;align-items:flex-start;color:var(--t3-text)"><input type="checkbox" id="mok"><span>I took this photo or have permission to use it, and the people in it are OK with it.</span></label>
 <p class="err" id="merr" role="alert"></p><button class="t3-btn block" id="msave" type="submit" disabled>Save memory</button></form></div>`,()=>{
- const chk=()=>$('#msave').disabled=!(ui.pend&&$('#mok').checked);$('#mok').onchange=chk;$('#pick').onclick=()=>$('#file').click();
+ const prev=$('#prev'),chk=()=>$('#msave').disabled=!(ui.pend&&$('#mok').checked);$('#mok').onchange=chk;$('#pick').onclick=()=>$('#file').click();
  $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){$('#merr').textContent='Please choose a photo.';return}
   if(f.size>25e6){$('#merr').textContent='That file is too big. Max 25 MB.';return}
-  const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+  const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{if(!prev.isConnected){URL.revokeObjectURL(url);return}const r=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
    c.getContext('2d').drawImage(im,0,0,c.width,c.height);ui.pend=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(url);$('#prev').innerHTML=`<img class="big" style="max-height:260px" src="${ui.pend}" alt="Preview of your photo">`;$('#merr').textContent='';chk()};
-  im.onerror=()=>{URL.revokeObjectURL(url);$('#merr').textContent='Could not read that photo. Try another.'};im.src=url}})}
+  im.onerror=()=>{URL.revokeObjectURL(url);if(!prev.isConnected)return;$('#merr').textContent='Could not read that photo. Try another.'};im.src=url}})}
 function vMem(x){const all=st().mems,i=all.findIndex(m=>m.id===x.params.id),m=all[i];if(!m)return view('Memory not found',back('/memories','Memories')+hdr('Memory not found')+empty('That memory is gone.','','<a class="t3-btn" href="#/memories">See memories</a>'));
- const c=club(m.tag),n=all.length;view('Memory',back('/memories','Memories')+hdr(m.cap||'Memory')+`<div class="pad"><img class="big" src="${m.src}" alt="${esc(m.cap||'Memory from '+(c?c.name:'TRIB3'))}"><p class="muted">${esc(c?c.name:'Other')} · ${new Date(m.at).toLocaleDateString()}</p>
+ const c=club(m.tag),n=all.length;view('Memory',back('/memories','Memories')+hdr(m.cap||'Memory')+`<div class="pad"><img class="big" src="${m.src}" alt="${esc(m.cap||'Memory from '+(c?c.name:'TRIB3'))}"><p class="muted">${esc(c?c.name:'Other')} · ${new Date(m.at).toLocaleDateString('en-US',{timeZone:'America/Detroit'})}</p>
 <div class="pair" style="padding:0"><a class="t3-btn t3-btn--ghost" href="#/memories/${all[(i+n-1)%n].id}">Previous</a><a class="t3-btn t3-btn--ghost" href="#/memories/${all[(i+1)%n].id}">Next</a></div>
 <div style="margin-top:12px">${ui.confirm==='mem:'+m.id?`<div role="group" aria-label="Delete this memory?"><p><b>Delete this memory?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('md','data-a="delmem" data-id="'+m.id+'"')}>Delete</button><button class="t3-btn" ${mk('mk','data-a="keep"')}>Keep it</button></div></div>`:`<button class="t3-btn t3-btn--ghost block" ${mk('md','data-a="delmem1" data-id="'+m.id+'"')}>Delete</button>`}</div></div>`)}
 
@@ -352,7 +409,7 @@ function vProfile(){const s=st(),ini=(s.name.trim()[0]||'?').toUpperCase();
  const mine=sortEv(allEvents().filter(e=>s.rsvps[e.id])),going=mine.filter(e=>!isPast(e)),past=mine.filter(isPast),L=ui.seg==='going'?going:past;
  const nameForm=`<form class="pad" data-form="name" novalidate><label for="pn">Name</label><input id="pn" aria-describedby="perr" type="text" maxlength="30" autocomplete="name" value="${esc(s.name)}"><p class="err" id="perr" role="alert"></p><button class="t3-btn block" type="submit">Save</button></form>`;
  view('Profile',hdr('Profile')+(!s.name||ui.editName?(!s.name?`<p class="pad muted" style="margin:0">Add your name to get started.</p>`:'')+nameForm:`<div class="pad row" style="padding-left:16px"><span class="t3-avatar" aria-hidden="true">${esc(ini)}</span><span><b>${esc(s.name)}</b><br><span class="muted">Joined ${new Date(s.made+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></span></div>`)+
- `<ul class="stats"><li><b>${Object.keys(s.clubs).length}</b>Clubs</li><li><b>${Object.keys(s.rsvps).length}</b>Going</li><li><b>${s.mems.length}</b>Memories</li></ul>
+ `<ul class="stats"><li><b>${Object.keys(s.clubs).length}</b>Clubs</li><li><b>${going.length}</b>Going</li><li><b>${s.mems.length}</b>Memories</li></ul>
 <div class="seg" role="group" aria-label="Tickets"><button class="t3-chip" ${mk('sg','data-a="seg" data-id="going" aria-pressed="'+(ui.seg==='going')+'"')}>Going (${going.length})</button><button class="t3-chip" ${mk('sp','data-a="seg" data-id="past" aria-pressed="'+(ui.seg==='past')+'"')}>Past (${past.length})</button></div>`+
  (L.length?`<ul class="list">${L.map(e=>`<li><a class="card row" href="#/events/${esc(e.id)}"><span class="grow"><b>${esc(e.title)}</b><span class="muted">${esc(when(e))} · Ticket ${esc(s.rsvps[e.id].code)}</span></span></a></li>`).join('')}</ul>`
   :ui.seg==='going'?empty('Nothing booked.','RSVP to an event and it shows up here.','<a class="t3-btn" href="#/discover">Find an event</a>'):empty('No past events yet.',''))+
@@ -361,21 +418,24 @@ function vProfile(){const s=st(),ini=(s.name.trim()[0]||'?').toUpperCase();
 <li><button class="card row t3-btn--ghost" style="width:100%;text-align:left;font:inherit;color:inherit" ${mk('en','data-a="editname"')}><span class="grow"><b>Edit name</b></span></button></li>
 <li><button class="card row" style="width:100%;text-align:left;font:inherit;color:inherit" ${mk('ex','data-a="export"')}><span class="grow"><b>Download my data</b></span></button></li>
 <li><a class="card row" href="#/profile/install"><span class="grow"><b>Install on your phone</b><span class="muted">Add TRIB3 to your Home Screen</span></span></a></li>
-${SB.mode==='supabase'?`<li><form class="card row" data-form="signin" novalidate><span class="grow"><label for="se" class="sr">Email to sign in</label><input id="se" type="email" autocomplete="email" placeholder="Email to sign in"><span class="err" id="serr" role="alert"></span></span><button class="t3-btn" type="submit">Sign in</button></form></li>`:''}<li><a class="card row" href="#/profile/clear"><span class="grow"><b>Clear data on this phone</b></span></a></li></ul>
-<p class="pad muted">Your details stay on this phone.<br>About TRIB3: a membership app for TRIB3 communities. Version 0.3 MVP.</p>`)}
+${SB.mode==='supabase'?`<li><form class="card row" data-form="signin" novalidate><span class="grow"><label for="se" class="sr">Email to sign in</label><input id="se" type="email" maxlength="254" autocomplete="email" placeholder="Email to sign in"><span class="err" id="serr" role="alert"></span></span><button class="t3-btn" type="submit">Sign in</button></form></li>`:''}<li><a class="card row" href="#/profile/clear"><span class="grow"><b>Clear data on this phone</b></span></a></li></ul>
+<p class="pad muted">Your details stay on this phone.<br>About TRIB3: a membership app for TRIB3 communities. Version 0.4 MVP.</p>`)}
 function vClear(){view('Clear data',back('/profile','Profile')+hdr('Clear data')+`<p class="pad">Delete your RSVPs and memories from this phone?</p><div class="pair"><button class="t3-btn t3-btn--ghost" ${mk('cl','data-a="clear"')}>Delete</button><a class="t3-btn" href="#/profile">Cancel</a></div>`)}
 
 /* host tools */
+const maxDay=()=>(+todayStr().slice(0,4)+5)+'-12-31';
 function vHost(){const E=sortEv(allEvents());
  view('Host tools',back('/profile','Profile')+hdr('Host tools')+`<ul class="list">${E.map(e=>`<li><a class="card row" href="#/profile/host/${esc(e.id)}"><span class="grow"><b>${esc(e.title)}</b><span class="muted">${esc(when(e))} · ${guestsOf(e.id).length}${e.cap?' of '+e.cap:''} RSVPs</span></span></a></li>`).join('')}</ul>
-<h2 class="sec">New event</h2><form class="pad" data-form="host" novalidate><label for="ht">Name</label><input id="ht" aria-describedby="herr" type="text" placeholder="Event name"><label for="hd">Date</label><input id="hd" aria-describedby="herr" type="date">
-<label for="hc">Club</label><select id="hc">${COMMUNITIES.filter(c=>!c.soon).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label for="hn">Max RSVPs</label><input id="hn" type="number" min="1" value="30">
-<label for="hx">Description</label><textarea id="hx" placeholder="What should guests know?"></textarea><p class="err" id="herr" role="alert"></p><button class="t3-btn block" type="submit">Save event</button><p class="muted">Free events only for now. Data stays on this phone. Nothing is sent.</p></form>`)}
+<h2 class="sec">New event</h2><form class="pad" data-form="host" novalidate><label for="ht">Name</label><input id="ht" aria-describedby="herr" type="text" maxlength="120" placeholder="Event name"><label for="hd">Date</label><input id="hd" aria-describedby="herr" type="date" min="${todayStr()}" max="${maxDay()}">
+<label for="hc">Club</label><select id="hc">${COMMUNITIES.filter(c=>!c.soon).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label for="hn">Max RSVPs</label><input id="hn" aria-describedby="herr" type="number" inputmode="numeric" min="1" max="9999" step="1" value="30">
+<label for="hx">Description (600 characters)</label><textarea id="hx" aria-describedby="herr" maxlength="600" placeholder="What should guests know?"></textarea><p class="err" id="herr" role="alert"></p><button class="t3-btn block" type="submit">Save event</button><p class="muted">Free events only for now. Data stays on this phone. Nothing is sent.</p></form>`)}
 function vHostEv(x){const e=evById(x.params.id);if(!e)return view('Event not found',back('/profile/host','Host tools')+hdr('Event not found'));
- const G=guestsOf(e.id),n=G.length,ci=G.filter(g=>g.in).length,pct=e.cap?Math.min(100,Math.round(n/e.cap*100)):0;
+ const G=guestsOf(e.id),n=G.length,nk=g=>g.name.trim().toLowerCase(),seen={};G.forEach(g=>{seen[' '+nk(g)]=(seen[' '+nk(g)]||0)+1});
+ const tag=(g,i)=>seen[' '+nk(g)]>1?(codeOf(e.id,g)?'Ticket '+codeOf(e.id,g):'No code, number '+(i+1)+' on the list'):'',who=(g,i)=>g.name+(tag(g,i)?', '+tag(g,i):''),dat=(g,i)=>`data-id="${esc(e.id)}" data-i="${i}" data-n="${esc(g.name)}" data-c="${esc(codeOf(e.id,g))}"`;
+ const ci=G.filter(g=>g.in).length,pct=e.cap?Math.min(100,Math.round(n/e.cap*100)):0;
  view(e.title,back('/profile/host','Host tools')+hdr(e.title)+`<div class="pad"><p class="muted">${esc(when(e))}</p>${e.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<p class="muted" id="counts">${n}${e.cap?' of '+e.cap+' spots taken':' RSVPs'} · ${ci} checked in${e.cap&&n>=e.cap?' · Full':''}</p>
-<form data-form="guest" data-id="${esc(e.id)}" novalidate><label for="gn">Guest name</label><input id="gn" aria-describedby="counts" type="text" maxlength="60"><button class="t3-btn block" style="margin-top:8px" type="submit">Add guest</button></form>
-<div style="margin-top:12px">${n?G.map((g,i)=>`<div class="guest"><span>${esc(g.name)}${g.me?' (you)':''}</span><button class="t3-btn ${g.in?'':'t3-btn--ghost'}" ${mk('ci'+i,`data-a="ci" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="${!!g.in}" aria-label="Check in ${esc(g.name)}"`)}>${g.in?'In':'Check in'}</button><button class="t3-btn t3-btn--ghost" ${mk('rm'+i,`data-a="rmg" data-id="${esc(e.id)}" data-i="${i}" aria-label="Remove ${esc(g.name)}"`)}><span aria-hidden="true">×</span></button></div>`).join(''):'<p class="muted">No RSVPs yet. Add guests as they sign up.</p>'}</div>
+<form data-form="guest" data-id="${esc(e.id)}" novalidate><label for="gn">Guest name</label><input id="gn" aria-describedby="counts gerr" autocomplete="off" type="text" maxlength="60"><p class="err" id="gerr" role="alert"></p><button class="t3-btn block" style="margin-top:8px" type="submit">Add guest</button></form>
+<div style="margin-top:12px">${n?G.map((g,i)=>ui.confirm==='rm:'+i+':'+g.name+':'+codeOf(e.id,g)?`<div class="guest" role="group" aria-label="Remove ${esc(who(g,i))}?"><span><b>Remove ${esc(g.name)}?</b>${tag(g,i)?`<small>${esc(tag(g,i))}</small>`:''}</span><button class="t3-btn t3-btn--ghost" ${mk('rm'+i,`data-a="rmg" ${dat(g,i)}`)}>Remove</button><button class="t3-btn" ${mk('rk'+i,'data-a="keep"')}>Keep</button></div>`:`<div class="guest"><span>${esc(g.name)}${g.me?' (you)':''}${tag(g,i)?`<small>${esc(tag(g,i))}</small>`:''}</span><button class="t3-btn ${g.in?'':'t3-btn--ghost'}" ${mk('ci'+i,`data-a="ci" ${dat(g,i)} aria-pressed="${!!g.in}" aria-label="Check in ${esc(who(g,i))}"`)}>${g.in?'In':'Check in'}</button><button class="t3-btn t3-btn--ghost" ${mk('rm'+i,`data-a="rmg1" ${dat(g,i)} aria-label="Remove ${esc(who(g,i))}"`)}><span aria-hidden="true">×</span></button></div>`).join(''):'<p class="muted">No RSVPs yet. Add guests as they sign up.</p>'}</div>
 <section aria-label="Offline guest codes" style="margin-top:16px"><h2 class="sec" style="padding-left:0">Offline guest codes</h2><p class="muted">${CODE_NOTE} For a dry run with no backend. Paste codes (one per line) or type one in.</p><form data-form="codes" data-id="${esc(e.id)}" novalidate><label for="gc">Guest codes</label><textarea id="gc" rows="3" spellcheck="false" autocapitalize="characters" autocomplete="off"></textarea><div class="pair" style="padding:0;margin-top:8px"><button class="t3-btn t3-btn--ghost" type="submit" value="add">Add to list</button><button class="t3-btn" type="submit" value="in">Add and check in</button></div></form><div id="cres" role="status" aria-live="polite">${ui.cres?`<p class="muted"><b>${esc(ui.cres.sum)}</b></p>${ui.cres.lines.map(l=>`<p class="muted" style="margin:2px 0">${esc(l)}</p>`).join('')}`:''}</div></section>
 <div class="stack" style="margin-top:16px"><button class="t3-btn t3-btn--ghost block" ${mk('csv','data-a="csv" data-id="'+esc(e.id)+'"')}>Download guest list (CSV)</button>${e.custom?(ui.confirm==='del:'+e.id?`<div role="group" aria-label="Delete this event?"><p><b>Delete this event?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('dv','data-a="delev" data-id="'+esc(e.id)+'"')}>Delete</button><button class="t3-btn" ${mk('dk','data-a="keep"')}>Keep it</button></div></div>`:`<button class="t3-btn t3-btn--ghost block" ${mk('dv','data-a="delev1" data-id="'+esc(e.id)+'"')}>Delete event</button>`):''}</div></div>`)}
 
@@ -402,81 +462,135 @@ function obAct(a,id,b){const rd=()=>{const el=document.getElementById('obn');if(
  else if(a==='obnext'){if(!ob.name.trim()){document.getElementById('oerr').textContent='Add a name to continue, or go back and browse first.';return}ob.step=2}
  else if(a==='obchip'){ob.sel.has(id)?ob.sel.delete(id):ob.sel.add(id)}else if(a==='obrem'){ob.rem=!ob.rem}
  else if(a==='obfin'){const s=st(),clubs={...s.clubs},interest={...s.interest};ob.sel.forEach(i=>{const c=OB_CL.find(x=>x[0]===i);if(c[2])interest[i]=true;else clubs[i]=todayStr()});if(ob.rem)interest._reminders=true;
-  if(!S.set({name:ob.name.trim().slice(0,40),made:s.made||todayStr(),clubs,interest})){toast('Could not save on this phone.');return}markOb('1');ob.step=4}
+  S.set({name:ob.name.trim().slice(0,40),made:s.made||todayStr(),clubs,interest});markOb('1');ob.step=4}
  redo()}
 
+/* ===== W6: form drafts survive a reload or a background refresh (this tab only) ===== */
+try{const d=JSON.parse(sessionStorage.getItem(DK)||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))drafts=d}catch{}
+const putDrafts=()=>{try{sessionStorage.setItem(DK,JSON.stringify(drafts))}catch{}},dropDraft=(...ids)=>{ids.forEach(i=>delete drafts[lastPath+'#'+i]);putDrafts()};
+document.addEventListener('input',ev=>{const el=ev.target;if(!el.id)return;if(DF.includes(el.id)){drafts[lastPath+'#'+el.id]=el.value;putDrafts()}
+ if(el.getAttribute('aria-invalid')){el.removeAttribute('aria-invalid');(el.getAttribute('aria-describedby')||'').split(' ').forEach(i=>{const p=document.getElementById(i);if(p&&p.classList.contains('err'))p.textContent=''})}});
+/* same words twice are not read out again, so change the string a little */
+function sayErr(p,msg){p.textContent=p.textContent===msg?msg+'\u00a0':msg}
+const fieldErr=(p,id,msg)=>{const el=document.getElementById(id);sayErr($(p),msg);el.setAttribute('aria-invalid','true');el.focus()};
+/* leave the RSVP form without a dead Back step: go back if the event page is right behind us */
+const leaveRsvp=id=>{let from='';try{from=history.state&&history.state.from}catch{}from==='/events/'+id?history.back():router.go('/events/'+encodeURIComponent(id),1)};
+
 /* ===== router + focus handling ===== */
-let lastPath=null;
+let lastPath=null,lastDay='';
 const notFound=()=>view('Not found',hdr('Not found')+empty('That page does not exist.','','<a class="t3-btn" href="#/discover">Go to Discover</a>'));
 const routes={'/':()=>vDiscover(),'/discover':()=>vDiscover(),'/clubs':()=>vClubs(),'/clubs/:id':vClub,'/events/:id':vEvent,'/events/:id/rsvp':vRsvp,'/memories':()=>vMemories(),'/memories/new':()=>vMemNew(),'/memories/:id':vMem,
  '/profile':()=>vProfile(),'/profile/clear':()=>vClear(),'/profile/install':()=>vInstall(),'/welcome':()=>vWelcome(),'/profile/host':()=>vHost(),'/profile/host/:id':vHostEv,'*':notFound};
 const TAB={discover:'/',clubs:'/clubs',memories:'/memories',profile:'/profile'};
 const router=createRouter(Object.fromEntries(Object.entries(routes).map(([p,h])=>[p,ctx=>{
+ if(!history.state)try{history.replaceState({from:lastPath},'')}catch{}lastDay=todayStr();const ae=document.activeElement,fid=ae&&DF.includes(ae.id)?ae.id:'',sel=fid?[ae.selectionStart,ae.selectionEnd]:null;
  const key=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.k,same=ctx.path===lastPath;
- if(!same){ui.confirm='';ui.code='';ui.cres=null}if(lastPath==='/welcome'&&ctx.path!=='/welcome'&&!onboarded())markOb('skipped');h(ctx);paintNav(ctx.path);
- if(same&&key){const el=document.querySelector('[data-k="'+key+'"]');if(el)el.focus({preventScroll:true})}
+ if(!same){ui.confirm='';ui.code='';ui.cres=null}if(lastPath==='/welcome'&&ctx.path!=='/welcome'&&!onboarded())markOb('skipped');h(ctx);paintNav(ctx.path);DF.forEach(i=>{const el=document.getElementById(i),d=drafts[ctx.path+'#'+i];if(el&&typeof d==='string')el.value=d});
+ if(same&&fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(sel[0],sel[1])}catch{}}}
+ else if(same&&key){const el=document.querySelector('[data-k="'+key+'"]')||$('#h1');if(el)el.focus({preventScroll:true})}
  else if(!same){lastPath=ctx.path;scrollTo(0,0);const h1=$('#h1');if(h1)h1.focus({preventScroll:true})}}])));
 function paintNav(path){const seg=path.split('/')[1]||'discover';const on=seg==='events'?'discover':seg;
  $('#tabs').innerHTML=[['discover','Discover','🧭'],['clubs','Clubs','👥'],['memories','Memories','📷'],['profile','Profile','🙂']].map(([k,l,i])=>`<a href="#${TAB[k]==='/'?'/discover':TAB[k]}" ${on===k?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</a>`).join('')}
 const redo=()=>router.run();
+/* refresh from outside this screen: leave a half-made memory alone, its photo is not saved yet */
+const refresh=()=>{if(lastPath!=='/memories/new')redo()};
 const dl=(name,type,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 
 /* ===== actions ===== */
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,s=st();
+/* double-tap guard: a second tap on the same spot within 600 ms never fires, even if the screen changed under the finger.
+   Other spots are never held up, so a host can check in different guests as fast as they like. */
+const GUARD=new Set(['int','join','leave1','leave','cancel1','cancel','keep','ci','rmg1','rmg','mycode','ics','share','csv','delev1','delev','clear','resend','resave','upd']);
+const tap={t:-1e9,x:0,y:0,k:'',el:null};
+const repeatTap=(ev,b)=>{const kb=ev.detail===0,k=b?(b.dataset.k||b.id||''):'',near=kb?!!k&&k===tap.k:tap.k!==null&&Math.abs(ev.clientX-tap.x)<24&&Math.abs(ev.clientY-tap.y)<24,hit=near&&ev.timeStamp-tap.t<600,other=tap.el!==b;
+ tap.t=ev.timeStamp;tap.x=kb?-1e3:ev.clientX;tap.y=kb?-1e3:ev.clientY;tap.k=k;tap.el=b;return hit?(other?2:1):0};
+const idx=(G,b,eid)=>{const i=+b.dataset.i,n=b.dataset.n,ok=g=>!!g&&g.name===n&&codeOf(eid,g)===(b.dataset.c||'');return ok(G[i])?i:G.findIndex(ok)};
+/* Detroit follows US Eastern rules: EST, and EDT from the second Sunday of March to the first Sunday of November */
+const DETROIT_TZ=['BEGIN:VTIMEZONE','TZID:America/Detroit','X-LIC-LOCATION:America/Detroit','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
+document.addEventListener('click',ev=>{const b0=ev.target.closest('[data-a],button,a'),rep=repeatTap(ev,b0);if(rep===2&&b0&&b0.type==='submit'){ev.preventDefault();return}
+ const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,s=st();if(rep&&GUARD.has(a))return;
+ if(a==='resave'){let ok=S.retry();if(ok&&sideFail){sideFail=false;if(CFG)SB.save()}bars();ok=ok&&!sideFail;toast(ok?'Saved on this phone.':'Still not saving. Leave private browsing or free up space.');redo();return}
+ if(a==='upd'){if(swWait){if(swTook||swWait.state!=='installed'){location.reload();return}swGo=true;swWait.postMessage('SKIP_WAITING')}return}
  if(a.startsWith('ob')){obAct(a,id,b);return}
  if(a==='cat'){ui.cat=ui.cat===id?'':id;redo()}
  else if(a==='clearq'){ui.q='';redo()}
  else if(a==='mf'){ui.mf=id;redo()}else if(a==='seg'){ui.seg=id;redo()}
  else if(a==='keep'){ui.confirm='';redo()}
- else if(a==='int'){const on=!s.interest[id];S.set({interest:{...s.interest,[id]:on}});if(on)toast('Got it. Saved on this phone.');redo()}
+ else if(a==='int'){const on=!s.interest[id];const ok=S.set({interest:{...s.interest,[id]:on}});if(on)toast(ok?'Got it. Saved on this phone.':'Got it, but not saved on this phone.');redo()}
  else if(a==='join'){S.set({clubs:{...s.clubs,[id]:todayStr()}});toast('You joined '+club(id).name+'.');redo()}
  else if(a==='leave1'){ui.confirm='leave:'+id;redo()}
  else if(a==='leave'){const c={...s.clubs};delete c[id];S.set({clubs:c});ui.confirm='';toast('You left '+club(id).name+'.');redo()}
  else if(a==='cancel1'){ui.confirm='cancel:'+id;redo()}
- else if(a==='cancel'){const r={...s.rsvps},g={...s.guests};delete r[id];g[id]=(g[id]||[]).filter(x=>!x.me);S.set({rsvps:r,guests:g});SB.rsvp(id,'cancelled');ui.confirm='';toast('RSVP cancelled.');redo()}
+ else if(a==='cancel'){ui.confirm='';if(!s.rsvps[id]){redo();return}const r={...s.rsvps},g={...s.guests};delete r[id];g[id]=(g[id]||[]).filter(x=>!x.me);const ok=S.set({rsvps:r,guests:g});SB.rsvp(id,'cancelled');toast(ok?'RSVP cancelled.':'RSVP cancelled, but not saved on this phone.');redo()}
  else if(a==='ics'){const e=evById(id);if(!e||!e.date)return;const d=e.date.replace(/-/g,''),x=e.ics,ic=t=>String(t).replace(/[\\,;]/g,' ').replace(/[\r\n]+/g,' ');
-  dl('trib3-'+id+'.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRIB3//OS//EN','BEGIN:VEVENT','UID:'+id+'@trib3','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z'),x?'DTSTART:'+d+'T'+x.from:'DTSTART;VALUE=DATE:'+d,x?'DTEND:'+d+'T'+x.to:'','SUMMARY:'+ic(e.title),x?'LOCATION:'+ic(x.loc):'','DESCRIPTION:'+ic(e.desc),'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n')+'\r\n');toast('Calendar file downloaded.')}
- else if(a==='share'){const t=b.dataset.t;(async()=>{try{if(navigator.share)await navigator.share({title:'TRIB3',text:t,url:location.href.split('#')[0]});else{await navigator.clipboard.writeText(t+' '+location.href.split('#')[0]);toast('Invite copied.')}}catch(err){if(err&&err.name==='AbortError')return;toast('Could not share. Try again.')}})()}
+  dl('trib3-'+id+'.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TRIB3//OS//EN','CALSCALE:GREGORIAN',...(x?DETROIT_TZ:[]),'BEGIN:VEVENT','UID:'+id+'@trib3','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z'),x?'DTSTART;TZID=America/Detroit:'+d+'T'+x.from:'DTSTART;VALUE=DATE:'+d,x?'DTEND;TZID=America/Detroit:'+d+'T'+x.to:'','SUMMARY:'+ic(e.title),x?'LOCATION:'+ic(x.loc):'','DESCRIPTION:'+ic(e.desc)+(x?' Times are Detroit time (ET).':''),'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n')+'\r\n');toast('Calendar file downloaded.')}
+ else if(a==='share'){const t=b.dataset.t,url=location.href.split(/[?#]/)[0]+(b.dataset.h?'#'+b.dataset.h:'');(async()=>{try{if(navigator.share)await navigator.share({title:'TRIB3',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);toast('Invite copied.')}}catch(err){if(err&&err.name==='AbortError')return;toast('Could not share. Try again.')}})()}
  else if(a==='delmem1'){ui.confirm='mem:'+id;redo()}
  else if(a==='delmem'){S.set({mems:s.mems.filter(m=>m.id!==id)});ui.confirm='';toast('Memory deleted.');router.go('/memories',1)}
  else if(a==='editname'){ui.editName=!ui.editName;redo()}
  else if(a==='export'){dl('trib3-my-data.json','application/json',JSON.stringify(s,null,2))}
- else if(a==='clear'){S.reset();SB.clear();try{localStorage.removeItem('trib3.onboarded');localStorage.removeItem(PENDING_KEY)}catch{}toast('Cleared from this phone.');router.go('/profile',1)}
- else if(a==='ci'){const g=guestsOf(id).map((x,i)=>i==b.dataset.i?{...x,in:!x.in}:x);S.set({guests:{...s.guests,[id]:g}});redo()}
- else if(a==='rmg'){const g=guestsOf(id),x=g[b.dataset.i],r={...s.rsvps};if(x&&x.me)delete r[id];S.set({guests:{...s.guests,[id]:g.filter((_,i)=>i!=b.dataset.i)},rsvps:r});redo()}
+ else if(a==='clear'){S.reset();sideFail=false;drafts={};try{sessionStorage.removeItem(DK)}catch{}bars();SB.clear();try{localStorage.removeItem('trib3.onboarded');localStorage.removeItem(PENDING_KEY)}catch{}toast('Cleared from this phone.');router.go('/profile',1)}
+ else if(a==='ci'){const G=guestsOf(id),i=idx(G,b,id);if(i<0){redo();return}const want=b.getAttribute('aria-pressed')!=='true',ok=S.set({guests:{...s.guests,[id]:G.map((x,j)=>j===i?{...x,in:want}:x)}});toast((want?'Checked in ':'Check-in undone for ')+G[i].name+(ok?'.':'. Not saved on this phone.'),2000);redo()}
+ else if(a==='rmg1'){ui.confirm='rm:'+b.dataset.i+':'+b.dataset.n+':'+(b.dataset.c||'');redo()}
+ else if(a==='rmg'){ui.confirm='';const g=guestsOf(id),i=idx(g,b,id),x=g[i],r={...s.rsvps};if(!x){redo();return}if(x.me)delete r[id];const ok=S.set({guests:{...s.guests,[id]:g.filter((_,j)=>j!==i)},rsvps:r});if(x.me)SB.rsvp(id,'cancelled');toast('Removed '+x.name+(ok?'.':'. Not saved on this phone.'));redo()}
  else if(a==='csv'){const e=evById(id),q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};dl(e.title.replace(/\W+/g,'-').toLowerCase()+'-rsvps.csv','text/csv',[['name','checked_in','event','date','code'],...guestsOf(id).map(g=>[g.name,g.in?'yes':'no',e.title,e.date,codeOf(id,g)])].map(r=>r.map(q).join(',')).join('\n'))}
+ else if(a==='resend'){SB.rsvp(id);redo()}
  else if(a==='mycode'){ui.code=ui.code===id?'':id;redo()}
  else if(a==='delev1'){ui.confirm='del:'+id;redo()}
  else if(a==='delev'){const r={...s.rsvps},g={...s.guests};delete r[id];delete g[id];S.set({custom:s.custom.filter(e=>e.id!==id),rsvps:r,guests:g});ui.confirm='';toast('Event deleted.');router.go('/profile/host',1)}});
-document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-form]');if(!f)return;ev.preventDefault();const k=f.dataset.form,s=st(),v=i=>(document.getElementById(i)||{}).value||'';
+document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-form]');if(!f)return;ev.preventDefault();if(f.dataset.done)return;const k=f.dataset.form,s=st(),v=i=>(document.getElementById(i)||{}).value||'';
  if(k==='signin'){SB.signIn(v('se').trim()).then(r=>{if(r.ok)toast(r.message);else $('#serr').textContent=r.message});return}
- if(k==='name'){const n=v('pn').trim();if(!n){$('#perr').textContent='Add your name.';$('#pn').setAttribute('aria-invalid','true');return}S.set({name:n});ui.editName=false;toast('Saved.');redo()}
- else if(k==='rsvp'){const e=evById(f.dataset.id),n=v('rn').trim(),m=v('re').trim(),er=$('#rerr');
-  if(!n){er.textContent='Add your name.';$('#rn').focus();return}if(!/^\S+@\S+\.\S+$/.test(m)){er.textContent='Check your email address.';$('#re').focus();return}
-  if(isPast(e)){er.textContent='This event has already happened.';return}const l=left(e);if(l!==null&&l<=0){er.textContent='This event just filled up.';return}
-  const code='T3-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
-  if(S.set({name:s.name||n,email:m,rsvps:{...s.rsvps,[e.id]:{name:n,code,at:Date.now()}},guests:{...s.guests,[e.id]:[...guestsOf(e.id),{name:n,in:false,me:true}]}})){SB.rsvp(e.id);toast('You are in. Saved on this phone.');router.go('/events/'+e.id,1)}else er.textContent='Could not save your RSVP. Try again.'}
+ if(k==='name'){const n=v('pn').trim();if(!n){$('#perr').textContent='Add your name.';$('#pn').setAttribute('aria-invalid','true');return}const ok=S.set({name:n});ui.editName=false;toast(ok?'Saved.':'Not saved on this phone.');redo()}
+ else if(k==='rsvp'){const e=evById(f.dataset.id),n=v('rn').trim().slice(0,60).trim(),m=v('re').trim(),er=$('#rerr');
+  if(!e){sayErr(er,'This event is no longer listed.');return}
+  /* idempotent: a second submit, or one already made in another tab, keeps the first ticket */
+  S.reload();if(st().rsvps[e.id]){f.dataset.done='1';dropDraft('rn','re');leaveRsvp(e.id);return}
+  if(isPast(e)){sayErr(er,'This event has already happened.');return}const l=left(e);if(l!==null&&l<=0){sayErr(er,'This event just filled up.');return}
+  if(!n){fieldErr('#rerr','rn','Add your name.');return}if(m.length>254||!/^\S+@\S+\.\S+$/.test(m)){fieldErr('#rerr','re','Check your email address.');return}
+  f.dataset.done='1';const c=st(),code='T3-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
+  const ok=S.set({name:c.name||n,email:m,rsvps:{...c.rsvps,[e.id]:{name:n,code,at:Date.now()}},guests:{...c.guests,[e.id]:[...guestsOf(e.id).filter(g=>!g.me),{name:n,in:false,me:true}]}});
+  SB.rsvp(e.id);dropDraft('rn','re');toast(ok?(SB.state(e.id)==='signin'?'Saved on this phone. Sign in to send your RSVP.':SB.state(e.id)?'Saved on this phone. We send it when we can.':'You are in. Saved on this phone.'):'You are in, but not saved. Screenshot your guest code now.',ok?4000:8000);leaveRsvp(e.id)}
  else if(k==='mem'){const er=$('#merr');if(s.mems.length>=MAX_MEMS){er.textContent='Limit of '+MAX_MEMS+' reached. Delete one first.';return}if(!ui.pend||!$('#mok').checked)return;
   const m={id:'m'+Date.now().toString(36),src:ui.pend,tag:v('mt'),cap:v('mc').trim(),at:Date.now()};
-  if(S.set({mems:[m,...s.mems]})){ui.pend=null;toast('Saved on this phone.');router.go('/memories',1)}else er.textContent='Not enough storage on this phone. Delete a memory and retry.'}
- else if(k==='host'){const t=v('ht').trim(),d=v('hd'),er=$('#herr');if(!t){er.textContent='Add a title.';$('#ht').focus();return}if(!d){er.textContent='Pick a date.';$('#hd').focus();return}
-  const e={id:'h'+Date.now().toString(36),community:v('hc'),title:t,date:d,place:'Details after RSVP',desc:v('hx').trim()||'Hosted on TRIB3.',cap:Math.max(1,+v('hn')||1),custom:true};
-  if(S.set({custom:[...s.custom,e]})){toast('Event saved. It now shows in Discover.');router.go('/profile/host/'+e.id,1)}else er.textContent='Could not save. Try again.'}
- else if(k==='codes'){const id=f.dataset.id,e=evById(id),mode=(ev.submitter&&ev.submitter.value)||'add',toks=v('gc').split(/[\s,;]+/).filter(Boolean),lines=[];let add=0,ins=0,bad=0,dup=0;
-  if(!e)return;if(!toks.length){ui.cres={sum:'Paste or type a code first.',lines:[]};redo();return}
-  let G=[...guestsOf(id)];const seen=new Set(G.map(g=>codeOf(id,g)).filter(Boolean));
-  toks.slice(0,300).forEach(t=>{const r=parseCode(t,id),sh=t.length>26?t.slice(0,24)+'...':t;
-   if(!r.ok){bad++;lines.push('Rejected '+sh+': '+r.err);return}
-   if(seen.has(r.ticket)){const i=G.findIndex(g=>codeOf(id,g)===r.ticket);if(mode==='in'&&i>=0&&!G[i].in){G[i]={...G[i],in:true};ins++;lines.push(r.name+': checked in');return}dup++;lines.push('Duplicate '+r.name+': already on the list');return}
-   if(e.cap&&G.length>=e.cap){bad++;lines.push('Rejected '+r.name+': event is full');return}
+  if(S.set({mems:[m,...s.mems]},true)){f.dataset.done='1';ui.pend=null;toast('Saved on this phone.');router.go('/memories',1)}else er.textContent='Not enough storage on this phone. Delete a memory and retry.'}
+ else if(k==='host'){const t=v('ht').trim(),d=v('hd'),er=$('#herr'),cap=v('hn').trim(),dx=v('hx').trim(),no=(i,m)=>fieldErr('#herr',i,m);if(!t)return no('ht','Add a name.');if(t.length>120)return no('ht','Keep the name to 120 characters.');
+  if(!d)return no('hd','Pick a date.');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>maxDay())return no('hd','Check the year.');if(d<todayStr())return no('hd','That date has passed. Pick today or later.');
+  if(!/^\d+$/.test(cap)||+cap<1||+cap>9999)return no('hn','Set max RSVPs, from 1 to 9999.');if(dx.length>600)return no('hx','Keep the description to 600 characters. It has '+dx.length+'.');
+  const e={id:'h'+Date.now().toString(36),community:v('hc'),title:t,date:d,place:'Details after RSVP',desc:dx||'Hosted on TRIB3.',cap:+cap,custom:true};
+  if(S.set({custom:[...s.custom,e]},true)){f.dataset.done='1';dropDraft('ht','hd','hc','hn','hx');toast('Event saved. It now shows in Discover.');router.go('/profile/host/'+e.id,1)}else er.textContent='Could not save. Try again.'}
+ else if(k==='codes'){const id=f.dataset.id,e=evById(id),mode=(ev.submitter&&ev.submitter.value)||'add',{codes:toks,skipped}=findCodes(v('gc')),lines=[],badL=[],keep=[];let add=0,ins=0,bad=0,dup=0;
+  /* codes that failed stay in the box, so a double tap must not run them again */
+  if(!e||ev.timeStamp-lastCodes<700)return;if(!toks.length){ui.cres={sum:skipped?'No guest code found in that text.':'Paste or type a code first.',lines:[]};redo();return}
+  let G=[...guestsOf(id)];const seen=new Set(G.map(g=>codeOf(id,g)).filter(Boolean)),MAX=1000;
+  toks.slice(0,MAX).forEach(t=>{const r=parseCode(t,id),sh=t.length>26?t.slice(0,24)+'...':t;
+   if(!r.ok){bad++;keep.push(t);badL.push('Rejected '+sh+': '+r.err);return}
+   if(seen.has(r.ticket)){const i=G.findIndex(g=>codeOf(id,g)===r.ticket),nm=i>=0?G[i].name:r.name;
+    /* anyone can copy a ticket and change the name, so a mismatch never checks anyone in by itself */
+    if(i>=0&&codeName(nm)!==r.name){bad++;badL.push('Name mismatch, ticket '+r.ticket+': the list says '+nm+', the code says '+r.name+'. '+(G[i].in?nm+' is already checked in.':'Not checked in. Check their ID, then use the list.'));return}
+    if(mode==='in'&&i>=0&&!G[i].in){G[i]={...G[i],in:true};ins++;lines.push(nm+': checked in');return}dup++;lines.push('Duplicate '+nm+': already '+(i>=0&&G[i].in?'checked in':'on the list'));return}
+   if(e.cap&&G.length>=e.cap){bad++;keep.push(t);badL.push('Rejected '+r.name+': event is full');return}
    seen.add(r.ticket);G.push({name:r.name,in:mode==='in',code:r.ticket});add++;lines.push(r.name+(mode==='in'?': added and checked in':': added'))});
-  if(add||ins)S.set({guests:{...st().guests,[id]:G}});
-  ui.cres={sum:add+' added, '+ins+' checked in, '+dup+' duplicate, '+bad+' rejected.',lines:lines.slice(0,12)};redo()}
- else if(k==='guest'){const n=v('gn').trim(),id=f.dataset.id,e=evById(id);if(!n)return;if(e.cap&&guestsOf(id).length>=e.cap){$('#counts').textContent='This event is full.';return}
-  S.set({guests:{...s.guests,[id]:[...guestsOf(id),{name:n,in:false}]}});redo()}});
+  const more=toks.slice(MAX),ok=add||ins?S.set({guests:{...st().guests,[id]:G}}):true;lastCodes=ev.timeStamp;
+  const rest=[...more,...keep];if(rest.length){drafts[lastPath+'#gc']=rest.join('\n');putDrafts()}else dropDraft('gc');
+  if(lines.length>12)lines.splice(11,lines.length,'And '+(lines.length-11)+' more.');
+  if(badL.length>100)badL.splice(100,badL.length,'And '+(badL.length-100)+' more problems.');
+  if(keep.length)badL.push(keep.length===1?'The rejected code is still in the box. Fix it and try again.':'The '+keep.length+' rejected codes are still in the box. Fix them and try again.');
+  if(more.length)badL.unshift('Only the first '+MAX+' codes were read. The other '+more.length+' are still in the box. Tap again to read them.');
+  ui.cres={sum:add+' added, '+ins+' checked in, '+dup+' duplicate, '+bad+' rejected.'+(ok?'':' Not saved on this phone.'),lines:[...badL,...lines]};redo()}
+ else if(k==='guest'){const n=v('gn').trim(),id=f.dataset.id,e=evById(id);if(!e)return;if(!n){if(ev.timeStamp-lastGuest<700)return;fieldErr('#gerr','gn','Add a guest name.');return}if(e.cap&&guestsOf(id).length>=e.cap){fieldErr('#gerr','gn','This event is full.');return}
+  lastGuest=ev.timeStamp;dropDraft('gn');$('#gn').value='';const ok=S.set({guests:{...s.guests,[id]:[...guestsOf(id),{name:n,in:false}]}});toast(ok?'Guest added.':'Guest added, but not saved on this phone.',2000);redo()}});
+let lastGuest=-1e9,lastCodes=-1e9,swGo=false,swTook=false;
+/* some apps drop the part after #, so ?event=takeoff opens the event too */
+(()=>{let q='';try{q=new URLSearchParams(location.search).get('event')||''}catch{}if((location.hash===''||location.hash==='#/')&&/^[A-Za-z0-9_-]{1,40}$/.test(q))try{history.replaceState(null,'','#/events/'+q)}catch{location.replace('#/events/'+q)}})();
 if(!onboarded()&&!st().name&&(location.hash===''||location.hash==='#/'))location.replace('#/welcome');
-addEventListener('storage',e=>{if(e.key==='trib3.os.v1'&&e.newValue&&S.reload){S.reload();redo()}});
+addEventListener('storage',e=>{if((e.key==='trib3.os.v1'||e.key===null)&&S.reload())refresh()});
+/* back from another app, or Back/Forward restoring a frozen page: catch up with saved data, the day in Detroit and the connection */
+const wake=()=>{if(document.visibilityState==='hidden')return;const ch=S.reload();if(ch||lastDay!==todayStr())refresh();bars()};
+addEventListener('pageshow',e=>{if(e.persisted)wake()});document.addEventListener('visibilitychange',wake);
+bars();
+SB.notify=()=>{if(/^\/events\/[^/]+$/.test(lastPath||''))redo()};
 router.start();
 $('#skip').addEventListener('click',e=>{e.preventDefault();const m=$('#main');m.focus({preventScroll:false});m.scrollIntoView&&m.scrollIntoView()});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('Update ready. Reload to refresh.',8000)})})).catch(()=>{})});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const ready=w=>{if(navigator.serviceWorker.controller){swWait=w;bars()}};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swGo){swGo=false;location.reload()}else if(swWait)swTook=true});
+ addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{if(reg.waiting)ready(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')ready(w)})})}).catch(()=>{})})}
 </script></body></html>
