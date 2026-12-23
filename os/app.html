@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08080f"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>TRIB3 OS</title>
+<style>
+/* D1 tokens (inlined; Google Fonts import removed so the file works offline, system fonts fall back) */
+:root{--t3-bg:#08080f;--t3-surface:#0d0d18;--t3-card:#111120;--t3-border:#1c1c2e;--t3-line:rgba(255,255,255,.08);--t3-fill:rgba(255,255,255,.06);
+--t3-text:#e2e2f0;--t3-text-2:#9a9ac0;--t3-on-accent:#08080f;--t3-violet:#7b61ff;--t3-violet-text:#a592ff;--t3-gold:#e8b86d;--t3-amber:#f5a623;--t3-red:#ff2d55;--t3-teal:#00c9a7;
+--t3-grad-avatar:linear-gradient(135deg,var(--t3-red),var(--t3-violet));
+--t3-font-display:"Syne",system-ui,sans-serif;--t3-font-mono:"DM Mono",ui-monospace,monospace;--t3-font-body:"Barlow",system-ui,-apple-system,sans-serif;
+--t3-fs-xs:12px;--t3-fs-sm:14px;--t3-fs-md:16px;--t3-fs-lg:18px;--t3-fs-xl:22px;--t3-fs-2xl:28px;--t3-fs-3xl:36px;--t3-lh-tight:1.15;--t3-lh-body:1.5;--t3-ls-label:.12em;
+--t3-s-1:4px;--t3-s-2:8px;--t3-s-3:12px;--t3-s-4:16px;--t3-s-5:20px;--t3-s-6:24px;--t3-s-7:32px;--t3-s-8:48px;--t3-gutter:16px;
+--t3-r-sm:8px;--t3-r-md:12px;--t3-r-lg:16px;--t3-r-pill:999px;--t3-tap:44px;--t3-tap-gap:8px;--t3-nav-h:60px;--t3-safe-b:env(safe-area-inset-bottom,0px);--t3-safe-t:env(safe-area-inset-top,0px);
+--t3-ease:cubic-bezier(.2,.8,.2,1);--t3-dur:180ms;--t3-edge:#6b6b90}
+*{box-sizing:border-box}
+html{background:var(--t3-bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--t3-bg);color:var(--t3-text);font:400 var(--t3-fs-md)/var(--t3-lh-body) var(--t3-font-body);-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--t3-font-display);font-weight:800;line-height:var(--t3-lh-tight);margin:0}
+h1{font-size:var(--t3-fs-2xl)}h2{font-size:var(--t3-fs-xl)}h3{font-size:var(--t3-fs-lg)}
+input,select,textarea{font-size:16px}
+button,[role=button],a.t3-btn,input[type=checkbox]{min-height:var(--t3-tap);min-width:var(--t3-tap)}
+.t3-card{background:var(--t3-card);border:1px solid var(--t3-border);border-radius:var(--t3-r-md);padding:var(--t3-s-4)}
+.t3-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--t3-s-2);padding:0 var(--t3-s-5);border:0;border-radius:var(--t3-r-pill);cursor:pointer;background:var(--t3-violet);color:var(--t3-on-accent);font:500 var(--t3-fs-sm)/1 var(--t3-font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform var(--t3-dur) var(--t3-ease)}
+.t3-btn:active{transform:scale(.97)}
+.t3-btn--ghost{background:var(--t3-fill);color:var(--t3-text);border:1px solid var(--t3-edge)}
+.t3-btn--live{background:var(--t3-red)}
+.t3-chip{min-height:var(--t3-tap);padding:0 var(--t3-s-4);border-radius:var(--t3-r-pill);background:var(--t3-fill);color:var(--t3-text);font:inherit;font-size:var(--t3-fs-sm);display:inline-flex;align-items:center;border:1px solid var(--t3-edge);flex:none;cursor:pointer}
+.t3-chip[aria-pressed=true]{background:var(--t3-violet);color:var(--t3-on-accent);border-color:var(--t3-violet)}
+.t3-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;display:flex;background:var(--t3-surface);border-top:1px solid var(--t3-border);padding-bottom:var(--t3-safe-b);z-index:5}
+.t3-nav>a{flex:1;min-height:var(--t3-nav-h);display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;color:var(--t3-text-2);font:500 var(--t3-fs-xs)/1 var(--t3-font-mono);text-decoration:none}
+.t3-nav>a[aria-current=page]{color:var(--t3-violet-text)}
+.t3-avatar{width:56px;height:56px;border-radius:50%;background:var(--t3-grad-avatar);color:#fff;display:grid;place-items:center;font:800 var(--t3-fs-lg) var(--t3-font-display);flex:none}
+.t3-label{font:500 var(--t3-fs-xs)/1.2 var(--t3-font-mono);letter-spacing:var(--t3-ls-label);text-transform:uppercase;color:var(--t3-text-2)}
+:focus-visible{outline:2px solid var(--t3-violet-text);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* screens */
+body{padding-bottom:calc(var(--t3-nav-h) + var(--t3-safe-b) + 24px)}
+main{max-width:520px;margin:0 auto;padding:var(--t3-safe-t) 0 0}main:focus{outline:none}
+h1:focus{outline:none}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px 8px}
+.pad{padding:0 16px}.sec{padding:20px 16px 8px}.muted{color:var(--t3-text-2);font-size:var(--t3-fs-sm)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--t3-violet);color:var(--t3-on-accent);padding:12px 16px;border-radius:8px;z-index:20}.skip:focus{top:8px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:var(--t3-violet-text);text-decoration:none;font:500 var(--t3-fs-sm) var(--t3-font-mono)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px}
+.list{list-style:none;margin:0;padding:0 16px;display:grid;gap:12px}
+.card{display:block;background:var(--t3-card);border:1px solid var(--t3-border);border-radius:var(--t3-r-md);overflow:hidden;color:inherit;text-decoration:none}
+.art{display:flex;align-items:flex-end;min-height:88px;padding:12px;font:500 var(--t3-fs-xs) var(--t3-font-mono);letter-spacing:.12em;text-transform:uppercase}
+.feat .art{min-height:140px}.cbody{padding:12px 14px 14px}.cbody h3{margin-bottom:4px}
+.pill{display:inline-block;font:500 var(--t3-fs-xs)/1 var(--t3-font-mono);padding:6px 10px;border-radius:99px;background:var(--t3-fill);border:1px solid var(--t3-line);margin:8px 6px 0 0}
+.pill.ok{background:var(--t3-teal);color:var(--t3-on-accent);border-color:var(--t3-teal)}.pill.warn{background:var(--t3-amber);color:var(--t3-on-accent);border-color:var(--t3-amber)}
+input[type=text],input[type=search],input[type=email],input[type=date],input[type=number],select,textarea{width:100%;min-height:48px;background:var(--t3-card);color:var(--t3-text);border:1px solid var(--t3-edge);border-radius:var(--t3-r-md);padding:10px 14px;font-family:inherit}
+textarea{min-height:80px}
+label{display:block;margin:14px 0 6px;font-size:var(--t3-fs-sm);color:var(--t3-text-2)}
+.err{color:#ff8a9e;font-size:var(--t3-fs-sm);min-height:20px;margin:6px 0 0}
+.empty{text-align:center;padding:40px 24px}.empty p{margin:0 0 6px}.empty .muted{margin-bottom:16px}
+.block{display:flex;width:100%;min-height:52px}.stack>*+*{margin-top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;list-style:none;margin:0}
+.clubc{padding:14px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.dot{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px}
+.row .grow{flex:1;min-width:0}.row b{display:block}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 3px;list-style:none;margin:0}
+.photos a{display:block;aspect-ratio:1;background:var(--t3-card)}.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:0 16px;list-style:none;margin:0}.strip a{display:block;width:96px;height:96px;flex:none}.strip img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 16px;margin:0;list-style:none}
+.stats li{background:var(--t3-card);border:1px solid var(--t3-border);border-radius:12px;padding:12px;text-align:center}.stats b{display:block;font:800 var(--t3-fs-2xl) var(--t3-font-display)}
+.seg{display:flex;gap:8px;padding:0 16px 12px}.seg button{flex:1}
+.bar{height:8px;background:var(--t3-border);border-radius:4px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--t3-violet)}
+.guest{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--t3-border)}.guest span{flex:1}
+.big{max-width:100%;border-radius:12px;display:block;margin:0 auto}
+.pair{display:flex;gap:8px;padding:0 16px;margin-top:12px}.pair>*{flex:1}
+.toast{background:#111;color:#fff;border:1px solid var(--t3-edge);padding:12px 16px;border-radius:12px;font:var(--t3-fs-sm) var(--t3-font-body);max-width:90%}
+#toasts{position:fixed;left:0;right:0;bottom:calc(var(--t3-nav-h) + var(--t3-safe-b) + 12px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:9999}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" tabindex="-1"></main>
+<nav class="t3-nav" id="tabs" aria-label="Main"></nav>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ===== B3 core (inlined): esc, parseHash, matchRoute, createRouter, createStore, toast ===== */
+const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'};
+const esc=v=>String(v??'').replace(/[&<>"'`]/g,c=>ESC[c]);
+function parseHash(hash=''){let h=String(hash).replace(/^#/,'');const qi=h.indexOf('?');const qs=qi>=0?h.slice(qi+1):'';if(qi>=0)h=h.slice(0,qi);if(!h.startsWith('/'))h='/'+h;
+ const safe=s=>{try{return decodeURIComponent(s)}catch{return s}};const segments=h.split('/').filter(Boolean).map(safe);const query={};
+ for(const p of qs.split('&')){if(!p)continue;const [k,...r]=p.split('=');query[safe(k)]=safe(r.join('=').replace(/\+/g,' '))}
+ return{path:'/'+segments.join('/'),segments,query}}
+function matchRoute(pattern,segments){const parts=pattern.split('/').filter(Boolean);if(parts.length!==segments.length)return null;const params={};
+ for(let i=0;i<parts.length;i++){if(parts[i].startsWith(':'))params[parts[i].slice(1)]=segments[i];else if(parts[i]!==segments[i])return null}return params}
+function createRouter(routes,win=window){const patterns=Object.keys(routes).filter(p=>p!=='*');
+ function resolve(hash){const loc=parseHash(hash);for(const p of patterns){const params=matchRoute(p,loc.segments);if(params)return{handler:routes[p],ctx:{path:loc.path,params,query:loc.query,pattern:p}}}
+  return{handler:routes['*']||null,ctx:{path:loc.path,params:{},query:loc.query,pattern:'*'}}}
+ function run(){const{handler,ctx}=resolve(win.location.hash||'');if(handler)handler(ctx);return ctx}
+ return{resolve,run,start(){win.addEventListener('hashchange',run);return run()},go(path){win.location.hash=path.startsWith('#')?path:'#'+path}}}
+function createStore(key,initial={},storage=localStorage){let state={...initial};const subs=new Set();
+ try{const raw=storage?.getItem(key);if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'&&!Array.isArray(p))state={...initial,...p}}}catch{}
+ const persist=()=>{try{storage?.setItem(key,JSON.stringify(state));return true}catch{return false}};
+ return{get:()=>state,set(patch){const prev=state;state={...state,...(typeof patch==='function'?patch(state):patch)};if(!persist()){state=prev;return false}subs.forEach(f=>{try{f(state)}catch{}});return true},
+  reset(){state={...initial};try{storage?.removeItem(key)}catch{}subs.forEach(f=>{try{f(state)}catch{}});return state},subscribe(f){subs.add(f);return()=>subs.delete(f)}}}
+function toast(msg,ms=4000){const box=document.getElementById('toasts');const el=document.createElement('div');el.className='toast';el.textContent=String(msg);box.appendChild(el);setTimeout(()=>el.remove(),ms);return el}
+
+/* ===== data (core SEED shape, extended). Placeholder only; times and venues are not invented. ===== */
+const COMMUNITIES=[
+ {id:'run-club',name:'Run Club',emoji:'🏃',color:'#2a1a08',blurb:'Easy miles, good people.',about:'Easy group runs for every pace. Show up, run, and grab a coffee after.'},
+ {id:'house-bl3nd',name:'House Bl3nd',emoji:'🎧',color:'#1a0d36',blurb:'Music and movement.',about:'House music, good people, and shared sets. A community around the sound.'},
+ {id:'s3ssions',name:'S3ssions',emoji:'🎚️',color:'#0a1528',blurb:'Small group sessions.',about:'Small room, one long set. Details are shared as sessions lock.'},
+ {id:'pilates',name:'Trib3 Pilates',emoji:'🧘',color:'#041a10',blurb:'Strength and control.',soon:true,about:'Low-key mat sessions. All levels welcome.'},
+ {id:'golf',name:'Trib3 Golf',emoji:'⛳',color:'#0e0c08',blurb:'Coming soon.',soon:true,about:'A relaxed golf crew.'}];
+const EVENTS=[
+ {id:'takeoff',community:'house-bl3nd',title:'House Bl3nd: Takeoff',date:'2027-01-16',place:'Indoors. Time and address sent after RSVP.',desc:'The first House Bl3nd of 2027. House music, good people, indoors. Free RSVP holds your spot.'},
+ {id:'run-apr',community:'run-club',title:'Run Club: Spring Run',date:'2027-04-24',when:'Late April 2027',tentative:true,place:'Location TBA',desc:'Our first Run Club of spring. All paces welcome. The date is not final, we will update you first.'},
+ {id:'s3-first',community:'s3ssions',title:'S3ssions: Russell',date:'',when:'Coming soon',soon:true,place:'Russell. Details TBA.',desc:'Small group sessions. Dates and details are announced as they lock.'}];
+const SHARE_TEXT=e=>e.title+', '+when(e)+'. Free RSVP on TRIB3.';
+
+/* ===== shared state: one store for every screen ===== */
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const S=createStore('trib3.os.v1',{name:'',email:'',made:todayStr(),clubs:{},rsvps:{},guests:{},interest:{},mems:[],custom:[]});
+const st=()=>S.get();
+const ui={q:'',cat:'',mf:'all',seg:'going',confirm:'',editName:false,pend:null};
+const MAX_MEMS=20;
+const allEvents=()=>[...EVENTS,...st().custom];
+const evById=id=>allEvents().find(e=>e.id===id);
+const club=id=>COMMUNITIES.find(c=>c.id===id);
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const when=e=>e.when||(e.date?fmtDate(e.date):'Date TBA');
+const isPast=e=>!!e.date&&!e.tentative&&e.date<todayStr();
+const sortEv=a=>a.slice().sort((x,y)=>(x.date||'9999')<(y.date||'9999')?-1:1);
+const upcoming=()=>sortEv(allEvents().filter(e=>!isPast(e)));
+const guestsOf=id=>st().guests[id]||[];
+const left=e=>e.cap?e.cap-guestsOf(e.id).length:null;
+const mk=(k,h)=>`data-k="${k}"${h?' '+h:''}`;
+
+/* ===== view helpers ===== */
+const $=s=>document.querySelector(s);
+const hdr=(t,right='')=>`<header class="hd"><h1 id="h1" tabindex="-1">${esc(t)}</h1>${right}</header>`;
+const back=(h,l)=>`<a class="back" href="#${h}"><span aria-hidden="true">‹ </span>${esc(l)}</a>`;
+const empty=(a,b,btn='')=>`<div class="empty"><p><b>${esc(a)}</b></p><p class="muted">${esc(b)}</p>${btn}</div>`;
+const pill=(t,c='')=>`<span class="pill ${c}">${esc(t)}</span>`;
+function evCard(e,feat){const c=club(e.community),r=st().rsvps[e.id];
+ return `<li><a class="card ${feat?'feat':''}" href="#/events/${esc(e.id)}"><div class="art" style="background:linear-gradient(135deg,${c?c.color:'#1a0d36'},#08080f 90%)"><span aria-hidden="true">${c?esc(c.emoji):''}</span>&nbsp;${esc(c?c.name:'Event')}</div><div class="cbody"><h3>${esc(e.title)}</h3><div class="muted">${esc(when(e))}</div>${e.tentative?pill('Tentative','warn'):''}${e.soon?pill('Coming soon'):''}${r?pill('Going','ok'):''}</div></a></li>`}
+const tellMe=(id,label='Tell me when')=>`<button class="t3-btn ${st().interest[id]?'t3-btn--ghost':''}" ${mk('int-'+id,`data-a="int" data-id="${esc(id)}" aria-pressed="${!!st().interest[id]}"`)}>${st().interest[id]?'We will tell you':label}</button>`;
+
+/* ===== screens ===== */
+let doc='';
+const view=(title,html,after)=>{doc=title;$('#main').innerHTML=html;document.title='TRIB3 OS · '+title;if(after)after()};
+
+function discoverList(){const q=ui.q.trim().toLowerCase();let L=upcoming();const cc=club(ui.cat);
+ if(cc&&cc.soon)return empty(cc.name.replace('Trib3 ','')+' is coming soon.','Get a note when it starts.',tellMe(cc.id));
+ if(ui.cat)L=L.filter(e=>e.community===ui.cat);
+ if(q)L=L.filter(e=>(e.title+' '+(club(e.community)||{}).name).toLowerCase().includes(q));
+ if(!L.length)return q?empty('No match for "'+ui.q.trim()+'".','Try a club name or a category.',`<button class="t3-btn t3-btn--ghost" ${mk('clr','data-a="clearq"')}>Clear search</button>`)
+  :empty('Nothing on the calendar yet.','New events land here first.','<a class="t3-btn" href="#/clubs">See clubs</a>');
+ return `<ul class="list">${evCard(L[0],1)}</ul><h2 class="sec">Happening soon</h2><ul class="list">${L.slice(1).map(e=>evCard(e)).join('')||''}</ul>${L.length<2?'<p class="pad muted">That is everything for now.</p>':''}`}
+function vDiscover(){view('Discover',hdr('Discover')+`<div class="pad"><label class="sr" for="q">Search events and clubs</label><input id="q" type="search" placeholder="Search events or clubs" autocomplete="off" value="${esc(ui.q)}"></div>
+<div class="chips" role="group" aria-label="Filter by club">${COMMUNITIES.map(c=>`<button class="t3-chip" ${mk('cat-'+c.id,`data-a="cat" data-id="${c.id}" aria-pressed="${ui.cat===c.id}"`)}>${esc(c.name.replace('Trib3 ',''))}</button>`).join('')}</div><div id="dlist" aria-live="polite">${discoverList()}</div>`,()=>{
+ let t;$('#q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{ui.q=e.target.value;$('#dlist').innerHTML=discoverList()},150)})})}
+
+function clubRow(c){const j=st().clubs[c.id];return `<li><a class="card row" href="#/clubs/${c.id}"><span class="dot" style="background:${c.color}" aria-hidden="true">${c.emoji}</span><span class="grow"><b>${esc(c.name)}</b><span class="muted">${esc(c.blurb)}</span></span>${pill(j?'Joined':'Join',j?'ok':'')}</a></li>`}
+function vClubs(){const A=COMMUNITIES.filter(c=>!c.soon),mine=A.filter(c=>st().clubs[c.id]);
+ view('Clubs',hdr('Clubs')+`<h2 class="sec">Your clubs</h2>`+(mine.length?`<ul class="grid2">${mine.map(c=>`<li><a class="card clubc" href="#/clubs/${c.id}"><span class="dot" style="background:${c.color}" aria-hidden="true">${c.emoji}</span><b>${esc(c.name)}</b><span class="muted">${esc(c.blurb)}</span>${pill('Joined','ok')}</a></li>`).join('')}</ul>`:empty('You have not joined a club.','Pick one below to get updates and invites.'))+
+ `<h2 class="sec">All clubs</h2><ul class="list">${A.map(clubRow).join('')}${COMMUNITIES.filter(c=>c.soon).map(c=>`<li class="card row" style="opacity:.9"><span class="dot" style="background:${c.color}" aria-hidden="true">${c.emoji}</span><span class="grow"><b>${esc(c.name)}</b><span class="muted">Coming soon</span></span>${tellMe(c.id)}</li>`).join('')}</ul>`)}
+
+function vClub(x){const c=club(x.params.id);if(!c)return view('Club not found',hdr('Club not found')+empty('That club does not exist.','','<a class="t3-btn" href="#/clubs">Go to Clubs</a>'));
+ const j=st().clubs[c.id],evs=upcoming().filter(e=>e.community===c.id),ms=st().mems.filter(m=>m.tag===c.id).slice(0,6);
+ let cta;if(c.soon)cta=tellMe(c.id);else if(j&&ui.confirm==='leave:'+c.id)cta=`<div role="group" aria-label="Leave ${esc(c.name)}?"><p><b>Leave ${esc(c.name)}?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('cj','data-a="leave" data-id="'+c.id+'"')}>Leave</button><button class="t3-btn" ${mk('cs','data-a="keep"')}>Stay</button></div></div>`;
+ else cta=`<button class="t3-btn block ${j?'t3-btn--ghost':''}" ${mk('cj',`data-a="${j?'leave1':'join'}" data-id="${c.id}" aria-pressed="${!!j}"`)}>${j?'Joined':'Join '+esc(c.name)}</button>`;
+ view(c.name,back('/clubs','Clubs')+`<div class="art" style="background:linear-gradient(135deg,${c.color},#08080f);min-height:120px;margin:0 16px;border-radius:16px"><span aria-hidden="true" style="font-size:40px">${c.emoji}</span></div>
+<div class="hd"><h1 id="h1" tabindex="-1">${esc(c.name)}</h1></div><p class="pad muted" style="margin:0 0 12px">${esc(c.blurb)}</p><div class="pad">${cta}</div>
+<h2 class="sec">About</h2><p class="pad" style="margin:0">${esc(c.about)}</p>
+${c.soon?'':`<h2 class="sec">Upcoming</h2>`+(evs.length?`<ul class="list">${evs.map(e=>evCard(e)).join('')}</ul>`:empty('No events scheduled.','Join to hear first.'))+`<h2 class="sec">Past memories</h2>`+(ms.length?`<ul class="strip">${ms.map(m=>`<li><a href="#/memories/${m.id}"><img src="${m.src}" alt="${esc(m.cap||'Memory')}"></a></li>`).join('')}</ul>`:empty('No memories yet.','Photos from events will show up here.'))}
+<div class="pad" style="margin-top:16px"><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(c.name+' on TRIB3')+'"')}>Share</button></div>`)}
+
+function vEvent(x){const e=evById(x.params.id);if(!e)return view('Event not found',hdr('Event not found')+empty('That event is gone or moved.','','<a class="t3-btn" href="#/discover">See what is on</a>'));
+ const c=club(e.community),r=st().rsvps[e.id],l=left(e),past=isPast(e),nm=ui.confirm==='cancel:'+e.id;
+ let cta;if(past)cta='';else if(r)cta=nm?`<div role="group" aria-label="Cancel your RSVP?"><p><b>Cancel your RSVP?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('rv','data-a="cancel" data-id="'+e.id+'"')}>Cancel RSVP</button><button class="t3-btn" ${mk('rk','data-a="keep"')}>Keep it</button></div></div>`
+  :`<div class="t3-card"><b>You are in.</b><p class="muted" style="margin:4px 0">${esc(r.name)} · Ticket ${esc(r.code)}</p><p class="muted" style="margin:0 0 12px">We saved your spot on this phone.</p><div class="stack">${e.date&&!e.tentative?`<button class="t3-btn t3-btn--ghost block" ${mk('ics','data-a="ics" data-id="'+e.id+'"')}>Add to calendar</button>`:''}<button class="t3-btn t3-btn--ghost block" ${mk('rv','data-a="cancel1" data-id="'+e.id+'"')}>Going. Manage</button></div></div>`;
+ else if(l!==null&&l<=0)cta=`<button class="t3-btn block" disabled>Full</button>`;
+ else if(e.soon)cta=`<button class="t3-btn block ${st().interest[e.id]?'t3-btn--ghost':''}" ${mk('int-'+e.id,`data-a="int" data-id="${e.id}" aria-pressed="${!!st().interest[e.id]}"`)}>${st().interest[e.id]?'We will tell you':'Get notified'}</button>`;
+ else if(e.tentative)cta=`<button class="t3-btn block ${st().interest[e.id]?'t3-btn--ghost':''}" ${mk('int-'+e.id,`data-a="int" data-id="${e.id}" aria-pressed="${!!st().interest[e.id]}"`)}>${st().interest[e.id]?'You are interested':'I am interested'}</button><p class="muted">Date is not final.</p>`;
+ else cta=`<a class="t3-btn block" href="#/events/${esc(e.id)}/rsvp">RSVP</a>`;
+ view(e.title,back(c?'/clubs/'+c.id:'/discover',c?c.name:'Discover')+`<div class="art" style="background:linear-gradient(135deg,${c?c.color:'#1a0d36'},#08080f);min-height:120px;margin:0 16px;border-radius:16px"><span aria-hidden="true" style="font-size:40px">${c?c.emoji:''}</span></div>
+<div class="hd"><h1 id="h1" tabindex="-1">${esc(e.title)}</h1></div><div class="pad">${c?pill(c.name):''}${e.tentative?pill('Tentative','warn'):''}${past?pill('Past'):''}
+<p><b>${esc(when(e))}</b><br><span class="muted">${esc(e.place)}</span></p>${l!==null?`<p class="muted">${Math.max(l,0)} spots left</p>`:''}<p>${esc(e.desc)}</p>${cta}
+<div style="margin-top:12px"><button class="t3-btn t3-btn--ghost block" ${mk('sh','data-a="share" data-t="'+esc(SHARE_TEXT(e))+'"')}>Share</button></div></div>`)}
+
+function vRsvp(x){const e=evById(x.params.id);if(!e||e.soon||e.tentative||st().rsvps[e.id])return location.hash='#/events/'+encodeURIComponent(x.params.id);
+ view('RSVP',back('/events/'+e.id,'Event')+hdr('Your details')+`<form class="pad" data-form="rsvp" data-id="${esc(e.id)}" novalidate><p class="muted">${esc(e.title)} · ${esc(when(e))}</p>
+<label for="rn">Name</label><input id="rn" aria-describedby="rerr" type="text" autocomplete="name" required value="${esc(st().name)}"><label for="re">Email (for event updates)</label><input id="re" aria-describedby="rerr" type="email" autocomplete="email" required value="${esc(st().email)}">
+<p class="err" id="rerr" role="alert"></p><button class="t3-btn block" type="submit">Confirm RSVP</button><p class="muted">Nothing is charged or emailed. Your details stay on this phone.</p></form>`)}
+
+function vMemories(){const A=COMMUNITIES.filter(c=>!c.soon),L=st().mems.filter(m=>ui.mf==='all'||m.tag===ui.mf);
+ view('Memories',hdr('Memories','<a class="t3-btn" href="#/memories/new">Share a memory</a>')+`<div class="chips" role="group" aria-label="Filter memories"><button class="t3-chip" ${mk('mf-all','data-a="mf" data-id="all" aria-pressed="'+(ui.mf==='all')+'"')}>All</button>${A.map(c=>`<button class="t3-chip" ${mk('mf-'+c.id,`data-a="mf" data-id="${c.id}" aria-pressed="${ui.mf===c.id}"`)}>${esc(c.name)}</button>`).join('')}</div>`+
+ (L.length?`<p class="pad muted">Only you can see these on this phone.</p><ul class="photos">${L.map(m=>`<li><a href="#/memories/${m.id}" aria-label="${esc((m.cap||'Memory')+', '+(club(m.tag)||{name:'Other'}).name)}"><img src="${m.src}" alt=""></a></li>`).join('')}</ul>`
+  :st().mems.length?empty('No '+(club(ui.mf)||{name:''}).name+' memories yet.',''):empty('No memories yet.','Photos and clips from TRIB3 events live here.','<a class="t3-btn" href="#/memories/new">Share a memory</a>')))}
+function vMemNew(){ui.pend=null;view('Share a memory',back('/memories','Memories')+hdr('Share a memory')+`<div class="pad"><p class="muted">Only you can see this on this phone.</p>
+<button class="t3-btn t3-btn--ghost block" id="pick" type="button">Choose photo</button><input type="file" id="file" accept="image/*" hidden><div id="prev" style="margin-top:12px"></div>
+<form data-form="mem" novalidate><label for="mt">Event or club (optional)</label><select id="mt"><option value="other">Other</option>${COMMUNITIES.filter(c=>!c.soon).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+<label for="mc">Caption (140 characters)</label><input id="mc" aria-describedby="merr" type="text" maxlength="140">
+<label style="display:flex;gap:10px;align-items:flex-start;color:var(--t3-text)"><input type="checkbox" id="mok"><span>I took this photo or have permission to share it, and the people in it are OK with it.</span></label>
+<p class="err" id="merr" role="alert"></p><button class="t3-btn block" id="msave" type="submit" disabled>Post</button></form></div>`,()=>{
+ const chk=()=>$('#msave').disabled=!(ui.pend&&$('#mok').checked);$('#mok').onchange=chk;$('#pick').onclick=()=>$('#file').click();
+ $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){$('#merr').textContent='Please choose a photo.';return}
+  if(f.size>25e6){$('#merr').textContent='That file is too big. Max 25 MB.';return}
+  const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);ui.pend=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(url);$('#prev').innerHTML=`<img class="big" style="max-height:260px" src="${ui.pend}" alt="Preview of your photo">`;$('#merr').textContent='';chk()};
+  im.onerror=()=>{$('#merr').textContent='Could not read that photo. Try another.'};im.src=url}})}
+function vMem(x){const all=st().mems,i=all.findIndex(m=>m.id===x.params.id),m=all[i];if(!m)return view('Memory not found',back('/memories','Memories')+hdr('Memory not found')+empty('That memory is gone.','','<a class="t3-btn" href="#/memories">See memories</a>'));
+ const c=club(m.tag),n=all.length;view('Memory',back('/memories','Memories')+hdr(m.cap||'Memory')+`<div class="pad"><img class="big" src="${m.src}" alt="${esc(m.cap||'Memory from '+(c?c.name:'TRIB3'))}"><p class="muted">${esc(c?c.name:'Other')} · ${new Date(m.at).toLocaleDateString()}</p>
+<div class="pair" style="padding:0"><a class="t3-btn t3-btn--ghost" href="#/memories/${all[(i+n-1)%n].id}">Previous</a><a class="t3-btn t3-btn--ghost" href="#/memories/${all[(i+1)%n].id}">Next</a></div>
+<div style="margin-top:12px">${ui.confirm==='mem:'+m.id?`<div role="group" aria-label="Delete this memory?"><p><b>Delete this memory?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('md','data-a="delmem" data-id="'+m.id+'"')}>Delete</button><button class="t3-btn" ${mk('mk','data-a="keep"')}>Keep it</button></div></div>`:`<button class="t3-btn t3-btn--ghost block" ${mk('md','data-a="delmem1" data-id="'+m.id+'"')}>Delete</button>`}</div></div>`)}
+
+function vProfile(){const s=st(),ini=(s.name.trim()[0]||'?').toUpperCase();
+ const mine=sortEv(allEvents().filter(e=>s.rsvps[e.id])),going=mine.filter(e=>!isPast(e)),past=mine.filter(isPast),L=ui.seg==='going'?going:past;
+ const nameForm=`<form class="pad" data-form="name" novalidate><label for="pn">Name</label><input id="pn" aria-describedby="perr" type="text" maxlength="30" autocomplete="name" value="${esc(s.name)}"><p class="err" id="perr" role="alert"></p><button class="t3-btn block" type="submit">Save</button></form>`;
+ view('Profile',hdr('Profile')+(!s.name||ui.editName?(!s.name?`<p class="pad muted" style="margin:0">Add your name to get started.</p>`:'')+nameForm:`<div class="pad row" style="padding-left:16px"><span class="t3-avatar" aria-hidden="true">${esc(ini)}</span><span><b>${esc(s.name)}</b><br><span class="muted">Joined ${new Date(s.made+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></span></div>`)+
+ `<ul class="stats"><li><b>${Object.keys(s.clubs).length}</b>Clubs</li><li><b>${Object.keys(s.rsvps).length}</b>Events</li><li><b>${s.mems.length}</b>Memories</li></ul>
+<div class="seg" role="group" aria-label="Tickets"><button class="t3-chip" ${mk('sg','data-a="seg" data-id="going" aria-pressed="'+(ui.seg==='going')+'"')}>Going (${going.length})</button><button class="t3-chip" ${mk('sp','data-a="seg" data-id="past" aria-pressed="'+(ui.seg==='past')+'"')}>Past (${past.length})</button></div>`+
+ (L.length?`<ul class="list">${L.map(e=>`<li><a class="card row" href="#/events/${esc(e.id)}"><span class="grow"><b>${esc(e.title)}</b><span class="muted">${esc(when(e))} · Ticket ${esc(s.rsvps[e.id].code)}</span></span></a></li>`).join('')}</ul>`
+  :ui.seg==='going'?empty('Nothing booked.','RSVP to an event and it shows up here.','<a class="t3-btn" href="#/discover">Find an event</a>'):empty('No past events yet.',''))+
+ `<h2 class="sec">My memories</h2>`+(s.mems.length?`<ul class="strip">${s.mems.slice(0,6).map(m=>`<li><a href="#/memories/${m.id}"><img src="${m.src}" alt="${esc(m.cap||'Memory')}"></a></li>`).join('')}</ul>`:empty('You have not shared a memory.','','<a class="t3-btn" href="#/memories/new">Share a memory</a>'))+
+ `<h2 class="sec">Settings</h2><ul class="list"><li><a class="card row" href="#/profile/host"><span class="grow"><b>Host tools</b><span class="muted">Create events, manage guests</span></span></a></li>
+<li><button class="card row t3-btn--ghost" style="width:100%;text-align:left;font:inherit;color:inherit" ${mk('en','data-a="editname"')}><span class="grow"><b>Edit name</b></span></button></li>
+<li><button class="card row" style="width:100%;text-align:left;font:inherit;color:inherit" ${mk('ex','data-a="export"')}><span class="grow"><b>Export my data</b></span></button></li>
+<li><a class="card row" href="#/profile/clear"><span class="grow"><b>Clear data on this phone</b></span></a></li></ul>
+<p class="pad muted">Your details stay on this phone.<br>About TRIB3: a membership app for TRIB3 communities. Version 0.2 MVP.</p>`)}
+function vClear(){view('Clear data',back('/profile','Profile')+hdr('Clear data')+`<p class="pad">Delete your RSVPs and memories from this phone?</p><div class="pair"><button class="t3-btn t3-btn--ghost" ${mk('cl','data-a="clear"')}>Delete</button><a class="t3-btn" href="#/profile">Cancel</a></div>`)}
+
+/* host tools */
+function vHost(){const E=sortEv(allEvents());
+ view('Host tools',back('/profile','Profile')+hdr('Host tools')+`<ul class="list">${E.map(e=>`<li><a class="card row" href="#/profile/host/${esc(e.id)}"><span class="grow"><b>${esc(e.title)}</b><span class="muted">${esc(when(e))} · ${guestsOf(e.id).length}${e.cap?' of '+e.cap:''} RSVPs</span></span></a></li>`).join('')}</ul>
+<h2 class="sec">Create event</h2><form class="pad" data-form="host" novalidate><label for="ht">Title</label><input id="ht" aria-describedby="herr" type="text" placeholder="Run Club Social"><label for="hd">Date</label><input id="hd" aria-describedby="herr" type="date">
+<label for="hc">Club</label><select id="hc">${COMMUNITIES.filter(c=>!c.soon).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label for="hn">Cap</label><input id="hn" type="number" min="1" value="30">
+<label for="hx">Description</label><textarea id="hx" placeholder="What to expect"></textarea><p class="err" id="herr" role="alert"></p><button class="t3-btn block" type="submit">Save event</button><p class="muted">Free events only for now. Data stays on this phone. Nothing is sent.</p></form>`)}
+function vHostEv(x){const e=evById(x.params.id);if(!e)return view('Event not found',back('/profile/host','Host tools')+hdr('Event not found'));
+ const G=guestsOf(e.id),n=G.length,ci=G.filter(g=>g.in).length,pct=e.cap?Math.min(100,Math.round(n/e.cap*100)):0;
+ view(e.title,back('/profile/host','Host tools')+hdr(e.title)+`<div class="pad"><p class="muted">${esc(when(e))}</p>${e.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<p class="muted" id="counts">${n}${e.cap?' of '+e.cap+' spots taken':' RSVPs'} · ${ci} checked in${e.cap&&n>=e.cap?' · Full':''}</p>
+<form data-form="guest" data-id="${esc(e.id)}" novalidate><label for="gn">Guest name</label><input id="gn" aria-describedby="counts" type="text"><button class="t3-btn block" style="margin-top:8px" type="submit">Add guest</button></form>
+<div style="margin-top:12px">${n?G.map((g,i)=>`<div class="guest"><span>${esc(g.name)}${g.me?' (you)':''}</span><button class="t3-btn ${g.in?'':'t3-btn--ghost'}" ${mk('ci'+i,`data-a="ci" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="${!!g.in}" aria-label="Check in ${esc(g.name)}"`)}>${g.in?'In':'Check in'}</button><button class="t3-btn t3-btn--ghost" ${mk('rm'+i,`data-a="rmg" data-id="${esc(e.id)}" data-i="${i}" aria-label="Remove ${esc(g.name)}"`)}><span aria-hidden="true">×</span></button></div>`).join(''):'<p class="muted">No RSVPs yet.</p>'}</div>
+<div class="stack" style="margin-top:16px"><button class="t3-btn t3-btn--ghost block" ${mk('csv','data-a="csv" data-id="'+esc(e.id)+'"')}>Export CSV</button>${e.custom?(ui.confirm==='del:'+e.id?`<div role="group" aria-label="Delete this event?"><p><b>Delete this event?</b></p><div class="pair" style="padding:0"><button class="t3-btn t3-btn--ghost" ${mk('dv','data-a="delev" data-id="'+esc(e.id)+'"')}>Delete</button><button class="t3-btn" ${mk('dk','data-a="keep"')}>Keep it</button></div></div>`:`<button class="t3-btn t3-btn--ghost block" ${mk('dv','data-a="delev1" data-id="'+esc(e.id)+'"')}>Delete event</button>`):''}</div></div>`)}
+
+/* ===== router + focus handling ===== */
+let lastPath=null;
+const notFound=()=>view('Not found',hdr('Not found')+empty('That page does not exist.','','<a class="t3-btn" href="#/discover">Go to Discover</a>'));
+const routes={'/':()=>vDiscover(),'/discover':()=>vDiscover(),'/clubs':()=>vClubs(),'/clubs/:id':vClub,'/events/:id':vEvent,'/events/:id/rsvp':vRsvp,'/memories':()=>vMemories(),'/memories/new':()=>vMemNew(),'/memories/:id':vMem,
+ '/profile':()=>vProfile(),'/profile/clear':()=>vClear(),'/profile/host':()=>vHost(),'/profile/host/:id':vHostEv,'*':notFound};
+const TAB={discover:'/',clubs:'/clubs',memories:'/memories',profile:'/profile'};
+const router=createRouter(Object.fromEntries(Object.entries(routes).map(([p,h])=>[p,ctx=>{
+ const key=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.k,same=ctx.path===lastPath;
+ if(!same)ui.confirm='';h(ctx);paintNav(ctx.path);
+ if(same&&key){const el=document.querySelector('[data-k="'+key+'"]');if(el)el.focus({preventScroll:true})}
+ else if(!same){lastPath=ctx.path;scrollTo(0,0);const h1=$('#h1');if(h1)h1.focus({preventScroll:true})}}])));
+function paintNav(path){const seg=path.split('/')[1]||'discover';const on=seg==='events'?'discover':seg;
+ $('#tabs').innerHTML=[['discover','Discover','🧭'],['clubs','Clubs','👥'],['memories','Memories','📷'],['profile','Profile','🙂']].map(([k,l,i])=>`<a href="#${TAB[k]==='/'?'/discover':TAB[k]}" ${on===k?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</a>`).join('')}
+const redo=()=>router.run();
+const dl=(name,type,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
+
+/* ===== actions ===== */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,s=st();
+ if(a==='cat'){ui.cat=ui.cat===id?'':id;redo()}
+ else if(a==='clearq'){ui.q='';redo()}
+ else if(a==='mf'){ui.mf=id;redo()}else if(a==='seg'){ui.seg=id;redo()}
+ else if(a==='keep'){ui.confirm='';redo()}
+ else if(a==='int'){const on=!s.interest[id];S.set({interest:{...s.interest,[id]:on}});if(on)toast('Got it. We will let you know.');redo()}
+ else if(a==='join'){S.set({clubs:{...s.clubs,[id]:todayStr()}});toast('You joined '+club(id).name+'.');redo()}
+ else if(a==='leave1'){ui.confirm='leave:'+id;redo()}
+ else if(a==='leave'){const c={...s.clubs};delete c[id];S.set({clubs:c});ui.confirm='';toast('You left '+club(id).name+'.');redo()}
+ else if(a==='cancel1'){ui.confirm='cancel:'+id;redo()}
+ else if(a==='cancel'){const r={...s.rsvps},g={...s.guests};delete r[id];g[id]=(g[id]||[]).filter(x=>!x.me);S.set({rsvps:r,guests:g});ui.confirm='';toast('RSVP cancelled.');redo()}
+ else if(a==='ics'){const e=evById(id),d=e.date.replace(/-/g,'');dl('trib3-'+id+'.ics','text/calendar','BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//TRIB3//OS//EN\r\nBEGIN:VEVENT\r\nUID:'+id+'@trib3\r\nDTSTAMP:'+d+'T000000Z\r\nDTSTART;VALUE=DATE:'+d+'\r\nSUMMARY:'+e.title.replace(/[,;]/g,' ')+'\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n')}
+ else if(a==='share'){const t=b.dataset.t;(async()=>{try{if(navigator.share)await navigator.share({title:'TRIB3',text:t,url:location.href.split('#')[0]});else{await navigator.clipboard.writeText(t);toast('Copied.')}}catch{toast('Could not share. Try again.')}})()}
+ else if(a==='delmem1'){ui.confirm='mem:'+id;redo()}
+ else if(a==='delmem'){S.set({mems:s.mems.filter(m=>m.id!==id)});ui.confirm='';toast('Memory deleted.');router.go('/memories')}
+ else if(a==='editname'){ui.editName=!ui.editName;redo()}
+ else if(a==='export'){dl('trib3-my-data.json','application/json',JSON.stringify(s,null,2))}
+ else if(a==='clear'){S.reset();toast('Cleared from this phone.');router.go('/profile')}
+ else if(a==='ci'){const g=guestsOf(id).map((x,i)=>i==b.dataset.i?{...x,in:!x.in}:x);S.set({guests:{...s.guests,[id]:g}});redo()}
+ else if(a==='rmg'){const g=guestsOf(id),x=g[b.dataset.i],r={...s.rsvps};if(x&&x.me)delete r[id];S.set({guests:{...s.guests,[id]:g.filter((_,i)=>i!=b.dataset.i)},rsvps:r});redo()}
+ else if(a==='csv'){const e=evById(id),q=v=>'"'+String(v).replace(/"/g,'""')+'"';dl(e.title.replace(/\W+/g,'-').toLowerCase()+'-rsvps.csv','text/csv',[['name','checked_in','event','date'],...guestsOf(id).map(g=>[g.name,g.in?'yes':'no',e.title,e.date])].map(r=>r.map(q).join(',')).join('\n'))}
+ else if(a==='delev1'){ui.confirm='del:'+id;redo()}
+ else if(a==='delev'){const r={...s.rsvps},g={...s.guests};delete r[id];delete g[id];S.set({custom:s.custom.filter(e=>e.id!==id),rsvps:r,guests:g});ui.confirm='';toast('Event deleted.');router.go('/profile/host')}});
+document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-form]');if(!f)return;ev.preventDefault();const k=f.dataset.form,s=st(),v=i=>(document.getElementById(i)||{}).value||'';
+ if(k==='name'){const n=v('pn').trim();if(!n){$('#perr').textContent='Add your name.';$('#pn').setAttribute('aria-invalid','true');return}S.set({name:n});ui.editName=false;toast('Saved.');redo()}
+ else if(k==='rsvp'){const e=evById(f.dataset.id),n=v('rn').trim(),m=v('re').trim(),er=$('#rerr');
+  if(!n){er.textContent='Add your name.';$('#rn').focus();return}if(!/^\S+@\S+\.\S+$/.test(m)){er.textContent='Check your email address.';$('#re').focus();return}
+  const l=left(e);if(l!==null&&l<=0){er.textContent='This event just filled up.';return}
+  const code='T3-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  if(S.set({name:s.name||n,email:m,rsvps:{...s.rsvps,[e.id]:{name:n,code,at:Date.now()}},guests:{...s.guests,[e.id]:[...guestsOf(e.id),{name:n,in:false,me:true}]}})){toast('You are in. We saved your spot on this phone.');router.go('/events/'+e.id)}else er.textContent='Could not save your RSVP. Try again.'}
+ else if(k==='mem'){const er=$('#merr');if(s.mems.length>=MAX_MEMS){er.textContent='Limit of '+MAX_MEMS+' reached. Delete one first.';return}if(!ui.pend||!$('#mok').checked)return;
+  const m={id:'m'+Date.now().toString(36),src:ui.pend,tag:v('mt'),cap:v('mc').trim(),at:Date.now()};
+  if(S.set({mems:[m,...s.mems]})){ui.pend=null;toast('Saved on this phone.');router.go('/memories')}else er.textContent='Not enough storage on this phone. Delete a memory and retry.'}
+ else if(k==='host'){const t=v('ht').trim(),d=v('hd'),er=$('#herr');if(!t){er.textContent='Add a title.';$('#ht').focus();return}if(!d){er.textContent='Pick a date.';$('#hd').focus();return}
+  const e={id:'h'+Date.now().toString(36),community:v('hc'),title:t,date:d,place:'Details after RSVP',desc:v('hx').trim()||'Hosted on TRIB3.',cap:Math.max(1,+v('hn')||1),custom:true};
+  if(S.set({custom:[...s.custom,e]})){toast('Event saved. It now shows in Discover.');router.go('/profile/host/'+e.id)}else er.textContent='Could not save. Try again.'}
+ else if(k==='guest'){const n=v('gn').trim(),id=f.dataset.id,e=evById(id);if(!n)return;if(e.cap&&guestsOf(id).length>=e.cap){$('#counts').textContent='Event is full. Raise the cap to add more.';return}
+  S.set({guests:{...s.guests,[id]:[...guestsOf(id),{name:n,in:false}]}});redo()}});
+router.start();
+</script></body></html>
