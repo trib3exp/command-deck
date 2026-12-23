@@ -872,7 +872,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build f260a36</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 93fad2c</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2146,7 +2146,7 @@ function paintBG(){
     else if(v===11){R(x,y+3,TS,1,"#231b15");R(x,y+7,TS,1,"#231b15")}
     else if(v===12){R(x,y,TS,1,"#232a38")}
   }
-  const plant=(x,y)=>{fxrPlant(x,y);R(x+1,y+3,6,5,"#5a3c2a");R(x+1,y+3,6,1,"#7a5238");R(x,y-1,8,5,"#3f9a5c");R(x+2,y-3,4,3,"#56b874");R(x+1,y,2,2,"#2f7a48")};
+  const plant=(x,y)=>{if(U5.on){U5.pl.push([x,y]);return}fxrPlant(x,y);R(x+1,y+3,6,5,"#5a3c2a");R(x+1,y+3,6,1,"#7a5238");R(x,y-1,8,5,"#3f9a5c");R(x+2,y-3,4,3,"#56b874");R(x+1,y,2,2,"#2f7a48")};
   VEN.forEach(v=>{const M=MOD[v],col=P[v].color,dorm=!on(v),tx=M.x*TS,ty=M.ty*TS,lx=M.x*TS,ly=M.ly*TS;
     const by=(M.ty-1)*TS;R(tx+9*TS,by+1,5*TS,TS-2,"#e9edf2");R(tx+9*TS,by+1,5*TS,1,"#ffffff");R(tx+9*TS+1,by+TS-2,5*TS-2,1,"#9aa3ad");
     DESKS.forEach(([dx,dy],i)=>{if(i>=TEAM[v].length-1)return;const x=tx+dx*TS,y=ty+dy*TS;
@@ -3227,7 +3227,47 @@ function w15Bake(v){const col=(P[v]&&P[v].color)||"#7ff0ff",name=W15.ND[v]||v.to
   q.fillStyle=rgba(col,.85);for(let i=0;i<2;i++){q.beginPath();q.moveTo(1+i*3,2.5);q.lineTo(4+i*3,6);q.lineTo(1+i*3,9.5);q.lineTo(2.2+i*3,9.5);q.lineTo(5.2+i*3,6);q.lineTo(2.2+i*3,2.5);q.fill()}
   q.fillStyle=rgba(col,.5);q.fillRect(1,11.3,60,.8);q.fillRect(1,12.5,60,.4);
   return {wall,fl}}
-function w15Draw(g,t,x0,x1,y0,y1){if(!W15.on)return;for(const v of VEN){const M=MOD[v];if(!M)continue;const wx=(M.x+1)*TS,wy=(M.top?M.ty:M.ty+M.th-1)*TS,fy=(M.top?29.5:48.5)*TS-7,fx=(M.x+8.1)*TS;const vis=(x,y,w,h)=>x+w>=x0&&x<=x1&&y+h>=y0&&y<=y1;const a=vis(wx,wy,112,8),b=vis(fx,fy,62,14);if(!a&&!b)continue;const sp=W15.spr[v]||(W15.spr[v]=w15Bake(v));W15.n++;g.save();g.imageSmoothingEnabled=true;const k=on(v)?1:.75;
+/* u7 corridors + doors (Dec 23 studio swarm 2, seat 7): door frames (2 tiles, #2a3346, 1px accent of the room beyond), floor chevron one tile before each door (accent 30%), 2-tile corridor panel seams, room-enter border fade (opacity only, 200 ms in/out). Doors and seams baked once, drawn culled. ?nodoors */
+const DR7={on:!/[?&]nodoors(&|=|$)/.test(location.search),D:null,seam:null,rid:null,col:{},path:{},cur:undefined,fl:null,t0:0,hold:700,fade:200,n:0,flashes:0};
+function dr7Col(id){return id==null?null:DR7.col[id]||(DR7.col[id]=id==="cmd"?"#7ff0ff":(CORE.find(a=>a[0]===id)||[])[3]||(P[id]&&P[id].color)||"#7ff0ff")}
+function dr7Id(k){const v=G[k];return v===2||v===9?(RM[k]||null):v===4?"trib3":v===6?"engine":v===10?"lounge":v===11?"archive":v===12?(SUB[k]==="cmd"?"cmd":"war"):null}
+function dr7Cv(x,y,w,h,K){const c=document.createElement("canvas");c.width=w*K;c.height=h*K;const q=c.getContext("2d");q.scale(K,K);q.translate(-x,-y);return {c,q,x,y,w,h}}
+function dr7Door(c,r,hz){const x=c*TS,y=r*TS,a=hz?dr7Id(K(c,r-1)):dr7Id(K(c-1,r)),b=hz?dr7Id(K(c,r+1)):dr7Id(K(c+1,r)),D={c,r,hz,a,b,frame:c!==92/* command-center doors have their own leaves */,ca:dr7Col(b!=null?b:a),cb:dr7Col(a!=null?a:b)};
+  const s=dr7Cv(x-12,y-12,40,40,4),q=s.q,R=(px,py,w,h,f)=>{q.fillStyle=f;q.fillRect(px,py,w,h)};if(!D.ca)return null;
+  /* chevrons: tile next to the door, pointing at it */
+  const chev=(cx,cy,dx,dy,col)=>{q.lineCap="butt";q.lineJoin="miter";q.lineWidth=1.3;for(const [o,al] of [[0,.55],[3.2,.3]]){const tx=cx-dx*o+dx*2,ty=cy-dy*o+dy*2;q.strokeStyle=rgba(col,al);q.beginPath();q.moveTo(tx-dx*2.6+dy*4,ty-dy*2.6+dx*4);q.lineTo(tx,ty);q.lineTo(tx-dx*2.6-dy*4,ty-dy*2.6-dx*4);q.stroke()}};
+  const same=a!=null&&a===b,gA=hz?G[K(c,r-1)]:G[K(c-1,r)],gB=hz?G[K(c,r+1)]:G[K(c+1,r)];
+  if(!same){if(b!=null&&(gA===3||a!=null)&&a!=="cmd")hz?chev(x+8,y-4,0,1,dr7Col(b)):chev(x-4,y+8,1,0,dr7Col(b));
+    if(a!=null&&(gB===3||b!=null)&&b!=="cmd")hz?chev(x+8,y+12,0,-1,dr7Col(a)):chev(x+12,y+8,-1,0,dr7Col(a))}
+  if(D.frame){/* two jambs, 2 tiles long across the wall, on the wall tiles flanking the 2-tile opening */
+    if(hz)for(const [jx,ix] of [[x-3,x-1],[x+16,x+16]]){R(jx-.6,y-4,4.2,16.8,"rgba(0,0,0,.45)");R(jx,y-4,3,16,"#2a3346");R(jx,y-4,3,.8,"#66769a");R(jx,y+11,3,1,"#141a26");R(ix,y-3,1,7,D.cb);R(ix,y+4,1,7,D.ca)}
+    else for(const [jy,iy] of [[y-3,y-1],[y+16,y+16]]){R(x-4,jy-.6,16,4.2,"rgba(0,0,0,.45)");R(x-4,jy,16,3,"#2a3346");R(x-4,jy,16,.8,"#66769a");R(x-3,iy,7,1,D.cb);R(x+4,iy,7,1,D.ca)}}
+  D.s=s;return D}
+function dr7Seams(){let x0=COLS,y0=ROWS,x1=0,y1=0;const T=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(G[K(c,r)]===3){T.push(c,r);x0=Math.min(x0,c);y0=Math.min(y0,r);x1=Math.max(x1,c);y1=Math.max(y1,r)}
+  const s=dr7Cv(x0*TS,y0*TS,(x1-x0+1)*TS,(y1-y0+1)*TS,3),q=s.q,R=(x,y,w,h,f)=>{q.fillStyle=f;q.fillRect(x,y,w,h)};
+  for(let i=0;i<T.length;i+=2){const c=T[i],r=T[i+1];let a=c,b=c;while(a>0&&G[K(a-1,r)]===3&&c-a<6)a--;while(b<COLS-1&&G[K(b+1,r)]===3&&b-c<6)b++;const vert=b-a<3,n=vert?r:c,x=c*TS,y=r*TS;
+    if((n>>1)&1)R(x,y,TS,TS,"rgba(255,255,255,.04)");else R(x,y,TS,TS,"rgba(0,0,0,.07)");
+    if(!(n&1)){if(vert){R(x,y,TS,.7,"rgba(0,0,0,.55)");R(x,y+.7,TS,.5,"rgba(170,195,235,.2)")}else{R(x,y,.7,TS,"rgba(0,0,0,.55)");R(x+.7,y,.5,TS,"rgba(170,195,235,.2)")}}
+    /* rivet at each panel end against the wall */
+    if(!(n&1)){const e=vert?G[K(c-1,r)]!==3:G[K(c,r-1)]!==3,f=vert?G[K(c+1,r)]!==3:G[K(c,r+1)]!==3;if(e)R(x+2,y+2,1,1,"rgba(190,210,240,.3)");if(f)R(x+(vert?5:2),y+(vert?2:5),1,1,"rgba(190,210,240,.3)")}}
+  return s}
+function dr7Bake(){const D=[],seen=new Set(),rid=new Array(COLS*ROWS).fill(null),reg={};
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=K(c,r),id=dr7Id(k);if(id!=null){const key=id+":"+(G[k]===9?"l":"t");rid[k]=key;(reg[key]||(reg[key]=[])).push(k)}
+    if(G[k]!==5||seen.has(k))continue;const hz=G[K(c+1,r)]===5;if(!hz&&G[K(c,r+1)]!==5)continue;seen.add(k);seen.add(hz?K(c+1,r):K(c,r+1));const d=dr7Door(c,r,hz);if(d)D.push(d)}
+  for(const key in reg){const p=new Path2D();let x0=1e9,y0=1e9,x1=0,y1=0;for(const k of reg[key]){const c=k%COLS,r=(k/COLS)|0,x=c*TS,y=r*TS;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+TS);y1=Math.max(y1,y+TS);
+      if(rid[k-COLS]!==key){p.moveTo(x,y+.5);p.lineTo(x+TS,y+.5)}if(rid[k+COLS]!==key){p.moveTo(x,y+TS-.5);p.lineTo(x+TS,y+TS-.5)}if(rid[k-1]!==key){p.moveTo(x+.5,y);p.lineTo(x+.5,y+TS)}if(rid[k+1]!==key){p.moveTo(x+TS-.5,y);p.lineTo(x+TS-.5,y+TS)}}
+    DR7.path[key]={p,id:key.split(":")[0],col:dr7Col(key.slice(0,key.lastIndexOf(":"))),x0,y0,x1,y1}}
+  DR7.rid=rid;DR7.seam=dr7Seams();DR7.D=D}
+/* perf: seams and door frames are static, so they are baked once into the 2x ship map (bgHD); only the room-enter flash draws per frame */
+function dr7Bg(){if(!DR7.on)return;if(!DR7.D)dr7Bake();const q=bgHD.getContext("2d");q.save();q.setTransform(2,0,0,2,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over";q.imageSmoothingEnabled=true;
+  const put=s=>{q.drawImage(s.c,s.x,s.y,s.w,s.h);s.c.width=s.c.height=0};put(DR7.seam);for(const d of DR7.D){put(d.s);d.s=null}DR7.seam=null;q.restore()}
+/* room under ME: flash its border once on entry (corridor resets, door tiles keep the last room) */
+function dr7Room(now){const k=K(ME.c,ME.r),key=DR7.rid[k];if(DR7.cur===undefined){DR7.cur=key?DR7.path[key].id:null;return}
+  if(G[k]===3){DR7.cur=null;return}if(!key)return;const id=DR7.path[key].id;if(id!==DR7.cur){DR7.cur=id;DR7.fl=DR7.path[key];DR7.t0=now;DR7.flashes++}}
+function dr7Draw(g,t,x0,x1,y0,y1){if(!DR7.on||!DR7.D)return;const now=performance.now();dr7Room(now);DR7.n++;const F=DR7.fl;if(!F)return;const e=now-DR7.t0,end=DR7.fade*2+DR7.hold;if(e>=end){DR7.fl=null;return}
+  g.save();g.globalCompositeOperation="source-over";g.globalAlpha=.9*Math.max(0,Math.min(1,e/DR7.fade,(end-e)/DR7.fade));g.strokeStyle=F.col;g.lineWidth=1;g.stroke(F.p);g.restore()}
+window.__dr7={on:DR7.on,state:()=>({draws:DR7.n,doors:DR7.D?DR7.D.length:0,room:DR7.cur,flashing:!!DR7.fl,flashes:DR7.flashes}),DR7};
+function w15Draw(g,t,x0,x1,y0,y1){try{dr7Draw(g,t,x0,x1,y0,y1)}catch(e){DR7.err=String(e)}if(!W15.on)return;for(const v of VEN){const M=MOD[v];if(!M)continue;const wx=(M.x+1)*TS,wy=(M.top?M.ty:M.ty+M.th-1)*TS,fy=(M.top?29.5:48.5)*TS-7,fx=(M.x+8.1)*TS;const vis=(x,y,w,h)=>x+w>=x0&&x<=x1&&y+h>=y0&&y<=y1;const a=vis(wx,wy,112,8),b=vis(fx,fy,62,14);if(!a&&!b)continue;const sp=W15.spr[v]||(W15.spr[v]=w15Bake(v));W15.n++;g.save();g.imageSmoothingEnabled=true;const k=on(v)?1:.75;
   if(a){g.globalAlpha=k;g.drawImage(sp.wall,wx,wy,112,8);const pu=reduce?.5:.5+.5*Math.sin(t/1400+M.x);g.globalAlpha=.22*pu*k;g.fillStyle=P[v].color;g.fillRect(wx,wy+(M.top?8:-1),112,1)}
   if(b){if(WV2.plate){g.globalAlpha=.62*k;g.fillStyle="#0d1220";g.fillRect(fx-2,fy-1.5,66,17);g.globalAlpha=.5*k;g.fillStyle=P[v].color;g.fillRect(fx-2,fy-1.5,66,.6);g.fillRect(fx-2,fy+14.9,66,.6)}g.globalAlpha=.9*k;g.drawImage(sp.fl,fx,fy,62,14);if(WV2.plate){g.globalAlpha=.45*k;g.globalCompositeOperation="lighter";g.drawImage(sp.fl,fx,fy,62,14);g.globalCompositeOperation="source-over"}}g.restore()}g.globalAlpha=1}
 window.__w15={on:W15.on,state:()=>({draws:W15.n,baked:Object.keys(W15.spr).length}),W15};
@@ -3291,7 +3331,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","f260a36"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","93fad2c"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -3595,7 +3635,171 @@ function s2tDraw(g,t,x0,x1,y0,y1){if(!S2T.on)return;if(!S2T.src)s2tBake();const 
   g.restore()}
 window.__s2t={state:()=>({draws:S2T.n,baked:S2T.src?S2T.src.length:0,err:S2T.err}),S2T};
 
-function wneDraw(g,t,x0,x1,y0,y1){try{s2tDraw(g,t,x0,x1,y0,y1)}catch(e){S2T.err=String(e)}s1Draw(g,t,x0,x1,y0,y1);try{wv1Draw(g,t,x0,x1,y0,y1)}catch(e){}if(!WNE.on)return;const PD=WNE.PAD;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const sp=WNE.spr[v]||(WNE.spr[v]=wneBake(v)),k=on(v)?1:.6,pu=reduce?.5:.5+.5*Math.sin(t/(CALM.on?1700:3100)+vi*.9);WNE.n++;g.save();g.imageSmoothingEnabled=true;g.globalCompositeOperation="lighter";g.globalAlpha=(CALM.on?.55+.04*pu:.55+.3*pu)*k;g.drawImage(sp.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);g.restore()}g.globalAlpha=1}
+/* u5 roomdetail (Dec 23 2026 studio swarm 2, seat 5, Fable): per-room prop pass, 2D baked once per room into offscreen canvases (drawn in the wneDraw chain, culled) + matching small 3D volumes (plants, engine pipes, lounge rug) via the P3.build hook.
+   2D: desk contact shadows + keyboard/mug/notepad alternation; lit top edge in room accent on consoles, lead monitors, desk monitors; two plant variants per room (pot = room accent), replacing the single old plant; 4-tile floor wear under desk clusters and at every doorway; engine room pipe run along the back (west) wall; lounge rug; doormats inside core-room doors.
+   Static (CALM safe). ?noroomdetail restores the old plant art and draws nothing. */
+const U5={on:!/[?&]noroomdetail(&|=|$)/.test(location.search),spr:null,baked:0,pl:[],xp:[],n:0,PAD:12,K:2,err:null,rooms:null};
+function u5Rooms(){if(U5.rooms)return U5.rooms;const R=[];
+  for(const v of VEN){const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6);R.push({id:v,v,M,c0:M.x,r0:top,c1:M.x+14,r1:bot-1,col:(P[v]&&P[v].color)||"#7ff0ff",core:0})}
+  const CR=[["engine",6,19,"#5fe3a1"],["lounge",21,35,"#ff4fd8"],["nucleus",40,55,"#7ff0ff"],["archive",60,74,"#ffc547"],["war",76,91,"#ff6a4d"]];
+  for(const [id,c0,c1,col] of CR)R.push({id,c0,r0:25+CY,c1,r1:38+CY,col,core:1});
+  return U5.rooms=R}
+/* extra plants in core rooms (corners), tiles blocked so nobody walks through a pot */
+function u5CorePlants(){if(U5.xp.length)return;const fl=(c,r)=>{const k=K(c,r),v=G[k];return v>1&&v!==7&&v!==5&&v!==3&&!BLK[k]};
+  const L=[[19,25],[19,38],[21,25],[35,25],[40,25],[55,25],[40,38],[55,38],[60,25],[74,25],[60,38],[74,38],[76,25],[91,25],[76,38],[91,38]];
+  for(const [c,r0] of L){const r=r0+CY;if(!fl(c,r))continue;BLK[K(c,r)]=1;U5.xp.push([c*TS,r*TS])}}
+function u5Plants(){u5CorePlants();return U5.pl.concat(U5.xp)}
+const u5Hash=(x,y)=>((x*73856093)^(y*19349663))>>>0;
+/* ---- 2D art helpers (q is a 2x context in world units) ---- */
+function u5Pot(q,x,y,col){const dk=mix(col,"#000000",.55),md=mix(col,"#000000",.3),lt=mix(col,"#ffffff",.25);
+  q.fillStyle="rgba(0,0,0,.3)";q.beginPath();q.ellipse(x+4,y+8.2,4.4,1.3,0,0,6.283);q.fill();
+  q.fillStyle=md;q.beginPath();q.moveTo(x+1,y+3.5);q.lineTo(x+7,y+3.5);q.lineTo(x+6.3,y+8);q.lineTo(x+1.7,y+8);q.closePath();q.fill();
+  q.fillStyle=dk;q.fillRect(x+4.6,y+3.5,2.2,4.3);q.fillStyle=lt;q.fillRect(x+.6,y+3,6.8,1);q.fillStyle="rgba(255,255,255,.18)";q.fillRect(x+1.8,y+4.6,.8,2.6);
+  q.fillStyle="#2a1d14";q.fillRect(x+1.3,y+3.3,5.4,.7)}
+function u5PlantA(q,x,y,col){/* broad-leaf: stem + 5 rounded leaves */u5Pot(q,x,y,col);
+  q.strokeStyle="#3c7a3c";q.lineWidth=.8;q.beginPath();q.moveTo(x+4,y+3.4);q.lineTo(x+4.2,y-1.5);q.stroke();
+  const L=[[x+1.6,y+1.2,2.3,1.5,-.6,"#2f8a4b"],[x+6.5,y+1.6,2.2,1.4,.5,"#2a7d44"],[x+2.2,y-1.2,2.1,1.3,-.9,"#3fa35a"],[x+6.2,y-1.4,2.3,1.4,.8,"#36964f"],[x+4.2,y-3,2,1.5,.1,"#4db86a"]];
+  for(const [cx,cy,rx,ry,a,c] of L){q.fillStyle=c;q.beginPath();q.ellipse(cx,cy,rx,ry,a,0,6.283);q.fill();q.fillStyle="rgba(255,255,255,.22)";q.beginPath();q.ellipse(cx-rx*.25,cy-ry*.3,rx*.35,ry*.3,a,0,6.283);q.fill()}}
+function u5PlantB(q,x,y,col){/* fern: 7 arcing fronds from the pot */u5Pot(q,x,y,col);
+  const F=[[-3.6,-2.5,"#2c8a48"],[-2.6,-4.2,"#3aa35a"],[-1,-5.2,"#45b866"],[.6,-5.4,"#4dc46e"],[2,-4.6,"#3aa35a"],[3.2,-3.2,"#2f9450"],[3.8,-1.6,"#2c8a48"]];
+  q.lineCap="round";for(const [dx,dy,c] of F){q.strokeStyle=c;q.lineWidth=1.1;q.beginPath();q.moveTo(x+4,y+3.3);q.quadraticCurveTo(x+4+dx*.45,y+1+dy*.9,x+4+dx,y+1.6+dy);q.stroke();
+    q.strokeStyle="rgba(255,255,255,.25)";q.lineWidth=.5;q.beginPath();q.moveTo(x+4+dx*.6,y+1.6+dy*.55);q.lineTo(x+4+dx,y+1.6+dy);q.stroke()}
+  q.fillStyle="#1f6a38";q.beginPath();q.ellipse(x+4,y+2.6,2.2,.9,0,0,6.283);q.fill()}
+function u5Wear(q,cx,cy,rx,ry,a){q.save();q.translate(cx,cy);q.scale(rx,ry);q.translate(-cx,-cy);
+  const gr=q.createRadialGradient(cx,cy,0,cx,cy,1);gr.addColorStop(0,"rgba(0,0,0,"+a+")");gr.addColorStop(.6,"rgba(0,0,0,"+(a*.5)+")");gr.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=gr;q.fillRect(cx-1,cy-1,2,2);q.restore()}
+function u5Mat(q,x,y,w,h,col){q.fillStyle=mix(col,"#141821",.9);q.fillRect(x,y,w,h);q.fillStyle=rgba(col,.18);q.fillRect(x,y,w,.6);q.fillRect(x,y+h-.6,w,.6);q.fillStyle="rgba(255,255,255,.07)";for(let i=1;i<w;i+=2)q.fillRect(x+i,y+1.2,.6,h-2.4)}
+/* ---- bake one room: c = always (2D + 3D floor), c2 = 2D only (flat art replaced by volumes in 3D) ---- */
+function u5Bake(Rm){const K2=U5.K,PD=U5.PAD,X=Rm.c0*TS,Y=Rm.r0*TS,Wp=(Rm.c1-Rm.c0+1)*TS,Hp=(Rm.r1-Rm.r0+1)*TS,col=Rm.col,
+    mk=()=>{const c=document.createElement("canvas");c.width=(Wp+PD*2)*K2;c.height=(Hp+PD*2)*K2;const q=c.getContext("2d");q.scale(K2,K2);q.translate(PD-X,PD-Y);return[c,q]},[c,q]=mk(),
+    F=(x,y,w,h,s)=>{q.fillStyle=s;q.fillRect(x,y,w,h)},edge=(x,y,w,a)=>{F(x,y,w,.8,rgba(col,a));F(x,y-.5,w,.5,rgba(mix(col,"#ffffff",.5),a*.5))},
+    inR=(c,r)=>c>=Rm.c0-1&&c<=Rm.c1+1&&r>=Rm.r0-1&&r<=Rm.r1+1,fl=(c,r)=>{const v=G[K(c,r)];return v>1&&v!==7&&v!==5&&v!==3&&!BLK[K(c,r)]};
+  /* doorway wear + core doormats: scan the wall ring for door tiles */
+  for(let r=Rm.r0-1;r<=Rm.r1+1;r++)for(let cc=Rm.c0-1;cc<=Rm.c1+1;cc++){if(G[K(cc,r)]!==5)continue;const horiz=r<Rm.r0||r>Rm.r1,pair=horiz?G[K(cc-1,r)]===5:G[K(cc,r-1)]===5;if(pair)continue;/* draw once per door pair, at the first tile */
+    const ins=horiz?(r<Rm.r0?1:-1):0,insx=horiz?0:(cc<Rm.c0?1:-1),dx=horiz?TS:TS/2,dy=horiz?TS/2:TS;const cx=cc*TS+dx+insx*TS*.9,cy=r*TS+dy+ins*TS*.9;
+    u5Wear(q,cx,cy,horiz?2*TS:1.4*TS,horiz?1.4*TS:2*TS,.12);
+    if(Rm.core){if(horiz)u5Mat(q,cc*TS+1,r*TS+(ins>0?TS+1:-TS/2-1),2*TS-2,TS/2,col);else u5Mat(q,cc*TS+(insx>0?TS+1:-TS/2-1),r*TS+1,TS/2,2*TS-2,col)}}
+  if(!Rm.core){const M=Rm.M,dorm=!on(Rm.v),tx=M.x*TS,ty=M.ty*TS,lx=M.x*TS,ly=M.ly*TS;
+    DESKS.forEach(([dx,dy],i)=>{if(i>=TEAM[Rm.v].length-1)return;const x=tx+dx*TS,y=ty+dy*TS;
+      /* 4-tile wear under the desk + chair */u5Wear(q,x+TS,y+TS+4,TS*1.6,TS*1.1,.12);
+      /* contact shadow a.35 along the front and right edge */let g=q.createLinearGradient(0,y+TS,0,y+TS+2.5);g.addColorStop(0,"rgba(0,0,0,.35)");g.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g;q.fillRect(x+1,y+TS,2*TS-1,2.5);
+      g=q.createLinearGradient(x+2*TS-1,0,x+2*TS+1,0);g.addColorStop(0,"rgba(0,0,0,.26)");g.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=g;q.fillRect(x+2*TS-1,y+1,2,TS);
+      /* monitor lit top edge */edge(x+5,y-3,7,dorm?.25:.5);
+      if(i%2===0){/* keyboard + mouse */F(x+5.5,y+4,5.2,1.9,"#1a1e26");F(x+5.8,y+4.3,4.6,.5,"#3a424f");F(x+5.8,y+5.1,4.6,.5,"#353d49");F(x+11.4,y+4.4,1,1.3,"#2b313c");F(x+11.6,y+4.5,.6,.4,"#59627a")}
+      else{/* mug on the accent coaster + a notepad */F(x+11.2,y+3.4,2.6,2.6,rgba(col,.35));q.fillStyle=mix(col,"#ffffff",.45);q.beginPath();q.arc(x+12.5,y+4.7,1,0,6.283);q.fill();q.fillStyle="#2a1a10";q.beginPath();q.arc(x+12.5,y+4.7,.55,0,6.283);q.fill();q.strokeStyle=mix(col,"#ffffff",.45);q.lineWidth=.4;q.beginPath();q.arc(x+13.6,y+4.7,.5,-1.4,1.4);q.stroke();
+        F(x+2,y+3.6,2.8,2.6,"#d9dee8");F(x+2,y+3.6,2.8,.4,"#8f9ab0");F(x+2.5,y+4.6,1.8,.3,"#9aa3b5");F(x+2.5,y+5.3,1.4,.3,"#9aa3b5")}});
+    /* lead room: monitor lit edge + wear at the lead desk; team room: wear in front of the board */
+    edge(lx+3*TS-1,ly+TS-4,10,dorm?.3:.75);u5Wear(q,lx+3.5*TS,ly+2.5*TS,TS*1.6,TS*1.1,.1);u5Wear(q,tx+11.5*TS,ty+2.6*TS,TS*2,TS*1,.08)}
+  else if(Rm.id==="nucleus"){CONSOLES.forEach(([cc,r])=>edge(cc*TS,(r+CY)*TS,TS,.8));u5Wear(q,48*TS,(34+CY)*TS+4,TS*2,TS*1.2,.1)}
+  else if(Rm.id==="engine"){/* pipe run along the back (west) wall: steel main + copper feed, brackets, valve, gauge, branches to both reactors */
+    const x=6*TS+.6,y0=(25+CY)*TS,y1=(39+CY)*TS,P=(xx,w,a,b,hl)=>{F(xx,y0,w,y1-y0,a);F(xx+w-.7,y0,.7,y1-y0,b);F(xx+.4,y0,.6,y1-y0,hl)};
+    F(x-.4,y0,6.2,y1-y0,"rgba(0,0,0,.28)");P(x,3,"#5c6675","#2d333c","#99a4b5");P(x+3.6,1.8,"#8a5a3a","#4a2c18","#c8956a");
+    for(let r=26+CY;r<39+CY;r+=3){F(x-.5,r*TS+2,6.5,2.2,"#2a2f38");F(x-.5,r*TS+2,6.5,.6,"#4a525e")}
+    const by=[(28+CY)*TS+3,(35+CY)*TS+3];for(const yy of by){F(x+2.5,yy,8*TS-x-2.5,2.6,"#5c6675");F(x+2.5,yy,8*TS-x-2.5,.6,"#99a4b5");F(x+2.5,yy+2,8*TS-x-2.5,.6,"#2d333c");F(x+2.6,yy-.8,2.4,4.2,"#2a2f38");F(7*TS+4,yy-.8,1.4,4.2,"#2a2f38")}
+    {const vy=(31.5+CY)*TS;F(x+.8,vy-1,1.4,2,"#2a2f38");q.strokeStyle=mix(col,"#ffffff",.1);q.lineWidth=.9;q.beginPath();q.arc(x+1.5,vy,2.4,0,6.283);q.stroke();q.beginPath();q.moveTo(x+1.5,vy-2.4);q.lineTo(x+1.5,vy+2.4);q.moveTo(x-.9,vy);q.lineTo(x+3.9,vy);q.stroke();q.fillStyle=mix(col,"#ffffff",.1);q.beginPath();q.arc(x+1.5,vy,.7,0,6.283);q.fill()}
+    {const gy=(33.6+CY)*TS;F(x+3.2,gy-.4,3.4,.8,"#2a2f38");q.fillStyle="#e9edf2";q.beginPath();q.arc(x+4.5,gy-2,1.6,0,6.283);q.fill();q.strokeStyle="#1a1e26";q.lineWidth=.35;q.beginPath();q.arc(x+4.5,gy-2,1.6,0,6.283);q.stroke();q.beginPath();q.moveTo(x+4.5,gy-2);q.lineTo(x+5.4,gy-3);q.stroke();F(x+4.9,gy-3.4,.9,.6,"#d23c3c")}
+    u5Wear(q,9.5*TS,(31.5+CY)*TS,TS*2,TS*1.4,.1)}
+  else if(Rm.id==="lounge"){/* rug between the bar and the game tables, only on free tiles */
+    const rc0=22,rc1=34,rr=27+CY,ry=rr*TS+1,rh=2*TS+2,base=mix(col,"#1a1620",.9),bd=rgba(mix(col,"#ffffff",.1),.28);let runs=[];
+    for(let cc=rc0;cc<=rc1;cc++){const ok=fl(cc,rr)&&fl(cc,rr+1)&&fl(cc,rr+2);if(ok){if(runs.length&&runs[runs.length-1][1]===cc-1)runs[runs.length-1][1]=cc;else runs.push([cc,cc])}}
+    U5.rug=runs.map(([a,b])=>[a*TS+1,ry,(b-a+1)*TS-2,rh]);
+    for(const [rx,ryy,rw,rhh] of U5.rug){F(rx,ryy,rw,rhh,"rgba(0,0,0,.25)");q.globalAlpha=.75;F(rx,ryy,rw,rhh-.8,base);q.globalAlpha=1;F(rx,ryy,rw,.8,bd);F(rx,ryy+rhh-1.6,rw,.8,bd);F(rx,ryy,.8,rhh-.8,bd);F(rx+rw-.8,ryy,.8,rhh-.8,bd);
+      q.save();q.beginPath();q.rect(rx+1.5,ryy+1.5,rw-3,rhh-3.8);q.clip();q.strokeStyle=rgba(mix(col,"#ffffff",.2),.06);q.lineWidth=.6;q.beginPath();for(let i=-rhh;i<rw+rhh;i+=5){q.moveTo(rx+i,ryy);q.lineTo(rx+i+rhh,ryy+rhh);q.moveTo(rx+i+rhh,ryy);q.lineTo(rx+i,ryy+rhh)}q.stroke();q.restore();
+      F(rx+3,ryy+rhh*.5-.4,rw-6,.5,rgba(mix(col,"#ffffff",.2),.12));q.fillStyle=rgba(mix(col,"#ffffff",.2),.18);for(let i=1;i<rw;i+=2){q.fillRect(rx+i,ryy-1.2,.7,1.2);q.fillRect(rx+i,ryy+rhh-.8,.7,1.2)}}
+    u5Wear(q,24.5*TS,(26.9+CY)*TS,TS*2.2,TS*.9,.1)}
+  else if(Rm.id==="archive"){u5Wear(q,67.5*TS,(32.6+CY)*TS,TS*1.8,TS*1.2,.1);for(const [cc,r] of SHELVES)if(cc>=Rm.c0&&cc<=Rm.c1)edge(cc*TS,(r+CY)*TS-4,TS,.35)}
+  else if(Rm.id==="war"){u5Wear(q,84.5*TS,(28.8+CY)*TS,TS*2.4,TS*.9,.1);u5Wear(q,84.5*TS,(34.6+CY)*TS,TS*2.4,TS*.9,.1)}
+  return{c,X:X-PD,Y:Y-PD,W:Wp+PD*2,H:Hp+PD*2}}
+/* perf: floor art is static, so it is baked ONCE into the 2x ship map (bgHD) and costs nothing per frame (2D and the 3D floor texture both draw bgHD).
+   Plants stay separate small sprites because 3D replaces them with volumes. */
+function u5Bg(){if(!U5.on)return;const q=bgHD.getContext("2d");q.save();q.setTransform(2,0,0,2,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over";q.imageSmoothingEnabled=true;
+  U5.spr=[];for(const Rm of u5Rooms()){const s=u5Bake(Rm);q.drawImage(s.c,s.X,s.Y,s.W,s.H);s.c.width=s.c.height=0;U5.baked++}q.restore();
+  const K2=U5.K;for(const [px,py] of u5Plants()){const cc=Math.floor(px/TS),r=Math.floor(py/TS),Rm=u5Rooms().find(R=>cc>=R.c0&&cc<=R.c1&&r>=R.r0&&r<=R.r1);if(!Rm)continue;
+    const c=document.createElement("canvas");c.width=20*K2;c.height=22*K2;const p=c.getContext("2d");p.scale(K2,K2);p.translate(6-px,9-py);(u5Hash(px,py)>>>8)%2?u5PlantA(p,px,py,Rm.col):u5PlantB(p,px,py,Rm.col);U5.spr.push({c,X:px-6,Y:py-9})}}
+function u5Draw(g,t,x0,x1,y0,y1){if(!U5.on||!U5.spr||(typeof W8!=="undefined"&&W8.v))return;for(const s of U5.spr){if(s.X+20<x0||s.X>x1||s.Y+22<y0||s.Y>y1)continue;U5.n++;g.drawImage(s.c,s.X,s.Y,20,22)}}
+window.__u5={state:()=>({on:U5.on,draws:U5.n,baked:U5.baked,plants:U5.pl.length+U5.xp.length,rug:U5.rug,err:U5.err}),U5};
+
+/* u6 atmo (Dec 23, studio swarm 2 seat 6): (a) depth haze by ship row in overview / wide zoom only; (b) static CSS vignette; (c) two extra star layers panning at .15 / .3 of the camera, recomposited only when cam.x/y/z change; (d) .10 accent light pools under each neon title. All static, no timers. Flag ?noatmo. */
+const U6={on:!/[?&]noatmo(&|=|$)/.test(location.search),hz:null,pool:{},sp:null,re:0,haze:0,g3:null,g3k:""};
+/* share of haze wanted at this zoom: 0 at the follow zoom, 1 once well below it */
+function u6Wide(){const Rf=RSC/(W8Q||1),fz=Math.max(2,2*Math.round(2.6*Rf/2))/Rf,k=(fz*.92-cam.z)/(fz*.25);return k<=0?0:k>=1?1:k}
+function u6HazeBake(){const c=document.createElement("canvas"),K=.25;c.width=W*K;c.height=H*K;const q=c.getContext("2d"),gr=q.createLinearGradient(0,0,0,c.height),
+  a=Math.max(...TOP.map(v=>(MOD[v].ly+6)*TS))/H,b=Math.min(...BOT.map(v=>MOD[v].ly*TS))/H,f=Math.min(.03,(b-a)/4),A=x=>"rgba(8,10,20,"+x+")";
+  gr.addColorStop(0,A(.18));gr.addColorStop(Math.max(0,a-f),A(.18));gr.addColorStop(a+f,A(.09));gr.addColorStop(b-f,A(.09));gr.addColorStop(Math.min(1,b+f),A(0));gr.addColorStop(1,A(0));
+  U6.hzH=Math.ceil(Math.min(1,b+f)*c.height);q.fillStyle=gr;q.fillRect(0,0,c.width,c.height);q.globalCompositeOperation="destination-in";q.drawImage(bg,0,0,c.width,c.height);return c}
+function u6Haze(g,PS,ox,oy){if(!U6.on||W8.v)return;const k=u6Wide();U6.haze=k;if(!k)return;const c=U6.hz||(U6.hz=u6HazeBake());g.save();g.setTransform(PS,0,0,PS,ox,oy);g.globalAlpha=k;g.imageSmoothingEnabled=false;
+  /* perf: blend only the rows that carry haze (the front row is 0), unfiltered */g.drawImage(c,0,0,c.width,U6.hzH,0,0,W,U6.hzH*H/c.height);g.restore()}
+/* 3D: far is the top of the screen, so grade by projected depth over the hull's projected footprint. Projection cached until the camera moves. */
+const U6P=new Float64Array(8),U6K=new Float64Array(6);let u6Y0=0,u6Y1=0;
+function u6Haze3(q){if(!U6.on)return;const k=u6Wide();U6.haze=k;if(!k)return;const c=W8.c,ps=W8.psO||cam.z*c.width/VW;
+  if(U6K[0]!==cam.x||U6K[1]!==cam.y||U6K[2]!==W8.yaw||U6K[3]!==ps||U6K[4]!==c.height||U6K[5]!==W8.Z||!U6.g3){U6K[0]=cam.x;U6K[1]=cam.y;U6K[2]=W8.yaw;U6K[3]=ps;U6K[4]=c.height;U6K[5]=W8.Z;
+    const C=w8C();for(let i=0;i<4;i++){const p=w8P(C,i===1||i===2?W:0,i>1?H:0,0);U6P[i*2]=p[0];U6P[i*2+1]=p[1]}
+    u6Y0=Math.min(U6P[1],U6P[3],U6P[5],U6P[7]);u6Y1=Math.max(U6P[1],U6P[3],U6P[5],U6P[7]);
+    const gr=U6.g3=q.createLinearGradient(0,u6Y0,0,u6Y1),A=x=>"rgba(8,10,20,"+x+")";[[0,.18],[.32,.18],[.4,.09],[.62,.09],[.72,0],[1,0]].forEach(([s,v])=>gr.addColorStop(s,A(v)))}
+  if(!(u6Y1-u6Y0>1))return;
+  q.save();q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="source-over";q.globalAlpha=k;q.beginPath();q.rect(0,0,c.width,u6Y0+.72*(u6Y1-u6Y0));q.clip();q.fillStyle=U6.g3;q.beginPath();q.moveTo(U6P[0],U6P[1]);for(let i=2;i<8;i+=2)q.lineTo(U6P[i],U6P[i+1]);q.closePath();q.fill();q.restore()}
+/* 2-layer star parallax. perf: ~100 stars per 512 tile drawn as tiny rects (no full-screen layer blend, no offscreen recomposite, no per-frame strings) */
+function u6Tiles(){const mk=(n,a0,a1,big,seed)=>{const r=w1r(seed),T=["238,244,255","255,238,214","196,220,255"],L=[];for(let i=0;i<n;i++){const s=r()<big?2:1,col=T[(r()*3)|0],a=a0+r()*(a1-a0);L.push({s,f:"rgba("+col+","+a.toFixed(2)+")",x:(r()*510)|0,y:(r()*510)|0})}return L};
+  U6.sp={a:mk(70,.22,.5,.06,61),b:mk(30,.45,.8,.3,97)}}
+const U6C=new Float64Array(5);
+function u6Field(g,L,ox,oy){const x0=Math.round(((ox%512)+512)%512)-512,y0=Math.round(((oy%512)+512)%512)-512;for(let i=0;i<L.length;i++){const s=L[i];g.fillStyle=s.f;for(let x=x0+s.x;x<VW;x+=512){if(x<-1)continue;for(let y=y0+s.y;y<VH;y+=512)if(y>-2)g.fillRect(x,y,s.s,s.s)}}}
+function u6Layer(g){if(!U6.sp)u6Tiles();if(U6C[0]!==cam.x||U6C[1]!==cam.y||U6C[2]!==cam.z||U6C[3]!==VW||U6C[4]!==VH){U6C[0]=cam.x;U6C[1]=cam.y;U6C[2]=cam.z;U6C[3]=VW;U6C[4]=VH;U6.re++}
+  const px=-(cam.x-W/2)*cam.z,py=-(cam.y-H/2)*cam.z;u6Field(g,U6.sp.a,px*.15,py*.15);u6Field(g,U6.sp.b,px*.3+173,py*.3+89)}
+function u6Stars(g){if(!U6.on)return;const hw=VW/2/cam.z,hh=VH/2/cam.z;if(cam.x-hw>36&&cam.x+hw<W*.78&&cam.y-hh>30&&cam.y+hh<H-30)return;u6Layer(g)}
+function u6Stars3(q,dw,dh){if(!U6.on||BIO.k!=="space")return;q.save();q.scale(dw/VW,dh/VH);u6Layer(q);q.restore()}
+/* accent pools */
+function u6PoolBake(col){const c=document.createElement("canvas");c.width=c.height=64;const q=c.getContext("2d"),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,rgba(col,.1));gr.addColorStop(.55,rgba(col,.08));gr.addColorStop(1,rgba(col,0));q.fillStyle=gr;q.fillRect(0,0,64,64);return c}
+/* perf: pools are static additive light, baked once into the 2x ship map */
+function u6PoolsBg(){if(!U6.on)return;const g=bgHD.getContext("2d");g.save();g.setTransform(2,0,0,2,0,0);g.globalCompositeOperation="lighter";g.globalAlpha=1;g.imageSmoothingEnabled=true;
+  for(const v of VEN){const M=MOD[v];if(!M)continue;const s=U6.pool[v]=u6PoolBake((P[v]&&P[v].color)||"#7ff0ff"),wx=(M.x+1)*TS,wy=(M.top?M.ty:M.ty+M.th-1)*TS,fy=(M.top?29.5:48.5)*TS-7,fx=(M.x+8.1)*TS;
+    g.drawImage(s,fx-11,fy-2,84,30);g.drawImage(s,wx-4,wy-3,120,26)}g.restore()}
+/* vignette: one composited DOM layer over the map canvases, under labels and buttons; costs no canvas draw */
+if(U6.on){const v=document.createElement("div");v.id="u6vig";v.setAttribute("aria-hidden","true");v.style.cssText="position:absolute;pointer-events:none;overflow:hidden";
+  /* perf: four edge strips instead of one full-map layer, so the compositor blends ~40% of the map, not 100% */
+  for(const [pos,dir] of [["left:0;top:0;right:0;height:12%","to bottom"],["left:0;bottom:0;right:0;height:12%","to top"],["left:0;top:0;bottom:0;width:12%","to right"],["right:0;top:0;bottom:0;width:12%","to left"]]){const e=document.createElement("i");e.style.cssText="position:absolute;"+pos+";background:linear-gradient("+dir+",rgba(0,0,0,.18),rgba(0,0,0,0))";v.appendChild(e)}
+  cv.insertAdjacentElement("afterend",v);
+  const fit=()=>{v.style.left=cv.offsetLeft+"px";v.style.top=cv.offsetTop+"px";v.style.width=cv.offsetWidth+"px";v.style.height=cv.offsetHeight+"px"};try{const ro=new ResizeObserver(fit);ro.observe(cv);ro.observe(cv.parentElement)}catch(e){addEventListener("resize",fit)}fit()}
+if(U6.on){const st=document.createElement("style");st.textContent="#stage.v3d #u6vig{display:none}/* 3D has its own vignette */";document.head.appendChild(st)}
+window.__u6={state:()=>({on:U6.on,haze:U6.haze,recomposites:U6.re,pools:Object.keys(U6.pool).length}),U6};
+/* u8 nucleus + command center detail (Dec 23 studio swarm 2). Static, additive. ?nonuc = off.
+   Nucleus: 3 floor rings (a.25/.15/.08) round the orb, 4 console pedestals with lit cyan screens. Command Center room: two rails of 3 bar-chart screens, floor grating, cable trays.
+   2D is baked once per room (also lands on the 3D floor texture); 3D volumes hang off P3.build. The trench, hazard rows and door rows are left clear. */
+const U8={on:!/[?&]nonuc(&|=|$)/.test(location.search),ped:[],rail:[],n:0};
+const U8CH=[[5,8,6,10,9],[9,7,8,4,3],[3,5,7,8,10],[8,6,9,7,10],[4,9,5,8,6],[10,8,6,5,7]];
+if(U8.on){
+  for(const [c,r] of [[43,27],[52,27],[43,35],[52,35]]){const rr=r+CY,k=K(c,rr);if(!BLK[k]){blk(c,rr);U8.ped.push([c,rr])}}
+  if(CC.on){const mid=CC.cr;[[Math.round(mid-6.5),0],[Math.round(mid+6.5),3]].forEach(([r,i0])=>{const cols=[96,98,100],ks=[];for(const c of cols)ks.push(K(c,r),K(c+1,r));
+    if(ks.every(k=>CC.fl.includes(k)&&!BLK[k])){ks.forEach(k=>{BLK[k]=1});CC.walk=CC.walk.filter(([c,rr])=>!BLK[K(c,rr)]);cols.forEach((c,i)=>U8.rail.push({c,r,i:i0+i}))}})}
+}
+function u8Cv(x0,y0,w,h){const c=document.createElement("canvas");c.width=w*4;c.height=h*4;const q=c.getContext("2d");q.scale(4,4);q.translate(-x0,-y0);return {c,q,x:x0,y:y0,w,h}}
+function u8BakeNuc(){const cx=48*TS,cy=(31+CY)*TS,S=u8Cv(cx-52,cy-52,104,104),q=S.q,R=(x,y,w,h,f)=>{q.fillStyle=f;q.fillRect(x,y,w,h)};
+  const g=q.createRadialGradient(cx,cy,8,cx,cy,44);g.addColorStop(0,"rgba(127,240,255,.16)");g.addColorStop(1,"rgba(127,240,255,0)");q.fillStyle=g;q.fillRect(cx-44,cy-44,88,88);
+  const ring=(r,w,a)=>{q.strokeStyle="rgba(127,240,255,"+a+")";q.lineWidth=w;q.beginPath();q.arc(cx,cy,r,0,6.2832);q.stroke()};
+  [[23,5,.25,.8],[31,4,.15,.55],[38,3,.08,.4]].forEach(([r,w,a,e])=>{ring(r,w,a);ring(r+w/2,.6,e)});
+  for(let i=0;i<24;i++){const a=i*.2618,m=i%3?0:2;q.strokeStyle="rgba(190,250,255,"+(m?.7:.35)+")";q.lineWidth=.8;q.beginPath();q.moveTo(cx+Math.cos(a)*(26-m/2),cy+Math.sin(a)*(26-m/2));q.lineTo(cx+Math.cos(a)*(28+m/2),cy+Math.sin(a)*(28+m/2));q.stroke()}
+  for(const [c,r] of U8.ped){const x=c*TS,y=r*TS;R(x-1,y+6,10,3,"rgba(0,0,0,.38)");R(x+1,y+2,6,6,"#26354c");R(x+1,y+2,6,1,"#5b7596");R(x+2,y+7,4,1,"#7ff0ff");
+    R(x-1,y-5,10,7,"#3d5878");R(x,y-4,8,5,"#0b3440");R(x+.5,y-3.5,7,4,"#1f9fbe");R(x+1,y-3,4,1,"#d5fbff");R(x+1,y-1.5,6,.7,"#8cf2ff");R(x+1,y-.3,3,.7,"#8cf2ff");
+    const gl=q.createRadialGradient(x+4,y-1,1,x+4,y-1,11);gl.addColorStop(0,"rgba(127,240,255,.28)");gl.addColorStop(1,"rgba(127,240,255,0)");q.fillStyle=gl;q.fillRect(x-7,y-12,22,22)}
+  return S}
+function u8Chart(q,x,y,w,h,i){const n=5,bw=(w-1)/n;q.fillStyle="#06202a";q.fillRect(x,y,w,h);q.fillStyle="rgba(127,240,255,.22)";for(let j=1;j<3;j++)q.fillRect(x,y+h*j/3,w,.3);
+  U8CH[i%6].forEach((v,j)=>{const bh=(h-1.4)*v/10;q.fillStyle=i%3===1?"#ffc547":i%3===2?"#5fe3a1":"#4fd8ff";q.fillRect(x+.8+j*bw,y+h-.6-bh,bw-.7,bh)})}
+function u8BakeCC(){const cr=CC.cr,y0=(Math.round(cr-10))*TS,S=u8Cv(92*TS,y0,13*TS,Math.round(cr+11)*TS-y0),q=S.q,R=(x,y,w,h,f)=>{q.fillStyle=f;q.fillRect(x,y,w,h)};
+  const ok=(c,r)=>{const k=K(c,r);return CC.fl.includes(k)&&!CC.cons.includes(k)&&!CC.trench.includes(k)&&!CC.bridge.includes(k)&&!CC.isl.some(I=>c>=I.c&&c<I.c+I.w&&r>=I.r&&r<I.r+I.h)};
+  /* floor grating */
+  for(const r0 of [Math.round(cr-5.5),Math.round(cr+4.5)])for(let r=r0;r<r0+2;r++)for(let c=96;c<=101;c++){if(!ok(c,r))continue;const x=c*TS,y=r*TS;R(x,y,TS,TS,"#0a0f18");for(let i=1;i<TS;i+=2)R(x,y+i,TS,.8,"#4a5a74");R(x,y,.8,TS,"#6a7b96");if(r===r0)R(x,y,TS,.8,"#8aa1c4");if(r===r0+1)R(x,y+TS-.8,TS,.8,"#8aa1c4")}
+  /* cable trays: one run behind each rail, one drop down to the grating */
+  const tray=(c,r,vert)=>{if(!ok(c,r))return;const x=c*TS,y=r*TS;if(vert){R(x+1,y,6,TS,"#111826");R(x+1,y,1,TS,"#5d6f8c");R(x+6,y,1,TS,"#5d6f8c");R(x+2.5,y,.9,TS,"#ff9a4f");R(x+4.5,y,.9,TS,"#4fd8ff");R(x+1,y+3,6,1,"#34445f")}
+    else{R(x,y+1,TS,6,"#111826");R(x,y+1,TS,1,"#5d6f8c");R(x,y+6,TS,1,"#5d6f8c");R(x,y+2.5,TS,.9,"#4fd8ff");R(x,y+4.5,TS,.9,"#ff9a4f");R(x+3,y+1,1,6,"#34445f")}};
+  for(const [r,d] of [[Math.round(cr-7.5),1],[Math.round(cr+8.5)/* one row out, clear of the hologram */,-1]]){for(let c=94;c<=101;c++)tray(c,r,false);tray(102,r,true);tray(102,r+d,true);tray(102,r+2*d,true);if(d<0)tray(102,r+3*d,true)}
+  /* rails of screens */
+  for(const s of U8.rail){const x=s.c*TS,y=s.r*TS;R(x,y+6,2*TS,3,"rgba(0,0,0,.4)");R(x,y+4,2*TS,2,"#6f87ad");R(x,y+4,2*TS,.6,"#b9cbe6");R(x+2,y+5,2,3,"#3d5878");R(x+12,y+5,2,3,"#3d5878");
+    R(x+.6,y-6,14.8,11,"#2c3b57");R(x+.6,y-6,14.8,.8,"#8aa1c4");u8Chart(q,x+1.8,y-4.8,12.4,8.6,s.i);
+    const col=s.i%3===1?"255,197,71":s.i%3===2?"95,227,161":"79,216,255",gl=q.createRadialGradient(x+8,y,2,x+8,y,13);gl.addColorStop(0,"rgba("+col+",.2)");gl.addColorStop(1,"rgba("+col+",0)");q.fillStyle=gl;q.fillRect(x-5,y-13,26,26)}
+  return S}
+/* perf: everything here is static, so it is baked once into the 2x ship map (bgHD); nothing draws per frame */
+function u8Bg(){if(!U8.on)return;const q=bgHD.getContext("2d");q.save();q.setTransform(2,0,0,2,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over";q.imageSmoothingEnabled=true;
+  const d=S=>{q.drawImage(S.c,S.x,S.y,S.w,S.h);S.c.width=S.c.height=0;U8.n++};d(u8BakeNuc());if(CC.on)d(u8BakeCC());q.restore()}
+window.__u8=U8;
+function wneDraw(g,t,x0,x1,y0,y1){try{u5Draw(g,t,x0,x1,y0,y1)}catch(e){U5.err=String(e)}try{s2tDraw(g,t,x0,x1,y0,y1)}catch(e){S2T.err=String(e)}s1Draw(g,t,x0,x1,y0,y1);try{wv1Draw(g,t,x0,x1,y0,y1)}catch(e){}if(!WNE.on)return;const PD=WNE.PAD;let vi=0;for(const v of VEN){vi++;const M=MOD[v];if(!M)continue;const top=Math.min(M.ty,M.ly),bot=Math.max(M.ty+M.th,M.ly+6),X=M.x*TS,Y=top*TS,Wp=15*TS,Hp=(bot-top)*TS;if(X+Wp<x0||X>x1||Y+Hp<y0||Y>y1)continue;const sp=WNE.spr[v]||(WNE.spr[v]=wneBake(v)),k=on(v)?1:.6,pu=reduce?.5:.5+.5*Math.sin(t/(CALM.on?1700:3100)+vi*.9);WNE.n++;g.save();g.imageSmoothingEnabled=true;g.globalCompositeOperation="lighter";g.globalAlpha=(CALM.on?.55+.04*pu:.55+.3*pu)*k;g.drawImage(sp.c,X-PD,Y-PD,Wp+PD*2,Hp+PD*2);g.restore()}g.globalAlpha=1}
 window.__wne={on:WNE.on,state:()=>({draws:WNE.n,baked:Object.keys(WNE.spr).length}),WNE};
 
 /* t1 guided tour: Jarvie walks the ship room to room in 3D with voiceover + captions. Flag ?notour. Own rAF only while running. Sound only after a tap. */
@@ -4607,6 +4811,28 @@ for(const v of S6.tot){const f=W13F[v];if(f)W13F[v]=function(g,t,cx,by,col){if(!
 }
 window.__s6={on:S6.on};
 
+/* u5 roomdetail 3D: plant volumes (pot cylinder + broad-leaf balls or fern cones), engine pipe run, lounge rug lip; registered through the P3.build hook, culled by P3.collect. Static. */
+if(U5.on&&typeof P3!=="undefined"&&P3.on){
+const u5Rgb=h=>{const c=rgb(h);return[c[0],c[1],c[2]]},u5Dk=(c,k)=>[c[0]*k|0,c[1]*k|0,c[2]*k|0];
+/* perf: flat discs instead of p3Ball (which builds a radial gradient per call, per frame) and a single 8-side pot */
+function u5Disc(x,y,z,r,c){const q=P3.Q,p=p3P(x,y,z);q.fillStyle=c;q.beginPath();q.arc(p[0],p[1],r*P3.C.PS*p[2],0,6.2832);q.fill()}
+function u5Plant3(px,py,col,A){const cx=px+4,cy=py+5.4,ac=u5Rgb(col);p3Poly(p3Ring(cx,cy+.6,.1,4.2,8,2.2),"#000",.28);
+  p3Cyl(cx,cy,0,4.1,3,u5Dk(ac,.85),mix(col,"#ffffff",.3),8);p3Poly(p3Ring(cx,cy,4.15,2.2,8),"#2a1d14");
+  if(A){p3Line([p3P(cx,cy,3.8),p3P(cx,cy,8.4)],"#3c7a3c",.7);u5Disc(cx-1.9,cy-.6,6.4,2.6,"#2f8a4b");u5Disc(cx+2,cy+.6,7,2.4,"#36964f");u5Disc(cx-.2,cy-1.4,9.4,2.8,"#45b866");u5Disc(cx-.9,cy-1.9,10.2,1.2,"#8eeba6");u5Disc(cx+1,cy-.2,11.6,2,"#5cc476")}
+  else{p3Cone(cx,cy,3.7,4,6.5,[52,160,88],7);p3Cone(cx,cy,7.2,2.8,5,[78,196,112],7);for(let i=0;i<6;i++){const a=i/6*6.2832+.4,ex=Math.cos(a)*5.2,ey=Math.sin(a)*5.2;p3Line([p3P(cx,cy,10.2),p3P(cx+ex*.55,cy+ey*.55,11.4),p3P(cx+ex,cy+ey,8.6)],"#7ad88e",.8)}}}
+function u5Pipe3(){const x=6*TS+.6,y0=(25+CY)*TS,y1=(39+CY)*TS;p3Box(x,y0,x+3,y1,4.6,7.4,[92,102,117],"#aab4c4");p3Box(x+3.6,y0,x+5.4,y1,3.4,5.1,[138,90,58],"#d0a07a");
+  for(let r=26+CY;r<39+CY;r+=3)p3Box(x-.5,r*TS+2,x+6,r*TS+4.2,3,8,[42,47,56],"#5a6372");
+  for(const yy of[(28+CY)*TS+3,(35+CY)*TS+3]){p3Box(x+2.5,yy,8*TS,yy+2.6,2,4.4,[92,102,117],"#aab4c4");p3Box(x+2.4,yy-.8,x+5,yy+3.4,1.6,5,[42,47,56],"#5a6372");p3Box(7*TS+4,yy-.8,7*TS+5.4,yy+3.4,1.6,5,[42,47,56],"#5a6372")}
+  {const vy=(31.5+CY)*TS,vx=x+1.5;p3Cyl(vx,vy,7.4,9.2,.7,[60,66,78],null,6);const r=p3Ring(vx,vy,9.3,2.3,12);r.push(r[0]);p3Line(r,"#5fe3a1",.6);p3Line([p3P(vx-2.3,vy,9.3),p3P(vx+2.3,vy,9.3)],"#5fe3a1",.5);p3Line([p3P(vx,vy-2.3,9.3),p3P(vx,vy+2.3,9.3)],"#5fe3a1",.5)}
+  {const gy=(33.6+CY)*TS,gx=x+4.5;p3Cyl(gx,gy,5.1,6.2,.5,[60,66,78],null,6);p3Cyl(gx,gy,6.2,7.6,1.7,[200,206,214],"#f2f4f7",10);p3Line([p3P(gx,gy,7.65),p3P(gx+1,gy-.9,7.65)],"#1a1e26",.4)}}
+function u5Rug3(){if(!U5.rug)return;for(const [rx,ry,rw,rh] of U5.rug)p3Box(rx,ry,rx+rw,ry+rh-.8,0,.5,[70,40,66],[rx,ry,rw,rh-.8])}
+{const b=P3.build;P3.build=function(){b();const L=P3.L,hk=P3.hk;if(!L)return;
+  for(const [px,py] of u5Plants()){const c=Math.floor(px/TS),r=Math.floor(py/TS);hk[r*COLS+c]=.01;let col="#7ff0ff";for(const Rm of u5Rooms())if(c>=Rm.c0&&c<=Rm.c1&&r>=Rm.r0&&r<=Rm.r1){col=Rm.col;break}const A=(u5Hash(px,py)>>>8)%2;L.push({cx:px+4,cy:py+5,r:9,d:()=>u5Plant3(px,py,col,A)})}
+  L.push({cx:6*TS+3,cy:(29+CY)*TS,r:40,d:u5Pipe3});
+  L.push({cx:28.5*TS,cy:(28+CY)*TS,r:60,d:u5Rug3})};P3.L=null}
+}
+
+
 /* p3c (Dec 22 2026): Jarvie dais + holo pad, briefing portal ring (new 2D art + 3D volumes), neon room borders raised as thin rails in 3D. Flags: ?nostation (dais + portal), rails follow ?no3dprops. Calm: slow pulse only. */
 const ST3={on:!/[?&]nostation(&|=|$)/.test(location.search),dx:47.5*TS,dy:(34.5+CY)*TS,px:51.5*TS,py:(34.5+CY)*TS};
 function st3Art2D(g,t){if(!ST3.on||P3F)return;const calm=reduce||(typeof CALM!=="undefined"&&CALM.on),k=calm?.6:.5+.5*Math.sin(t/1400),R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
@@ -4631,7 +4857,26 @@ P3.build3=function(){const L=P3.L,add=(cx,cy,r,d)=>L.push({cx,cy,r,d});
 P3.ensure=function(){if(!P3.on||P3.L)return;try{P3.build()}catch(e){P3.err=String(e);P3.L=[];P3.hk={}}};
 P3.collect=function(items,C,dw,dh,t){if(!P3.on||!P3.L)return;const pad=60;for(const m of P3.L){const p=w8P(C,m.cx,m.cy,0),rr=m.r*C.PS*p[2]*1.6+pad;if(p[0]<-rr||p[0]>dw+rr||p[1]<-rr-30||p[1]>dh+rr)continue;items.push({ry:p[3]+.02,pr:m})}};
 P3.draw=function(q,C,m,t){P3.Q=q;P3.C=C;P3.T=reduce?2200:t;P3.calm=reduce||(typeof CALM!=="undefined"&&CALM.on);q.imageSmoothingEnabled=true;try{m.d();P3.n++}catch(e){P3.err=String(e)}q.globalAlpha=1;q.globalCompositeOperation="source-over";q.setTransform(1,0,0,1,0,0)};
+/* u7 3D: low door frame (2px posts + lintel, under 60% of the 11px wall) per door. Off by default: at that height it reads as a barrier, and the floor jambs/chevrons already mark the doorway. ?door3d turns it on */
+if(P3.on&&DR7.on&&/[?&]door3d(&|=|$)/.test(location.search)){const b=P3.build;P3.build=function(){b();if(!DR7.D)dr7Bake();for(const d of DR7.D){if(!d.frame)continue;const x=d.c*TS,y=d.r*TS,hz=d.hz,H=6.4,body=[42,51,70];
+      const post=(px,py,w,h,col)=>P3.L.push({cx:px+w/2,cy:py+h/2,r:10,d:()=>{p3Box(px,py,px+w,py+h,0,H,body,"#66769a");p3Line([p3P(px+w/2,py+h/2,1),p3P(px+w/2,py+h/2,H-1)],col,.6,.85)}});
+      if(hz){post(x-.4,y+3,2,2,d.ca);post(x+14.4,y+3,2,2,d.ca)}else{post(x+3,y-.4,2,2,d.ca);post(x+3,y+14.4,2,2,d.ca)}
+      P3.L.push({cx:hz?x+8:x+4,cy:hz?y+4:y+8,r:14,d:()=>{const x0=hz?x-.4:x+3,y0=hz?y+3:y-.4,x1=hz?x+16.4:x+5,y1=hz?y+5:y+16.4;p3Box(x0,y0,x1,y1,H-1,H,body,"#3d4a66");p3Line(hz?[p3P(x+2,y+4,H+.05),p3P(x+14,y+4,H+.05)]:[p3P(x+4,y+2,H+.05),p3P(x+4,y+14,H+.05)],d.ca,.8)}})}};P3.L=null}
 window.__p3=P3;
+/* u8 3D volumes (pedestals + screen rails); static. */
+if(U8.on&&P3.on){
+const u8Ped=(c,r)=>{const x=c*TS,y=r*TS;p3Poly(p3Ring(x+4,y+4,.2,6,12),"#000",.3);p3Box(x+1.5,y+2,x+6.5,y+6,0,7,[46,62,88],"#5b7596");p3Box(x+1,y+1.6,x+7,y+6.4,2,2.8,[70,180,205],null);
+  p3Box(x-.5,y+3,x+8.5,y+5,7,13.5,[52,74,106],"#8aa1c4");for(const [fy,ny] of [[y+5,1],[y+3,-1]]){if(!p3Vis(0,ny,x+4,fy))continue;const Q=(a,b,z0,z1,f)=>p3Poly([p3P(x+a,fy,z0),p3P(x+b,fy,z0),p3P(x+b,fy,z1),p3P(x+a,fy,z1)],f);
+    Q(.3,7.7,7.8,12.7,"#1f9fbe");Q(1.2,5.4,10.9,11.8,"#d5fbff");Q(1.2,6.8,9.5,10.1,"#8cf2ff");Q(1.2,4,8.5,9,"#8cf2ff")}
+  p3Glow(x+4,y+4,11,9,"#7ff0ff",.28)};
+const u8Rail=s=>{const x=s.c*TS,y=s.r*TS;p3Box(x+2,y+3.4,x+3.6,y+4.8,0,7,[61,88,120],null);p3Box(x+12.4,y+3.4,x+14,y+4.8,0,7,[61,88,120],null);p3Box(x,y+3.2,x+16,y+5,6,7.4,[100,124,164],"#b9cbe6");
+  p3Box(x+.8,y+3,x+15.2,y+4.6,7.4,17,[44,59,87],"#8aa1c4");const col=s.i%3===1?"#ffc547":s.i%3===2?"#5fe3a1":"#4fd8ff";
+  for(const [fy,ny] of [[y+4.65,1],[y+2.95,-1]]){if(!p3Vis(0,ny,x+8,fy))continue;const Q=(a,b,z0,z1,f)=>p3Poly([p3P(x+a,fy,z0),p3P(x+b,fy,z0),p3P(x+b,fy,z1),p3P(x+a,fy,z1)],f);
+    Q(1.8,14.2,8.4,16,"#06202a");U8CH[s.i%6].forEach((v,j)=>{const a=2.6+j*2.3;Q(a,a+1.6,8.9,8.9+6.6*v/10,col)})}
+  p3Glow(x+8,y+4,12,11,col,.22)};
+const b=P3.build;P3.build=function(){b();for(const [c,r] of U8.ped){P3.hk[r*COLS+c]=.01;P3.L.push({cx:c*TS+4,cy:r*TS+4,r:10,d:()=>u8Ped(c,r)})}
+  for(const s of U8.rail){P3.hk[s.r*COLS+s.c]=.01;P3.hk[s.r*COLS+s.c+1]=.01;P3.L.push({cx:s.c*TS+8,cy:s.r*TS+4,r:14,d:()=>u8Rail(s)})}};
+}
 /* s5 hull3d (Dec 22 studio swarm, seat 5): 3D view only. The outer hull and wings get thickness: the outer edge extrudes 6px down (#141A28), a 1px lip (#5A6A8A a.7) and a ground shadow (#000 a.25). Edge list is built once; per frame only in-view segments are projected into scratch numbers (no allocation). Sides and shadow are painted under the floor so the deck always covers them. ?nohull3d */
 const S5H={on:!/[?&]nohull3d(&|=|$)/.test(location.search),D:6,SX:3,SY:3.6,seg:null,n:0,vis:0,err:null,P:new Float64Array(8),V:new Uint8Array(0)};
 /* segment = x0,y0,x1,y1,nx,ny,wing */
@@ -4678,7 +4923,7 @@ function w8Post(t,dt){
   if(cam.mode!=="follow"){const c0=Math.abs(Math.cos(W8.yaw)),s0=Math.abs(Math.sin(W8.yaw)),ex=(W*c0+H*s0+16)*1.1,ey=(W*s0+H*c0+16)/.95*W8.Z,tg=Math.min(dw/ex,dh/ey)*(W8ZMIN<.5?W8.zm:Math.max(1,W8.zm));W8.psO=W8.psO?W8.psO+(tg-W8.psO)*(reduce?1:.15):tg}else W8.psO=0;
   const C=w8C(),PS=C.PS,cs=C.cs,sn=C.sn,M=W8.M,ax=M+cam.x,ay=M+cam.y,lod=PS<2.6;
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over";q.imageSmoothingEnabled=true;q.imageSmoothingQuality="low";
-  q.drawImage(W8.spc,-dw*.2-W8.yaw*dw*.08,0);
+  q.drawImage(W8.spc,-dw*.2-W8.yaw*dw*.08,0);u6Stars3(q,dw,dh);
   /* floor: rotated strips of the floor texture (texture px = (world+M)*2) */
   const N=Math.min(160,Math.round(dh/3));
   if(BZon&&!W8.low){bzCycTick(t);const F=BZ.fade;if(F&&BZC){q.globalAlpha=F.p;q.drawImage(bzSkyC(F.to,dw,dh),-dw*.2-W8.yaw*dw*.08,0);q.globalAlpha=1}
@@ -4729,7 +4974,7 @@ function w8Post(t,dt){
     if(kk){const bx=p[0]-5*ps,by=p[1]-36*ps;q.fillStyle="#141218";q.fillRect(bx-ps,by-ps,11*ps,8*ps);q.fillStyle="#fff";q.fillRect(bx,by,9*ps,6*ps);q.fillStyle=kk==="bang"?"#e08a00":kk==="talk"?"#7a4fd0":"#223";
       if(kk==="dots"){const d=Math.floor(t/250)%3;for(let i=0;i<3;i++){q.fillStyle=i===d?"#111":"#9aa";q.fillRect(bx+2*ps+i*3*ps,by+2*ps,ps,2*ps)}}else q.fillRect(bx+3*ps,by+1.5*ps,2*ps,3*ps)}
     hits.push({x0:p[0]-8*ps,x1:p[0]+8*ps,y0:p[1]-31*ps,y1:p[1]+2*ps,wx:e.x,wy:e.y-6})}
-  wngB(q,C,dw,dh,t);W8.hits=hits;
+  wngB(q,C,dw,dh,t);u6Haze3(q);W8.hits=hits;
   /* vignette (cached) */
   if(!W8.vig){const c=document.createElement("canvas");c.width=256;c.height=Math.max(64,Math.round(256*dh/dw));const v=c.getContext("2d"),g=v.createRadialGradient(128,c.height/2,c.height*.45,128,c.height/2,Math.hypot(128,c.height/2));g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.5)");v.fillStyle=g;v.fillRect(0,0,256,c.height);W8.vig=c}
   /* name tags follow the 3D positions */
@@ -4863,7 +5108,7 @@ function frame(t){
   const TF=TOURF();let tx=cam.mode==="follow"?TF.x:W/2,ty=cam.mode==="follow"?TF.y:H/2;const hw=VW/2/cam.z,hh=VH/2/cam.z;
   tx=W<=hw*2?W/2:Math.max(hw,Math.min(W-hw,tx));ty=H<=hh*2?H/2:Math.max(hh,Math.min(H-hh,ty));
   w1Cam(tx,ty,dt,hw,hh);
-  g.setTransform(RSC,0,0,RSC,0,0);g.fillStyle="#04060a";g.fillRect(0,0,VW,VH);if(BIO.k!=="space")bioBack(g,t,dt);else{fxBack(g,t,dt);w1Space(g,t);
+  g.setTransform(RSC,0,0,RSC,0,0);g.fillStyle="#04060a";g.fillRect(0,0,VW,VH);if(BIO.k!=="space")bioBack(g,t,dt);else{fxBack(g,t,dt);w1Space(g,t);u6Stars(g);
   (W1.fsp?[]:STARS).forEach(s=>{if(!reduce){s.x-=s.z*0.02*dt;if(s.x<0){s.x=VW;s.y=Math.random()*VH}}g.fillStyle=`rgba(225,235,245,${0.2+s.z*0.2})`;g.fillRect(s.x|0,s.y|0,s.z>2?2:1,s.z>2?2:1)});holSnow(g,t,dt);bzScene(g,t,dt)}
   const z=cam.z,PS=z*RSC,oxd=Math.round(cv.width/2-cam.x*PS),oyd=Math.round(cv.height/2-cam.y*PS),ox=oxd/RSC,oy=oyd/RSC;PXS=PS;
   const VX0=-oxd/PS-24,VX1=(cv.width-oxd)/PS+24,VY0=-oyd/PS-10,VY1=(cv.height-oyd)/PS+40;
@@ -4898,7 +5143,7 @@ function frame(t){
   for(let i=PUL.length-1;i>=0;i--){const p=PUL[i],d=(t-p.t0)*0.22;if(d>p.len+20){PUL.splice(i,1);continue}
     for(let kk=0;kk<6;kk++){const dd=d-kk*4;if(dd<0||dd>p.len)continue;const [x,y]=pulsePos(p,dd);g.fillStyle=kk?rgba("#7ff0ff",0.7-kk*0.1):"#ffffff";g.fillRect(Math.round(x)-1,Math.round(y)-1,kk?2:3,kk?2:3)}
     if(d>=p.len&&!p.hit){p.hit=1;BUB[p.to]={k:p.to==="trib3.scribe"?"book":"ping",until:t+1600}}}
-  w1Eye(g,t,dt);if(CINE.on)cinePass(t,z,ox,oy);
+  u6Haze(g,PS,oxd+jx,oyd+jy);w1Eye(g,t,dt);if(CINE.on)cinePass(t,z,ox,oy);
   const sx=x=>((x-cam.x)*z+VW/2)/VW*100,sy=y=>((y-cam.y)*z+VH/2)/VH*100,far=z<1.6;
   all.forEach(e=>{const X=sx(e.x),Y=sy(e.y-(BUB[e.id]?.until>t||["working","approval","planning","meeting"].includes(e.state)?34:25));
     const lead=AG[e.id]&&(AG[e.id].role==="lead"||AG[e.id].v==="trib3");
@@ -4987,6 +5232,169 @@ function pass(){const box=document.getElementById("tags");if(!box||document.hidd
     done.push({l:n.l,r:n.r,t:n.t-lv*STEP,b:n.b-lv*STEP})}}
 setInterval(pass,500);
 window.__labelfix={state:()=>({passes,lifted:[...document.querySelectorAll("#tags .nt")].filter(e=>e.style.getPropertyValue("--lf")).length})};
+})();
+/* u3 hdr (Dec 23 swarm 2, seat 3): quieter ticker (--s1 strip, #c9cfdc text, muted 12px WAIT/ACT chips, NEED YOU amber), bottom nav active = 2px accent top bar + aria-current, needs badge 20px. CSS only plus a default "Map" current tab. ?nohdr */
+(function(){if(/[?&]nohdr(&|=|$)/.test(location.search))return;
+const B="var(--s1,#141927)",T="#c9cfdc",M="#97a1b3",TK="html body .tick.tk3";
+const css=document.createElement("style");css.id="u3css";
+css.textContent=`
+${TK}{background:${B};color:${T};border-bottom:1px solid rgba(255,255,255,.08);box-shadow:none}
+${TK} .tkpin{background:${B};border-right:1px solid rgba(255,255,255,.08)}
+${TK} .tkview::before{background:linear-gradient(90deg,${B},transparent)}${TK} .tkview::after{background:linear-gradient(270deg,${B},transparent)}
+${TK} .t3n.hot b,${TK} .t3n.hot .dn{color:#ffc857}${TK} .t3n.ok b,${TK} .t3n.ok .up,${TK} .tki.clr b{color:#8fd3ae}
+${TK} .tkp{width:44px;color:${M};border-left:1px solid rgba(255,255,255,.08)}
+${TK} .tkp:hover,${TK} .tkp:focus-visible,${TK} button.tki:hover{background:var(--s2,#1c2335);color:#e2e6ee}
+${TK} .tki.t3,${TK} .tki.clr{color:${T};font-weight:500}
+${TK} .tki.t3{border-left:2px solid rgba(255,200,87,.45)}${TK} .tki.t3.sv-r{border-left-color:rgba(255,107,107,.55)}
+${TK} .tki .sv{font:600 12px/18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;padding:0 6px;border-radius:6px;background:rgba(255,255,255,.07);color:${M}}
+${TK} .tki.sv-r .sv{background:rgba(255,107,107,.14);color:#f0a9a4}
+${TK} .tki.wk b{color:${T}}${TK} .tki.wk i{color:${M}}
+${TK} .tki .ag{color:${M}}${TK} .tki .nw{font-size:12px;background:rgba(95,227,161,.14);color:#8fd3ae}
+${TK} .tks{color:#3d4760}
+html body .mnav button.on,html body .mnav button[aria-current]{box-shadow:inset 0 2px 0 var(--coral,#ff6a4d);border-radius:0 0 10px 10px}
+html body header.bar>#inbtn .inct.inct,html body #idbtn .inct.inct,html body .mnav .badge{box-sizing:border-box;height:20px;min-width:20px;padding:0 6px;font-size:12px;line-height:20px;border-radius:10px;text-align:center}
+html body .mnav .badge[hidden]{display:none}`;
+document.head.appendChild(css);
+/* after w3 has added its aria-current observer: mark Map as the starting tab */
+setTimeout(()=>{const n=document.getElementById("mnav");if(!n||n.querySelector("button.on"))return;const b=n.querySelector("button[data-go=map]");if(b){b.classList.add("on");b.setAttribute("aria-current","page")}},0);
+})();
+/* u4 panels (studio swarm 2): venture panel + funnels share one number style (tabular 15px, right), 6px bars on a --s2 track, muted 12px section labels, no card-in-card; needs/inbox get empty, loading and offline states. ?state=empty|loading|offline forces one (test hook, rendering only). ?nopanels */
+(function(){if(/[?&]nopanels(&|=|$)/.test(location.search))return;
+const P2=":is(#p-room,#fnb)",S2="var(--s2,#1c2335)",HL="rgba(255,255,255,.08)",MU="#9aa4b6",NUM="font:600 15px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-align:right;text-shadow:none";
+const css=document.createElement("style");css.id="u4css";css.textContent=`
+html body ${P2} :is(.vgl b,.vtiles b,.vpipe b,.fnn,.fnp,.oxd .big){${NUM};white-space:nowrap}
+html body ${P2} .fnp{color:${MU};font-weight:400}
+html body ${P2} :is(.vleg,.vgl,.vgl span){font-size:15px;font-variant-numeric:tabular-nums}
+html body ${P2} .fnl0 .fnl small{font-size:12px;color:${MU}}
+html body ${P2} :is(.vbar,.vmix,.vmix.big,.fnb){height:6px;border-radius:3px;background:${S2};border:0;box-shadow:0 0 0 1px ${S2}}
+html body ${P2} :is(.vbar i,.vmix i,.fnb i){border-radius:3px;box-shadow:none}
+html body ${P2} :is(.vsub,.vgoal>.vsub,.u6 h3),html body #p-room h3{font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:${MU};text-shadow:none}
+html body ${P2} .vsub::before,html body #p-room h3::before{display:none}
+html body #p-room h3 :is(.note,.d),html body ${P2} .fnk{text-transform:none;letter-spacing:0;font-weight:400;font-size:12px}
+html body #p-room .vhero{border:0;border-top:2px solid var(--vc);border-radius:0;padding:12px 0 0;background:none;box-shadow:none}
+html body #fnb .vhero{border:0;border-top:2px solid var(--vc);border-radius:0;padding:12px 0 8px;background:none;box-shadow:none;align-content:start}
+html body ${P2} .vgoal{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+html body ${P2} .vtiles.vtiles{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+html body ${P2} .vtiles.vtiles>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:none;border:0;border-bottom:1px solid ${HL};border-radius:0;padding:6px 0;box-shadow:none}
+html body ${P2} .vtiles.vtiles>div>span{order:-1;margin:0;font-size:13px;color:#c9cfdc;text-align:left}
+html body ${P2} .vtiles.vtiles>.hot>b{color:#ff9478}html body ${P2} .vtiles.vtiles>.you>b{color:#ffd56b}
+html body ${P2} .vpipe.vpipe{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+html body ${P2} .vpipe.vpipe li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:none;clip-path:none;border-radius:0;border-bottom:1px solid ${HL};border-left:3px solid var(--sc);padding:5px 0 5px 8px}
+html body ${P2} .vpipe.vpipe li span{order:-1;font-size:13px;color:#c9cfdc;text-align:left}
+html body ${P2} .vpipe.vpipe li:not(.on){border-left-color:${S2}}html body ${P2} .vpipe.vpipe li:not(.on) b{color:${MU}}
+html body ${P2} .vnext{background:none;border-radius:0;border-left:2px solid var(--vc);padding:4px 0 4px 10px;font-size:15px}
+html body ${P2} .fnnm{background:none;border:0;border-radius:0;padding:0;font-size:13px;color:${MU}}
+#fnm,#inm{z-index:40}
+.u4ban{margin:0;padding:10px 12px;border-radius:10px;background:#2a2410;border:1px solid #8a6a1a;color:#ffe3a3;font:600 13px/1.45 system-ui,sans-serif}.u4ban a{color:#ffe3a3;display:inline-block;padding:2px 0}
+.u4emp{margin:0;padding:28px 8px;text-align:center;color:#c9cfdc;font:400 15px/1.5 system-ui,sans-serif}
+.u4sk{display:grid;gap:8px;padding:12px;min-height:64px;box-sizing:border-box;border-radius:10px;background:#141927;border:1px solid ${HL}}
+.u4sk i{display:block;height:10px;width:38%;border-radius:3px;background:${S2}}.u4sk i+i{width:82%;height:12px}
+.u4load{display:grid;gap:8px}
+:is(#n3,#inb)[data-u4=offline] :is(.n3sub:not(.n3b .n3sub),.nbsub:not(#w10bar),.u7n){display:none}
+#n3[data-u4=offline]>.n3sub:first-of-type{display:none}
+`;document.head.appendChild(css);
+const force=(/[?&]state=(empty|loading|offline)(&|$)/.exec(location.search)||[])[1]||"";
+let openAt=0,wake=0;
+function state(){if(force)return force;try{if(!RUN||!can()||nbLive())return "";
+  if(RW.ws&&RW.ws.readyState===1&&!S.needs){if(!openAt){openAt=Date.now();clearTimeout(wake);wake=setTimeout(refresh,8100)}return Date.now()-openAt<8000?"loading":""}
+  return "offline"}catch(e){return ""}}
+const mk=(c,h,role)=>{const e=document.createElement("div");e.className=c;e.dataset.u4n="1";if(role)e.setAttribute("role",role);e.innerHTML=h;return e};
+const EMPTY="Nothing waiting. Go walk the ship.";
+function deco(box){if(!box||!box.firstChild||box.querySelector(":scope>[data-u4n]"))return;const st=state(),n=document.getElementById("n3n");
+  if(st!=="offline")delete box.dataset.u4;
+  if(st==="loading"){box.replaceChildren(mk("u4load",'<div class="u4sk"><i></i><i></i></div>'.repeat(3),"status"));box.firstChild.setAttribute("aria-label","Loading what needs you");if(box.id==="n3"&&n)n.textContent="…";return}
+  if(st==="empty"){box.replaceChildren(mk("u4emp",EMPTY));if(box.id==="n3"&&n)n.textContent="0";return}
+  const done=box.querySelector(":scope>.n3ok,:scope>.nbempty");if(done&&done.textContent!==EMPTY){done.textContent=EMPTY;done.className="u4emp";done.dataset.u4n="1"}
+  if(st==="offline"){box.dataset.u4="offline";let u="";try{u=nbNotionUrl()}catch(e){}
+    box.prepend(mk("u4ban",`Offline. This is the saved Notion list; approve once your Mac reconnects. <a href="${esc(u)}" target="_blank" rel="noopener">Open in Notion ↗</a>`,"status"))}}
+function run(){deco(document.getElementById("n3"));deco(document.getElementById("inb"))}
+function refresh(){const m=document.getElementById("m2p");if((m&&!m.hidden)||!(document.getElementById("inm")||{}).hidden)try{renderInbox()}catch(e){}}
+setTimeout(()=>{const mo=new MutationObserver(run);for(const id of ["m2p","inb"]){const e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true})}run()},0);
+})();
+/* u9 micro (Dec 23): focus ring, hover/pressed states, chip height, cursors, one visible toast mirroring live() (#live stays the screen-reader channel), desk tooltips. CSS-first, no layout moves. ?nomicro */
+(function(){if(/[?&]nomicro(&|=|$)/.test(location.search))return;
+const BTN=":is(button,a.btn,summary,[role=button],[role=tab])";
+const css=document.createElement("style");css.id="u9css";
+css.textContent="html body :is(button,a,input,select,textarea,summary,canvas,[tabindex],[role=button],[role=tab]):focus-visible{outline:2px solid #ffd56b!important;outline-offset:2px}"
++"html body #cv:focus-visible{outline-offset:-2px}"
++"body "+BTN+":not(:disabled){cursor:pointer}body "+BTN+":disabled{cursor:default}"
++"@media (hover:hover) and (pointer:fine){body "+BTN+":not(:disabled):hover{filter:brightness(1.18)}}"
++"body "+BTN+":not(:disabled):active{scale:.98;transition:scale 80ms}"
++"body :is(.chip,.pill,.chips button){min-height:24px}body span:is(.chip,.pill){display:inline-flex;align-items:center}"
++"body span:is(.chip,.pill)[hidden]{display:none}"
++"#u9t,body #tcms{position:fixed;left:50%;transform:translateX(-50%);top:var(--u9top,auto);bottom:var(--u9b,16px);z-index:2147483000;box-sizing:border-box;width:max-content;max-width:min(92vw,420px);padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:var(--s2,#1c2335);color:#eef2f8;font:500 13px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}"
++"html.u9ph #u9t,html.u9ph body #tcms{max-width:min(calc(100vw - 144px),420px)}"
++"#u9t{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}#u9t.on{opacity:1;visibility:visible;transition:opacity .2s}"
++"body:has(#u9t.on) #tcms{visibility:hidden}"
++"#u9tip{position:fixed;z-index:2147483001;max-width:260px;padding:5px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.14);background:var(--s2,#1c2335);color:#eef2f8;font:500 12px/1.4 system-ui,sans-serif;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.45)}#u9tip[hidden]{display:none}";
+document.head.appendChild(css);
+/* toast: max 1, 3.5 s. Room-entry and game narration stay screen-reader only. */
+const src=document.getElementById("live"),t=document.createElement("div");t.id="u9t";t.setAttribute("aria-hidden","true");document.body.appendChild(t);
+const QUIET=/^(Entered |Game over|View turned|Arcade|Space Arcade|Cargo Stack|Lounge table)|\. help|Press Space|Escape closes/;
+/* on-screen D-pad (touch): top-centre under the header, clear of D-pad and A. Desk: bottom-centre above the needs-you strip. */
+const box=s=>{const e=document.querySelector(s),r=e&&e.getBoundingClientRect();return r&&r.height&&r.width?r:null};
+const place=()=>{const de=document.documentElement,ph=!!box("#pad")||matchMedia("(max-width:760px)").matches;let top="auto",b="16px";de.classList.toggle("u9ph",ph);
+  if(ph){let y=0;for(const s of ["#tick","header.bar"]){const r=box(s);if(r&&r.top<innerHeight/3)y=Math.max(y,r.bottom)}top=Math.round(y)+8+"px";b="auto"}
+  else{let edge=innerHeight;for(const s of ["#needs","#mnav"]){const r=box(s);if(r&&r.top>innerHeight/2&&r.top<innerHeight)edge=Math.min(edge,r.top)}b=Math.round(innerHeight-edge)+(edge<innerHeight?8:16)+"px"}
+  de.style.setProperty("--u9top",top);de.style.setProperty("--u9b",b)};
+place();addEventListener("resize",place,{passive:true});
+let tm=0;
+if(src)new MutationObserver(()=>{const m=src.textContent.trim();if(!m||m.length>140||QUIET.test(m))return;place();t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),3500)}).observe(src,{childList:true,characterData:true,subtree:true});
+/* tooltips: desk only, 450 ms. The native title is parked while our tip is pending so two never show. */
+if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+const tip=document.createElement("div");tip.id="u9tip";tip.setAttribute("aria-hidden","true");tip.hidden=true;document.body.appendChild(tip);
+let cur=null,parked=null,tt=0;
+const off=()=>{clearTimeout(tt);tip.hidden=true;if(cur&&parked!=null&&!cur.hasAttribute("title"))cur.setAttribute("title",parked);cur=null;parked=null};
+const pick=e=>{const el=e&&e.closest&&e.closest("[title],button[aria-label],a[aria-label],[role=button][aria-label]");if(!el||el.tagName==="CANVAS"||el.tagName==="IFRAME")return null;
+  if(!el.getAttribute("title")&&/[a-z]{2}/i.test(el.textContent))return null;return el};
+addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;if(cur&&cur.contains(e.target))return;off();const el=pick(e.target);if(!el)return;
+  const title=el.getAttribute("title"),text=(title||el.getAttribute("aria-label")||"").trim();if(!text)return;
+  cur=el;if(title!=null){parked=title;el.removeAttribute("title")}
+  tt=setTimeout(()=>{if(!el.isConnected)return off();const r=el.getBoundingClientRect();tip.textContent=text;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+"px";tip.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:r.top-h-8)+"px"},450)},{passive:true});
+addEventListener("pointerout",e=>{if(cur&&!cur.contains(e.relatedTarget))off()},{passive:true});
+for(const ev of ["pointerdown","keydown","scroll","blur"])addEventListener(ev,off,{passive:true,capture:ev!=="blur"});
+})();
+/* u10 copy+aria (Dec 23 swarm 2, seat 10): runtime DOM pass, no text anchors. Exact label swaps ("Wide view" -> "Overview", "Details and choices" -> "Details") in button/label text nodes; icon-only buttons get aria-label + title (from title, else emoji meaning, else id); .modal with a heading gets role=dialog + aria-labelledby; #tick ticker gets aria-live=polite. Runs once after load and again via a MutationObserver on #stage (debounced 300 ms). Never touches room names, neon titles or canvas. ?nocopy */
+(function(){if(/[?&]nocopy(&|=|$)/.test(location.search))return;
+const SWAP={"Wide view":"Overview","Details and choices":"Details"};
+const EMO={"📚":"Archive","🛰":"Funnels","💬":"Chat","🎞":"Briefing","🔔":"Needs you","💡":"Ideas","▶":"Intro","📊":"Stats","⚙":"Map controls","☰":"Menu","🎒":"Loadout"};
+const CLS="button,label,summary,[role=button],.n3cv";
+let seq=0,runs=0,changed=0;
+const clean=s=>(s||"").replace(/\uFE0F/g,"").trim();
+function emoName(txt){const t=clean(txt);for(const k in EMO){if(t.indexOf(k)===0||t.indexOf(k.replace(/\uFE0F/g,""))===0)return EMO[k]}return ""}
+function swapNode(n){const v=n.nodeValue.trim();if(!SWAP[v])return;const host=n.parentElement&&n.parentElement.closest(CLS);if(!host)return;n.nodeValue=n.nodeValue.replace(v,SWAP[v]);changed++}
+function swapText(root){if(root.nodeType===3)return swapNode(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))swapNode(n)}
+function all(root,sel){const L=[...root.querySelectorAll(sel)];if(root.matches&&root.matches(sel))L.push(root);return L}
+function nameButtons(root){for(const b of all(root,"button,[role=button]")){
+  if(b.hasAttribute("aria-label")||b.hasAttribute("aria-labelledby"))continue;
+  if(clean(b.textContent))continue;
+  const t=b.getAttribute("title")||"";
+  const nm=t||emoName(b.textContent)||emoName(b.getAttribute("data-ico")||"")||(b.id?b.id.replace(/[-_]+/g," ").trim():"")||(b.dataset&&b.dataset.n3a?b.dataset.n3a:"");
+  if(!nm)continue;
+  b.setAttribute("aria-label",nm);if(!t)b.setAttribute("title",nm);changed++}}
+function dialogs(root){for(const m of all(root,".modal")){
+  if(!m.hasAttribute("role"))m.setAttribute("role","dialog");
+  if(m.hasAttribute("aria-labelledby"))continue;
+  const h=m.querySelector("h1[id],h2[id],h3[id],header b[id],header strong[id]")||m.querySelector("h1,h2,h3,header b,header strong");
+  if(!h)continue;if(!h.id)h.id="u10h"+(++seq);m.setAttribute("aria-labelledby",h.id);changed++}}
+/* the needs "Wide view" button and the map Overview toggle must not both read "Overview" in one sheet */
+function dedupe(){for(const b of document.querySelectorAll('[data-n3a="wide"]')){const box=b.closest("#m2p,.modal")||b.closest("#n3"),dup=box&&[...box.querySelectorAll("button")].some(o=>o!==b&&!o.hidden&&o.textContent.trim()==="Overview"),want=dup?"Overview (wide)":"Overview";
+  if(/^Overview( \(wide\))?$/.test(b.textContent.trim())&&b.textContent!==want)b.textContent=want}}
+function ticker(){const t=document.getElementById("tick");if(t&&t.getAttribute("aria-live")!=="polite"){t.setAttribute("aria-live","polite");changed++}}
+function pass(root){swapText(root);if(root.nodeType!==3){nameButtons(root);dialogs(root)}}
+function full(){runs++;pass(document.body);dedupe();ticker()}
+/* perf: only the nodes that changed are re-checked (no whole-document walk), at most once per 300 ms */
+let tmr=0,mo=null;const Q=new Set();
+function flush(){tmr=0;runs++;for(const n of Q)if(n.isConnected)pass(n);Q.clear();dedupe();ticker()}
+function onMut(L){for(const m of L){const t=m.target.nodeType===3?m.target.parentElement:m.target;if(!t)continue;
+    if(m.type==="characterData")Q.add(m.target);else for(const n of m.addedNodes)if(n.nodeType===1||n.nodeType===3)Q.add(n);
+    const h=t.closest("button,[role=button],.modal");if(h)Q.add(h)}
+  if(Q.size&&!tmr)tmr=setTimeout(flush,300)}
+function start(){full();const target=document.getElementById("stage")||document.body;
+  mo=new MutationObserver(onMut);mo.observe(document.body,{childList:true,subtree:true,characterData:true});/* #stage is inside body; sheets, modals and the ticker live beside it, so watch body (debounced) */
+  window.__u10={runs:()=>runs,changed:()=>changed,unnamed:()=>[...document.querySelectorAll("button,[role=button]")].filter(b=>!(b.getAttribute("aria-label")||b.getAttribute("aria-labelledby")||clean(b.textContent)||b.getAttribute("title"))).length}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 const JOY={on:false,dirs:[],run:false};let RUNKEY=false;
 function keyStep(){const run=JOY.on?JOY.run:RUNKEY;ME.speed=run?0.1:0.058;if(ME.path.length)return;
@@ -6596,7 +7004,7 @@ window.__w3={rows:()=>ROWS.map(r=>({id:r.id,g:r.g,t:r.t,a:avail(r)})),open,close
 
 /* ================= boot ================= */
 {const l=document.getElementById("logo").getContext("2d");l.fillStyle="#ff6a4d";l.fillRect(1,4,8,3);l.fillRect(3,2,4,7);l.fillStyle="#ffc547";l.fillRect(9,5,2,1);l.fillStyle="#7ff0ff";l.fillRect(6,4,2,2)}
-paintBG();try{ccPaint();xmPaint()}catch(e){}paintHD();deriveStates();requestAnimationFrame(frame);renderAll();
+paintBG();try{ccPaint();xmPaint()}catch(e){}paintHD();deriveStates();try{u8Bg()}catch(e){U8.err=String(e)}try{dr7Bg()}catch(e){DR7.err=String(e)}try{u6PoolsBg()}catch(e){}try{u5Bg()}catch(e){U5.err=String(e)}requestAnimationFrame(frame);renderAll();
 function setMode(){const prev=S.mode;
   S.mode=!S.owner?"spectator":(S.lock&&SS.get("deck-unlocked")!==S.lock.hash)?"locked":"captain";
   ME.L=look(S.mode==="captain"?"captain":"guest");ME.tag.querySelector("span").textContent=S.mode==="captain"?"TRIB3":"You";
@@ -7165,7 +7573,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"f260a36",at:"2026-12-23T02:05:29Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"93fad2c",at:"2026-12-23T04:54:47Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -7677,6 +8085,59 @@ document.addEventListener("click",e=>{if(dd.hidden)return;if(px||e.target.closes
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dd.hidden)shut(1)});
 mb.addEventListener("click",()=>{if(!dd.hidden)shut(0)});
 }}
+})();
+
+/* u2 uisys (Dec 23 swarm 2, seat 2): one UI token block + the same surface/header/button rules on the six panels (needs-you inbox, cog, More, Tools, venture, funnels). CSS only, plus two additive header rows (More sheet gets a title+Close row; cog gets a Close in its existing title). ?nouisys */
+(function(){if(/[?&]nouisys(&|=|$)/.test(location.search))return;
+const de=document.documentElement,$=id=>document.getElementById(id);de.classList.add("u2");
+const PH="@media (max-width:760px),(pointer:coarse){",
+ SURF="html.u2 #inm>.wkbox.inbox,html.u2 #fnm>.wkbox.fnbox,html.u2 #w3p,html.u2 #m2p,html.u2 #s2dd,html.u2 .side",
+ HEAD="html.u2 #inm>.wkbox.inbox>header,html.u2 #fnm>.wkbox.fnbox>header,html.u2 #w3p>header,html.u2 #m2p>.u2hd,html.u2 #s2dd>h3:first-child,html.u2 .side>.tabs",
+ TITLE="html.u2 #inm>.wkbox.inbox>header>b,html.u2 #fnm>.wkbox.fnbox>header>b,html.u2 #w3p>header>b,html.u2 #m2p>.u2hd>b,html.u2 #s2dd>h3:first-child,html.u2 .side>.tabs>button[role=tab]",
+ CLOSE="html.u2 #inx,html.u2 #fnx,html.u2 #w3x,html.u2 .u2x,html.u2 .side>.tabs>.smin",
+ BTN="html.u2 #m2p .btn,html.u2 #m2p .m2g>button,html.u2 #s2dd>button,html.u2 #s2dd .r2>button,html.u2 #fnb .btn,html.u2 #inb .btn,html.u2 .pane .btn,html.u2 #w3l .w3r,html.u2 #w3l .w3row>button",
+ LABEL="html.u2 #m2p h2,html.u2 #s2dd>h3:not(:first-child),html.u2 #w3l h3,html.u2 .pane h3,html.u2 .side .vsub,html.u2 #fnb .vsub,html.u2 #n3sec>h2>span";
+const css=document.createElement("style");css.id="u2css";css.textContent=
+":root{--s0:#0b0e16;--s1:#141927;--s2:#1c2335;--hair:rgba(255,255,255,.08);--rp:10px;--rc:6px;--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--t1:12px;--t2:13px;--t3:15px;--t4:18px;--t5:22px;--ink2:#eef1f5;--mut2:#9aa7ba;--bt:36px}"
++PH+":root{--bt:44px}}"
+/* surfaces */
++SURF+"{background:var(--s1);border:1px solid var(--hair);border-radius:var(--rp);box-shadow:0 18px 48px rgba(0,0,0,.5);color:var(--ink2);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
++"html.u2 #s2dd{padding:0;gap:0}html.u2 #m2p{padding:0 var(--sp4) var(--sp4);display:flex;flex-direction:column;align-items:stretch}html.u2 #m2p[hidden]{display:none}html.u2 #m2p>*{flex:none}html.u2 #m2p>.u2hd{order:-1}html.u2 #m2p>.m2g{display:flex}html.u2 #inb,html.u2 #fnb{padding:var(--sp4)}html.u2 .pane{padding:var(--sp4)}html.u2 #w3l{padding:0 var(--sp4) var(--sp4)}html.u2 #w3q{width:calc(100% - 32px);margin:var(--sp3) var(--sp4) var(--sp2);border-radius:var(--rc);border-color:var(--hair);background:var(--s0)}html.u2 #s2dd>button,html.u2 #s2dd>.r2,html.u2 #s2dd>.zr{margin:0 var(--sp2)}html.u2 #s2dd>h3:not(:first-child){margin:var(--sp3) var(--sp4) var(--sp1)}html.u2 #s2dd>:last-child{margin-bottom:var(--sp2)}html.u2 #s2dd>.r2{gap:var(--sp1)}html.u2 #s2dd>button+button,html.u2 #s2dd>.r2+button,html.u2 #s2dd>.zr+button{margin-top:var(--sp1)}"
+/* header row: 15/600 title left, 44px close right, hairline below, same for all six */
++HEAD+"{display:flex;align-items:center;gap:var(--sp2);min-height:56px;margin:0;padding:var(--sp2) var(--sp2) var(--sp2) var(--sp4);border:0;border-bottom:1px solid var(--hair);background:var(--s2);border-radius:var(--rp) var(--rp) 0 0;flex:none;position:relative;box-shadow:none}"
++"html.u2 #m2p>.u2hd{position:sticky;top:0;z-index:2;margin:0 calc(-1*var(--sp4)) var(--sp2);border-radius:0}html.u2 #n3sec{scroll-margin-top:64px}"
++"html.u2 .wkbox>header::before{display:none}html.u2 .wkbox>header{padding-top:var(--sp2)}"
++"html.u2 .side>.tabs{padding-left:var(--sp2)}"
++TITLE+"{flex:1 1 auto;min-width:0;margin:0;padding:0;font:600 var(--t3)/1.25 'Pixelify Sans',system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:var(--ink2);text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
++"html.u2 .side>.tabs>button[role=tab]{flex:0 1 auto;min-height:40px;padding:0 var(--sp3);border:0;border-radius:var(--rc);background:transparent;color:var(--mut2);writing-mode:horizontal-tb}html.u2 .side>.tabs>button[role=tab][aria-selected=true]{color:var(--ink2);background:color-mix(in srgb,var(--s2),#fff 6%);border:0;box-shadow:inset 0 -2px 0 var(--coral,#ff6a4d)}html.u2 .side>.tabs>button[role=tab]:hover{color:var(--ink2)}"
++CLOSE+"{flex:none;order:9;margin-left:auto;min-height:44px;min-width:44px;padding:0 var(--sp3);border:1px solid var(--hair);border-radius:var(--rc);background:var(--s1);color:var(--ink2);font:600 var(--t2)/1 system-ui,sans-serif;box-shadow:none;cursor:pointer;writing-mode:horizontal-tb;width:auto}"
++CLOSE.split(",").map(x=>x+":hover").join(",")+"{background:color-mix(in srgb,var(--s1),#fff 6%);color:var(--ink2)}"
++CLOSE.split(",").map(x=>x+":focus-visible").join(",")+"{outline:2px solid var(--sun,#ffc547);outline-offset:2px}"
+/* cog: w14 gives #s2dd buttons width:100%, which plus the side margins (and in the title row) spills; let flex size them */
++"html.u2 #s2dd{overflow-x:hidden}html.u2 #s2dd>button{width:auto;flex:none}html.u2 #s2dd>.r2>button{flex:1 1 0;width:auto;min-width:0;padding:0 var(--sp2)}html.u2 #s2dd>.zr>input{min-width:0}html.u2 #s2dd>h3:first-child>button.u2x{width:auto;justify-content:center}"
+/* section labels */
++LABEL+"{font:600 var(--t1)/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);font-family:system-ui,sans-serif}html.u2 #m2p h2{margin:var(--sp4) 0 var(--sp2)}html.u2 #n3sec>h2{margin-top:var(--sp4)}html.u2 #w3l h3{margin:var(--sp3) 0 var(--sp1)}html.u2 .pane h3{border-top-color:var(--hair);margin:var(--sp5) 0 var(--sp2);padding-top:var(--sp3)}"
+/* buttons: one .btn — 36 desk / 44 phone, hairline, chip radius, hover +6% */
++BTN+"{min-height:var(--bt);border:1px solid var(--hair);border-radius:var(--rc);background:var(--s2);color:var(--ink2);font-size:var(--t2);font-weight:600;line-height:1.2;box-shadow:none}"
++"html.u2 #w3l .w3r{font-size:var(--t3)}html.u2 #w3l .w3r .w3tx small{font-size:var(--t1)}"
++BTN.split(",").map(x=>x+":hover:not(:disabled):not([aria-disabled=true])").join(",")+"{background:color-mix(in srgb,var(--s2),#fff 6%);border-color:rgba(255,255,255,.14)}"
++BTN.split(",").map(x=>x+":active:not(:disabled)").join(",")+"{transform:scale(.98);transition:transform 80ms}"
++BTN.split(",").map(x=>x+"[aria-pressed=true]").join(",")+"{border-color:var(--sun,#ffc547);background:color-mix(in srgb,var(--sun,#ffc547) 14%,var(--s2))}"
++"html.u2 #m2p .btn.sm,html.u2 #m2p .mode,html.u2 #m2p .bld,html.u2 #m2p .frc{min-height:var(--bt);font-size:var(--t2)}html.u2 #m2p>.btn.sm:last-child{display:none}"
++"html.u2 #m2p .m2lb,html.u2 #s2dd .m2lb{font:600 var(--t2) system-ui,sans-serif;color:var(--mut2)}"
+/* accent chips: room colour 18% bg + 100% text */
++"html.u2 .pane .pft:not(.dk),html.u2 #inb .pft:not(.dk),html.u2 #fnb .pft:not(.dk){background:color-mix(in srgb,var(--tc,currentColor) 18%,transparent);color:var(--tc,inherit);border:1px solid color-mix(in srgb,var(--tc,currentColor) 35%,transparent);border-radius:var(--rc);font:600 var(--t1)/1.3 system-ui,sans-serif;padding:3px 8px;min-height:24px;display:inline-flex;align-items:center}"
++"html.u2 .nchip,html.u2 #s2chip{border-radius:var(--rc)}"
+/* cards inside: hairline + chip radius so inner boxes stop competing with the panel */
++"html.u2 .vtiles div,html.u2 .n3c,html.u2 #fnb .vtiles div{border-color:var(--hair);border-radius:var(--rp)}"
+/* phone: sheets/modal edge to edge keep square bottom edges but same top radius */
++PH+"html.u2 #inm>.wkbox.inbox,html.u2 #fnm>.wkbox.fnbox{border-radius:0;border-width:0}html.u2 #inm>.wkbox.inbox>header,html.u2 #fnm>.wkbox.fnbox>header{border-radius:0;padding-top:max(var(--sp2),env(safe-area-inset-top))}html.u2 #w3p{border-radius:var(--rp) var(--rp) 0 0;border-bottom:0}html.u2 .side{border-radius:var(--rp)}}";
+document.head.appendChild(css);
+/* More sheet: additive header row (title + 44px Close) at the top; the old trailing Close is hidden by CSS */
+(function(){const pn=$("m2p"),mb=$("m2b");if(!pn||!mb||pn.querySelector(".u2hd"))return;const h=document.createElement("div");h.className="u2hd";const b=document.createElement("b");b.id="u2mh";b.textContent="More";const x=document.createElement("button");x.type="button";x.className="u2x";x.textContent="Close";x.setAttribute("aria-label","Close menu");x.onclick=()=>{if(!pn.hidden)mb.click()};h.appendChild(b);h.appendChild(x);pn.insertBefore(h,pn.firstChild);pn.setAttribute("aria-labelledby","u2mh")})();
+/* cog: it rebuilds its DOM on every open, so add the Close into the title row whenever it is shown */
+(function(){const dd=$("s2dd"),dk=$("s2dock");if(!dd)return;const add=()=>{if(dd.hidden)return;const h=dd.querySelector("h3:first-child");if(!h||h.querySelector(".u2x"))return;const x=document.createElement("button");x.type="button";x.className="u2x";x.textContent="Close";x.setAttribute("aria-label","Close map controls");x.onclick=e=>{e.stopPropagation();dd.hidden=true;if(dk){dk.setAttribute("aria-expanded","false");dk.focus()}};h.appendChild(x)};new MutationObserver(add).observe(dd,{attributes:true,attributeFilter:["hidden"]});add()})();
+window.__uisys={on:true};
 })();
 
 /* n3 needs cards */
