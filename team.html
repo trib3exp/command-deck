@@ -878,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 6670007</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 9fb0bd8</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -6145,6 +6145,13 @@ function cinePass(t,z,ox,oy){const W2=cv.width,H2=cv.height,now=performance.now(
   g.imageSmoothingEnabled=true;g.globalCompositeOperation="overlay";g.globalAlpha=W9.f?.08:.28;g.drawImage(cv,0,0);g.globalCompositeOperation="lighter";g.globalAlpha=W9.f?.08:.3;g.drawImage(b,0,0,W2,H2);/* w12 perf */if(!W9.f||/[?&]nop12(&|=|$)/.test(location.search)){g.globalAlpha=W9.f?.02:.1;g.drawImage(b,-W2*.02,0,W2*1.04,H2)}}
   /* anamorphic streak across the nucleus */
   const J=E["trib3.lead"];if(J){const X=(J.x*z+ox)*RSC,Y=((J.y-10)*z+oy)*RSC,k=.55+.15*Math.sin(t/700),gr=g.createLinearGradient(X-W2*.45,0,X+W2*.45,0);gr.addColorStop(0,"rgba(80,200,255,0)");gr.addColorStop(.5,`rgba(120,230,255,${.28*k})`);gr.addColorStop(1,"rgba(80,200,255,0)");g.globalAlpha=1;g.fillStyle=gr;g.fillRect(X-W2*.45,Y-1.5*RSC,W2*.9,3*RSC)}
+  /* gfx G20 tilt-shift: soft blur at top/bottom edges (Cinematic only, ?nog20). Idempotent patch g20_tiltshift.py */
+if(!CINE.lite&&!/[?&]nog20(&|=|$)/.test(location.search)){const sh=Math.round(H2*.14),sw=Math.max(40,W2>>3),shh=Math.max(8,(sh>>3)&~3);
+  const bh=sh/4,rh=shh/4,AL=[.8,.55,.34,.16];g.imageSmoothingEnabled=true;g.globalCompositeOperation="source-over";
+  const fr=CINE.tsf=(CINE.tsf||0)+1,rf=fr%6===1||!CINE.tsT;CINE.tsT=CINE.tsT||[document.createElement("canvas"),document.createElement("canvas")];
+  for(let top=1;top>=0;top--){const y0=top?0:H2-sh,TT=CINE.tsT[top];if(TT.width!==sw||TT.height!==shh){TT.width=sw;TT.height=shh}if(rf){const qq=TT.getContext("2d");qq.imageSmoothingEnabled=true;qq.drawImage(cv,0,y0,W2,sh,0,0,sw,shh)}
+    for(let i=0;i<4;i++){g.globalAlpha=AL[i];if(top)g.drawImage(TT,0,i*rh,sw,rh,0,i*bh,W2,bh);else g.drawImage(TT,0,(3-i)*rh,sw,rh,0,H2-(i+1)*bh,W2,bh)}}
+  g.globalAlpha=1}
   g.globalCompositeOperation="soft-light";g.globalAlpha=W9.f?.16:.45;const GV=cineGV(W2,H2);g.fillStyle=GV.tg;g.fillRect(0,0,W2,H2);
   g.globalCompositeOperation="source-over";g.globalAlpha=1;g.fillStyle=GV.vg;g.fillRect(0,0,W2,H2);
   if(!CINE.grain){const n=document.createElement("canvas");n.width=n.height=128;const x=n.getContext("2d"),im=x.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=W9.f?6:13}x.putImageData(im,0,0);CINE.grain=g.createPattern(n,"repeat")}
@@ -7104,7 +7111,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","6670007"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","9fb0bd8"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -13184,7 +13191,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"6670007",at:"2026-12-24T12:19:27Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"9fb0bd8",at:"2026-12-25T20:54:10Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
