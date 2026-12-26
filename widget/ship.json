@@ -1,0 +1,329 @@
+{
+ "v": 1,
+ "updated": "2026-12-26T06:38:05Z",
+ "counts": {
+  "crew_active": 6,
+  "rooms_active": 4,
+  "rooms": 17,
+  "rooms_live": 12
+ },
+ "map": "ship-map.png",
+ "console": {
+  "label": "Arcade",
+  "img": "console.png",
+  "path": "?room=arcade"
+ },
+ "rooms": [
+  {
+   "id": "nucleus",
+   "name": "Nucleus",
+   "short": "Nucleus",
+   "accent": "#7ff0ff",
+   "img": "room-nucleus.png",
+   "crew": 0,
+   "status": "idle",
+   "activity": "Resting",
+   "loadout": [
+    "Command ring",
+    "Holo table",
+    "Status consoles",
+    "Crew roster"
+   ],
+   "spot": [
+    0.453,
+    0.5
+   ]
+  },
+  {
+   "id": "engine",
+   "name": "Engine Room",
+   "short": "Engine",
+   "accent": "#5fe3a1",
+   "img": "room-engine.png",
+   "crew": 1,
+   "status": "working",
+   "activity": "Building the ship",
+   "loadout": [
+    "Twin reactors",
+    "Coolant pipes",
+    "Pressure gauge",
+    "Tool rack"
+   ],
+   "spot": [
+    0.123,
+    0.5
+   ]
+  },
+  {
+   "id": "lounge",
+   "name": "Lounge",
+   "short": "Lounge",
+   "accent": "#ff4fd8",
+   "img": "room-lounge.png",
+   "live": false,
+   "loadout": [
+    "Arcade",
+    "Jukebox"
+   ],
+   "spot": [
+    0.269,
+    0.5
+   ]
+  },
+  {
+   "id": "archive",
+   "name": "Archive",
+   "short": "Archive",
+   "accent": "#ffc547",
+   "img": "room-archive.png",
+   "crew": 0,
+   "status": "idle",
+   "activity": "Resting",
+   "loadout": [
+    "Book shelves",
+    "Reading desk",
+    "Index cards",
+    "Desk lamp"
+   ],
+   "spot": [
+    0.637,
+    0.5
+   ]
+  },
+  {
+   "id": "war",
+   "name": "War room",
+   "short": "War room",
+   "accent": "#ff6a4d",
+   "img": "room-war.png",
+   "live": false,
+   "loadout": [
+    "Meetings",
+    "Calls"
+   ],
+   "spot": [
+    0.782,
+    0.5
+   ]
+  },
+  {
+   "id": "bay-a1",
+   "name": "Outreach Desk",
+   "short": "Outreach",
+   "accent": "#F97316",
+   "img": "room-bay-a1.png",
+   "crew": 0,
+   "status": "idle",
+   "activity": "Resting",
+   "loadout": [
+    "Message board",
+    "Headsets",
+    "Call sheet",
+    "Coffee mugs"
+   ],
+   "spot": [
+    0.127,
+    0.154
+   ]
+  },
+  {
+   "id": "bay-a2",
+   "name": "Content Studio",
+   "short": "Studio",
+   "accent": "#EF4444",
+   "img": "room-bay-a2.png",
+   "crew": 0,
+   "status": "idle",
+   "activity": "Resting",
+   "loadout": [
+    "Story board",
+    "Sketch pads",
+    "Camera rig",
+    "Sticky notes"
+   ],
+   "spot": [
+    0.288,
+    0.154
+   ]
+  },
+  {
+   "id": "bay-a3",
+   "name": "Design Lab",
+   "short": "Design",
+   "accent": "#A855F7",
+   "img": "room-bay-a3.png",
+   "crew": 3,
+   "status": "working",
+   "activity": "Making graphics",
+   "loadout": [
+    "Pixel tablets",
+    "Colour swatches",
+    "Light table",
+    "Mood board"
+   ],
+   "spot": [
+    0.448,
+    0.154
+   ]
+  },
+  {
+   "id": "bay-a4",
+   "name": "Research Bay",
+   "short": "Research",
+   "accent": "#06B6D4",
+   "img": "room-bay-a4.png",
+   "crew": 0,
+   "status": "idle",
+   "activity": "Resting",
+   "loadout": [
+    "Scanner",
+    "Notebooks",
+    "Data pad",
+    "Whiteboard"
+   ],
+   "spot": [
+    0.608,
+    0.154
+   ]
+  },
+  {
+   "id": "bay-a5",
+   "name": "Events Deck",
+   "short": "Events",
+   "accent": "#EC4899",
+   "img": "room-bay-a5.png",
+   "crew": 1,
+   "status": "working",
+   "activity": "Planning events",
+   "loadout": [
+    "Calendar wall",
+    "Clipboards",
+    "Badge printer",
+    "Speaker"
+   ],
+   "spot": [
+    0.769,
+    0.154
+   ]
+  },
+  {
+   "id": "bay-b1",
+   "name": "Systems Bay",
+   "short": "Systems",
+   "accent": "#6366F1",
+   "img": "room-bay-b1.png",
+   "crew": 0,
+   "status": "idle",
+   "activity": "Resting",
+   "loadout": [
+    "Server rack",
+    "Patch cables",
+    "Diagnostics",
+    "Spare parts"
+   ],
+   "spot": [
+    0.127,
+    0.846
+   ]
+  },
+  {
+   "id": "bay-b2",
+   "name": "Ideas Lab",
+   "short": "Ideas",
+   "accent": "#EAB308",
+   "img": "room-bay-b2.png",
+   "crew": 1,
+   "status": "working",
+   "activity": "Making new ideas",
+   "loadout": [
+    "Idea wall",
+    "Markers",
+    "Prototype kit",
+    "Timer"
+   ],
+   "spot": [
+    0.288,
+    0.846
+   ]
+  },
+  {
+   "id": "bay-b3",
+   "name": "Community",
+   "short": "Community",
+   "accent": "#22C55E",
+   "img": "room-bay-b3.png",
+   "live": false,
+   "loadout": [],
+   "spot": [
+    0.448,
+    0.846
+   ]
+  },
+  {
+   "id": "bay-b4",
+   "name": "Parked wing",
+   "short": "Parked",
+   "accent": "#14B8A6",
+   "img": "room-bay-b4.png",
+   "live": false,
+   "loadout": [],
+   "spot": [
+    0.608,
+    0.846
+   ]
+  },
+  {
+   "id": "bay-b5",
+   "name": "Parked wing",
+   "short": "Parked",
+   "accent": "#64748B",
+   "img": "room-bay-b5.png",
+   "live": false,
+   "loadout": [],
+   "spot": [
+    0.769,
+    0.846
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Security",
+   "short": "Security",
+   "accent": "#7fe3ff",
+   "img": "room-security.png",
+   "crew": 0,
+   "status": "idle",
+   "activity": "Resting",
+   "loadout": [
+    "Door locks",
+    "Camera wall",
+    "Key rack",
+    "Night lamp"
+   ],
+   "spot": [
+    0.913,
+    0.28
+   ]
+  },
+  {
+   "id": "efficiency",
+   "name": "Efficiency",
+   "short": "Efficiency",
+   "accent": "#ffb27a",
+   "img": "room-efficiency.png",
+   "crew": 0,
+   "status": "idle",
+   "activity": "Resting",
+   "loadout": [
+    "Gauges",
+    "Tune-up bench",
+    "Stopwatch",
+    "Checklist board"
+   ],
+   "spot": [
+    0.913,
+    0.72
+   ]
+  }
+ ]
+}
