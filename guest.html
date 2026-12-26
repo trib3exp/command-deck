@@ -878,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 13b718e</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build e314116</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -6680,7 +6680,12 @@ function fitView(){const st=document.getElementById("stage"),cw=Math.max(260,st.
   if(w===VW&&h===VH&&cv.width===dw&&cv.height===dh)return;VW=w;VH=h;RSC=dw/w;cv.width=dw;cv.height=dh;cv.style.aspectRatio=`${dw}/${dh}`;g.imageSmoothingEnabled=false}
 if(window.ResizeObserver){let rot=0,row=0;new ResizeObserver(en=>{const wv=Math.round(en[0].contentRect.width);if(wv===row)return;row=wv;clearTimeout(rot);rot=setTimeout(fitView,80)}).observe(cv)}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const tagsEl=document.getElementById("tags");
+const tagsEl=document.getElementById("tags");/*z27 tags*/
+const Z27={on:!/[?&]notagfix(&|=|$)/.test(location.search),w:0,h:0,dpr:Math.max(1,window.devicePixelRatio||1)};
+function z27Size(){Z27.w=tagsEl.clientWidth||0;Z27.h=tagsEl.clientHeight||0;Z27.dpr=Math.max(1,window.devicePixelRatio||1)}
+if(Z27.on){z27Size();try{new ResizeObserver(z27Size).observe(tagsEl)}catch(e){addEventListener("resize",z27Size)}const c=document.createElement("style");c.textContent="#tags .nt{left:0!important;top:0!important}";document.head.appendChild(c)}
+function z27Place(tag,X,Y){if(!Z27.on||!(Z27.w>0)){tag.style.left=X+"%";tag.style.top=Y+"%";return}
+ const d=Z27.dpr,px=Math.round(X*Z27.w/100*d)/d,py=Math.round(Y*Z27.h/100*d)/d;tag._px=px;tag._py=py;tag.style.translate=px+"px "+py+"px"}
 const center=([c,r])=>[c*TS+4,r*TS+7];
 function mkTag(text,cls="nt"){const tag=document.createElement("div");tag.className=cls;if(cls==="nt"){tag.innerHTML="<i></i><span></span>";tag.querySelector("span").textContent=text}else tag.textContent=text;tagsEl.appendChild(tag);return tag}
 const E={};
@@ -7756,7 +7761,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","13b718e"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","e314116"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -9681,7 +9686,7 @@ function w8Post(t,dt){
   /* vignette (cached) */
   if(!W8.vig){const c=document.createElement("canvas");c.width=256;c.height=Math.max(64,Math.round(256*dh/dw));const v=c.getContext("2d"),g=v.createRadialGradient(128,c.height/2,c.height*.45,128,c.height/2,Math.hypot(128,c.height/2));g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.5)");v.fillStyle=g;v.fillRect(0,0,256,c.height);W8.vig=c}
   /* name tags follow the 3D positions */
-  for(const e of W8.all){if(!e.tag)continue;const h=BUB[e.id]&&BUB[e.id].until>t||["working","approval","planning","meeting"].includes(e.state)?40:31,p=w8P(C,e.x,e.y,h);e.tag.style.left=(p[0]/dw*100)+"%";e.tag.style.top=(p[1]/dh*100)+"%"}
+  for(const e of W8.all){if(!e.tag)continue;const h=BUB[e.id]&&BUB[e.id].until>t||["working","approval","planning","meeting"].includes(e.state)?40:31,p=w8P(C,e.x,e.y,h);z27Place(e.tag,p[0]/dw*100,p[1]/dh*100)}
 }
 /* wwings3: armored cyber wings v3 (Dec 22): neon blue+green light channels, surface textures, main-propulsion nacelles with plumes, forward plasma shooters. (v2: ) Dark plated armor, recessed cyan/violet/crimson light channels, extruded plates in 3D. World px; nose = +x; north wing mirrored to south about y=H/2. Calm: channel glow breathes a few % (or +-20% over ~15 s when Calm is off), never flashes. */
 const WNG={on:!/[?&]nowings(&|=|$)/.test(location.search),S:3,x0:90,x1:610,y0:-335,y1:26,c:null,
@@ -9851,7 +9856,7 @@ function frame(t){
   all.forEach(e=>{const X=sx(e.x),Y=sy(e.y-(BUB[e.id]?.until>t||["working","approval","planning","meeting"].includes(e.state)?34:25));
     const lead=AG[e.id]&&(AG[e.id].role==="lead"||AG[e.id].v==="trib3");
     const show=X>-5&&X<105&&Y>-5&&Y<105&&(e===ME||!far||e.state==="approval");
-    e.tag.style.left=X+"%";e.tag.style.top=Y+"%";e.tag.className="nt "+(e===ME?"me":e.state)+(e.guest?" guest":"")+(e.u11c?" u11":"")+(show?"":" hide");if(window.u11Tag&&!e.u11)u11Tag(e);if(!e.tagC&&e.L.ring){e.tagC=1;e.tag.style.boxShadow=`inset 0 -2px 0 ${e.L.ring}`}});
+    z27Place(e.tag,X,Y);{const cn="nt "+(e===ME?"me":e.state)+(e.guest?" guest":"")+(e.u11c?" u11":"")+(show?"":" hide");if(e.tag.className!==cn)e.tag.className=cn}if(window.u11Tag&&!e.u11)u11Tag(e);if(!e.tagC&&e.L.ring){e.tagC=1;e.tag.style.boxShadow=`inset 0 -2px 0 ${e.L.ring}`}});
   const wvC=(WV2.chips&&W8.v)?w8C():null;for(const k in RLAB){const [c,r]=RLPOS[k];let X=sx(c*TS),Y=sy(r*TS);if(wvC){const pp=w8P(wvC,c*TS,r*TS,10);X=pp[0]/wvC.dw*100;Y=pp[1]/wvC.dh*100}RLAB[k].style.left=X+"%";RLAB[k].style.top=Y+"%";RLAB[k].className="rl"+(VW<700||z<.75&&MOB()?" code":"")+(far&&X>0&&X<100&&Y>0&&Y<100?"":" hide")}
   w8Post(t,dt);requestAnimationFrame(frame);
 }
@@ -10265,7 +10270,7 @@ function pass(){if(document.hidden||!W)return;const now=performance.now();const 
     if(!s.w)continue;
     const c=el.classList,hasG=el.querySelector(".u11b.gold"),hasS=el.querySelector(".u11b.silver");
     s.pr=c.contains("me")?3:hasG?2:hasS?1:0;
-    const X=parseFloat(el.style.left)*W/100,Y=parseFloat(el.style.top)*H/100;if(X!==X||Y!==Y)continue;
+    const X=el._px!=null?el._px:parseFloat(el.style.left)*W/100,Y=el._py!=null?el._py:parseFloat(el.style.top)*H/100;if(X!==X||Y!==Y)continue;
     list.push({el,s,i:idx++,X,Y,lf:parseFloat(el.style.getPropertyValue("--lf"))||0})}
   list.sort((a,b)=>b.s.pr-a.s.pr||a.i-b.i);const placed=[],small=[];
   for(const n of list){const s=n.s,cs=s.col&&!s.hov,hw=(cs?26:s.w)/2,fh=cs?18:s.h;let b=n.Y-n.lf;
@@ -10922,6 +10927,35 @@ function keyStep(){const run=JOY.on?JOY.run:RUNKEY;ME.speed=run?0.1:0.058;if(ME.
   let dirs=JOY.on&&JOY.dirs.length?JOY.dirs:held.size?[...held].reverse():null;if(!dirs)return;if(W8.v)dirs=dirs.map(w8Map);const V={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
   for(const d of dirs){const v=V[d];if(!v)continue;const nc=ME.c+v[0],nr=ME.r+v[1];if(walk(nc,nr)){ME.dir=d;ME.path=[[nc,nr]];DEST=null;return}}ME.dir=dirs[0]}
 let DEST=null;
+/*z28 tapguard*/
+const Z28={on:!/[?&]notapguard(&|=|$)/.test(location.search),pend:null,ids:new Set(),max:0,moved:0,t0:0,x0:0,y0:0,cx:0,cy:0,cz:1,gate:null,lm:0,pc:[0,0,1],el:null,tm:0};
+function z28Hit(e){const b=cv.getBoundingClientRect(),sx=(e.clientX-b.left)/b.width*VW,sy=(e.clientY-b.top)/b.height*VH,wx=(sx-VW/2)/cam.z+cam.x,wy=(sy-VH/2)/cam.z+cam.y,c=Math.floor(wx/TS),r=Math.floor(wy/TS);
+ const tol=Math.max(7,(e.pointerType==="touch"||MOB()?26:14)/(cam.z*b.width/VW)),hit=Object.values(E).filter(a=>Math.abs(a.x-wx)<tol&&wy>a.y-17-tol*.6&&wy<a.y+3+tol*.6).sort((a,b2)=>Math.hypot(a.x-wx,a.y-8-wy)-Math.hypot(b2.x-wx,b2.y-8-wy))[0];
+ if(hit&&hit.id==="trib3.scribe"&&!e.shiftKey)return{key:"p:"+hit.id,kind:"lib",id:hit.id,name:"Scribe · library"};
+ if(hit&&AG[hit.id])return{key:"p:"+hit.id,kind:"person",id:hit.id,name:AG[hit.id].name+" · "+(P[AG[hit.id].v]?P[AG[hit.id].v].name:"")};
+ const tv=(typeof w18Tap==="function")?w18Tap(c,r):null;if(tv)return{key:"t:"+tv,kind:"totem",id:tv,name:(P[tv]?P[tv].name:tv)+" totem"};return null}
+function z28Go(h){z28Clear();if(h.kind==="lib")return openLibrary(S.sel==="trib3"?"all":S.sel);
+ if(h.kind==="person"){if(AG[h.id].v!==S.sel)select(AG[h.id].v,false);return openProfile(h.id)}
+ const M2=MOD[h.id];if(cam.mode!=="follow")setCam("follow");if(nearFun()==="tot:"+h.id)w18Open(h.id);else{go(ME,[M2.x+12,M2.ly+4]);pendingFun="tot:"+h.id}cv.focus({preventScroll:true})}
+function z28Clear(){Z28.pend=null;clearTimeout(Z28.tm);if(Z28.el)Z28.el.hidden=true;try{Object.values(E).forEach(a=>{if(a.tag)a.tag.classList.remove("z28sel")})}catch(x){}}
+function z28Show(h,e){if(!Z28.el){const d=document.createElement("div");d.id="z28lab";d.hidden=true;d.setAttribute("role","group");const s=document.createElement("span"),bt=document.createElement("button");bt.type="button";bt.textContent="Open";d.append(s,bt);document.body.appendChild(d);
+  const st=document.createElement("style");st.textContent="#z28lab{position:fixed;z-index:55;display:flex;align-items:center;gap:8px;background:#0d1522;border:1px solid #ffd56b;border-radius:12px;padding:4px 4px 4px 12px;color:#fff;font:600 14px 'IBM Plex Sans',system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45);max-width:calc(100vw - 16px)}#z28lab[hidden]{display:none}#z28lab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#z28lab button{min-height:44px;min-width:64px;border-radius:9px;border:0;background:#ffd56b;color:#1a1204;font:700 15px system-ui,sans-serif}.nt.z28sel{outline:2px solid #ffd56b;outline-offset:1px}";document.head.appendChild(st);
+  bt.addEventListener("click",ev=>{ev.stopPropagation();const p=Z28.pend;if(p)z28Go(p.h)});Z28.el=d}
+ z28Clear();Z28.pend={h,t:performance.now()};const d=Z28.el;d.firstChild.textContent=h.name;d.hidden=false;
+ const w=d.offsetWidth,x=Math.max(8,Math.min(innerWidth-w-8,e.clientX-w/2)),y=Math.max(8,e.clientY-72);d.style.left=x+"px";d.style.top=y+"px";
+ if(h.kind==="person"){const a=E[h.id];if(a&&a.tag)a.tag.classList.add("z28sel")}
+ Z28.tm=setTimeout(z28Clear,6000)}
+if(Z28.on){
+ setInterval(()=>{const p=Z28.pc;if(Math.abs(cam.x-p[0])*cam.z>.4||Math.abs(cam.y-p[1])*cam.z>.4||Math.abs(cam.z-p[2])/p[2]>.004){Z28.lm=performance.now();if(Z28.pend&&(Math.abs(cam.x-Z28.cx)*cam.z>14||Math.abs(cam.y-Z28.cy)*cam.z>14))z28Clear()}Z28.pc=[cam.x,cam.y,cam.z]},50);
+ cv.addEventListener("pointerdown",e=>{Z28.ids.add(e.pointerId);Z28.max=Math.max(Z28.max,Z28.ids.size);if(Z28.ids.size===1){Z28.moved=0;Z28.t0=performance.now();Z28.x0=e.clientX;Z28.y0=e.clientY;Z28.cx=cam.x;Z28.cy=cam.y;Z28.cz=cam.z;Z28.mv=performance.now()-Z28.lm<260}},{capture:true,passive:true});
+ cv.addEventListener("pointermove",e=>{if(Z28.ids.size&&Math.hypot(e.clientX-Z28.x0,e.clientY-Z28.y0)>9)Z28.moved=1},{capture:true,passive:true});
+ const up=e=>{Z28.ids.delete(e.pointerId);if(Z28.ids.size===0){const n=performance.now(),cm=Math.abs(cam.x-Z28.cx)*cam.z>6||Math.abs(cam.y-Z28.cy)*cam.z>6||Math.abs(cam.z-Z28.cz)/Z28.cz>.03;
+   Z28.gate={bad:!!(Z28.moved||Z28.max>1||n-Z28.t0>550||cm||Z28.mv||n-Z28.lm<120),t:n};Z28.max=0}};
+ cv.addEventListener("pointerup",up,{capture:true,passive:true});cv.addEventListener("pointercancel",up,{capture:true,passive:true});
+ cv.addEventListener("click",e=>{if(JOY.ate)return;const h=z28Hit(e);if(!h){z28Clear();return}
+  const g=Z28.gate,n=performance.now();if(g&&n-g.t<900&&g.bad){e.stopImmediatePropagation();e.preventDefault();z28Clear();return}
+  if(e.pointerType==="mouse"){z28Clear();return}
+  e.stopImmediatePropagation();e.preventDefault();const p=Z28.pend;if(p&&p.h.key===h.key&&n-p.t<7000)z28Go(h);else z28Show(h,e)},true)}
 cv.addEventListener("click",e=>{if(JOY.ate){JOY.ate=false;return}const b=cv.getBoundingClientRect(),sx=(e.clientX-b.left)/b.width*VW,sy=(e.clientY-b.top)/b.height*VH;
   const wx=(sx-VW/2)/cam.z+cam.x,wy=(sy-VH/2)/cam.z+cam.y,c=Math.floor(wx/TS),r=Math.floor(wy/TS);
   const tol=Math.max(7,(e.pointerType==="touch"||MOB()?26:14)/(cam.z*b.width/VW)),hit=Object.values(E).filter(a=>Math.abs(a.x-wx)<tol&&wy>a.y-17-tol*.6&&wy<a.y+3+tol*.6).sort((a,b2)=>Math.hypot(a.x-wx,a.y-8-wy)-Math.hypot(b2.x-wx,b2.y-8-wy))[0];if(hit&&hit.id==="trib3.scribe"&&!e.shiftKey){openLibrary(S.sel==="trib3"?"all":S.sel);return}if(hit&&AG[hit.id]){if(AG[hit.id].v!==S.sel)select(AG[hit.id].v,false);openProfile(hit.id);return}
@@ -13894,7 +13928,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"13b718e",at:"2026-12-26T05:30:18Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"e314116",at:"2026-12-26T05:44:35Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
