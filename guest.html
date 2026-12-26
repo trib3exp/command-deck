@@ -878,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 9a1e998</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 81b02db</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -6470,6 +6470,11 @@ function d2More(q,R){const sh=(x,y,w,h)=>R(x,y,w,h,"rgba(0,0,0,.2)"),dk=(c,t)=>m
    R(x,y,4,20,dk(c,.3));R(x+44,y,4,20,dk(c,.3));R(x,y,4,2,lt(c,.15));R(x+44,y,4,2,lt(c,.15));R(x+24,y+9,1,8,dk(c,.35));R(x,y+18,48,2,dk(c,.4))}
   {/* locker */const x=2*(lx+14*TS+1),y=2*(ly+4*TS-4);sh(x,y+22,12,2);R(x,y,12,22,"#1d2a24");R(x,y,12,2,"#32473d");R(x+1,y+3,10,8,"#2f5d48");R(x+2,y+4,8,2,"#3f7a5f");R(x+1,y+12,10,8,"#223b2f");R(x+3,y+14,6,1,"#101a15");R(x+3,y+16,6,1,"#101a15");R(x,y+20,12,2,"#5fe3a1")}
  }
+ /*z23 machines2x*/for(const v of VEN){const M=MOD[v],col=P[v].color,dorm=!on(v);let fc="#000";const rec={set fillStyle(c){fc=c},get fillStyle(){return fc},fillRect(x,y,w,h){const X=x*2,Y=y*2,W=w*2,H=h*2;q.fillStyle=fc;q.fillRect(X,Y,W,H);
+   if(w>=3&&h>=3&&typeof fc==="string"&&fc[0]==="#"){q.fillStyle=mix(fc,"#ffffff",.18);q.fillRect(X,Y,W,1);q.fillStyle=mix(fc,"#000000",.22);q.fillRect(X,Y+H-1,W,1);q.fillStyle=mix(fc,"#ffffff",.08);q.fillRect(X,Y+1,1,H-2)}}};
+  const px=M.x*TS+10*TS,py=M.ly*TS;q.fillStyle="rgba(0,0,0,.18)";q.fillRect(px*2+2,(py+21)*2,44,4);try{propStatic(rec,v,px,py,col,dorm)}catch(e){}
+  {/* the venture badge + trim line are baked over the machine at 1x: redraw them on top at 2x */const acc=dorm?"#3a3f4a":col,x0=M.x*TS,ly=M.ly*TS,bx=(x0+11*TS+2)*2,by=ly*2;q.fillStyle=rgba(acc,.55);q.fillRect(px*2,ly*2,48,2);
+   q.fillStyle=acc;q.fillRect(bx,by,24,14);q.fillStyle=mix(acc,"#ffffff",.4);q.fillRect(bx,by,24,2);q.fillStyle=acc;q.fillRect(bx+4,by+14,4,4);q.fillRect(bx+16,by+14,4,4);q.fillStyle=mix(acc,"#0a0c10",.45);q.fillRect(bx+8,by+4,8,6);q.fillStyle=mix(acc,"#ffffff",.2);q.fillRect(bx+8,by+4,8,1)}}
  {/* nucleus consoles + archive shelves (central band shifted by CY) */
   const oy=CY*TS;CONSOLES.forEach(([c,r])=>{const x=c*TS*2,y=(r*TS+oy)*2;R(x,y,16,16,"#243041");R(x,y,16,1,"#3a4a62");R(x,y+15,16,1,"#0b1018");R(x+1,y+2,14,7,"#0a1a20");R(x+2,y+3,12,5,"#0e2a33");R(x+2,y+3,12,1,"#2f6f85");
    for(let k=0;k<3;k++)R(x+3+k*4,y+5,3,1,"#7ff0ff");R(x+3,y+7,6,1,"#4fb8c8");R(x+2,y+11,3,2,"#ff6a4d");R(x+7,y+11,3,2,"#ffc547");R(x+12,y+11,2,2,"#5fe3a1")});
@@ -7750,7 +7755,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","9a1e998"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","81b02db"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -13845,7 +13850,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"9a1e998",at:"2026-12-26T04:23:30Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"81b02db",at:"2026-12-26T04:27:28Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
