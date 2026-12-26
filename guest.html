@@ -878,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build b3d3bb3</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build cf14427</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -7784,7 +7784,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","b3d3bb3"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","cf14427"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -8965,11 +8965,11 @@ function ecoSkip(e,t){if(!ECon||e===ME||!e.id||!(String(e.id).startsWith("p:")||
 window.__eco=ecoSkip;
 /* w22 loadout button (Dec 22): backpack button in the bottom right of the map stage opens the loadout tray (MP3 player, calculator, notepad, jukebox). ?noloadout removes it. Event-driven, no rAF. */
 const W22={on:!/[?&]noloadout(&|=|$)/.test(location.search),open:false,btn:null,tray:null};
-function w22Items(){return[[W19.on,"🎧","MP3 player",()=>w19Open()],[W20.on,"🧮","Calculator",()=>w20Open()],[W21.on,"📝","Notepad",()=>w21Open()],[true,"🎵","Jukebox",()=>openJuke()]].filter(x=>x[0])}
+function w22Items(){return[[W19.on,"🎧","MP3 player",()=>w19Open()],[W20.on,"🧮","Calculator",()=>w20Open()],[W21.on,"📝","Notepad",()=>w21Open()],[true,"🎵","Jukebox",()=>openJuke()]].concat(window.hhOpen?[[true,"🎮","Handheld arcade",()=>window.hhOpen()]]:[]).filter(x=>x[0])}
 function w22Set(o){W22.open=o;if(!W22.tray)return;W22.tray.hidden=!o;W22.btn.setAttribute("aria-expanded",o?"true":"false");if(o){const f=W22.tray.querySelector("button");if(f)f.focus()}}
 function w22Init(){if(!W22.on||W22.btn)return;const stg=document.getElementById("stage");if(!stg)return;
  const st=document.createElement("style");st.textContent="#w22b{position:absolute;right:10px;bottom:10px;z-index:20;width:52px;height:52px;border-radius:16px;border:2px solid #6b7a99;background:linear-gradient(#2a3550,#161d30);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 14px rgba(108,198,255,.25)}#w22b:focus-visible,#w22t button:focus-visible{outline:3px solid #ffc547;outline-offset:2px}#w22b[aria-expanded=true]{border-color:#ffc547;box-shadow:0 0 0 2px rgba(255,197,71,.35),0 3px 10px rgba(0,0,0,.55)}#w22t{position:absolute;right:10px;bottom:70px;z-index:21;display:grid;gap:6px;padding:8px;border-radius:14px;background:rgba(12,16,28,.96);border:2px solid #6b7a99;box-shadow:0 8px 24px rgba(0,0,0,.6)}#w22t[hidden]{display:none}#w22t b{font:700 12px system-ui;letter-spacing:.14em;color:#9fb0d0;padding:0 4px}#w22t button{display:flex;align-items:center;gap:10px;min-width:176px;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #3d4a69;background:#1b2338;color:#eaf2ff;font:600 16px system-ui;cursor:pointer;text-align:left}#w22t button:active{background:#2b3a5e}@media (pointer:coarse){#w22b{bottom:92px}#w22t{bottom:152px}}";document.head.appendChild(st);
- const b=document.createElement("button");b.id="w22b";b.type="button";b.setAttribute("aria-label","Loadout: MP3 player, calculator, notepad");b.setAttribute("aria-haspopup","true");b.setAttribute("aria-expanded","false");b.textContent="🎒";
+ const b=document.createElement("button");b.id="w22b";b.type="button";b.setAttribute("aria-label","Loadout: MP3 player, calculator, notepad, handheld arcade");b.setAttribute("aria-haspopup","true");b.setAttribute("aria-expanded","false");b.textContent="🎒";
  const t=document.createElement("div");t.id="w22t";t.hidden=true;t.setAttribute("role","menu");t.setAttribute("aria-label","Loadout");t.innerHTML="<b>LOADOUT</b>"+w22Items().map((x,i)=>`<button type="button" role="menuitem" data-i="${i}"><span aria-hidden="true">${x[1]}</span>${x[2]}</button>`).join("");
  stg.appendChild(t);stg.appendChild(b);W22.btn=b;W22.tray=t;
  b.addEventListener("click",e=>{e.stopPropagation();w22Set(!W22.open)});
@@ -11175,11 +11175,101 @@ function target(){if(want==="arcade")return "arcade";if(CORES[want])return CORES
 window.__z32=function(){return {bays:bays(),want,tgt:target()}};
 let tries=0;
 function fire(){const t=target();if(!t)return;
- if(t==="arcade"){try{openPack()}catch(e){}return}
+ if(t==="arcade"){try{if(window.hhOpen)window.hhOpen();else openPack()}catch(e){}return}
  if(t==="security"||t==="efficiency"){try{const R=(CC.rooms||[]).find(r=>r.kind===(t==="security"?"sec":"eff"));if(!R)return;let b=R.desk?[R.desk.c+1,R.desk.r+2]:[R.cx,R.cy];if(!walk(b[0],b[1])){let f=null;for(let d=1;d<8&&!f;d++)for(let x=-d;x<=d&&!f;x++)for(let y=-d;y<=d&&!f;y++)if(walk(b[0]+x,b[1]+y))f=[b[0]+x,b[1]+y];if(!f)return;b=f}if(cam.mode!=="follow")setCam("follow");go(ME,b);DEST={c:b[0],r:b[1],t:performance.now()}}catch(e){}return}
  try{K10.go(t)}catch(e){}}
 function wait(){if(++tries>150)return;const ok=typeof K10!=="undefined"&&K10.go&&typeof ME!=="undefined"&&ME&&!document.getElementById("intro");if(!ok)return setTimeout(wait,400);setTimeout(fire,700)}
 setTimeout(wait,1500);
+})();
+/*z33 handheld*/(function(){if(/[?&]nohandheld(&|=|$)/.test(location.search))return;
+const $=id=>document.getElementById(id);
+const HH={want:false,shown:false,idle:0,iv:0,el:null,u:1,keys:new Set(),n:0};window.HH=HH;
+const MODS=[["pkm","pkv",()=>closePack()],["arcm","arcv",()=>closeArcade()],["stkm","stkv",()=>closeStack()]];
+const vis=()=>MODS.find(m=>$(m[0])&&!$(m[0]).hidden);
+const canv=()=>{const m=vis();return m?$(m[1]):null};
+function css(){const st=document.createElement("style");st.id="hhcss";st.textContent=`
+#hh{position:fixed;left:0;top:0;width:100%;height:100%;z-index:62;pointer-events:none;display:none}
+#hh.on{display:block}
+#hhs{position:absolute;left:0;top:0;width:390px;height:700px;transform-origin:0 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#hhs svg{position:absolute;left:0;top:0;width:390px;height:700px;pointer-events:none;overflow:visible}
+#hhs .hb{position:absolute;pointer-events:auto;touch-action:none;border:0;padding:0;margin:0;color:#fff;font:700 13px "IBM Plex Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#hhs .hb:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+#hhs .hr{border-radius:50%;box-shadow:inset 0 3px 5px rgba(255,255,255,.55),inset 0 -5px 8px rgba(40,10,70,.5),0 5px 0 rgba(30,8,60,.55),0 8px 14px rgba(0,0,0,.4);transition:transform .05s,box-shadow .05s}
+#hhs .hr.dn{transform:translateY(4px);box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 1px 0 rgba(30,8,60,.55)}
+#hhs .hp{height:20px;border-radius:10px;background:rgba(210,170,255,.5);box-shadow:inset 0 2px 3px rgba(255,255,255,.5),0 3px 0 rgba(30,8,60,.5);font-size:10px;letter-spacing:.08em;color:#2a0f4d;text-align:center;line-height:20px}
+#hhs .hp.dn{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+#hhs .hs{height:34px;border-radius:17px;background:rgba(40,12,80,.55);box-shadow:inset 0 1px 2px rgba(255,255,255,.35);font-size:12px;color:#ead9ff}
+#hhd{position:absolute;left:43px;top:528px;width:124px;height:124px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle at 40% 30%,rgba(120,70,190,.9),rgba(38,12,74,.92));box-shadow:inset 0 3px 6px rgba(255,255,255,.4),0 6px 0 rgba(30,8,60,.55),0 10px 18px rgba(0,0,0,.45)}
+#hhd i{position:absolute;color:#ead9ff;font:700 20px/1 system-ui;font-style:normal;opacity:.85}
+#hhd i.dn{color:#ffd54a;opacity:1}
+#hhd b{position:absolute;left:46px;top:46px;width:32px;height:32px;border-radius:50%;background:rgba(10,4,24,.6);box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+#hhdot{position:absolute;left:326px;top:20px;width:10px;height:10px;border-radius:50%;background:#ff9a3d;box-shadow:0 0 8px #ff9a3d}
+@media (prefers-reduced-motion:no-preference){#hhdot{animation:hhp 2.4s ease-in-out infinite}@keyframes hhp{50%{opacity:.45}}}
+.hhfit{display:block!important;background:rgba(14,6,34,.74)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);padding:0!important;place-items:unset!important}
+.hhfit .arc{position:fixed!important;left:var(--hx);top:var(--hy);width:var(--hw);height:var(--hh);max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#05040b!important;display:block!important}
+.hhfit .arc header,.hhfit .arc .ft{display:none!important}
+.hhfit .arc canvas{width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;aspect-ratio:auto!important;object-fit:contain}
+`;document.head.appendChild(st)}
+function shellSvg(){
+const holeX=47,holeY=70,holeW=296,holeH=395;
+let tr="";const P=(d,c,w)=>tr+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${(w||1.6)+.8}" stroke-linecap="round" stroke-linejoin="round"/>`;
+P("M20 500H70L90 520H140","#d8b24a",1.8);P("M20 520H50L66 536","#d8b24a",1.6);P("M370 500H320L300 520H260","#d8b24a",1.8);P("M370 520H340L322 538","#d8b24a",1.6);
+P("M24 40V120L40 136","#6fe0b0",1.4);P("M366 40V110L350 126","#6fe0b0",1.4);P("M30 660H120L140 680","#d8b24a",1.6);P("M360 690H260L240 668","#d8b24a",1.6);
+P("M185 486V516","#6fe0b0",1.4);P("M205 486V516","#6fe0b0",1.4);
+const chip=(x,y,w,h,l)=>{let pins="";for(let i=0;i<Math.floor(w/8);i++)pins+=`<rect x="${x+4+i*8}" y="${y-5}" width="4" height="5" fill="#cfd3dc"/><rect x="${x+4+i*8}" y="${y+h}" width="4" height="5" fill="#cfd3dc"/>`;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#15101f" stroke="#4b3a73"/>${pins}<text x="${x+w/2}" y="${y+h/2+3}" font-size="8" fill="#9a86c8" text-anchor="middle" font-family="monospace">${l}</text>`};
+const cap=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="#2a2147" stroke="#8c78c8"/><circle cx="${x}" cy="${y}" r="3" fill="#6b5aa6"/>`;
+const scr=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#cfd3dc" stroke="#7d7a8a"/><path d="M${x-4} ${y}H${x+4}M${x} ${y-4}V${y+4}" stroke="#555" stroke-width="1.6"/>`;
+return `<defs><linearGradient id="hhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b57cff" stop-opacity=".4"/><stop offset=".5" stop-color="#7a3fd0" stop-opacity=".3"/><stop offset="1" stop-color="#4a1f9a" stop-opacity=".42"/></linearGradient>
+<linearGradient id="hhgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+<clipPath id="hhcl"><path clip-rule="evenodd" fill-rule="evenodd" d="M50 6H340A44 44 0 0 1 384 50V650A44 44 0 0 1 340 694H50A44 44 0 0 1 6 650V50A44 44 0 0 1 50 6Z M${holeX} ${holeY}H${holeX+holeW}V${holeY+holeH}H${holeX}Z"/></clipPath></defs>
+<g clip-path="url(#hhcl)"><rect x="0" y="0" width="390" height="700" fill="#1a0d33" fill-opacity=".42"/>
+${tr}${chip(26,560,60,34,"TR3")}${chip(300,596,56,30,"SND")}${chip(150,688,90,8,"")}
+<rect x="30" y="480" width="82" height="16" rx="3" fill="#2b2147" stroke="#8c78c8" opacity=".9"/><text x="71" y="492" font-size="9" fill="#cdbcff" text-anchor="middle" font-family="monospace">BATT +</text>
+${cap(356,130)}${cap(34,200)}${cap(356,300)}${cap(34,360)}${cap(356,420)}${scr(24,24)}${scr(366,24)}${scr(24,676)}${scr(366,676)}
+<rect x="0" y="0" width="390" height="700" fill="url(#hhg)"/><rect x="0" y="0" width="390" height="700" fill="url(#hhgl)"/></g>
+<path fill-rule="evenodd" d="M50 6H340A44 44 0 0 1 384 50V650A44 44 0 0 1 340 694H50A44 44 0 0 1 6 650V50A44 44 0 0 1 50 6Z M${holeX} ${holeY}H${holeX+holeW}V${holeY+holeH}H${holeX}Z" fill="none" stroke="#e7d3ff" stroke-opacity=".7" stroke-width="2.5"/>
+<rect x="37" y="60" width="316" height="418" rx="22" fill="none" stroke="#0c0618" stroke-width="20" stroke-opacity=".96"/>
+<rect x="${holeX-3}" y="${holeY-3}" width="${holeW+6}" height="${holeH+6}" rx="4" fill="none" stroke="#000" stroke-width="3"/>
+<text x="195" y="38" font-size="15" fill="#f1e4ff" fill-opacity=".92" text-anchor="middle" font-family="Pixelify Sans,monospace" letter-spacing="3">TRIB3 PLAY</text>
+${[0,1,2,3,4,5].map(i=>`<rect x="${312+i*9}" y="${628-i*0}" width="4" height="${54-i*0}" rx="2" transform="rotate(24 ${314+i*9} 655)" fill="#14072b" fill-opacity=".7"/>`).join("")}`}
+function build(){if(HH.el)return;css();
+const d=document.createElement("div");d.id="hh";d.setAttribute("aria-label","Handheld arcade console");
+d.innerHTML=`<div id="hhs"><svg viewBox="0 0 390 700" aria-hidden="true">${shellSvg()}</svg><div id="hhdot"></div>
+<button class="hb hs" id="hhx" type="button" style="left:34px;top:20px;width:64px" aria-label="Close the console">✕ Close</button>
+<button class="hb hs" id="hhsn" type="button" style="left:262px;top:12px;width:44px;height:30px;font-size:15px" aria-label="Sound on or off">🔊</button>
+<div id="hhd" role="group" aria-label="Direction pad"><i style="left:51px;top:6px">▲</i><i style="left:51px;top:96px">▼</i><i style="left:8px;top:51px">◀</i><i style="left:94px;top:51px">▶</i><b></b></div>
+<button class="hb hr" id="hha" type="button" aria-label="A button, action" style="left:268px;top:518px;width:72px;height:72px;background:radial-gradient(circle at 38% 30%,#ff9fe0,#d6339a 70%);font-size:22px">A</button>
+<button class="hb hr" id="hhb" type="button" aria-label="B button, back" style="left:206px;top:586px;width:72px;height:72px;background:radial-gradient(circle at 38% 30%,#9ff0ff,#2a8fd0 70%);font-size:22px">B</button>
+<button class="hb hp" id="hhsel" type="button" aria-label="Select, sound" style="left:178px;top:520px;width:64px">SELECT</button>
+<button class="hb hp" id="hhst" type="button" aria-label="Start" style="left:178px;top:556px;width:64px">START</button>
+</div>`;document.body.appendChild(d);HH.el=d;
+const press=(el,on)=>el.classList.toggle("dn",on);
+const kev=(t,k)=>{const c=canv();if(!c)return;try{if(document.activeElement!==c)c.focus({preventScroll:true})}catch(e){}c.dispatchEvent(new KeyboardEvent(t,{key:k,bubbles:true,cancelable:true}))};
+const hold=(el,k)=>{el.addEventListener("pointerdown",e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}press(el,1);kev("keydown",k)});const up=e=>{if(!el.classList.contains("dn"))return;press(el,0);kev("keyup",k)};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);el.addEventListener("contextmenu",e=>e.preventDefault())};
+hold($("hha"),k_(" "));
+function k_(x){return x}
+const tap=(el,fn)=>{el.addEventListener("pointerdown",e=>{e.preventDefault();press(el,1)});const up=e=>{if(el.classList.contains("dn")){press(el,0);if(e.type==="pointerup")fn()}};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);el.addEventListener("contextmenu",e=>e.preventDefault())};
+tap($("hhb"),()=>{kev("keydown","Escape");kev("keyup","Escape")});
+hold($("hhst"),"Enter");
+const snd=()=>{const m=vis();const b=m&&document.querySelector("#"+m[0]+" .pksnd");if(b)b.click()};
+tap($("hhsel"),snd);tap($("hhsn"),snd);
+tap($("hhx"),()=>{const m=vis();if(m)m[2]();hhEnd()});
+// d-pad: slide across the disc, diagonals allowed
+const dp=$("hhd"),arrows=[...dp.querySelectorAll("i")],map=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
+function dset(want){map.forEach((k,i)=>{const had=HH.keys.has(k),now=want.has(k);if(now&&!had){HH.keys.add(k);kev("keydown",k)}else if(!now&&had){HH.keys.delete(k);kev("keyup",k)}arrows[i].classList.toggle("dn",now)})}
+function dpos(e){const r=dp.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,R=r.width/2,w=new Set();if(Math.hypot(dx,dy)<R*.22)return w;const t=R*.3;if(dx>t)w.add("ArrowRight");if(dx<-t)w.add("ArrowLeft");if(dy>t)w.add("ArrowDown");if(dy<-t)w.add("ArrowUp");return w}
+dp.addEventListener("pointerdown",e=>{e.preventDefault();try{dp.setPointerCapture(e.pointerId)}catch(_){}dset(dpos(e))});
+dp.addEventListener("pointermove",e=>{if(e.buttons||e.pressure)dset(dpos(e))});
+const dend=()=>dset(new Set());dp.addEventListener("pointerup",dend);dp.addEventListener("pointercancel",dend);dp.addEventListener("contextmenu",e=>e.preventDefault());
+d.addEventListener("mousedown",e=>e.preventDefault());
+addEventListener("resize",layout);if(window.visualViewport)visualViewport.addEventListener("resize",layout);addEventListener("orientationchange",()=>setTimeout(layout,250));
+}
+function layout(){if(!HH.el||!HH.shown)return;const W=innerWidth,H=(window.visualViewport?visualViewport.height:innerHeight);const u=Math.min(1.25,(W-8)/390,(H-8)/700);HH.u=u;const ox=Math.round((W-390*u)/2),oy=Math.round((H-700*u)/2);const s=$("hhs");s.style.transform="translate("+ox+"px,"+oy+"px) scale("+u+")";
+const r=document.documentElement.style;r.setProperty("--hx",(ox+47*u)+"px");r.setProperty("--hy",(oy+70*u)+"px");r.setProperty("--hw",(296*u)+"px");r.setProperty("--hh",(395*u)+"px")}
+function fit(on){MODS.forEach(m=>{const e=$(m[0]);if(e)e.classList.toggle("hhfit",!!on&&!e.hidden)})}
+function tick(){const m=vis();if(m){HH.idle=0;HH.last=m[0];if(!HH.shown){HH.shown=true;HH.el.classList.add("on");layout()}fit(true)}else{fit(false);if(HH.want&&HH.last&&HH.last!=="pkm"){HH.last="";try{openPack()}catch(e){hhEnd()}return}if(++HH.idle>=3)hhEnd()}}
+function hhEnd(){HH.want=false;HH.shown=false;clearInterval(HH.iv);HH.iv=0;fit(false);if(HH.el){HH.el.classList.remove("on");HH.keys.clear();HH.el.querySelectorAll(".dn").forEach(x=>x.classList.remove("dn"))}}
+window.hhOpen=function(){try{build();HH.want=true;HH.idle=0;HH.n++;openPack();if(!vis()){hhEnd();return false}HH.shown=false;clearInterval(HH.iv);HH.iv=setInterval(tick,250);tick();return true}catch(e){try{hhEnd()}catch(_){}return false}};
 })();
 /* k11 coach (Dec 23 swarm4): first-run coach marks, 4 steps (move, E to use, minimap/overview, menu) as one small bottom-centre card with a 2px accent ring on the control. Shown once (localStorage trib3-k11); "Replay tips" in the More sheet. Never in tour/overview or while a panel is open. Flag ?nok11 */
 const KK11={on:!/[?&]nok11(&|=|$)/.test(location.search),n:0,step:-1};
@@ -14324,7 +14414,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"b3d3bb3",at:"2026-12-26T06:47:39Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"cf14427",at:"2026-12-26T06:56:01Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
