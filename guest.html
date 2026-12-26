@@ -903,7 +903,7 @@ html #w19 canvas{box-shadow:0 0 26px 4px rgba(95,255,220,.55)!important}
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 15a5fa5</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d8169fd</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -7812,7 +7812,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","15a5fa5"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","d8169fd"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -7954,6 +7954,91 @@ function w19Draw(t){const g=W19.g;if(!g)return;const I=w19Info(),on=I.on,W=160,H
  g.fillStyle="rgba(0,0,0,.14)";for(let y=0;y<H;y+=2)g.fillRect(0,y,W,1);
  const pp=W19.el.querySelector("#w19pp");if(pp)pp.textContent=on?"❚❚":"▶";const led=W19.el.querySelector("#w19led");if(led)led.classList.toggle("on",on)}
 window.__w19={W19,open:w19Open,close:w19Close,act:w19Act,state:()=>({open:W19.open,hold:W19.hold,list:W19.list,vol:W19.vol,playing:JB.playing})};
+
+/* z40 Spotify in the MP3 player (Dec 26). Source switch SHIP | SPOTIFY inside the Y2K player. Ship tracks are untouched and still work offline. Sign-in = Authorization Code with PKCE (no secret anywhere; only the public Client ID is stored, in this browser). Scopes: user-read-playback-state user-modify-playback-state (+ streaming only if "Play in this page" is turned on). Default = remote for the Spotify app on the same phone (reliable on iPhone, keeps playing in the background); "in this page" = Spotify Web Playback SDK, beta, may be refused by iOS. Spotify needs signal: offline falls back to ship radio. ?nospotify removes it. */
+const SPZ={on:!/[?&]nospotify(&|=|$)/.test(location.search)&&W19.on,mode:"ship",st:null,err:"",poll:0,sdk:null,dev:null,ui:null,busy:false};
+const SPZ_SC="user-read-playback-state user-modify-playback-state",SPZ_API="https://api.spotify.com/v1",SPZ_ACC="https://accounts.spotify.com";
+function spzLS(k,v){try{if(v===undefined)return localStorage.getItem("trib3.spz."+k);if(v===null)localStorage.removeItem("trib3.spz."+k);else localStorage.setItem("trib3.spz."+k,v)}catch(e){}return null}
+const spzRU=()=>location.origin+location.pathname;
+const spzB64=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function spzRand(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return spzB64(a)}
+const spzTok=()=>{try{return JSON.parse(spzLS("tok")||"null")}catch(e){return null}};
+const spzAct=()=>SPZ.on&&SPZ.mode!=="ship"&&navigator.onLine;
+async function spzLogin(wantWeb){const cid=spzLS("cid");if(!cid)return;const v=spzRand(64),st=spzRand(16);
+ const ch=spzB64(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));spzLS("v",v);spzLS("s",st);
+ location.href=SPZ_ACC+"/authorize?"+new URLSearchParams({response_type:"code",client_id:cid,scope:SPZ_SC+(wantWeb?" streaming":""),redirect_uri:spzRU(),code_challenge_method:"S256",code_challenge:ch,state:st})}
+async function spzTokenReq(b){const r=await fetch(SPZ_ACC+"/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(b)});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error_description||j.error||"token "+r.status);e.auth=1;throw e}return j}
+function spzSave(j){const o=spzTok()||{};const t={a:j.access_token,r:j.refresh_token||o.r,e:Date.now()+(j.expires_in-60)*1000,sc:j.scope||o.sc||""};spzLS("tok",JSON.stringify(t));return t}
+async function spzAccess(){const t=spzTok();if(!t)throw Object.assign(new Error("Sign in"),{auth:1});if(Date.now()<t.e)return t.a;
+ try{return spzSave(await spzTokenReq({grant_type:"refresh_token",refresh_token:t.r,client_id:spzLS("cid")})).a}catch(e){spzLS("tok",null);throw e}}
+async function spzBoot(){try{const q=new URLSearchParams(location.search),c=q.get("code"),st=q.get("state"),er=q.get("error");if(!c&&!er)return;
+ const ok=st&&st===spzLS("s");history.replaceState(null,"",spzRU());
+ if(er){SPZ.err="Sign-in cancelled";return}
+ if(!ok){SPZ.err="Sign-in did not match. Try again from the player";return}
+ const j=await spzTokenReq({grant_type:"authorization_code",code:c,redirect_uri:spzRU(),client_id:spzLS("cid"),code_verifier:spzLS("v")});spzSave(j);spzLS("v",null);spzLS("s",null);spzLS("mode","remote");
+ SPZ.mode="remote";setTimeout(()=>{try{w19Open()}catch(e){}},1200)}catch(e){SPZ.err=String(e.message||e).slice(0,60)}}
+async function spz(m,p,b){const a=await spzAccess();const r=await fetch(SPZ_API+p,{method:m,headers:Object.assign({Authorization:"Bearer "+a},b?{"Content-Type":"application/json"}:{}),body:b?JSON.stringify(b):undefined});
+ if(r.status===204||r.status===202)return null;let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error((j&&j.error&&j.error.message)||"Spotify "+r.status);e.code=r.status;e.reason=j&&j.error&&j.error.reason;throw e}return j}
+function spzFail(e){const c=e.code,m=e.auth?"SIGN IN AGAIN":c===403?(/premium/i.test(e.message)?"PREMIUM NEEDED":"NOT ALLOWED"):c===404?"OPEN SPOTIFY APP":c===429?"SLOW DOWN":!navigator.onLine?"NO SIGNAL":String(e.message||"ERROR").slice(0,22).toUpperCase();
+ SPZ.err=m;try{w19Flash(m)}catch(x){}spzUI()}
+async function spzPull(){if(!SPZ.on||SPZ.mode!=="remote"||!navigator.onLine||!spzTok()||document.hidden)return;
+ try{const j=await spz("GET","/me/player");SPZ.err="";
+  SPZ.st=j&&j.item?{t:j.item.name,a:(j.item.artists||[]).map(x=>x.name).join(", "),on:!!j.is_playing,dev:j.device&&j.device.name}:{t:"Nothing playing",a:j&&j.device?j.device.name:"Open the Spotify app",on:false};
+  if(j&&j.device&&j.device.volume_percent!=null&&performance.now()-W19.vol_t>2500)W19.vol=j.device.volume_percent}catch(e){spzFail(e)}}
+async function spzPlay(uri){if(SPZ.mode==="web"&&SPZ.dev){await spz("PUT","/me/player/play?device_id="+SPZ.dev,uri?{context_uri:uri}:undefined);return}
+ try{await spz("PUT","/me/player/play",uri?{context_uri:uri}:undefined)}catch(e){if(e.code!==404)throw e;
+  let d=null;try{const j=await spz("GET","/me/player/devices");d=(j.devices||[]).find(x=>x.is_active)||(j.devices||[])[0]}catch(x){}
+  if(!d)throw e;await spz("PUT","/me/player/play?device_id="+d.id,{context_uri:uri||"spotify:playlist:"+SP_PL})}}
+async function spzCmd(k){if(SPZ.busy)return;SPZ.busy=true;try{
+ if(SPZ.mode==="web"&&SPZ.sdk){const p=SPZ.sdk;if(k==="pp")await p.togglePlay();else if(k==="next")await p.nextTrack();else if(k==="prev")await p.previousTrack();else{W19.vol=Math.max(0,Math.min(100,W19.vol+(k==="vup"?10:-10)));W19.vol_t=performance.now();await p.setVolume(W19.vol/100);w19Flash("USE PHONE VOL")}}
+ else if(k==="pp"){if(SPZ.st&&SPZ.st.on)await spz("PUT","/me/player/pause");else await spzPlay(SPZ.st&&SPZ.st.dev?null:"spotify:playlist:"+SP_PL)}
+ else if(k==="next")await spz("POST","/me/player/next");else if(k==="prev")await spz("POST","/me/player/previous");
+ else{W19.vol=Math.max(0,Math.min(100,W19.vol+(k==="vup"?10:-10)));W19.vol_t=performance.now();try{await spz("PUT","/me/player/volume?volume_percent="+W19.vol)}catch(e){if(e.code===403||e.code===404)w19Flash("USE PHONE VOL");else throw e}}
+ setTimeout(spzPull,700)}catch(e){spzFail(e)}finally{SPZ.busy=false}}
+function spzSdk(){return new Promise((ok,no)=>{if(window.Spotify&&Spotify.Player)return ok();window.onSpotifyWebPlaybackSDKReady=()=>ok();const s=document.createElement("script");s.src="https://sdk.scdn.co/spotify-player.js";s.onerror=()=>no(new Error("SDK blocked"));document.head.appendChild(s);setTimeout(()=>no(new Error("SDK timeout")),12000)})}
+async function spzWeb(){try{const t=spzTok();if(!t||!/streaming/.test(t.sc||"")){await spzLogin(true);return}
+ await spzSdk();if(SPZ.sdk){SPZ.sdk.disconnect();SPZ.sdk=null}
+ const p=new Spotify.Player({name:"TRIB3 ship MP3",getOAuthToken:cb=>spzAccess().then(cb),volume:.6});
+ const bad=e=>{SPZ.sdk=null;SPZ.dev=null;SPZ.mode="remote";spzFail(Object.assign(new Error((e&&e.message)||"PAGE PLAYER REFUSED"),{code:0}));SPZ.err="PAGE PLAYER REFUSED, USING APP";spzUI()};
+ ["initialization_error","authentication_error","account_error"].forEach(ev=>p.addListener(ev,bad));
+ p.addListener("player_state_changed",s=>{if(!s||SPZ.mode!=="web")return;const c=s.track_window.current_track;SPZ.st={t:c.name,a:c.artists.map(x=>x.name).join(", "),on:!s.paused}});
+ const ready=new Promise(r=>p.addListener("ready",({device_id})=>r(device_id)));
+ p.activateElement();const ok=await p.connect();if(!ok)return bad();
+ const id=await Promise.race([ready,new Promise(r=>setTimeout(()=>r(null),8000))]);if(!id)return bad();
+ SPZ.sdk=p;SPZ.dev=id;SPZ.mode="web";SPZ.st={t:"Press play",a:"Playing in this page",on:false};spzLS("mode","web");spzUI()}catch(e){SPZ.mode="remote";spzFail(e)}}
+function spzSet(m){if(!SPZ.on)return;if(m==="ship"){if(SPZ.mode!=="ship"){try{if(SPZ.mode==="web"&&SPZ.sdk){SPZ.sdk.pause();SPZ.sdk.disconnect();SPZ.sdk=null;SPZ.dev=null}else if(spzTok()&&navigator.onLine)spz("PUT","/me/player/pause").catch(()=>{})}catch(e){}}SPZ.mode="ship";spzLS("mode","ship")}
+ else{if(!navigator.onLine){w19Flash("NO SIGNAL");SPZ.err="Spotify needs signal";spzUI();return}try{if(JB.playing)jbStop()}catch(e){}SPZ.mode="remote";spzLS("mode","remote");SPZ.st=null;spzPull()}
+ spzUI();w19Draw(performance.now())}
+function spzUI(){if(!SPZ.on||!W19.el)return;const sp=W19.el.querySelector("#w19sp");if(!sp)return;let u=sp.querySelector("#spz");
+ if(!u){u=document.createElement("div");u.id="spz";u.style.cssText="margin-top:8px;display:grid;gap:6px;justify-items:center";sp.appendChild(u);
+  u.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=b.dataset.z;
+   if(z==="ship")spzSet("ship");else if(z==="sp")spzSet("sp");
+   else if(z==="cid"){const v=(u.querySelector("#spzcid").value||"").trim();if(/^[a-f0-9]{32}$/i.test(v)){spzLS("cid",v);SPZ.err="";spzUI()}else{SPZ.err="Client ID is 32 letters and numbers";spzUI()}}
+   else if(z==="login")spzLogin(false);else if(z==="out"){spzLS("tok",null);spzSet("ship")}
+   else if(z==="pl")spzCmdPl();else if(z==="web")spzWeb();else if(z==="app"){SPZ.mode="remote";try{SPZ.sdk&&SPZ.sdk.disconnect()}catch(x){}SPZ.sdk=null;SPZ.dev=null;spzPull();spzUI()}else if(z==="cidx"){spzLS("cid",null);spzLS("tok",null);spzSet("ship")}})}
+ const B=(z,t,on)=>'<button class="mpb" type="button" data-z="'+z+'"'+(on===undefined?"":' aria-pressed="'+on+'"')+(on?' style="background:linear-gradient(180deg,#9fffc7,#3fcf86)!important;border-color:#1c7a4a!important"':"")+">"+t+"</button>";
+ const sg=spzTok(),cid=spzLS("cid"),on=SPZ.mode!=="ship",off=!navigator.onLine;
+ let h='<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+B("ship","SHIP",!on)+B("sp","SPOTIFY",on)+"</div>";
+ if(on&&!sg){h+=cid?'<div style="font-size:12px;opacity:.85">Spotify Premium needed. You sign in on Spotify\'s own page.</div>'+B("login","Sign in with Spotify")+'<button class="mpb" type="button" data-z="cidx" style="min-height:36px;font-size:12px">change Client ID</button>':
+   '<div style="font-size:12px;line-height:1.35;max-width:250px">One-time setup: paste your Spotify Client ID (a public id, not a secret). Register this exact Redirect URI in the Spotify dashboard:<br><b style="word-break:break-all;user-select:all">'+esc(spzRU())+'</b></div><input id="spzcid" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Client ID" style="min-height:44px;width:min(260px,80vw);border-radius:10px;border:2px solid #5d6880;padding:0 10px;font:14px ui-monospace,monospace">'+B("cid","Save Client ID")}
+ else if(on&&sg){h+='<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+B("pl","TRIB3 playlist")+(SPZ.mode==="web"?B("app","Use the Spotify app"):B("web","Play in this page (beta)"))+'</div><button class="mpb" type="button" data-z="out" style="min-height:36px;font-size:12px">sign out</button>'}
+ h+='<div style="font-size:12px;opacity:.85;max-width:260px">'+(off?"No signal: Spotify needs internet. Ship radio still works.":SPZ.err?esc(SPZ.err):on?(SPZ.mode==="web"?"Playing inside this page. If it cuts out, use the Spotify app.":"Controls the Spotify app on this phone. Needs signal."):"Ship radio plays offline. Spotify needs signal.")+"</div>";
+ if(u.dataset.h!==h){u.dataset.h=h;u.innerHTML=h}}
+function spzCmdPl(){SPZ.busy=false;spz("PUT","/me/player/play"+(SPZ.mode==="web"&&SPZ.dev?"?device_id="+SPZ.dev:""),{context_uri:"spotify:playlist:"+SP_PL}).then(()=>setTimeout(spzPull,700),e=>{if(e.code===404)spzPlay("spotify:playlist:"+SP_PL).then(()=>setTimeout(spzPull,700),spzFail);else spzFail(e)})}
+if(SPZ.on){
+ const _i=w19Info,_a=w19Act,_o=w19Open,_c=w19Close;
+ w19Info=function(){if(spzAct()){const s=SPZ.st||{t:spzTok()?"Connecting…":"Sign in below",a:"",on:false};return{src:SPZ.mode==="web"?"SPOTIFY·PAGE":"SPOTIFY·PHONE",t:s.t,a:s.a||"",on:!!s.on,idx:-1}}return _i()};
+ w19Act=function(k){if(!spzAct()||!W19.open)return _a(k);
+  if(W19.hold&&k!=="hold"){w19Flash("HOLD");return}if(k==="hold")return;if(!w19Ctl()){w19Flash("VIEW ONLY");return}
+  if(!spzTok()){w19Flash("SIGN IN");return}
+  if(k==="list"){w19Flash("SPOTIFY");return}
+  spzCmd(k);w19Draw(performance.now())};
+ w19Open=function(){_o();if(!W19.open)return;if(spzLS("mode")==="remote"&&spzTok()&&SPZ.mode==="ship"&&navigator.onLine)SPZ.mode="remote";spzUI();clearInterval(SPZ.poll);spzPull();SPZ.poll=setInterval(()=>{if(!W19.open){clearInterval(SPZ.poll);return}spzPull()},4000)};
+ w19Close=function(){clearInterval(SPZ.poll);return _c()};
+ addEventListener("offline",()=>{spzUI()});addEventListener("online",()=>{spzUI();if(W19.open)spzPull()});
+ try{window.__spz=SPZ;if(window.__w19){window.__w19.open=w19Open;window.__w19.close=w19Close;window.__w19.act=w19Act}}catch(e){}
+ spzBoot()}
 
 /* w20 loadout tools (Dec 22): TI-15 style calculator (?nocalc) and Notion notepad (?nonotes). Event-driven, no rAF. Notes go through the Idea Translator drop (WS idea_drop -> Idea Intake row, Raw) with a local fallback and a synced/pending state per note. Nothing is posted anywhere else. */
 const W20={on:!/[?&]nocalc(&|=|$)/.test(location.search),open:false,ex:"",res:null,show:"",ans:null,fmode:"fr",mixed:false,fr:false,done:false,el:null};
@@ -14574,7 +14659,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"15a5fa5",at:"2026-12-26T13:25:04Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"d8169fd",at:"2026-12-26T13:28:18Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
