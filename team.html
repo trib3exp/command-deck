@@ -878,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 3a418b4</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 6cd5ba0</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -6209,7 +6209,7 @@ const WARSEATS=[];for(let c=80;c<=88;c++){WARSEATS.push([c,29+CY]);WARSEATS.push
 for(let c=8;c<=10;c++){for(let r=27;r<=29;r++)blk(c,r+CY);for(let r=34;r<=36;r++)blk(c,r+CY)}for(let c=15;c<=17;c++)for(let r=30;r<=33;r++)blk(c,r+CY);
 [[90,26],[76,25],[91,38]].forEach(p=>blk(p[0],p[1]+CY));
 /* w21 command center map (Dec 22): two doors in the war room east wall open into a cockpit room around the nose (consoles on the rim, star-glass trench to the nose tip, bridge across it with captain's chair + helm). ?nocmd = off. */
-const OPSON=!/[?&]noops(&|=|$)/.test(location.search);const OPS=/*OPSDATA*/null/*OPSEND*/;
+const OPSON=!/[?&]noops(&|=|$)/.test(location.search);const RMSON=OPSON&&!/[?&]noopsrooms(&|=|$)/.test(location.search);const OPS=/*OPSDATA*/null/*OPSEND*/;
 const CC=(()=>{const o={on:!/[?&]nocmd(&|=|$)/.test(location.search),cr:31.5+CY,fl:[],trench:[],bridge:[],cons:[],isl:[],doors:[],walk:[],tr0:0,tr1:0,bx0:97,w0:25+CY,w1:38+CY,chair:null,helm:null};
  if(!o.on)return o;
  const cr=o.cr,hh=c=>Math.round((29+EXTRA/2)*(1-Math.pow((c-92)/13,1.6))),DD=[[1,0],[-1,0],[0,1],[0,-1]],inter=new Set();
@@ -6222,7 +6222,30 @@ const CC=(()=>{const o={on:!/[?&]nocmd(&|=|$)/.test(location.search),cr:31.5+CY,
  const ch0=Math.round(cr-.5);o.chair=[o.bx0+1,ch0];o.helm=[o.bx0+2,ch0];[[o.bx0+1,ch0],[o.bx0+1,ch0+1],[o.bx0+2,ch0],[o.bx0+2,ch0+1]].forEach(([c,r])=>blk(c,r));
  inter.forEach(k=>{const c=k%COLS,r=(k/COLS)|0;if(BLK[k])return;if(DD.some(([dc,dr])=>G[K(c+dc,r+dr)]===7)){BLK[k]=1;o.cons.push(k)}});
  const n0=Math.round(cr-9.5),s0=Math.round(cr+8.5),isl=(c,r,w,h,kind)=>{for(let a=0;a<w;a++)for(let b=0;b<h;b++){const k=K(c+a,r+b);if(inter.has(k)&&!BLK[k])BLK[k]=1}o.isl.push({c,r,w,h,kind})};
- isl(95,n0,2,2,"radar");isl(99,n0,2,2,"sensor");isl(96,s0,3,2,"holo");isl(99,s0,2,2,"tele");if(OPSON){const o0=Math.round(cr-4.5);isl(93,o0,3,2,"sec");isl(99,o0,3,2,"eff")}
+ isl(95,n0,2,2,"radar");isl(99,n0,2,2,"sensor");isl(96,s0,3,2,"holo");isl(99,s0,2,2,"tele");if(OPSON&&!RMSON){const o0=Math.round(cr-4.5);isl(93,o0,3,2,"sec");isl(99,o0,3,2,"eff")}
+ /*z29 rooms*/o.rooms=[];o.rdoors=[];
+ if(RMSON&&inter.size){const ks=[...inter],ir0=Math.min(...ks.map(k=>(k/COLS)|0)),ir1=Math.max(...ks.map(k=>(k/COLS)|0));
+  for(const [kind,side] of [["sec",-1],["eff",1]]){
+   const wr=side<0?ir0-1:ir1+1,ir=side<0?wr-1:wr+1;
+   const okT=(c,r)=>c>=93&&c<=104&&r>=2&&r<ROWS-2&&G[K(c,r)]===7&&!D4x.some(([dc,dr])=>!G[K(c+dc,r+dr)]);
+   const D4x=[[1,0],[-1,0],[0,1],[0,-1]];
+   /* the doorway: two tiles near the middle of the Command Center's wall row where both the wall tile and the room tile behind it are hull, and the Command Center floor in front is free */
+   let dc0=-1;const mid=Math.round((93+Math.max(...ks.filter(k=>((k/COLS)|0)===(side<0?ir0:ir1)).map(k=>k%COLS)))/2);
+   for(let d=0;d<8&&dc0<0;d++)for(const c of [mid-d,mid+d]){if([c,c+1].every(cc=>G[K(cc,wr)]===7&&okT(cc,ir)&&inter.has(K(cc,side<0?wr+1:wr-1)))){dc0=c;break}}
+   if(dc0<0)continue;
+   const tiles=new Set(),q=[K(dc0,ir),K(dc0+1,ir)];q.forEach(k=>tiles.add(k));
+   while(q.length){const k=q.pop(),c=k%COLS,r=(k/COLS)|0;for(const [a,b] of D4x){const nc=c+a,nr=r+b,nk=K(nc,nr);if(!tiles.has(nk)&&okT(nc,nr)&&(side<0?nr<wr:nr>wr)){tiles.add(nk);q.push(nk)}}}
+   tiles.forEach(k=>{G[k]=12;RM[k]=null;SUB[k]=kind;BLK[k]=0});
+   door(dc0,wr);door(dc0+1,wr);BLK[K(dc0,wr)]=0;BLK[K(dc0+1,wr)]=0;
+   [dc0,dc0+1].forEach(cc=>{const fk=K(cc,side<0?wr+1:wr-1);BLK[fk]=0;const ci=o.cons.indexOf(fk);if(ci>=0)o.cons.splice(ci,1);if(!o.walk.some(w=>w[0]===cc&&w[1]===(side<0?wr+1:wr-1)))o.walk.push([cc,side<0?wr+1:wr-1])});
+   /* the desk (3x2): the free spot closest to the room's middle whose tile in front is free too */
+   let sx=0,sy=0;tiles.forEach(k=>{sx+=k%COLS;sy+=(k/COLS)|0});const cx=sx/tiles.size,cy=sy/tiles.size;let best=null;
+   tiles.forEach(k=>{const c=k%COLS,r=(k/COLS)|0;let ok=tiles.has(K(c+1,r-1));
+    for(let a=0;a<3&&ok;a++)for(let b=0;b<2&&ok;b++)if(!tiles.has(K(c+a,r+b)))ok=0;
+    if(!ok)return;const d=Math.hypot(c+1.5-cx,r+1-cy);if(!best||d<best.d)best={c,r,d}});
+   if(best){for(let a=0;a<3;a++)for(let b=0;b<2;b++)BLK[K(best.c+a,best.r+b)]=1;o.isl.push({c:best.c,r:best.r,w:3,h:2,kind})}
+   const arr=[...tiles];o.rooms.push({kind,side,tiles:arr,c0:Math.min(...arr.map(k=>k%COLS)),c1:Math.max(...arr.map(k=>k%COLS)),r0:Math.min(...arr.map(k=>(k/COLS)|0)),r1:Math.max(...arr.map(k=>(k/COLS)|0)),dc:dc0,wr,cx,cy,desk:best});
+   o.rdoors.push({c:dc0,r:wr,side,kind,l:0})}}
  inter.forEach(k=>{if(!BLK[k])o.walk.push([k%COLS,(k/COLS)|0])});
  return o})();
 
@@ -7660,7 +7683,7 @@ function w15Bake(v){const col=(P[v]&&P[v].color)||"#7ff0ff",name=W15.ND[v]||v.to
 /* u7 corridors + doors (Dec 23 studio swarm 2, seat 7): door frames (2 tiles, #2a3346, 1px accent of the room beyond), floor chevron one tile before each door (accent 30%), 2-tile corridor panel seams, room-enter border fade (opacity only, 200 ms in/out). Doors and seams baked once, drawn culled. ?nodoors */
 const DR7={on:!/[?&]nodoors(&|=|$)/.test(location.search),D:null,seam:null,rid:null,col:{},path:{},cur:undefined,fl:null,t0:0,hold:700,fade:200,n:0,flashes:0};
 function dr7Col(id){return id==null?null:DR7.col[id]||(DR7.col[id]=id==="cmd"?"#7ff0ff":(CORE.find(a=>a[0]===id)||[])[3]||(P[id]&&P[id].color)||"#7ff0ff")}
-function dr7Id(k){const v=G[k];return v===2||v===9?(RM[k]||null):v===4?"trib3":v===6?"engine":v===10?"lounge":v===11?"archive":v===12?(SUB[k]==="cmd"?"cmd":"war"):null}
+function dr7Id(k){const v=G[k];return v===2||v===9?(RM[k]||null):v===4?"trib3":v===6?"engine":v===10?"lounge":v===11?"archive":v===12?(SUB[k]==="cmd"||SUB[k]==="sec"||SUB[k]==="eff"?"cmd":"war"):null}
 function dr7Cv(x,y,w,h,K){const c=document.createElement("canvas");c.width=w*K;c.height=h*K;const q=c.getContext("2d");q.scale(K,K);q.translate(-x,-y);return {c,q,x,y,w,h}}
 function dr7Door(c,r,hz){const x=c*TS,y=r*TS,a=hz?dr7Id(K(c,r-1)):dr7Id(K(c-1,r)),b=hz?dr7Id(K(c,r+1)):dr7Id(K(c+1,r)),D={c,r,hz,a,b,frame:c!==92/* command-center doors have their own leaves */,ca:dr7Col(b!=null?b:a),cb:dr7Col(a!=null?a:b)};
   const s=dr7Cv(x-12,y-12,40,40,4),q=s.q,R=(px,py,w,h,f)=>{q.fillStyle=f;q.fillRect(px,py,w,h)};if(!D.ca)return null;
@@ -7761,7 +7784,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","3a418b4"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","6cd5ba0"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -8529,7 +8552,7 @@ function bkCss(){if(document.getElementById("bkcss"))return;addEventListener("ke
 .bkl-bk:focus-visible{outline:3px solid #ffd56b;outline-offset:4px;border-radius:4px}
 .bkcov{position:relative;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;background:linear-gradient(135deg,#1b2742,#0c1224 70%);box-shadow:inset 6px 0 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(232,184,74,.35),4px 6px 14px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e8b84a;padding:14px 10px;gap:6px}
 .bkcov b{font:700 34px/1 Georgia,serif;letter-spacing:-1px}
-.bkcov span{font:600 11px/1.25 Georgia,serif;letter-spacing:2.4px;text-transform:uppercase}
+.bkcov span{font:600 9px/1.25 Georgia,serif;letter-spacing:1.1px;text-transform:uppercase;max-width:92%;overflow-wrap:anywhere}/*z30 cover*/
 .bkcov i{display:block;width:44px;height:1px;background:#e8b84a;opacity:.7;margin:4px 0}
 .bkcov small{font:italic 10px/1.3 Georgia,serif;color:#c9b27a}
 .bkl-meta{flex:1;min-width:0;padding-bottom:14px}
@@ -8753,14 +8776,14 @@ window.__bk={get st(){return BKST},get on(){return bookOk()},lib:bkOpenLib,read:
 function ccPlates(g,t){if(!CCx.plate){if(typeof w15Fit!=="function")return;CCx.plate=ccBakePlate()}const P=CCx.plate,pu=reduce?.5:.5+.5*Math.sin(t/1900),fk=reduce?1:(ccH(Math.floor(t/110)*13+5)>.97?.45:1),ysN=Math.ceil(CC.cr-13.5)-1,ysS=Math.floor(CC.cr+13.5)+1;
  [ysN,ysS].forEach(r=>{const x=93*TS,y=r*TS;g.drawImage(P.plate,x-P.PD,y-P.PD,P.W0+P.PD*2,P.H0+P.PD*2);g.save();g.globalCompositeOperation="lighter";g.globalAlpha=(.5+.4*pu)*fk;g.drawImage(P.glow,x-P.PD,y-P.PD,P.W0+P.PD*2,P.H0+P.PD*2);g.restore()});
  const ysn=Math.ceil(CC.cr-13.5),yss=Math.floor(CC.cr+13.5);[ysn,yss].forEach(r=>{for(const c of [94,96,98,100]){if(G[K(c,r)]!==7)continue;const cx=c*TS+4,cy=r*TS+4,tw=.5+.5*Math.sin(t/260+c*2+r);g.fillStyle="rgba(190,215,255,"+(.35+.5*tw).toFixed(2)+")";g.fillRect(cx-1+((c%3)-1),cy-1+(r%2),1,1)}})}
-function ccDoors(g,t,lod){CC.doors.forEach(([a,b],i)=>{let near=0;const chk=e=>{if(!e||near)return;const dx=e.c-92,dy=e.r-(a+b)/2;if(dx*dx+dy*dy<=9)near=1};chk(ME);if(!near)for(const k in E)chk(E[k]);
+function ccDoors(g,t,lod){try{ccRoomDoors(g,t,lod)}catch(e){CCx.err=String(e)}CC.doors.forEach(([a,b],i)=>{let near=0;const chk=e=>{if(!e||near)return;const dx=e.c-92,dy=e.r-(a+b)/2;if(dx*dx+dy*dy<=9)near=1};chk(ME);if(!near)for(const k in E)chk(E[k]);
   CCx.dl[i]=reduce?near:CCx.dl[i]+((near?1:0)-CCx.dl[i])*Math.min(1,CCx.dt*7);const o=CCx.dl[i],lh=Math.max(.8,TS*(1-o)),x=92*TS,y0=a*TS,hg=2*TS;
   g.fillStyle="#2c3a52";g.fillRect(x+1,y0,6,lh);g.fillRect(x+1,y0+hg-lh,6,lh);g.fillStyle="#6f87ad";g.fillRect(x+1,y0,6,1);g.fillRect(x+1,y0+hg-1,6,1);g.fillStyle="#4fd8ff";g.fillRect(x+1,y0+lh-1,6,1);g.fillRect(x+1,y0+hg-lh,6,1);
   if(lod&&lh>4){g.fillStyle="#1b2638";g.fillRect(x+2,y0+2,4,1);g.fillRect(x+2,y0+hg-3,4,1)}
   g.fillStyle=o>.5?"#5fe3a1":"#ff5a4d";g.fillRect(x+3,y0-1,2,1);g.fillRect(x+3,y0+hg,2,1)})}
-function ccDraw(g,t,x0,x1,y0,y1){if(!CC.on)return;const X0=92*TS,X1=106*TS,Y0=(CC.cr-15)*TS,Y1=(CC.cr+15)*TS;if(x1<X0||x0>X1||y1<Y0||y0>Y1)return;
+function ccDraw(g,t,x0,x1,y0,y1){if(!CC.on)return;const RYo=CC.rooms&&CC.rooms.length?36:15,X0=92*TS,X1=106*TS,Y0=(CC.cr-RYo)*TS,Y1=(CC.cr+RYo)*TS;if(x1<X0||x0>X1||y1<Y0||y0>Y1)return;
  const tt=reduce?2200:t,ps=typeof PXS==="number"?PXS:2,lod=ps>=1.6?1:0;CCx.dt=Math.min(.1,Math.max(0,(t-CCx.last)/1000));CCx.last=t;CCx.vx0=x0;CCx.vx1=x1;CCx.vy0=y0;CCx.vy1=y1;
- g.save();g.globalAlpha=1;g.imageSmoothingEnabled=true;try{ccGlass(g,tt,lod);ccBridge(g,tt,lod);ccRim(g,tt,lod);ccIsl(g,tt,lod);ccPlates(g,tt);ccDoors(g,t,lod);xmDraw(g,tt)}catch(e){CCx.err=String(e)}g.restore();CCx.n++}
+ g.save();g.globalAlpha=1;g.imageSmoothingEnabled=true;try{ccGlass(g,tt,lod);ccBridge(g,tt,lod);ccRim(g,tt,lod);ccIsl(g,tt,lod);ccRooms(g,tt,lod);ccPlates(g,tt);ccDoors(g,t,lod);xmDraw(g,tt)}catch(e){CCx.err=String(e)}g.restore();CCx.n++}
 /* w22 xmas tree (Dec 22) */
 const XM={on:CC.on&&!/[?&]noxmas(&|=|$)/.test(location.search),c:93,r:27};
 if(XM.on){[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]].forEach(([a,b])=>{const c=XM.c+a,r=XM.r+b;BLK[K(c,r)]=1;const i=CC.walk.findIndex(w=>w[0]===c&&w[1]===r);if(i>=0)CC.walk.splice(i,1)})}
@@ -8774,6 +8797,31 @@ function xmDraw(g,t){if(!XM.on)return;const x=XM.c*TS,y=XM.r*TS,calm=reduce||(ty
  [[5,6,"#ff4f6a"],[10,7,"#6cc6ff"],[4,10,"#ffd56b"],[11,11,"#ff4f6a"],[8,9,"#c18cff"],[7,13,"#6cc6ff"]].forEach(([a,b,c],i)=>{const k=calm?.8:.55+.45*Math.sin(t/1500+i*1.7);g.globalAlpha=k*.7;g.fillStyle=c;g.fillRect(x+a-.5,y+b-.5,2.5,2.5)});
  g.globalAlpha=.55;g.fillStyle="#ffe9a3";g.fillRect(x+6,y,4,2);g.globalAlpha=1}
 function ccSpot(){return CC.walk[Math.floor(Math.random()*CC.walk.length)]}
+
+/*z29 rooms draw*/
+function ccRooms(g,t,lod){if(!CC.rooms||!CC.rooms.length)return;const vx0=CCx.vx0,vx1=CCx.vx1,vy0=CCx.vy0,vy1=CCx.vy1;
+ for(const R of CC.rooms){const x=R.c0*TS,y=R.r0*TS,w=(R.c1-R.c0+1)*TS,h=(R.r1-R.r0+1)*TS;if(x+w<vx0||x>vx1||y+h<vy0||y>vy1)continue;
+  if(!R.cv){const cv2=document.createElement("canvas");cv2.width=w;cv2.height=h;const q=cv2.getContext("2d"),ac=R.kind==="sec"?"79,216,255":"255,154,79",set=new Set(R.tiles);
+   q.fillStyle="rgba("+ac+",.07)";R.tiles.forEach(k=>q.fillRect((k%COLS-R.c0)*TS,(((k/COLS)|0)-R.r0)*TS,TS,TS));
+   q.save();q.beginPath();R.tiles.forEach(k=>q.rect((k%COLS-R.c0)*TS,(((k/COLS)|0)-R.r0)*TS,TS,TS));q.clip();
+   const ox=(R.desk?R.desk.c+1.5:R.cx)*TS-x,oy=(R.desk?R.desk.r+1:R.cy)*TS-y;q.lineWidth=1;
+   for(let i=1;i<=8;i++){q.strokeStyle="rgba("+ac+","+(i%2?.16:.09)+")";q.beginPath();q.arc(ox,oy,i*9,0,6.2832);q.stroke()}
+   q.strokeStyle="rgba("+ac+",.10)";q.beginPath();for(let a=0;a<12;a++){q.moveTo(ox,oy);q.lineTo(ox+Math.cos(a*.5236)*90,oy+Math.sin(a*.5236)*90)}q.stroke();q.restore();
+   q.fillStyle="rgba("+ac+",.55)";R.tiles.forEach(k=>{const c=k%COLS,r=(k/COLS)|0;if(!set.has(K(c-1,r)))q.fillRect((c-R.c0)*TS,(r-R.r0)*TS,1,TS);if(!set.has(K(c+1,r)))q.fillRect((c-R.c0+1)*TS-1,(r-R.r0)*TS,1,TS);if(!set.has(K(c,r-1)))q.fillRect((c-R.c0)*TS,(r-R.r0)*TS,TS,1);if(!set.has(K(c,r+1)))q.fillRect((c-R.c0)*TS,(r-R.r0+1)*TS-1,TS,1)});
+   R.tiles.forEach(k=>{const c=k%COLS,r=(k/COLS)|0;if(!set.has(K(c-1,r))&&(r&1)===0){const px=(c-R.c0)*TS,py=(r-R.r0)*TS;q.fillStyle="rgba(8,14,22,.85)";q.fillRect(px,py+1,3,6);q.fillStyle="rgba("+ac+",.9)";q.fillRect(px+1,py+2,1,1);q.fillRect(px+1,py+4,1,1);q.fillStyle="rgba(255,255,255,.18)";q.fillRect(px,py+1,3,1)}});
+   R.cv=cv2}
+  g.drawImage(R.cv,x,y);
+  const k2=opsLamp(R.kind),tt=reduce?0:t/1000;g.fillStyle=k2;g.globalAlpha=.55+.35*Math.sin(tt*2);
+  [[R.c0,R.r0],[R.c1,R.r0],[R.c0,R.r1],[R.c1,R.r1]].forEach(([c,r])=>{if(R.tiles.indexOf(K(c,r))>=0)g.fillRect(c*TS+3,r*TS+3,2,2)});g.globalAlpha=1;
+  /* name plate on the wall beside the door */
+  const lab=R.kind==="sec"?"SECURITY":"EFFICIENCY",py=(R.side<0?R.wr-1:R.wr+1)*TS+TS*.55;g.save();g.font="bold 5px monospace";g.textBaseline="middle";g.textAlign="center";g.fillStyle=R.kind==="sec"?"#7fe3ff":"#ffb27a";g.globalAlpha=.9;
+  g.fillText(lab,(R.dc+1)*TS,py);g.restore()}}
+function ccRoomDoors(g,t,lod){if(!CC.rdoors||!CC.rdoors.length)return;
+ for(const D of CC.rdoors){let near=0;const cx=D.c+1,cy=D.r+.5,chk=e=>{if(!e||near)return;const dx=e.c-cx,dy=e.r-cy;if(dx*dx+dy*dy<=9)near=1};chk(ME);if(!near)for(const k in E)chk(E[k]);
+  D.l=reduce?near:D.l+((near?1:0)-D.l)*Math.min(1,CCx.dt*7);const o=D.l,lw=Math.max(.8,TS*(1-o)),y=D.r*TS,x0=D.c*TS,x1=(D.c+2)*TS;
+  g.fillStyle="#2c3a52";g.fillRect(x0,y+1,lw,6);g.fillRect(x1-lw,y+1,lw,6);g.fillStyle="#6f87ad";g.fillRect(x0,y+1,lw,1);g.fillRect(x1-lw,y+1,lw,1);
+  const ac=D.kind==="sec"?"#4fd8ff":"#ff9a4f";g.fillStyle=ac;g.fillRect(x0+lw-1,y+1,1,6);g.fillRect(x1-lw,y+1,1,6);
+  g.fillStyle=o>.5?"#5fe3a1":"#ff5a4d";g.fillRect(x0+TS-1,y-1,2,1)}}
 function ccGo(){if(!CC.on)return;if(cam.mode!=="follow")setCam("follow");go(ME,[CC.bx0,CC.tr0-1])}
 if(CC.on&&typeof W13!=="undefined")W13.vp=false;
 window.__cc={CC,CCx,go:ccGo,spot:ccSpot,flood(){const s=K(ME.c,ME.r),seen=new Set([s]),q=[s];for(let i=0;i<q.length;i++){const k=q[i],c=k%COLS,r=(k/COLS)|0;for(const [dc,dr] of D4){const nc=c+dc,nr=r+dr;if(nc<0||nr<0||nc>=COLS||nr>=ROWS||!walk(nc,nr))continue;const nk=K(nc,nr);if(seen.has(nk))continue;seen.add(nk);q.push(nk)}}let tot=0,hit=0;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(walk(c,r)){tot++;if(seen.has(K(c,r)))hit++}return {tot,hit,cc:CC.walk.filter(([c,r])=>seen.has(K(c,r))).length,ccTot:CC.walk.length}}};
@@ -14192,7 +14240,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"3a418b4",at:"2026-12-26T05:50:12Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"6cd5ba0",at:"2026-12-26T05:59:25Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
