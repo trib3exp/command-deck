@@ -878,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 2123874</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build b0968b3</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -5589,10 +5589,10 @@ G({id:"drill",cat:"action",isNew:true,n:"DEEP DRILL",col:"#ffb347",tag:"Dig down
   const base=1+Math.min(1.2,s.D/9000),v0=base*(boost?2:1);
   const fr=Math.floor((s.D+9)/RH),c=cl(Math.floor(s.x/CW),0,NC-1);while(s.rows.length<fr+16)s.rows.push(row(s.rows.length));
   const k=s.rows[fr][c];let v=v0;
-  if(k==1){v=0;s.heat+=boost?1.8:.9;if(s.t%6==0){sfx(110+R()*40,.06,"sawtooth",.05);pop(s.x,SY+10,"#8b7355",3,1.5)}}
+  if(k==1){v=0;s.heat+=boost?1.6:.75;if(s.t%6==0){sfx(110+R()*40,.06,"sawtooth",.05);pop(s.x,SY+10,"#8b7355",3,1.5)}}
   else if(k){s.rows[fr][c]=0;if(k==2){s.sc+=25;ft(s.x,SY-6,"+25","#ffd84a");sfx(900,.06,"triangle",.06)}if(k==5){s.sc+=120;s.gems++;ft(s.x,SY-6,"+120 GEM","#a78bff");jingle(1);flash("#a78bff",2)}
    if(k==4){s.fuel=Math.min(100,s.fuel+35);ft(s.x,SY-6,"FUEL","#4ade80");note(6,.12)}if(k==3||k==6){s.heat+=k==6?45:25;shake(6);boom(.06);flash("#ff6a4d",2);pop(s.x,SY,"#ff6a4d",14)}}
-  if(!(k==1))s.heat=Math.max(0,s.heat-.5);s.D+=v;s.v=v;if(v>0&&(s.t&7)==0)pop(s.x,SY-8,"#6b5b4b",1,.8);
+  if(!(k==1))s.heat=Math.max(0,s.heat-.7);s.D+=v;s.v=v;if(v>0&&(s.t&7)==0)pop(s.x,SY-8,"#6b5b4b",1,.8);
   s.fuel-=.04+(boost?.18:0)+s.D*.0000035;if(s.heat>=100||s.fuel<=0){boom(.14);shake(12);flash(s.heat>=100?"#ff6a4d":"#9aa3ad",3);pop(s.x,SY,"#ffb347",24);s.end=55}},
  draw(){const s=getS();if(!s)return;const r0=Math.max(0,Math.floor((s.D-SY+6)/RH));
   for(let r=r0;r<r0+18&&r<s.rows.length;r++){const y=r*RH-s.D+SY;for(let c=0;c<NC;c++){const k=s.rows[r][c];if(k===0){g.fillStyle="rgba(0,0,0,.25)";g.fillRect(c*CW,y,CW,RH);continue}
@@ -5705,7 +5705,7 @@ G({id:"cross",cat:"skill",isNew:true,n:"WARP CROSSING",col:"#3fa9ff",tag:"Hop tr
   const row=s.rows[s.pr];s.ride=0;
   if(row.k==2){const o=row.o.find(o=>s.x>o.x&&s.x<o.x+o.w);if(!o){if(s.hop<=0){s.end=45;boom(.1);shake(8);flash("#3fa9ff",3);pop(s.x,sy(s,s.pr),"#3fa9ff",20);ft(s.x,sy(s,s.pr)-10,"VOID!","#8ecbff");return}}else{s.x+=row.v;s.ride=1;if(s.x<2||s.x>238){s.end=45;boom(.1);return}}}
   else if(row.k==1&&s.hop<=0){for(const o of row.o)if(s.x>o.x-4&&s.x<o.x+o.w+4){s.end=45;boom(.12);shake(10);flash("#ff5d6c",3);pop(s.x,sy(s,s.pr),"#ff5d6c",22);return}}
-  const target=s.pr*RH-90;s.cam=Math.max(s.cam+.16+Math.min(.4,s.best/250),s.cam+(target-s.cam)*.08);
+  const target=s.pr*RH-90;s.cam=Math.max(s.cam+(s.t<300?.03:.16)+Math.min(.4,s.best/250),s.cam+(target-s.cam)*.08);
   if(sy(s,s.pr)>318){s.end=45;boom(.08);ft(120,300,"TOO SLOW","#ff7a7a")}},
  draw(){const s=getS();if(!s)return;const r0=Math.max(0,Math.floor(s.cam/RH)-1);
   for(let r=r0;r<r0+15&&r<s.rows.length;r++){const row=s.rows[r],y=sy(s,r);if(row.k==0){g.fillStyle="rgba(63,169,255,.16)";g.fillRect(0,y-RH/2,W,RH);g.fillStyle="rgba(143,203,255,.3)";for(let x=8;x<W;x+=40)g.fillRect(x,y+8,16,2)}
@@ -6060,6 +6060,11 @@ G({id:"grid",cat:"puzzle",isNew:true,n:"POWER GRID",col:"#35e0ff",tag:"Rotate th
   g.strokeStyle="#fff";g.lineWidth=1.5;if(s.t&&PK.kq.length+0>=0&&s.cu&&(s.cu[0]||s.cu[1]))g.strokeRect(s.ox+s.cu[0]*cs+1,s.oy+s.cu[1]*cs+1,cs-2,cs-2);
   T(g,"SCORE "+s.sc,8,14,"#fff",10,"left");T(g,"GRID "+s.lv,W-8,14,"#35e0ff",9,"right");g.fillStyle="#073842";g.fillRect(8,24,224,6);g.fillStyle=s.tl<600?"#ff5d6c":"#35e0ff";g.fillRect(8,24,224*cl(s.tl/s.tt,0,1),6);
   const tot=s.C*s.Rw,onN=s.pw.flat().filter(v=>v).length;T(g,"POWERED "+onN+"/"+tot,W/2,s.oy+s.Rw*cs+16,"#9eeeff",9)}});
+});
+/*PKX:polish*/window.__PKX.push(function(API){if(/[?&]noar50(&|=|$)/.test(location.search))return;const {GAMES}=API;
+const C={nebula:"action",stack:"skill",dodge:"action",hive:"action",orbit:"skill",mem:"puzzle",beat:"skill",sling:"skill",void:"action",relay:"puzzle",tether:"action",sort:"puzzle",reactor:"skill",lanes:"action",drone:"action"};
+try{const st=document.createElement('style');st.textContent='#arcv,#stkv,#pkv,#tblv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.modal{overscroll-behavior:none}';document.head.appendChild(st)}catch(e){}
+try{for(const g of GAMES)if(C[g.id]&&!g.cat)g.cat=C[g.id]}catch(e){}
 });
 /*PKX_SLOT*/(window.__PKX||[]).forEach(f=>{try{f(API)}catch(e){console.warn("pkx",e)}});
 return{open(){streakTouch();PK.open=true;PK.last=0;PK.acc=0;PK.st="menu";PK.gi=-1;PK.idle=0;PK.fx=[];PK.keys.clear();PK.kq=[];PK.taps=[];sync();cancelAnimationFrame(PK.raf);PK.raf=requestAnimationFrame(loop);cvs.focus();live("Space Arcade open. "+GAMES.length+" games.")},close(){PK.open=false;cancelAnimationFrame(PK.raf);PK.keys.clear()},_PK:PK,_G:GAMES,_start:start};
@@ -7678,7 +7683,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","2123874"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","b0968b3"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -13772,7 +13777,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"2123874",at:"2026-12-26T03:40:54Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"b0968b3",at:"2026-12-26T04:00:39Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -15041,6 +15046,20 @@ function close(){stop();playing=false;try{vd.pause()}catch(x){}m.hidden=true}
 m.querySelector(".tbx").onclick=close;document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!m.hidden)close()});
 function open(){if(!can()){live("The briefing portal is for the Captain.");return}pickDay(BR.history[0]);m.hidden=false;try{m.querySelector(".tbx").focus({preventScroll:true})}catch(x){}}
 window.y1Open=open;
+/*z19 welcome*/
+(function(){if(/[?&]nowelcome(&|=|$)/.test(location.search)||!BRLOG.length)return;try{
+ const day=new Date().toLocaleDateString("en-CA"),K="z19-welcome";let seen="";try{seen=localStorage.getItem(K)||""}catch(x){}if(seen===day)return;
+ const st=document.createElement("style");st.textContent="#z19w{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,0);width:min(440px,calc(100% - 24px));z-index:45;background:rgba(10,16,28,.94);color:#e8f1ff;border:1px solid #3ee0ff;border-left:5px solid #ffd56b;border-radius:14px;padding:12px 14px;box-shadow:0 10px 34px rgba(0,0,0,.55);font:14px/1.4 system-ui,sans-serif;animation:z19in .5s ease-out}#z19w b{display:block;font:700 16px system-ui,sans-serif;color:#ffd56b;margin-bottom:4px}#z19w p{margin:0 0 10px;color:#cfe0ff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#z19w .r{display:flex;gap:8px}#z19w button{flex:1;min-height:44px;border-radius:10px;border:1px solid #33405a;background:#101a30;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}#z19w button.go{background:#ffd56b;color:#1a1300;border-color:#ffd56b}@keyframes z19in{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}@media (prefers-reduced-motion:reduce){#z19w{animation:none}}";document.head.appendChild(st);
+ const show=()=>{if(document.getElementById("intro")||document.querySelector(".tbm:not([hidden])"))return setTimeout(show,2500);
+  try{localStorage.setItem(K,day)}catch(x){}
+  const h=new Date().getHours(),g=h<5?"Late night":h<12?"Good morning":h<18?"Good afternoon":"Good evening",L=BRLOG[0],w=document.createElement("div");w.id="z19w";w.setAttribute("role","status");
+  const b=document.createElement("b");b.textContent=g+", Captain";const p=document.createElement("p");p.textContent=L.t||"The daily brief is posted.";w.append(b,p);
+  const r=document.createElement("div");r.className="r";const x=document.createElement("button");x.type="button";x.textContent="Dismiss";x.onclick=()=>w.remove();r.appendChild(x);
+  if(can()){const o=document.createElement("button");o.type="button";o.className="go";o.textContent="Open briefing";o.onclick=()=>{w.remove();open()};r.prepend(o)}
+  else if(L.u){const a=document.createElement("button");a.type="button";a.className="go";a.textContent="Read the brief";a.onclick=()=>{w.remove();window.open(L.u,"_blank","noopener")};r.prepend(a)}
+  w.appendChild(r);document.body.appendChild(w);setTimeout(()=>w.remove(),15000)};
+ setTimeout(show,4000);
+}catch(e){}})();
 tbKit.entry("y1b","🌀","Briefing portal",open);
 /* Nucleus: portal button at the top of the Nucleus room panel */
 const pr=$("p-room");if(pr){const ins=()=>{if(S.sel!=="trib3"||!can()||pr.querySelector(".y1nb"))return;const sum=pr.querySelector(".sum");if(!sum)return;const b=document.createElement("button");b.type="button";b.className="y1nb";b.innerHTML='<i aria-hidden="true"></i><span>Briefing portal<small>Today\'s briefing and past days: video, PDF, live Jarvie</small></span>';b.onclick=open;sum.after(b)};
