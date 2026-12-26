@@ -66,7 +66,7 @@ self.addEventListener("message", e => {
     try { const day = await vidDay(); const names = day ? ["mp4", "clips"].map(k => day[k]).filter(Boolean) : []; const c = await caches.open(D);
       let have = names.length > 0;
       for (const n of names) { const kk = KEY("briefings/" + n); const hit = await c.match(kk); if (hit) { out.bytes += +(hit.headers.get("content-length") || 0) || (await hit.clone().arrayBuffer()).byteLength; continue } have = false;
-        if (m.type === "videoinfo") { try { const h = await fetch(new Request("briefings/" + n, { method: "HEAD", cache: "no-cache" })); out.bytes += +(h.headers.get("content-length") || 0) } catch (x) {} }
+        if (m.type === "videoinfo") { try { const h = await fetch(new Request("briefings/" + n, { headers: { Range: "bytes=0-0" }, cache: "no-cache" })); const cr = /\/(\d+)\s*$/.exec(h.headers.get("content-range") || ""); out.bytes += cr ? +cr[1] : (+(h.headers.get("content-length") || 0) > 1 ? +h.headers.get("content-length") : 0); try { h.body && h.body.cancel() } catch (y) {} } catch (x) {} }
         else { const r = await fetch(new Request("briefings/" + n, { cache: "no-cache" })); if (!r.ok) throw new Error(n + " " + r.status); const b = await r.clone().arrayBuffer(); out.bytes += b.byteLength; await c.put(kk, r) } }
       out.have = m.type === "video" ? true : have; out.names = names.length;
     } catch (x) { out.err = String(x && x.message || x) }
