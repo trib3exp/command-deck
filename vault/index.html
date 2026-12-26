@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8ichiHA6PsodUnr480KLyihLLz+Ikfadais+gTr7whA='; style-src 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#06101c"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Vault</title>
+<style>body{margin:0;background:#06101c;color:#eaf2ff;font:16px system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 40px}main{max-width:520px;margin:0 auto;display:grid;gap:12px}
+input,textarea,select,button{font:inherit;border-radius:10px;border:1px solid #36506b;background:#0c1a2b;color:#eaf2ff;padding:12px;min-height:44px;width:100%;box-sizing:border-box}button{background:#1d6fd6;border:0;font-weight:700}button.s{background:#24364d;width:auto;margin-top:6px}
+.e{background:#0c1a2b;border-radius:12px;padding:12px}.k{font-size:14px;opacity:.9;margin-top:4px;white-space:pre-wrap}#msg{min-height:22px}.bad{color:#ff8a8a}.ok{color:#9be7a5}pre{font-size:12px;white-space:pre-wrap;opacity:.8}small{opacity:.8}</style></head><body><main>
+<h2>Vault</h2><div id="msg"></div>
+<section id="setup" hidden><p><b>Not yet safe for the big secrets:</b> until this vault has its own web address, do not store bank logins, account passwords, recovery codes or ID numbers in it. Use it for where things are and what changed.</p><p><b>iPhone:</b> first add this page to your Home Screen, open it from the new icon, and create the vault there (Safari and the icon keep separate storage).</p><p>Choose a passphrase for this vault. It is not stored anywhere and cannot be recovered. Use a long phrase you can remember, 16+ characters.</p><input id="p1" type="password" autocomplete="off" placeholder="Passphrase"><input id="p2" type="password" autocomplete="off" placeholder="Same passphrase again"><button id="mk">Create vault</button></section>
+<section id="unlock" hidden><input id="pu" type="password" autocomplete="off" placeholder="Vault passphrase"><button id="go">Unlock</button><small>Restore from a backup file: <input id="im" type="file" accept=".t3vault,application/json"></small></section>
+<section id="main" hidden><div style="display:flex;gap:8px"><button id="lk">Lock now</button><button id="ex" class="s">Save backup file</button></div>
+<div id="nudge" class="bad" hidden></div><small id="store"></small><small>Write where things are kept, never the secret itself. No passwords, card numbers or recovery codes: those go in your password manager. It locks after 3 minutes.</small>
+<select id="kd"></select><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Title (for example: Business bank, recovery codes)"><input id="wh" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Where it is kept (for example: password manager entry name)"><textarea id="de" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Details (no secrets)"></textarea><input id="ch" autocomplete="off" placeholder="Last changed (YYYY-MM-DD)"><button id="add">Add</button>
+<div id="list"></div><b>Change log</b><pre id="log"></pre><button id="pw" class="s">Change passphrase</button></section>
+</main><script>const V=(()=>{// Trib3 Security Vault core. Pure functions, WebCrypto only, no network. Data never leaves the device.
+// Envelope: {v:1, kdf:{a:"PBKDF2-SHA256", it, salt}, iv, ct}. Plain content = {entries:[...], log:[...]}; ct = AES-256-GCM.
+const IT = 1000000, MAXIT = 5000000, MAXFILE = 2000000, MINPASS = 16;
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = (u) => { let s = ""; for (const x of new Uint8Array(u)) s += String.fromCharCode(x); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const rnd = (n) => crypto.getRandomValues(new Uint8Array(n));
+async function deriveKey(pass, salt, it = IT) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(pass.normalize("NFKC")), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iterations: it }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function sha(s) { return b64(await crypto.subtle.digest("SHA-256", enc.encode(s))); }
+// Refuse what belongs in a password manager: card numbers (Luhn), and "password: value" style lines.
+function luhn(d) { let s = 0, alt = false; for (let i = d.length - 1; i >= 0; i--) { let n = +d[i]; if (alt) { n *= 2; if (n > 9) n -= 9; } s += n; alt = !alt; } return s % 10 === 0; }
+function forbidden(text) {
+  const t = String(text || "");
+  for (const m of t.matchAll(/\b(?:\d[ -]?){13,19}\b/g)) { const d = m[0].replace(/\D/g, ""); if (d.length >= 13 && d.length <= 19 && luhn(d)) return "That looks like a card number. Keep it in your password manager and write where it is kept."; }
+  if (/\b(pass(word|code|phrase)?|pin|seed( phrase)?|recovery( code)?|secret|private key|2fa|backup code)s?\s*(is|=|:)\s*\S{3,}/i.test(t)) return "That looks like a password or code. Keep it in your password manager and write where it is kept.";
+  if (/\b(sk-ant-|ghp_|github_pat_|ntn_|AKIA)[A-Za-z0-9_-]{8,}/.test(t)) return "That looks like an API key. Keep it in your password manager and write where it is kept.";
+  return "";
+}
+async function create(pass) {
+  if (String(pass).length < MINPASS) throw new Error("Use at least " + MINPASS + " characters");
+  const salt = rnd(16), key = await deriveKey(pass, salt);
+  const st = { entries: [], log: [] }; await addLog(st, "created", "", "TRIB3");
+  return { key, salt, it: IT, st, env: await seal(st, key, salt, IT) };
+}
+const aad = (it, saltB64) => enc.encode("t3vault1|" + it + "|" + saltB64);
+async function seal(st, key, salt, it) {
+  const iv = rnd(12), ad = aad(it, b64(salt));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: ad }, key, enc.encode(JSON.stringify(st)));
+  return { v: 1, kdf: { a: "PBKDF2-SHA256", it, salt: b64(salt) }, iv: b64(iv), ct: b64(ct) };
+}
+async function open(env, pass) {
+  if (!env || env.v !== 1 || env.kdf?.a !== "PBKDF2-SHA256" || typeof env.iv !== "string" || typeof env.ct !== "string" || typeof env.kdf.salt !== "string") throw new Error("Not a vault file");
+  if (!Number.isInteger(env.kdf.it) || env.kdf.it < 600000) throw new Error("Vault key stretching is too weak");
+  if (env.kdf.it > MAXIT) throw new Error("Vault file asks for too much work");
+  if (env.ct.length > MAXFILE) throw new Error("Vault file is too large");
+  const salt = unb64(env.kdf.salt), key = await deriveKey(pass, salt, env.kdf.it);
+  let st; try { st = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(env.iv), additionalData: aad(env.kdf.it, env.kdf.salt) }, key, unb64(env.ct)))); }
+  catch { throw new Error("Wrong passphrase or damaged file"); }
+  if (!st || !Array.isArray(st.entries) || !Array.isArray(st.log) || st.entries.some((e) => typeof e.title !== "string")) throw new Error("Not a vault file");
+  if (!(await verifyLog(st))) throw new Error("The change log does not add up: the vault was altered");
+  return { key, salt, it: env.kdf.it, st };
+}
+// Hash-chained change log: who did what and when. Content is never written to the log, only ids and kinds.
+async function addLog(st, act, id, by) {
+  const prev = st.log.length ? st.log[st.log.length - 1].h : "";
+  const e = { t: new Date().toISOString(), act, id, by, prev };
+  e.h = await sha(prev + "|" + e.t + "|" + act + "|" + id + "|" + by); st.log.push(e); return e;
+}
+async function verifyLog(st) { let prev = ""; for (const e of st.log || []) { if (e.prev !== prev || e.h !== await sha(prev + "|" + e.t + "|" + e.act + "|" + e.id + "|" + e.by)) return false; prev = e.h; } return true; }
+const KINDS = ["account", "device", "access", "where a key is kept", "where a recovery code is kept", "legal or filing", "contact", "other"];
+async function addEntry(st, f, by = "TRIB3") {
+  for (const k of ["title", "detail", "where"]) { const w = forbidden(f[k]); if (w) throw new Error(w); }
+  if (!String(f.title || "").trim()) throw new Error("Give it a title");
+  const e = { id: crypto.randomUUID().slice(0, 8), kind: KINDS.includes(f.kind) ? f.kind : "other", title: String(f.title).slice(0, 120), detail: String(f.detail || "").slice(0, 2000),
+    where: String(f.where || "").slice(0, 200), changed_on: f.changed_on || "", added_by: by, added_at: new Date().toISOString() };
+  st.entries.push(e); await addLog(st, "add", e.id, by); return e;
+}
+async function editEntry(st, id, f, by = "TRIB3") {
+  const e = st.entries.find((x) => x.id === id); if (!e) throw new Error("No such entry");
+  for (const k of ["title", "detail", "where"]) if (k in f) { const w = forbidden(f[k]); if (w) throw new Error(w); e[k] = String(f[k]).slice(0, k === "detail" ? 2000 : 200); }
+  if ("changed_on" in f) e.changed_on = f.changed_on; if ("kind" in f && KINDS.includes(f.kind)) e.kind = f.kind;
+  await addLog(st, "edit", id, by); return e;
+}
+async function removeEntry(st, id, by = "TRIB3") { const n = st.entries.length; st.entries = st.entries.filter((x) => x.id !== id); if (st.entries.length === n) throw new Error("No such entry"); await addLog(st, "remove", id, by); }
+async function changePass(st, newPass) { if (String(newPass).length < MINPASS) throw new Error("Use at least " + MINPASS + " characters"); const salt = rnd(16), key = await deriveKey(newPass, salt); await addLog(st, "passphrase changed", "", "TRIB3"); return { key, salt, it: IT }; }
+
+return {create,open,seal,addEntry,editEntry,removeEntry,changePass,addLog,KINDS,forbidden,MAXFILE};})();
+// UI glue. State lives in memory only while unlocked; the envelope lives in IndexedDB on this device.
+if (top !== self) { document.documentElement.textContent = ""; throw new Error("framed"); } // never run inside another page
+const $ = (id) => document.getElementById(id);
+function ask(label, twice) { // masked passphrase dialog (prompt() would show it in clear text)
+  return new Promise((ok) => { const d = document.createElement("div"); d.style.cssText = "position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:20px;z-index:9";
+    const box = document.createElement("div"); box.style.cssText = "background:#0c1a2b;border-radius:12px;padding:16px;display:grid;gap:10px;width:min(360px,100%)"; const l = document.createElement("div"); l.textContent = label; box.appendChild(l);
+    const a = document.createElement("input"), b = document.createElement("input"); for (const i of [a, b]) { i.type = "password"; i.autocomplete = "off"; i.autocapitalize = "off"; i.spellcheck = false; } a.placeholder = "Passphrase"; b.placeholder = "Same passphrase again";
+    box.appendChild(a); if (twice) box.appendChild(b); const g = document.createElement("button"), x = document.createElement("button"); g.textContent = "OK"; x.textContent = "Cancel"; x.className = "s";
+    const done = (v) => { d.remove(); ok(v); }; g.onclick = () => done(twice && a.value !== b.value ? null : a.value || null); x.onclick = () => done(null); box.appendChild(g); box.appendChild(x); d.appendChild(box); document.body.appendChild(d); a.focus(); });
+}
+const LOCK_MS = 180000, HIDE_MS = 45000, DB = "t3vault";
+let ctx = null, timer = null, hideT = null, fails = 0, until = 0;
+const idb = () => new Promise((ok, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore("s"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const idbGet = async () => { const d = await idb(); return new Promise((ok) => { const q = d.transaction("s").objectStore("s").get("env"); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); };
+const idbPut = async (v) => { const d = await idb(); return new Promise((ok, no) => { const t = d.transaction("s", "readwrite"); t.objectStore("s").put(v, "env"); t.oncomplete = ok; t.onerror = () => no(t.error); }); };
+const DAY = 864e5;
+function backupState() {
+  const L = ctx.st.log, ix = L.map((x) => x.act).lastIndexOf("export"); const n = ctx.st.entries.length;
+  const since = L.slice(ix + 1).filter((x) => ["add", "edit", "remove", "passphrase changed"].includes(x.act)).length, pwch = L.slice(ix + 1).some((x) => x.act === "passphrase changed");
+  const age = ix < 0 ? null : Math.floor((Date.now() - Date.parse(L[ix].t)) / DAY);
+  if (!n) return ""; if (ix < 0) return "No backup yet. Tap Save backup file now: if this phone clears the page's storage, the vault is gone.";
+  if (pwch) return "You changed the passphrase. Old backup files still need the old one. Save a new backup now.";
+  if (since && age >= 30) return "Your last backup is " + age + " days old and " + since + " change" + (since > 1 ? "s are" : " is") + " not in it. Save a new one.";
+  if (since >= 3) return since + " changes are not in your last backup. Save a new one."; return "";
+}
+async function storageState() {
+  let p = false; try { p = !!(navigator.storage && navigator.storage.persist && (await navigator.storage.persist())); } catch (e) {}
+  const home = !!(navigator.standalone || (matchMedia && matchMedia("(display-mode: standalone)").matches));
+  $("store").textContent = p || home ? "Saved on this phone: " + (p ? "protected from automatic clearing." : "kept while this Home Screen app is used. Keep a backup file anyway. (Safari and the Home Screen icon store separately: create and use the vault only in the icon.)") : "Saved on this phone, but not guaranteed. iPhone can clear it if the page is unused. Add this page to your Home Screen, open it from the icon, create the vault there, and keep a backup file.";
+}
+const show = (id) => { for (const s of ["setup", "unlock", "main"]) $(s).hidden = s !== id; };
+const say = (m, bad) => { const e = $("msg"); e.textContent = m || ""; e.className = bad ? "bad" : "ok"; };
+function arm() { clearTimeout(timer); if (ctx) timer = setTimeout(lock, LOCK_MS); }
+function lock() { ctx = null; clearTimeout(timer); $("list").textContent = ""; $("log").textContent = ""; for (const i of document.querySelectorAll("input,textarea")) i.value = ""; say("Locked."); init(); }
+async function save() { ctx.env = await V.seal(ctx.st, ctx.key, ctx.salt, ctx.it); await idbPut(ctx.env); arm(); }
+function render() {
+  const L = $("list"); L.textContent = "";
+  for (const e of ctx.st.entries.slice().reverse()) {
+    const d = document.createElement("div"); d.className = "e";
+    const h = document.createElement("b"); h.textContent = e.title; d.appendChild(h);
+    for (const [k, v] of [["Kind", e.kind], ["Where kept", e.where], ["Details", e.detail], ["Last changed", e.changed_on], ["Added", e.added_by + " · " + e.added_at.slice(0, 16).replace("T", " ") + "Z"]]) if (v) { const p = document.createElement("div"); p.className = "k"; p.textContent = k + ": " + v; d.appendChild(p); }
+    const b = document.createElement("button"); b.textContent = "Remove"; b.className = "s"; b.onclick = async () => { if (!confirm("Remove this entry?")) return; try { await V.removeEntry(ctx.st, e.id); await save(); render(); } catch (x) { say(x.message, 1); } }; d.appendChild(b);
+    L.appendChild(d);
+  }
+  if (!ctx.st.entries.length) L.textContent = "Nothing here yet.";
+  $("nudge").textContent = backupState(); $("nudge").hidden = !$("nudge").textContent; storageState();
+  $("log").textContent = ctx.st.log.slice().reverse().map((x) => x.t.slice(0, 16).replace("T", " ") + "Z  " + x.by + "  " + x.act + (x.id ? " " + x.id : "")).join("\n");
+}
+async function init() {
+  if (ctx) { show("main"); render(); return; }
+  show((await idbGet()) ? "unlock" : "setup");
+}
+$("mk").onclick = async () => {
+  const a = $("p1").value, b = $("p2").value; if (a !== b) return say("The two passphrases do not match", 1);
+  try { say("Working... (a few seconds)"); ctx = await V.create(a); await idbPut(ctx.env); $("p1").value = $("p2").value = ""; say("Vault created. Back it up next."); arm(); init(); } catch (e) { say(e.message, 1); }
+};
+$("go").onclick = async () => {
+  if (Date.now() < until) return say("Wait " + Math.ceil((until - Date.now()) / 1000) + " s", 1);
+  try { say("Unlocking..."); ctx = await V.open(await idbGet(), $("pu").value); $("pu").value = ""; fails = 0; say(""); arm(); init(); }
+  catch (e) { fails++; until = Date.now() + Math.min(60000, 2000 * 2 ** (fails - 1)); say(e.message, 1); }
+};
+$("add").onclick = async () => {
+  try { await V.addEntry(ctx.st, { kind: $("kd").value, title: $("ti").value, detail: $("de").value, where: $("wh").value, changed_on: $("ch").value }); await save(); for (const i of ["ti", "de", "wh", "ch"]) $(i).value = ""; say("Saved."); render(); } catch (e) { say(e.message, 1); }
+};
+$("lk").onclick = lock;
+$("ex").onclick = async () => {
+  if (!ctx) return; await save(); const url = URL.createObjectURL(new Blob([JSON.stringify(ctx.env)], { type: "application/json" }));
+  const a = document.createElement("a"); a.href = url; a.download = "trib3-vault-" + new Date().toISOString().slice(0, 10) + ".t3vault"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  setTimeout(async () => { if (!ctx) return; if (!confirm("Did the backup file save? (Check Files or Downloads.) OK = yes")) return say("Not marked as backed up. Try again.", 1);
+    await V.addLog(ctx.st, "export", "", "TRIB3"); await save(); render(); say("Backup marked. The file is encrypted; keep it somewhere you control."); }, 800);
+};
+$("im").onchange = async (ev) => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return; if (f.size > V.MAXFILE) return say("That file is too large to be a vault", 1);
+  const pass = await ask("Passphrase for this backup file"); if (!pass) return;
+  try { const had = !!(await idbGet()); if (had && !confirm("This replaces the vault on this phone with the backup file. Continue?")) return; const c = await V.open(JSON.parse(await f.text()), pass); ctx = c; await V.addLog(ctx.st, "import", "", "TRIB3"); await save(); say("Backup loaded."); init(); } catch (e) { say(e.message, 1); }
+};
+$("pw").onclick = async () => { const n = await ask("New passphrase (16+ characters). Type it twice.", true); if (!n) return say("Not changed (empty or the two did not match)", 1); try { const k = await V.changePass(ctx.st, n); Object.assign(ctx, k); await save(); render(); say("Passphrase changed. Make a new backup file."); } catch (e) { say(e.message, 1); } };
+for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, arm, { passive: true });
+document.addEventListener("visibilitychange", () => { if (document.hidden) hideT = setTimeout(() => ctx && lock(), HIDE_MS); else clearTimeout(hideT); });
+addEventListener("pagehide", () => { if (ctx) lock(); });
+$("kd").innerHTML = ""; for (const k of V.KINDS) { const o = document.createElement("option"); o.textContent = k; $("kd").appendChild(o); }
+init();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+</script></body></html>

@@ -18,7 +18,7 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== V && k !== D) await caches.delete(k);
+    for (const k of await caches.keys()) if (/^deck-/.test(k) && k !== V && k !== D) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -49,6 +49,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(q.url);
   if (FONT(u.hostname)) return e.respondWith(swr(q));
   if (u.origin !== location.origin) return;
+  if (/\/vault\//.test(u.pathname)) return; // vault page has its own worker and caches
   const p = rel(u); if (p === null) return;
   if (q.mode === "navigate" && (p === "" || p === "index.html")) return e.respondWith(netFirst(q, V, KEY("index.html"), 3500));
   if (p === "manifest.webmanifest" || /^icon-\d+\.png$/.test(p)) return e.respondWith(netFirst(q, V, null, 4000));
