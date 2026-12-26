@@ -903,7 +903,7 @@ html #w19 canvas{box-shadow:0 0 26px 4px rgba(95,255,220,.55)!important}
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 4f9ca1a</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 306daa2</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -7812,7 +7812,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","4f9ca1a"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","306daa2"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -8615,7 +8615,7 @@ const BOOK=/*BOOKDATA*/null/*BOOKEND*/;
 const BKS={c:73,r:36,key:"trib3-book77"};
 /* tap target: the shelf tile is ~16 css px on a phone, so the book also answers taps on the shelf tile beside it and the two floor tiles above (about 44 px) */
 function bkHit(f,c,r){return f.k==='book77'?(bookOk()&&Math.abs(f.c-c)<=1&&r>=f.r-2&&r<=f.r):(f.c===c&&(f.r===r||f.r-1===r))}
-function bookOk(){return !!(BOOKON&&BOOK&&BOOK.s&&can())}
+function bookOk(){return !!(BOOKON&&BOOK&&BOOK.s&&(can()||(!window.TRIB3_GUEST&&!window.TRIB3_TEAM&&!(typeof RUN!=="undefined"&&RUN&&(RUN.guest||RUN.team)))))}
 /* ---------- saved state ---------- */
 const BKST=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(BKS.key)||"{}")||{}}catch(e){}
   const d={sz:2,th:"dark",ft:"serif",ly:"pages",a:0,mx:0,at:0};for(const k in d)if(o[k]==null||typeof o[k]!==typeof d[k])o[k]=d[k];
@@ -8866,7 +8866,7 @@ function bkOpenReader(goto){if(!bookOk())return;const returning=BKST.mx>1;bkCss(
     BK.v.focus({preventScroll:true});if(!BK.seen&&!goto){BK.seen=1;bkHint(returning?"Welcome back. Picking up where you left off.":"Tap the right edge or swipe to turn the page. Tap the middle to hide the bars.")}});}
 function bkHint(t){let h=BK.rd.querySelector(".bkr-hint");if(h)h.remove();h=bkEl("div","bkr-hint",t,{"aria-hidden":"true"});BK.rd.appendChild(h);setTimeout(()=>{h.style.opacity="0"},3800);setTimeout(()=>h.remove(),4400)}
 function bkCloseReader(){if(!BK.rd)return;bkSheet("");BKST.a=bkAnchorNow();bkSave();BK.rd.hidden=true;if(BK.open==="rd")BK.open="";cv.focus({preventScroll:true})}
-function bkUse(){if(!bookOk()){live("Just a shelf of books.");return}bkOpenLib()}
+function bkUse(){if(!bookOk()){live(BOOK&&BOOK.s?"The library opens only in the signed-in ship, not on guest or team pages.":"The library is not saved in this copy. Open the ship online once and sign in, then try again.");return}bkOpenLib()}
 /* test hooks */
 window.__bk={get st(){return BKST},get on(){return bookOk()},lib:bkOpenLib,read:bkOpenReader,go:p=>bkGo(p),get pages(){return BK.pages},get page(){return BK.page},get BK(){return BK},sheet:bkSheet};
 
@@ -14492,7 +14492,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"4f9ca1a",at:"2026-12-26T13:06:40Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"306daa2",at:"2026-12-26T13:07:50Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
