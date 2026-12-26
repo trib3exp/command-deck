@@ -58,6 +58,20 @@ self.addEventListener("fetch", e => {
   if (p.startsWith("briefings/") || p.startsWith("tour/")) return e.respondWith(cacheFirst(q, D));
 });
 
+/* z44 optional brief video: "videoinfo" = size + saved?, "video" = download it. Never part of the automatic save. */
+async function vidDay() { const r = await fetch(new Request("briefings/manifest.json", { cache: "no-cache" })); if (!r.ok) return null; const j = await r.json(); return (j.days || []).filter(d => d.mp4 || d.pdf).slice(-1)[0] || null }
+self.addEventListener("message", e => {
+  const m = e.data || {}; if (m.type !== "videoinfo" && m.type !== "video") return; const port = e.ports && e.ports[0];
+  e.waitUntil((async () => { const out = { type: m.type, have: false, bytes: 0, err: "" };
+    try { const day = await vidDay(); const names = day ? ["mp4", "clips"].map(k => day[k]).filter(Boolean) : []; const c = await caches.open(D);
+      let have = names.length > 0;
+      for (const n of names) { const kk = KEY("briefings/" + n); const hit = await c.match(kk); if (hit) { out.bytes += +(hit.headers.get("content-length") || 0) || (await hit.clone().arrayBuffer()).byteLength; continue } have = false;
+        if (m.type === "videoinfo") { try { const h = await fetch(new Request("briefings/" + n, { method: "HEAD", cache: "no-cache" })); out.bytes += +(h.headers.get("content-length") || 0) } catch (x) {} }
+        else { const r = await fetch(new Request("briefings/" + n, { cache: "no-cache" })); if (!r.ok) throw new Error(n + " " + r.status); const b = await r.clone().arrayBuffer(); out.bytes += b.byteLength; await c.put(kk, r) } }
+      out.have = m.type === "video" ? true : have; out.names = names.length;
+    } catch (x) { out.err = String(x && x.message || x) }
+    try { port && port.postMessage(out) } catch (x) {} })())
+});
 /* "Save latest now": page asks, worker re-downloads everything the ship needs and replies with sizes. */
 self.addEventListener("message", e => {
   const m = e.data || {}; if (m.type !== "save") return;
@@ -87,7 +101,7 @@ self.addEventListener("message", e => {
     const bm = await put(D, "briefings/manifest.json", KEY("briefings/manifest.json"));
     if (bm) { try {
       const j = JSON.parse(new TextDecoder().decode(bm)), day = (j.days || []).filter(d => d.mp4 || d.pdf).slice(-1)[0];
-      if (day) for (const k of ["mp4", "pdf", "clips"]) if (day[k]) { const kk = KEY("briefings/" + day[k]); if (await (await caches.open(D)).match(kk)) continue; say("Latest briefing " + k); await put(D, "briefings/" + day[k], kk) }
+      if (day) for (const k of ["mp4", "pdf", "clips"]) if (day[k]) { if (k !== "pdf" && !m.video) continue; const kk = KEY("briefings/" + day[k]); if (await (await caches.open(D)).match(kk)) continue; say("Latest briefing " + k); await put(D, "briefings/" + day[k], kk) }
       const c = await caches.open(D); for (const r of await c.keys()) { const n = rel(new URL(r.url)); if (n && /^briefings\/.+\.enc$/.test(n) && !(day && Object.values(day).includes(n.slice(10)))) await c.delete(r) }
     } catch (x) { out.err.push("briefing: " + x.message) } }
     const tm = await put(D, "tour/manifest.json", KEY("tour/manifest.json"));
