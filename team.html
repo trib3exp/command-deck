@@ -903,7 +903,7 @@ html #w19 canvas{box-shadow:0 0 26px 4px rgba(95,255,220,.55)!important}
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 365c6ac</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 75d052c</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -7812,7 +7812,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","365c6ac"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","75d052c"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -7901,7 +7901,7 @@ function w19Act(k){if(!W19.open)return;if(W19.hold&&k!=="hold"){w19Flash("HOLD")
  if(k==="pp"){if(W19.list&&!rem){JB.idx=W19.cur;JB.step=0;JB.playing=false;jbPlay();W19.list=false}else if(rem)jbSend(JB.remote.playing?"pause":"play");else JB.playing?jbStop():jbPlay()}
  else if(k==="next"){if(W19.list&&!rem)W19.cur=(W19.cur+1)%RADIO.length;else if(rem)jbSend("next");else jbSkip(1)}
  else if(k==="prev"){if(W19.list&&!rem)W19.cur=(W19.cur+RADIO.length-1)%RADIO.length;else if(rem)jbSend("prev");else jbSkip(-1)}
- else if(k==="vup"||k==="vdn"){W19.vol=Math.max(0,Math.min(100,W19.vol+(k==="vup"?10:-10)));W19.vol_t=performance.now();if(rem)jbSend("volume",{value:W19.vol});else{JB.vol=W19.vol/100;if(JB.master)JB.master.gain.value=JB.vol*.5}}
+ else if(k==="vup"||k==="vdn"){W19.vol=Math.max(0,Math.min(100,W19.vol+(k==="vup"?10:-10)));W19.vol_t=performance.now();if(rem)jbSend("volume",{value:W19.vol});else{JB.vol=W19.vol/100;if(JB.master)JB.master.gain.value=JB.vol*.5*(RADIO[JB.idx].tg||1)}}
  else if(k==="list"){if(!rem){W19.list=!W19.list;W19.cur=JB.idx}else w19Flash("SPOTIFY")}
  if(k==="pp"||k==="next"||k==="prev")try{jbRender()}catch(e){}
  w19Draw(performance.now())}
@@ -7932,7 +7932,7 @@ function w19Build(){if(W19.el)return;const st=document.createElement("style");
  addEventListener("keydown",e=>{if(!W19.open)return;const k=e.key;if(k==="Escape"){e.preventDefault();e.stopImmediatePropagation();w19Close();return}
   const m={" ":"pp","Enter":"pp",ArrowRight:"next",ArrowLeft:"prev",ArrowUp:"vup",ArrowDown:"vdn",m:"list",M:"list"}[k];if(m){if(document.activeElement&&document.activeElement.tagName==="BUTTON"&&(k===" "||k==="Enter"))return;e.preventDefault();e.stopImmediatePropagation();w19Act(m)}},true)}
 function w19Open(){if(!W19.on)return;w19Build();held.clear();W19.open=true;W19.list=false;W19.hold=false;W19.el.querySelector("#w19hold").setAttribute("aria-pressed","false");W19.vol=Math.round(JB.vol*100);try{jbConnect()}catch(e){}
- const sp=W19.el.querySelector("#w19sp");sp.innerHTML='Playlist: <a href="'+SP_URL+'" target="_blank" rel="noopener">open in Spotify</a>'+(RUN&&JB.ws&&JB.ws.readyState===1&&jbCan()?' · <a href="#" id="w19mac">play it on the Mac</a>':"");
+ const sp=W19.el.querySelector("#w19sp");sp.innerHTML='Playlist: <a href="'+SP_URL+'" target="_blank" rel="noopener">open in Spotify</a>'+(()=>{try{return' · <a href="https://www.youtube.com/watch?v='+encodeURIComponent(FM_ID)+'" target="_blank" rel="noopener">Claude FM live (YouTube)</a>'}catch(e){return""}})()+(RUN&&JB.ws&&JB.ws.readyState===1&&jbCan()?' · <a href="#" id="w19mac">play it on the Mac</a>':"");
  const mc=sp.querySelector("#w19mac");if(mc)mc.onclick=e=>{e.preventDefault();jbSend("play_uri",{uri:"spotify:playlist:"+SP_PL});logFun("started the TRIB3 playlist on Spotify")};
  W19.el.hidden=false;W19.t0=performance.now();cancelAnimationFrame(W19.raf);W19.last=0;W19.raf=requestAnimationFrame(w19Loop);W19.el.querySelector("#w19pp").focus()}
 function w19Close(){W19.open=false;cancelAnimationFrame(W19.raf);if(W19.el)W19.el.hidden=true;try{cv.focus({preventScroll:true})}catch(e){}}
@@ -8504,7 +8504,7 @@ function ccIsl(g,t,lod){const vx0=CCx.vx0,vx1=CCx.vx1,vy0=CCx.vy0,vy1=CCx.vy1;
 const OFF={on:!/[?&]nooffline(&|=|$)/.test(location.search),pack:null,meta:null,key:null,ksalt:null,t:0,bytes:0,files:0,errs:[],busy:0,down:false,msg:"",err:"",tab:"brief",el:null,skipped:false};
 try{OFF.t=+localStorage.getItem("trib3-off-t")||0;OFF.bytes=+localStorage.getItem("trib3-off-b")||0}catch(e){}
 const offPass=()=>{try{return sessionStorage.getItem("deck-pass-s")||localStorage.getItem("deck-pass")||""}catch(e){return ""}};
-const offCapDev=()=>{try{return localStorage.getItem("trib3-off-cap")==="1"}catch(e){return false}};
+const offCapDev=()=>{try{return localStorage.getItem("trib3-off-cap")==="1"||!!offPass()}catch(e){return false}};
 const offCap=()=>typeof S!=="undefined"&&(S.mode==="captain"||offCapDev())&&!window.TRIB3_TEAM&&!window.TRIB3_GUEST&&!/\/(guest|team)\.html$/.test(location.pathname)&&!(typeof RUN!=="undefined"&&RUN&&(RUN.guest||RUN.team));
 const offOK=()=>OFF.on&&offCap()&&/^https:/.test(location.protocol)&&!/claude\.ai|claudeusercontent|anthropic/.test(location.host)&&"serviceWorker" in navigator&&!!offPass()&&!!(window.crypto&&crypto.subtle);
 const offT=t=>{try{return new Date(t).toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"})}catch(e){return ""}};
@@ -12002,6 +12002,87 @@ function spRender(force){const b=document.getElementById("spbody");if(!b)return;
 /* --- Jukebox: Spotify through the local runner, ship radio otherwise --- */
 const JB={open:false,ws:null,remote:null,playing:false,idx:0,vol:.6,timer:0,step:0,nextT:0,master:null,eqT:0};
 const RADIO=[{t:"Hyperlane",a:"Ship radio · original chiptune",bpm:132,key:57,prog:[0,5,3,4],seed:3},{t:"Nucleus Hum",a:"Ship radio · original chiptune",bpm:96,key:50,prog:[0,3,5,4],seed:7},{t:"Detroit Drift",a:"Ship radio · original chiptune",bpm:118,key:52,prog:[0,4,5,3],seed:11},{t:"Low Orbit Lofi",a:"Station 4 · original lofi beats",bpm:76,key:53,prog:[0,5,1,4],seed:23,lofi:1},{t:"777 Hz Tone",a:"Frequency · original pure tone",bpm:60,key:57,prog:[0,0,0,0],seed:777,tone:777}];
+/* DEEP SPACE TECH HOUSE (Dec 26). Four original tracks for the ship radio / MP3·X2K player.
+   Pure Web Audio, no samples, no files: ships as ~9 KB of code, works offline, nothing to download.
+   Reese bass = 3 detuned saws + sub sine through a resonant low-pass, with a saturated copy high-passed
+   into the 200-2000 Hz band so it still reads on a phone speaker. Kick ducks the bass and music (sidechain pump).
+   Flag: ?nodeep removes the tracks and the scheduler hook is never reached. */
+const DP_ON=!/[?&]nodeep(&|=|$)/.test(location.search);
+const DEEP=[
+ {t:"Event Horizon",a:"Deep space · original tech house",bpm:124,key:33,seed:41,deep:1,prog:[[0,"m"],[8,"M"],[10,"M"],[7,"m"]]},
+ {t:"Dark Matter Drift",a:"Deep space · original tech house",bpm:122,key:35,seed:58,deep:1,prog:[[0,"m"],[5,"m"],[3,"M"],[10,"M"]]},
+ {t:"Kuiper Belt",a:"Deep space · original tech house",bpm:126,key:31,seed:73,deep:1,prog:[[0,"m"],[10,"M"],[8,"M"],[10,"M"]]},
+ {t:"Perihelion",a:"Deep space · original tech house",bpm:120,key:36,seed:96,deep:1,prog:[[0,"m"],[3,"M"],[8,"M"],[5,"m"]]}
+];
+const DP_CH={m:[0,3,7,10,14],M:[0,4,7,11,14]};
+/* shared graph, built once per AudioContext: drums | bass (pump) | music (pump + echo + hall) -> compressor -> dest */
+function dpBus(a,dest){
+ if(a.__dp&&a.__dp.dest===dest)return a.__dp;
+ const g=()=>a.createGain(),f=(ty,fr,q)=>{const n=a.createBiquadFilter();n.type=ty;n.frequency.value=fr;if(q)n.Q.value=q;return n};
+ const o={dest,rnd:0};
+ const comp=a.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=8;comp.ratio.value=3;comp.attack.value=.006;comp.release.value=.16;
+ const out=g();out.gain.value=.30;comp.connect(out);out.connect(dest);
+ o.drums=g();o.drums.connect(comp);
+ /* bass: clean low path + saturated mid-harmonic path for small speakers */
+ o.bass=g();const lo=f("lowpass",260,.5),ws=a.createWaveShaper(),c=new Float32Array(1025);for(let i=0;i<1025;i++){const x=i/512-1;c[i]=Math.tanh(3.2*x)}ws.curve=c;ws.oversample="2x";
+ const hi=f("highpass",230,.6),hb=f("lowpass",3200,.5),hg=g();hg.gain.value=1.1;
+ o.bass.connect(lo);lo.connect(comp);o.bass.connect(ws);ws.connect(hi);hi.connect(hb);hb.connect(hg);hg.connect(comp);
+ /* music: pads + plucks, with a ducking gain, dotted-eighth echo and a dark hall */
+ o.music=g();o.mduck=g();o.music.connect(o.mduck);o.mduck.connect(comp);
+ o.dl=a.createDelay(1.5);o.fb=g();o.fb.gain.value=.45;const dlp=f("lowpass",2600,.4),dsend=g();dsend.gain.value=.5;
+ o.mduck.connect(o.dl);o.dl.connect(dlp);dlp.connect(o.fb);o.fb.connect(o.dl);dlp.connect(dsend);dsend.connect(comp);
+ const n=Math.floor(a.sampleRate*2.6),ir=a.createBuffer(2,n,a.sampleRate);
+ for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let z=0;for(let i=0;i<n;i++){z+=((Math.random()*2-1)-z)*.35;d[i]=z*Math.pow(1-i/n,2.8)}}
+ const cv=a.createConvolver();cv.buffer=ir;o.verb=g();o.verb.gain.value=.42;o.mduck.connect(cv);o.drums.connect(cv);cv.connect(o.verb);o.verb.connect(comp);
+ o.noise=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const nd=o.noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ a.__dp=o;return o}
+function dpRnd(seed){let s=seed>>>0;return()=>((s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909),(s^=s>>>16)>>>0)/4294967296)}
+function dpPlan(tr){/* seeded patterns, built once per track */
+ const r=dpRnd(tr.seed*7919),bass=[],arp=[];
+ for(let v=0;v<4;v++){const b=new Array(16).fill(0);[2,6,10,14].forEach(i=>b[i]=1);[3,7,11,15,5,13].forEach(i=>{if(r()<.34)b[i]=r()<.5?2:1});bass.push(b);
+  const p=new Array(16).fill(-1);for(let i=0;i<16;i++)if(r()<.3)p[i]=(r()*5)|0;arp.push(p)}
+ return{bass,arp}}
+const dpMtof=m=>440*Math.pow(2,(m-69)/12);
+function dpStep(a,dest,tr,s,t,sp){
+ const B=dpBus(a,dest),P=tr.__plan||(tr.__plan=dpPlan(tr)),bar=(s>>4)%16,p=s%16,sec=(s>>6)%4,
+  ch=tr.prog[(bar>>2)%4],rootSemi=ch[1]==="m"||ch[1]==="M"?ch[0]:0,tones=DP_CH[ch[1]],
+  kickOn=bar<12||bar>13,bassOn=(bar>=4&&bar<=11)||bar>=14,hatOn=bar>=2&&(bar<12||bar>=14),clapOn=(bar>=4&&bar<=11)||bar>=14,arpOn=bar>=6&&bar<=13;
+ B.dl.delayTime.value=sp*3;
+ const src=(buf,off,dur)=>{const n=a.createBufferSource();n.buffer=buf;n.start(t,off,dur);return n};
+ const osc=(ty,fr,t0,d)=>{const o=a.createOscillator();o.type=ty;o.frequency.value=fr;o.start(t0);o.stop(t0+d);return o};
+ /* kick (+ pump on bass and music) */
+ if(kickOn&&p%4===0){const o=osc("sine",165,t,.34),g=a.createGain();o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(46,t+.1);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.95,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.connect(g);g.connect(B.drums);
+  const k=osc("triangle",2200,t,.02),kg=a.createGain();k.frequency.exponentialRampToValueAtTime(180,t+.012);kg.gain.setValueAtTime(.3,t);kg.gain.exponentialRampToValueAtTime(.0001,t+.014);k.connect(kg);kg.connect(B.drums);
+  const pm=osc("triangle",520,t,.09),pg=a.createGain();pm.frequency.exponentialRampToValueAtTime(130,t+.06);pg.gain.setValueAtTime(.4,t);pg.gain.exponentialRampToValueAtTime(.0001,t+.08);pm.connect(pg);pg.connect(B.drums);
+  [[B.bass.gain,.12,3.1],[B.mduck.gain,.4,2.6]].forEach(([gp,lo,len])=>{gp.setValueAtTime(lo,t);gp.linearRampToValueAtTime(1,t+sp*len)})}
+ /* hats: open on the offbeat, soft 16ths between, clap on 2 and 4 */
+ if(hatOn){if(p%4===2){const n=src(B.noise,Math.random()*1.2,sp*1.5),hp=a.createBiquadFilter(),g=a.createGain();hp.type="highpass";hp.frequency.value=7200;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+sp*1.4);n.connect(hp);hp.connect(g);g.connect(B.drums)}
+  else if(p%2===1){const n=src(B.noise,Math.random()*1.2,.05),hp=a.createBiquadFilter(),g=a.createGain();hp.type="highpass";hp.frequency.value=8500;g.gain.setValueAtTime(p%4===3?.07:.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+.045);n.connect(hp);hp.connect(g);g.connect(B.drums)}}
+ if(clapOn&&(p===4||p===12)){[0,.011,.022].forEach((d,i)=>{const n=src(B.noise,Math.random()*1.2,i<2?.02:.2),bp=a.createBiquadFilter(),g=a.createGain();bp.type="bandpass";bp.frequency.value=1500;bp.Q.value=.8;g.gain.setValueAtTime(.2,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+(i<2?.02:.2));n.connect(bp);bp.connect(g);g.connect(B.drums)})}
+ /* Reese bass: rolling offbeat pattern, detune drifts across each note */
+ const bp=P.bass[sec][p];
+ if(bassOn&&bp){const semi=rootSemi+(bp===2?12:0)+(p===15&&bar%2?7:0),f=dpMtof(tr.key+semi),len=sp*(p%4===2?2.1:1.1),lp=a.createBiquadFilter(),g=a.createGain();
+  lp.type="lowpass";lp.Q.value=4.5;lp.frequency.setValueAtTime(1100,t);lp.frequency.exponentialRampToValueAtTime(240,t+len);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.34,t+.008);g.gain.setValueAtTime(.34,t+len*.7);g.gain.linearRampToValueAtTime(.0001,t+len);
+  [-1,1,0,2].forEach((dir,i)=>{const o=osc(i===2?"sine":"sawtooth",i===3?f*2:f,t,len+.03);if(i!==2){o.detune.setValueAtTime((dir||1)*(i===3?.6:1)*7,t);o.detune.linearRampToValueAtTime((dir||1)*(i===3?.6:1)*(20+(sec%2)*5),t+len)}o.connect(i===2?g:lp)});
+  lp.connect(g);g.connect(B.bass)}
+ /* pad: slow swells, one chord per 4 bars retriggered every 2 */
+ if(p===0&&bar%2===0){const L=sp*32,f0=tr.key+24+rootSemi,lp=a.createBiquadFilter(),g=a.createGain();lp.type="lowpass";lp.Q.value=.8;lp.frequency.setValueAtTime(420,t);lp.frequency.linearRampToValueAtTime(1500,t+L*.6);lp.frequency.linearRampToValueAtTime(500,t+L);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+sp*10);g.gain.linearRampToValueAtTime(.045,t+L-sp*2);g.gain.linearRampToValueAtTime(.0001,t+L+sp*8);
+  tones.slice(0,4).forEach((iv,k)=>[-9,9].forEach(dt=>{const o=osc("sawtooth",dpMtof(f0+iv),t,L+sp*8+.1);o.detune.value=dt;o.connect(lp)}));lp.connect(g);g.connect(B.music)}
+ /* arp plucks into the echo + hall */
+ const ap=P.arp[sec][p];
+ if(arpOn&&ap>=0){const iv=tones[ap%tones.length]+(ap>2?12:0),f=dpMtof(tr.key+36+rootSemi+iv),lp=a.createBiquadFilter(),g=a.createGain(),o=osc("triangle",f,t,sp*3),o2=osc("sine",f*2,t,sp*3);
+  lp.type="lowpass";lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(500,t+sp*2.5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.075,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+sp*2.8);
+  o.connect(lp);const g2=a.createGain();g2.gain.value=.25;o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(B.music)}
+ /* riser into the drop */
+ if(bar===15&&p===0){const L=sp*16,n=src(B.noise,0,Math.min(1.9,L)),bpf=a.createBiquadFilter(),g=a.createGain();bpf.type="bandpass";bpf.Q.value=1.2;bpf.frequency.setValueAtTime(400,t);bpf.frequency.exponentialRampToValueAtTime(6500,t+L);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.1,t+Math.min(1.9,L)*.95);n.connect(bpf);bpf.connect(g);g.connect(B.music)}
+}
+if(DP_ON)RADIO.push(...DEEP);
+/* loudness trims so every track sits near the same level (set from offline RMS measurements; the player multiplies master gain by tg) */
+if(DP_ON){[2.05,2.2,2.05,1.5,.6].forEach((g,i)=>{if(RADIO[i])RADIO[i].tg=g});DEEP.forEach(d=>d.tg=.85)}
+
 function logFun(txt){if(can()&&typeof event==="function"){try{event(`Captain ${txt}.`,"trib3")}catch(e){}}}
 function jbCan(){return RUN?can():true}
 function jbSend(cmd,extra={}){if(JB.ws&&JB.ws.readyState===1)JB.ws.send(JSON.stringify({type:"jukebox",cmd,...extra}))}
@@ -12015,6 +12096,7 @@ const mtof=m=>440*Math.pow(2,(m-69)/12);
 function jbSched(){const a=AC,tr=RADIO[JB.idx],sp=60/tr.bpm/4;
   if(!JB.mel||JB.melFor!==JB.idx){const r=jrnd(tr.seed*99991);JB.mel=Array.from({length:64},(_,i)=>i%2&&r()<.45?null:SCALE[(r()*8)|0]+(r()<.2?12:0));JB.melFor=JB.idx}
   while(JB.nextT<a.currentTime+.15){const s=JB.step,bar=(s>>4)%4,root=tr.key+[0,2,4,5,7,9,11][tr.prog[bar]%7]-12,t=JB.nextT;
+    if(tr.deep){dpStep(a,JB.master,tr,s,t,sp);JB.step++;JB.nextT+=sp;continue}
     if(tr.tone){if(s%16===0){/* original 777 Hz sine pad: slow swell, soft octave + sub, overlapping bars */[[tr.tone,.16],[tr.tone/2,.05],[tr.tone*2,.025]].forEach(([f,v],j)=>{const o=a.createOscillator(),gn=a.createGain();o.type="sine";o.frequency.value=f;o.detune.value=j?0:(s>>4)%2?2:-2;gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(v,t+2);gn.gain.linearRampToValueAtTime(v,t+sp*16);gn.gain.linearRampToValueAtTime(.0001,t+sp*16+2);o.connect(gn).connect(JB.master);o.start(t);o.stop(t+sp*16+2.1)})}JB.step++;JB.nextT+=sp;continue}
     if(tr.lofi){const sw=s%2?sp*.18:0;if(s%16===0||s%16===7||s%16===10)jbNote(mtof(root-12),t,sp*3,"sine",.32);
       if(s%8===0)[0,3,7,10,14].forEach((iv,j)=>jbNote(mtof(root+12+iv),t+j*.012,sp*7,"triangle",.022));
@@ -12026,7 +12108,7 @@ function jbSched(){const a=AC,tr=RADIO[JB.idx],sp=60/tr.bpm/4;
     const m=JB.mel[s%64];if(m!=null&&(s>>6)%2===1||m!=null&&s%64<32)jbNote(mtof(tr.key+12+m),t,sp*1.6,"square",.05);
     if(s%4===2)jbHat(t,.15);if(s%8===4)jbHat(t,.3)}
     JB.step++;JB.nextT+=sp}}
-function jbPlay(){if(fmOn){fmOn=false;fmRender()}if(spOn){spOn=false;spRender()}const a=actx();if(!a)return;if(!JB.master){JB.master=a.createGain();JB.master.connect(a.destination);try{JB.an=a.createAnalyser();JB.an.fftSize=1024;JB.an.smoothingTimeConstant=.78;JB.master.connect(JB.an)}catch(e){}}JB.master.gain.value=JB.vol*.5;JB.playing=true;JB.nextT=a.currentTime+.05;clearInterval(JB.timer);JB.timer=setInterval(jbSched,40);jbRender()}
+function jbPlay(){if(fmOn){fmOn=false;fmRender()}if(spOn){spOn=false;spRender()}const a=actx();if(!a)return;if(!JB.master){JB.master=a.createGain();JB.master.connect(a.destination);try{JB.an=a.createAnalyser();JB.an.fftSize=1024;JB.an.smoothingTimeConstant=.78;JB.master.connect(JB.an)}catch(e){}}JB.master.gain.value=JB.vol*.5*(RADIO[JB.idx].tg||1);JB.playing=true;JB.nextT=a.currentTime+.05;clearInterval(JB.timer);JB.timer=setInterval(jbSched,40);jbRender()}
 function jbStop(){JB.playing=false;clearInterval(JB.timer);jbRender()}
 function jbSkip(d){JB.idx=(JB.idx+d+RADIO.length)%RADIO.length;JB.step=0;if(JB.playing)jbPlay();else jbRender()}
 function jbRender(){spRender();const R=JB.remote,live1=!!(RUN&&JB.ws&&JB.ws.readyState===1);
@@ -12059,7 +12141,7 @@ const useRemote=()=>RUN&&JB.ws&&JB.ws.readyState===1&&JB.remote&&!JB.remote.erro
 document.getElementById("jbg").onclick=()=>{if(useRemote()){jbSend(JB.remote.playing?"pause":"play");return}JB.playing?jbStop():jbPlay()};
 document.getElementById("jbn").onclick=()=>useRemote()?jbSend("next"):jbSkip(1);
 document.getElementById("jbp").onclick=()=>useRemote()?jbSend("prev"):jbSkip(-1);
-document.getElementById("jbv").oninput=e=>{const v=+e.target.value;if(useRemote())jbSend("volume",{value:v});else{JB.vol=v/100;if(JB.master)JB.master.gain.value=JB.vol*.5}};
+document.getElementById("jbv").oninput=e=>{const v=+e.target.value;if(useRemote())jbSend("volume",{value:v});else{JB.vol=v/100;if(JB.master)JB.master.gain.value=JB.vol*.5*(RADIO[JB.idx].tg||1)}};
 document.getElementById("jbx").onclick=closeJuke;
 
 /* ================= data layer ================= */
@@ -14492,7 +14574,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"365c6ac",at:"2026-12-26T13:13:25Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"75d052c",at:"2026-12-26T13:21:05Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -14521,8 +14603,15 @@ function frSheet(){let p=document.getElementById("frp");if(!p){p=document.create
   setInterval(()=>{if(!document.hidden)frPaint()},3e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)frPaint()});setTimeout(frPaint,1200);setTimeout(frPaint,6e3)})();
 async function bldCheck(){try{const r=await fetch(PAGES.replace("build.json","")+"?t="+Date.now(),{cache:"no-store",headers:{Range:"bytes=0-1023"}});if(!r.ok)throw 0;const m=(await r.text()).slice(0,4000).match(/name="deck-build" content="([0-9a-f]+)\|([^"]+)"/);if(!m)throw 0;BLD.remote={build:m[1],at:m[2]};BLD.err=""}catch(e){BLD.err="GitHub build file not reachable from here"}BLD.checked=Date.now();bldPaint()}
 function bldPaint(){const b=document.getElementById("bld");if(!b)return;const R=BLD.remote;b.classList.toggle("ok",!!R&&R.build===BUILD.id);const newer=!!R&&R.build!==BUILD.id&&R.at>BUILD.at;b.classList.toggle("new",newer);
-  b.textContent=newer?"new build · reload":"build "+BUILD.id;if(newer&&!BLD.told){BLD.told=1;live("A newer deck build is out. Tap the build stamp to reload.")}
+  b.textContent=newer?"new build · reload":"build "+BUILD.id;if(newer&&!BLD.told){BLD.told=1;live("A newer deck build is out. Tap the build stamp to reload.")}try{bnUpd(newer)}catch(e){}
   const p=document.getElementById("bldp");if(p&&!p.hidden)bldPop(true)}
+/*z42 update banner*/function bnUpd(newer){let n=document.getElementById("bnupd");const R=BLD.remote;if(!newer||/[?&]noupdbanner(&|=|$)/.test(location.search)||(R&&BLD.dis===R.build)){if(n)n.hidden=true;return}
+ if(!n){n=document.createElement("div");n.id="bnupd";n.setAttribute("role","alert");n.innerHTML='<span>A new version of the ship is ready.</span><button type="button" class="bnu">Update now</button><button type="button" class="bnl" aria-label="Later">Later</button>';document.body.appendChild(n);
+  const st=document.createElement("style");st.textContent="#bnupd{position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:9500;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:#1b2a14;border:2px solid #7cf08a;color:#f2fff2;font:600 15px \"IBM Plex Sans\",system-ui,sans-serif;box-shadow:0 6px 30px rgba(0,0,0,.6)}#bnupd[hidden]{display:none}#bnupd span{flex:1 1 160px}#bnupd button{min-height:48px;padding:0 16px;border-radius:12px;font:700 16px system-ui,sans-serif;border:2px solid #7cf08a;background:#2b4a22;color:#fff}#bnupd .bnu{background:#7cf08a;color:#0c1a0c}";document.head.appendChild(st);
+  n.querySelector(".bnu").onclick=function(){this.textContent="Updating…";this.disabled=true;const go=()=>location.reload();try{navigator.serviceWorker.getRegistration().then(r=>r?r.update():0).catch(()=>0).then(go,go);setTimeout(go,2500)}catch(e){go()}};
+  n.querySelector(".bnl").onclick=()=>{BLD.dis=(BLD.remote||{}).build;n.hidden=true}}
+ n.hidden=false}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-(BLD.checked||0)>20000)try{bldCheck()}catch(e){}});
 function bldPop(keep){let p=document.getElementById("bldp");if(!p){p=document.createElement("div");p.id="bldp";p.className="bldp";p.setAttribute("role","dialog");p.setAttribute("aria-label","Build check");p.hidden=true;document.body.appendChild(p)}
   if(!keep&&!p.hidden){p.hidden=true;return}p.hidden=false;const R=BLD.remote,same=R&&R.build===BUILD.id;
   p.innerHTML=`<b>Deck build check</b><table><tr><td>${esc(bldWhere())}</td><td><code>${esc(BUILD.id)}</code></td><td>${esc(bldFmt(BUILD.at))}</td></tr><tr><td>GitHub Pages</td><td><code>${R?esc(R.build):"?"}</code></td><td>${R?esc(bldFmt(R.at)):""}</td></tr></table>
