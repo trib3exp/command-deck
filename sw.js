@@ -25,7 +25,7 @@ self.addEventListener("activate", e => {
 
 async function netFirst(req, cacheName, key, ms) {
   const c = await caches.open(cacheName);
-  const net = fetch(req).then(r => { if (r && r.ok) c.put(key || req, r.clone()); return r }).catch(() => null);
+  const net = fetch(new Request(req.url, { cache: "no-cache", credentials: "same-origin" })).then(r => { if (r && r.ok) c.put(key || req, r.clone()); return r }).catch(() => null);
   const first = await Promise.race([net, timeout(ms || 6000, "t")]);
   if (first && first !== "t") return first;
   const hit = await c.match(key || req, { ignoreSearch: !!key });
