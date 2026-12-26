@@ -874,7 +874,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
  .arc .ft{font-size:14px;padding:0 12px 6px}
  .arc canvas{margin:6px auto;width:min(100%,calc((100dvh - 132px) * .75))}
 }
-</style><style id="z17touch">/*z17 touch*/#s2chip{position:relative}#s2chip::after{content:"";position:absolute;inset:-11px -8px}#y1m .y1ch button{min-height:40px;padding:8px 14px}.n3sub a{display:inline-block;padding:12px 8px;margin:-12px -8px}</style><style id="z36safe">html .modal{z-index:45}/*z36 safemenus*/html .wkbox>header{padding-top:max(12px,env(safe-area-inset-top))!important}
+</style><style id="z17touch">/*z17 touch*/#s2chip{position:relative}#s2chip::after{content:"";position:absolute;inset:-11px -8px}#y1m .y1ch button{min-height:40px;padding:8px 14px}.n3sub a{display:inline-block;padding:12px 8px;margin:-12px -8px}</style><style id="z36safe">html .modal{z-index:45}.modal>.arc,.modal>.term,.modal>.lib{justify-content:flex-start!important}/*z36 safemenus*/html .wkbox>header{padding-top:max(12px,env(safe-area-inset-top))!important}
 @media(max-width:720px){
 .modal{align-items:start!important;place-items:start center!important;padding-top:max(8px,env(safe-area-inset-top))!important;padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
 .modal>.term,.modal>.lib,.modal>.arc{height:auto!important;max-height:calc(100vh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)))!important;max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)))!important;padding-top:0!important;padding-bottom:0!important;overflow:auto}
@@ -903,7 +903,7 @@ html #w19 canvas{box-shadow:0 0 26px 4px rgba(95,255,220,.55)!important}
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 306daa2</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 365c6ac</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -7812,7 +7812,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","306daa2"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","365c6ac"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -8993,7 +8993,7 @@ function ecoSkip(e,t){if(!ECon||e===ME||!e.id||!(String(e.id).startsWith("p:")||
 window.__eco=ecoSkip;
 /* w22 loadout button (Dec 22): backpack button in the bottom right of the map stage opens the loadout tray (MP3 player, calculator, notepad, jukebox). ?noloadout removes it. Event-driven, no rAF. */
 const W22={on:!/[?&]noloadout(&|=|$)/.test(location.search),open:false,btn:null,tray:null};
-function w22Items(){return[[W19.on,"🎧","MP3 player",()=>w19Open()],[W20.on,"🧮","Calculator",()=>w20Open()],[W21.on,"📝","Notepad",()=>w21Open()],[true,"🎵","Jukebox",()=>openJuke()],[typeof bookOk==="function"&&bookOk(),"📚","Library",()=>bkOpenLib()]].concat(window.hhOpen?[[true,"🎮","Handheld arcade",()=>window.hhOpen()]]:[]).filter(x=>x[0])}
+function w22Items(){return[[W19.on,"🎧","MP3 player",()=>w19Open()],[W20.on,"🧮","Calculator",()=>w20Open()],[W21.on,"📝","Notepad",()=>w21Open()],[typeof bookOk==="function"&&bookOk(),"📚","Library",()=>bkOpenLib()]].concat(window.hhOpen?[[true,"🎮","Handheld arcade",()=>window.hhOpen()]]:[]).filter(x=>x[0])}
 function w22Set(o){W22.open=o;if(!W22.tray)return;W22.tray.hidden=!o;W22.btn.setAttribute("aria-expanded",o?"true":"false");if(o){const f=W22.tray.querySelector("button");if(f)f.focus()}}
 function w22Init(){if(!W22.on||W22.btn)return;const stg=document.getElementById("stage");if(!stg)return;
  const st=document.createElement("style");st.textContent="#w22b{position:absolute;right:10px;bottom:10px;z-index:20;width:52px;height:52px;border-radius:16px;border:2px solid #6b7a99;background:linear-gradient(#2a3550,#161d30);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 14px rgba(108,198,255,.25)}#w22b:focus-visible,#w22t button:focus-visible{outline:3px solid #ffc547;outline-offset:2px}#w22b[aria-expanded=true]{border-color:#ffc547;box-shadow:0 0 0 2px rgba(255,197,71,.35),0 3px 10px rgba(0,0,0,.55)}#w22t{position:absolute;right:10px;bottom:70px;z-index:21;display:grid;gap:6px;padding:8px;border-radius:14px;background:rgba(12,16,28,.96);border:2px solid #6b7a99;box-shadow:0 8px 24px rgba(0,0,0,.6)}#w22t[hidden]{display:none}#w22t b{font:700 12px system-ui;letter-spacing:.14em;color:#9fb0d0;padding:0 4px}#w22t button{display:flex;align-items:center;gap:10px;min-width:176px;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #3d4a69;background:#1b2338;color:#eaf2ff;font:600 16px system-ui;cursor:pointer;text-align:left}#w22t button:active{background:#2b3a5e}@media (pointer:coarse){#w22b{bottom:92px}#w22t{bottom:152px}}";document.head.appendChild(st);
@@ -13472,7 +13472,7 @@ const ROWS=[
  {id:"arcade",g:"Make",i:"🕹️",t:"Arcade",s:"Space games in the lounge",k:"arcade game play fun nebula stack",run:()=>openPack()},
  ...(TBL_ON?[{id:"tables",g:"Make",i:"♟️",t:"Lounge tables",s:"Chess, poker, mahjong, Jenga, Connect 4",k:"tables chess poker mahjong jenga connect four cards board games lounge",run:()=>openTables("pick")}]:[]),
  /* Ship */
- {id:"juke",g:"Ship",i:"🎵",t:"Jukebox",s:"Radio, Claude FM and playlists",k:"music radio jukebox fm spotify song",run:()=>openJuke()},
+ {id:"juke",g:"Ship",i:"🎵",t:"Jukebox",s:"Radio, Claude FM and playlists",k:"music radio jukebox fm spotify song",when:()=>false,run:()=>openJuke()},
  {id:"sound",g:"Ship",i:"🔊",t:"Sound on or off",s:"Ship sound, off by default",k:"sound audio mute ambience",el:"w4s",run:clk("w4s")},
  {id:"vol",g:"Ship",i:"🎚️",t:"Sound volume",s:"Cycle volume 1 to 3",k:"volume louder quieter",el:"w4v",run:clk("w4v")},
  {id:"printer",g:"Ship",i:"🖨️",t:"3D printer",s:"Anycubic Kobra S1",k:"print printer 3d anycubic",run:()=>openPrinter()},
@@ -14492,7 +14492,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"306daa2",at:"2026-12-26T13:07:50Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"365c6ac",at:"2026-12-26T13:13:25Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
