@@ -903,7 +903,7 @@ html #w19 canvas{box-shadow:0 0 26px 4px rgba(95,255,220,.55)!important}
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build ecee2f5</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 91f5b89</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8356,7 +8356,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","ecee2f5"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","91f5b89"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -11217,7 +11217,7 @@ const place=()=>{const de=document.documentElement,ph=!!box("#pad")||matchMedia(
   de.style.setProperty("--u9top",top);de.style.setProperty("--u9b",b)};
 place();addEventListener("resize",place,{passive:true});
 let tm=0;
-if(src)new MutationObserver(()=>{const m=src.textContent.trim();if(!m||m.length>140||QUIET.test(m))return;place();t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),3500)}).observe(src,{childList:true,characterData:true,subtree:true});
+if(src)new MutationObserver(()=>{const m=src.textContent.trim();if(!m||m.length>140||QUIET.test(m)||(window.__arcOpen&&window.__arcOpen()))return;place();t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),3500)}).observe(src,{childList:true,characterData:true,subtree:true});
 /* tooltips: desk only, 450 ms. The native title is parked while our tip is pending so two never show. */
 if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
 const tip=document.createElement("div");tip.id="u9tip";tip.setAttribute("aria-hidden","true");tip.hidden=true;document.body.appendChild(tip);
@@ -12192,10 +12192,22 @@ const css=`#gnb{position:fixed;z-index:9050;display:flex;gap:6px;align-items:str
 #gmq .gq2t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:13px;line-height:1.25;color:#cfc2ff;margin-top:2px;font-weight:500}
 #gmq .gq2s{flex:0 0 auto;font-size:12px;color:#5fe3a1;font-weight:600;text-align:right;white-space:nowrap}
 #gmq .gq2p{flex:0 0 48px;align-self:flex-start;height:58px;min-height:58px;font-size:18px;border-radius:12px;background:linear-gradient(180deg,#ff9be8,#c04fb0)!important;color:#2a0a3a!important;border-color:#fff!important;padding:0!important}
-#gmq .gq2x{padding:2px 12px 12px 64px}#gmq .gq2x ol{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
-#gmq .gq2x li{font:500 14px/1.3 "IBM Plex Sans",system-ui,sans-serif;color:#efe8ff;padding-left:14px;position:relative}#gmq .gq2x li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#ffc547}
-#gmq .gq2x .gq2b{display:flex;align-items:center;gap:10px;justify-content:space-between}#gmq .gq2x .gq2b span{font-size:12.5px;color:#5fe3a1;font-weight:600}
-#gmq .gq2x .gq2go{background:linear-gradient(180deg,#ffe28a,#ffb02e);color:#2a1a06;border-color:#fff;min-width:120px}`;
+#gnbd{position:fixed;inset:0;z-index:9200;background:rgba(5,3,16,0);transition:background .22s}#gnbd.on{background:rgba(5,3,16,.62)}
+#gnsh{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:520px;z-index:9201;max-height:78vh;max-height:78dvh;display:flex;flex-direction:column;box-sizing:border-box;padding:0 16px calc(14px + env(safe-area-inset-bottom));color:#f2eaff;font-family:"IBM Plex Sans",system-ui,sans-serif;background:linear-gradient(180deg,#2e1a72,#0e0826 72%);border:2px solid #ff9be8;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(255,155,232,.28);transform:translateY(105%);transition:transform .24s ease-out}
+#gnsh.on{transform:translateY(0)}#gnsh.drag{transition:none}
+@media (prefers-reduced-motion:reduce){#gnsh,#gnbd{transition:none}}
+#gnsh .gnh{touch-action:none;padding:8px 0 10px;cursor:grab;flex:0 0 auto}#gnsh .gng{display:block;width:44px;height:5px;border-radius:3px;background:#9a86e8;margin:0 auto 10px}
+#gnsh .gnt{display:flex;align-items:center;gap:12px}#gnsh .gnt canvas{width:44px;height:44px;flex:0 0 44px;image-rendering:pixelated;background:#0c081f;border-radius:10px}
+#gnsh .gnx{min-width:0}#gnsh .gnx b{display:block;font-size:20px;line-height:1.15}#gnsh .gnx small{display:block;font-size:14px;line-height:1.3;color:#d9ccff;margin-top:2px;font-weight:600}
+#gnsh .gnbody{overflow:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;padding-bottom:10px}
+#gnsh ol{list-style:none;margin:2px 0 10px;padding:0;display:flex;flex-direction:column;gap:9px}
+#gnsh li{display:flex;gap:10px;align-items:flex-start;font:600 15px/1.35 "IBM Plex Sans",system-ui,sans-serif;color:#fff}
+#gnsh li i{flex:0 0 22px;height:22px;border-radius:50%;background:#ffc547;color:#2a1a06;font:800 12px/22px system-ui;text-align:center;font-style:normal;margin-top:1px}
+#gnsh .gnk{font:600 12.5px/1.35 "IBM Plex Sans",system-ui,sans-serif;color:#b9a8ff;padding:8px 10px;background:rgba(10,6,28,.55);border-radius:10px;margin-bottom:10px}
+#gnsh .gnbest{font:700 13px "IBM Plex Sans",system-ui,sans-serif;color:#5fe3a1}
+#gnsh .gngo{flex:0 0 auto;min-height:54px;font:800 18px/1 "IBM Plex Sans",system-ui,sans-serif;border-radius:14px;color:#2a1a06;background:linear-gradient(180deg,#ffe28a,#ffb02e);border:1px solid #fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gnsh .gngo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body:has(#pkm:not([hidden])) #u9t,body:has(#arcm:not([hidden])) #u9t,body:has(#stkm:not([hidden])) #u9t,body:has(#gmq:not([hidden])) #u9t{display:none!important}`;
 const st=D.createElement("style");st.id="z40css";st.textContent=css;D.head.appendChild(st);
 const MODS=[["pkm","pkv"],["arcm","arcv"],["stkm","stkv"]];
 function arcSt(){try{return ARC.st}catch(e){return""}}function stkSt(){try{return STK.st}catch(e){return""}}
@@ -12226,7 +12238,7 @@ function openSheet(kind,c){if(!c||!c.id)return;closeSheet();const h=howOf(c.id),
  const prim=mk(kind==="how"?(c.pz||byUs?"Got it, play":"Got it"):"Resume","gsp",()=>closeSheet(true));
  if(kind==="pause")mk("How to play","",()=>{const n=sheetCtx;closeSheet();byUs=true;openSheet("how",n)});
  mk(back,"",()=>toMenu(c));s.appendChild(b);D.body.appendChild(s);sheet=s;place();try{prim.focus({preventScroll:true})}catch(e){}}
-D.addEventListener("keydown",e=>{const c=ctx();if(!c)return;const k=e.key;
+D.addEventListener("keydown",e=>{if(bs){if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();closeBS()}else if(e.target&&bs.contains(e.target)&&e.key==="Tab"){/* keep focus in the sheet */e.preventDefault();const b=bs.querySelector(".gngo");if(b)b.focus()}return}const c=ctx();if(!c)return;const k=e.key;
  if(sheet){if(e.target&&sheet.contains(e.target)){if(k==="Escape"){e.preventDefault();e.stopPropagation();closeSheet(true)}return}
   e.preventDefault();e.stopImmediatePropagation();if(k==="Escape"||k==="b"||k==="B")closeSheet(true);else if(k===" "||k==="Enter")closeSheet(true);return}
  if(k==="Escape"&&c.id){e.preventDefault();e.stopImmediatePropagation();leave(c)}},true);
@@ -12239,7 +12251,8 @@ bp.addEventListener("click",()=>{const c=ctx();if(!c||!c.id)return;byUs=c.st==="
 function hhBuild(){const s=$("hhs");if(!s||$("hhhow"))return;const x=E("button","hb hp","HOW");x.id="hhhow";x.type="button";x.hidden=true;x.setAttribute("aria-label","How to play");
  x.addEventListener("pointerdown",e=>{e.preventDefault();x.classList.add("dn")});const up=e=>{if(!x.classList.contains("dn"))return;x.classList.remove("dn");if(e.type==="pointerup"){const c=ctx();if(c&&c.id){byUs=c.st==="play"&&!c.pz;pauseRun(c);openSheet("how",ctx()||c)}}};x.addEventListener("pointerup",up);x.addEventListener("pointercancel",up);x.addEventListener("contextmenu",e=>e.preventDefault());s.appendChild(x)}
 D.addEventListener("pointerup",e=>{const t=e.target&&e.target.closest&&e.target.closest("#hhsel");if(!t)return;const c=ctx();if(c&&c.id){e.stopImmediatePropagation();t.classList.remove("dn");leave(c)}},true);
-function tick(){fixGames();const c=ctx(),hh=handheld(),inG=!!(c&&c.id);
+window.__arcOpen=()=>!!D.querySelector("#pkm:not([hidden]),#arcm:not([hidden]),#stkm:not([hidden]),#tblm:not([hidden]),#gmq:not([hidden]),#hh.on");
+function tick(){fixGames();{const u=$("u9t");if(u&&u.classList.contains("on")&&window.__arcOpen())u.classList.remove("on");const q=$("gmq");if(bs&&(!q||q.hidden))closeBS(true)}const c=ctx(),hh=handheld(),inG=!!(c&&c.id);
  if(inG&&c.id!==lastId){lastId=c.id;if(!seen[c.id]&&c.st!=="over"&&!sheet){byUs=c.st==="play";pauseRun(c);openSheet("how",ctx()||c)}}else if(!inG)lastId="";
  if(sheet&&(!inG||(sheetCtx&&sheetCtx.id!==c.id))){sheet.remove();sheet=null;sheetKind="";sheetCtx=null}
  if(!sheet&&inG&&c.st==="play"&&c.pz)openSheet("pause",c);
@@ -12256,17 +12269,35 @@ setInterval(tick,90);
 addEventListener("resize",()=>{place()});
 /* picker rows for the z38 finder: one description line, tap to expand, play button on the right */
 window.GN.hhLabel=()=>{try{return API&&API.PK.st==="attract"?"SELECT":"MENU"}catch(e){return"SELECT"}};
+/* bottom sheet: tap a finder row -> one clean sheet (what you do, touch tips, best, Play). Also the first-play how-to for the finder path, so nobody sees two screens. */
+let bs=null,bsBd=null,bsFocus=null;
+function closeBS(quiet){if(!bs)return;const s=bs,b=bsBd;bs=null;bsBd=null;s.classList.remove("on");b.classList.remove("on");setTimeout(()=>{s.remove();b.remove()},quiet?0:230);if(!quiet){try{bsFocus&&bsFocus.isConnected&&bsFocus.focus({preventScroll:true})}catch(e){}}bsFocus=null}
+function openBS(i,X){closeBS(true);const m=G()[i];if(!m)return;const h=howOf(m.id),hh=handheld();bsFocus=D.activeElement;
+ const bd=E("div");bd.id="gnbd";const s=E("div");s.id="gnsh";s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");s.setAttribute("aria-label",m.n+", how to play");
+ const hd=E("div","gnh");hd.appendChild(E("i","gng"));const tr=E("div","gnt");const c=D.createElement("canvas");c.width=c.height=44;try{const x=c.getContext("2d");x.imageSmoothingEnabled=false;const q=Math.min(44/m.ic.width,44/m.ic.height),w=m.ic.width*q,t=m.ic.height*q;x.drawImage(m.ic,(44-w)/2,(44-t)/2,w,t)}catch(e){}
+ const tx=E("div","gnx"),nm=E("b",null,m.n);if(m.col)nm.style.color=m.col;tx.append(nm,E("small",null,h.w));tr.append(c,tx);hd.appendChild(tr);
+ const body=E("div","gnbody"),ol=E("ol");h.t.forEach((t,k)=>{const li=E("li");li.append(E("i",null,String(k+1)),D.createTextNode(t));ol.appendChild(li)});body.appendChild(ol);
+ if(h.k)body.appendChild(E("div","gnk","Handheld buttons: "+h.k));
+ let hi=0;try{hi=+X.hiGet(m.id)||0}catch(e){}const stz=X.stars(m.id);body.appendChild(E("div","gnbest",hi?"Best "+hi+(stz?"  "+stz:""):"Not played yet"));
+ const go=E("button","gngo","\u25b6  Play");go.type="button";go.addEventListener("click",()=>{mark(m.id);closeBS(true);X.launch(i)});
+ s.append(hd,body,go);D.body.append(bd,s);bs=s;bsBd=bd;
+ bd.addEventListener("click",()=>closeBS());
+ let y0=null,t0=0,dy=0;const dn=e=>{y0=e.clientY;t0=e.timeStamp;dy=0;try{hd.setPointerCapture(e.pointerId)}catch(_){}s.classList.add("drag")};
+ const mv=e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);s.style.transform="translateY("+dy+"px)"};
+ const up=e=>{if(y0==null)return;const v=dy/Math.max(1,e.timeStamp-t0);y0=null;s.classList.remove("drag");if(dy>80||(dy>24&&v>.5)){s.style.transform="";closeBS()}else s.style.transform=""};
+ hd.addEventListener("pointerdown",dn);hd.addEventListener("pointermove",mv);hd.addEventListener("pointerup",up);hd.addEventListener("pointercancel",up);
+ requestAnimationFrame(()=>{if(bs===s){s.classList.add("on");bd.classList.add("on")}});setTimeout(()=>{try{go.focus({preventScroll:true})}catch(e){}},60)}
+window.GN.openBS=openBS;window.GN.closeBS=closeBS;window.GN.bs=()=>!!bs;
 window.GN.row=function(i,X){const m=G()[i],h=howOf(m.id),r=E("div","gq2");r.dataset.id=m.id;
- const hd=E("div","gq2h"),mb=E("button","gq2m");mb.type="button";const exp=openRow===m.id;mb.setAttribute("aria-expanded",String(exp));
+ const hd=E("div","gq2h"),mb=E("button","gq2m");mb.type="button";mb.setAttribute("aria-haspopup","dialog");
  const c=D.createElement("canvas");c.width=c.height=40;try{const x=c.getContext("2d");x.imageSmoothingEnabled=false;const s=Math.min(40/m.ic.width,40/m.ic.height),w=m.ic.width*s,q=m.ic.height*s;x.drawImage(m.ic,(40-w)/2,(40-q)/2,w,q)}catch(e){}
  const tx=E("span","gq2t");tx.append(E("b",null,m.n),E("small",null,h.w));let hi=0;try{hi=+X.hiGet(m.id)||0}catch(e){}
  const stz=X.stars(m.id),sc=E("span","gq2s",X.isN(m)&&!hi?"NEW":stz);mb.append(c,tx,sc);
- const pb=E("button","gq2p","\u25b6");pb.type="button";pb.setAttribute("aria-label","Play "+m.n);pb.addEventListener("click",e=>{e.stopPropagation();X.launch(i)});
- const xd=E("div","gq2x");xd.hidden=!exp;const ol=E("ol");h.t.forEach(t=>ol.appendChild(E("li",null,t)));xd.appendChild(ol);
- const bt=E("div","gq2b"),go=E("button","gq2go","Play");go.type="button";go.addEventListener("click",()=>X.launch(i));bt.append(E("span",null,hi?"Best "+hi+(stz?" \u00b7 "+stz:""):"Not played yet"),go);xd.appendChild(bt);
- mb.addEventListener("click",()=>{const was=!xd.hidden;const lst=r.parentNode;if(lst)lst.querySelectorAll(".gq2x").forEach(x=>{x.hidden=true;const b=x.parentNode.querySelector(".gq2m");if(b)b.setAttribute("aria-expanded","false")});
-  if(!was){xd.hidden=false;mb.setAttribute("aria-expanded","true");openRow=m.id;try{r.scrollIntoView({block:"nearest"})}catch(e){}}else openRow=""});
- hd.append(mb,pb);r.append(hd,xd);return r};
+ const pb=E("button","gq2p","\u25b6");pb.type="button";pb.setAttribute("aria-label","Play "+m.n);
+ /* returning players: one tap on Play. First time: the same sheet (it is the how-to), so there is only one screen before the game. */
+ pb.addEventListener("click",e=>{e.stopPropagation();if(seen[m.id])X.launch(i);else openBS(i,X)});
+ mb.addEventListener("click",()=>openBS(i,X));
+ hd.append(mb,pb);r.append(hd);return r};
 })();
 /* k11 coach (Dec 23 swarm4): first-run coach marks, 4 steps (move, E to use, minimap/overview, menu) as one small bottom-centre card with a 2px accent ring on the control. Shown once (localStorage trib3-k11); "Replay tips" in the More sheet. Never in tour/overview or while a panel is open. Flag ?nok11 */
 const KK11={on:!/[?&]nok11(&|=|$)/.test(location.search),n:0,step:-1};
@@ -15495,7 +15526,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"ecee2f5",at:"2026-12-26T15:21:16Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"91f5b89",at:"2026-12-26T17:42:36Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
