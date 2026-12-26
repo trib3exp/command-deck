@@ -878,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build efadf9a</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 13d06d1</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -6132,9 +6132,10 @@ const crewMajor=x=>x.e.kind!=="sync"&&x.e.kind!=="jarvis";
 /* ================= roster ================= */
 const LEADN={trib3:["Jarvie","commander and orchestrator"],acorp:["Broker","Acorp lead"],"house-bl3nd":["Host","House Bl3nd lead"],s3ssions:["Producer","S3ssions lead"],sandbox:["Wrangler","Sandbox lead"],"trib3-media":["Reel","Trib3 Media lead"],"trib3-os":["Architect","Trib3 OS lead"],"new-initiatives":["Scout","New Initiatives lead"],"run-club":["Pacer","Run Club lead"],noi:["Signal","NOI lead"],wecare:["Medic","WeCare lead"]};
 const DEPT=[["fin","Finance","budgets, pricing, payouts"],["mkt","Marketing","content, promo, partners"],["ops","Operations","logistics, vendors, schedules"],["tech","Technology","web, tools, automations"]];
+/*z35 roster*/const RST35=!/[?&]noroster(&|=|$)/.test(location.search),RET35=new Set(["s3ssions.fin","sandbox.fin","sandbox.mkt","sandbox.tech","new-initiatives.fin","new-initiatives.mkt","run-club.fin","run-club.tech"]);
 const SPEC={acorp:[["res","Research MI","Michigan market and lead research"],["res2","Research VA","Canal Center (Alexandria VA) research"],["list","Design & Listing","listings, CoStar, site"],["cons","Cons & Ops","construction and build-outs"]],
  "house-bl3nd":[["talent","Talent & Vendors","DJs, artists, vendors"],["spons","Sponsorships","sponsor packages and deals"],["flyer","Flyers & Listings","event flyers + event platform listings"]],
- s3ssions:[["book","Bookings","Peerspace + Notion calendar bookings"],["camp","Creator Campaigns","outreach to creative leaders"]],sandbox:[["kitchen","Kitchen Ops","commissary kitchen setup"]],"trib3-media":[["prod","Production","shoots, edits, crews"],["deals","Media Contracts","retainers + one-off contracts"]],
+ s3ssions:[["book","Bookings","Peerspace + Notion calendar bookings"],["camp","Creator Campaigns","outreach to creative leaders"]],sandbox:[["kitchen","Kitchen Ops","commissary kitchen setup"]],"trib3-media":[["prod","Production","shoots, edits, crews"],["deals","Media Contracts","retainers + one-off contracts"]].concat(RST35?[["video","Video Editor","edits reels and client cuts"],["graphics","Graphics Creator","social sets, thumbnails, one-pagers"]]:[]),
  "trib3-os":[["ux","Product Design","app screens and flows"],["res","Research","user and market research"]],"new-initiatives":[["res","Research","deep dives"],["ideas","Idea Factory","new venture ideas, S3ssions platform launch"]],"run-club":[["comm","Community","runners and partners"],["launch","Event Launch","Partiful + Trib3 OS events"]],noi:[["res","Research","syndication research"],["synd","Syndication","deal structure + investor docs"]],wecare:[["res","Market Research","home health, supplies, transport reports"],["recruit","Talent Scout","qualified care staff"],["intake","Client Outreach","case managers + families"]]};
 const DACC={lead:"#ffc547",fin:"#f2d25c",mkt:"#ff7ab8",ops:"#5fe3a1",tech:"#6cc6ff",scribe:"#ffc547"};
 const TOP=["acorp","house-bl3nd","s3ssions","sandbox","trib3-media"],BOT=["trib3-os","new-initiatives","run-club","noi","wecare"];
@@ -6151,8 +6152,8 @@ const pid=u=>(String(u).match(/[0-9a-f]{32}/i)||[""])[0];
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const ago=ms=>{const s=(Date.now()-ms)/1000;return s<60?"just now":s<3600?Math.round(s/60)+" min ago":s<86400?Math.round(s/3600)+" h ago":Math.round(s/86400)+" d ago"};
 const AG={};const TEAM={};
-function addAgent(v,role,name,job){const id=v+"."+role;AG[id]={id,v,role,name,job};(TEAM[v]=TEAM[v]||[]).push(id);return id}
-addAgent("trib3","lead","Jarvie","commander and orchestrator");addAgent("trib3","scribe","Scribe","keeper of knowledge");
+function addAgent(v,role,name,job){const id=v+"."+role;if(RST35&&RET35.has(id))return null;AG[id]={id,v,role,name,job};(TEAM[v]=TEAM[v]||[]).push(id);return id}
+addAgent("trib3","lead","Jarvie","commander and orchestrator");addAgent("trib3","scribe","Scribe","keeper of knowledge");if(RST35){addAgent("trib3","security","Security","daily security watch");addAgent("trib3","efficiency","Efficiency","cuts wasted usage");addAgent("trib3","models3d","3D Models","daily print-in-place models")}
 VEN.forEach(v=>{addAgent(v,"lead",LEADN[v][0],LEADN[v][1]);DEPT.forEach(([k,n,j])=>addAgent(v,k,n,j));(SPEC[v]||[]).forEach(([k,n,j])=>addAgent(v,k,n,j))});
 const JOBX={"noi.fin":"underwriting + deal financials","noi.ops":"deal structuring, NOI optimization","wecare.ops":"care scheduling + supplies","run-club.mkt":"Partiful + Trib3 OS promo","s3ssions.mkt":"campaign with the producer","house-bl3nd.mkt":"event promo + flyers","trib3-media.fin":"retainer + contract pricing","s3ssions.lead":"S3ssions lead · studio platform"};for(const k in JOBX)if(AG[k])AG[k].job=JOBX[k];
 const aName=id=>AG[id]?(AG[id].v==="trib3"||AG[id].role==="lead"?AG[id].name:`${P[AG[id].v].name} ${AG[id].name}`):id;
@@ -6712,6 +6713,7 @@ function z27Place(tag,X,Y){if(!Z27.on||!(Z27.w>0)){tag.style.left=X+"%";tag.styl
 const center=([c,r])=>[c*TS+4,r*TS+7];
 function mkTag(text,cls="nt"){const tag=document.createElement("div");tag.className=cls;if(cls==="nt"){tag.innerHTML="<i></i><span></span>";tag.querySelector("span").textContent=text}else tag.textContent=text;tagsEl.appendChild(tag);return tag}
 const E={};
+/*z35 seats*/if(RST35)try{const nw=(c,r)=>{for(let d=0;d<8;d++)for(let a=-d;a<=d;a++)for(let b=-d;b<=d;b++)if(Math.max(Math.abs(a),Math.abs(b))===d&&walk(c+a,r+b))return [c+a,r+b];return null};const rs=(typeof CC!=="undefined"&&CC.rooms)||[];[["sec","trib3.security"],["eff","trib3.efficiency"]].forEach(([k,id])=>{const R=rs.find(x=>x.kind===k);if(R&&AG[id]){const t=R.desk?nw(R.desk.c+1,R.desk.r+2):nw(R.cx,R.cy);if(t)SEAT[id]=t}});if(AG["trib3.models3d"]){const t=nw(13,28+CY);if(t)SEAT["trib3.models3d"]=t}}catch(e){}
 Object.keys(AG).forEach(id=>{const seat=SEAT[id]||[47,34+CY],[x,y]=center(seat);E[id]={id,L:look(id),c:seat[0],r:seat[1],x,y,path:[],dir:"down",walk:0,speed:0.03,v:AG[id].v,tag:mkTag(AG[id].name.split(" ")[0]),wait:1000+Math.random()*5000,state:"idle",goal:null}});
 const ME={id:"me",L:look("guest"),c:44,r:35+CY,x:0,y:0,path:[],dir:"down",walk:0,speed:0.055,tag:mkTag("You")};[ME.x,ME.y]=center([44,35+CY]);ME.tag.classList.add("me");
 /* Overview labels: one plaque per room on the wall line (no crew underneath), each with a short code that the legend explains */
@@ -6754,13 +6756,14 @@ function agentAI(e,dt,t){
   let target=null;
   if(s==="visiting"){const v=VISIT[e.id];if(!v.arrived&&!e.path.length&&e.c===v.tile[0]&&e.r===v.tile[1]){v.arrived=t;BUB[e.id]={k:"talk",until:t+v.ms};if(v.host)BUB[v.host]={k:"talk",until:t+v.ms}}
     if(v.arrived&&t-v.arrived>v.ms){delete VISIT[e.id]}else target=v.tile}
-  else if(s==="planning"||s==="standup"){const b=BOARD[A.v];const i=Math.max(0,TEAM[A.v].indexOf(e.id));target=b[i%b.length]}
+  else if((s==="planning"||s==="standup")&&BOARD[A.v]){const b=BOARD[A.v];const i=Math.max(0,TEAM[A.v].indexOf(e.id));target=b[i%b.length]}
   else if(s==="meeting"){target=WARSEATS[(ST._war[e.id]||0)%WARSEATS.length]}
   else if(s==="working"||s==="approval"||s==="assigned"||s==="off"||s==="standby")target=SEAT[e.id];
   if(target){if(e.goal!==target&&!(e.c===target[0]&&e.r===target[1])){e.goal=target;go(e,target)}
     if(!e.path.length){e.dir=s==="meeting"?(e.r===29+CY?"down":"up"):e.id==="trib3.scribe"?"up":"up"}return}
   e.goal=null;e.wait-=dt;if(e.wait>0||e.path.length)return;e.wait=4000+Math.random()*9000;
   if(e.id==="trib3.scribe"){const spots=[[63,28],[71,28],[63,35],[71,35],[67,33],[67,29]].map(q=>[q[0],q[1]+CY]);go(e,spots[Math.floor(Math.random()*spots.length)]);return}
+  /*z35 idle*/if(RST35&&A.v==="trib3"){const sc=SEAT[e.id];if(sc&&Math.random()<.6)go(e,sc);else if(sc){const o=[];for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++)if(walk(sc[0]+a,sc[1]+b))o.push([sc[0]+a,sc[1]+b]);if(o.length)go(e,o[Math.floor(Math.random()*o.length)])}return}
   const roll=Math.random();
   if(roll<0.5){go(e,SEAT[e.id]);return}
   if(roll>=0.555&&roll<0.58&&CC.on&&CC.walk.length){go(e,ccSpot());return}if(roll<0.58){const lt=[];for(let c=22;c<=34;c++)for(let r=27+CY;r<=37+CY;r++)if(walk(c,r))lt.push([c,r]);go(e,lt[Math.floor(Math.random()*lt.length)]);return}
@@ -7784,7 +7787,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","efadf9a"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","13d06d1"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -14414,7 +14417,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"efadf9a",at:"2026-12-26T07:04:25Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"13d06d1",at:"2026-12-26T07:11:36Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
