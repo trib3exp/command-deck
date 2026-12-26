@@ -878,7 +878,7 @@ html.aplus .side .pane,html.aplus .side .compose,html.aplus #needs,html.aplus #l
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d9eec95</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build e33b935</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -6447,6 +6447,36 @@ const bg=document.createElement("canvas");bg.width=W;bg.height=H;
 /* v18 HD ship: a 2x copy of the map with half-pixel detail. Every flat panel gets a fine bevel (light lip top/left, shade
    bottom/right), floor plates get corner bolts, monitors a glare line, hull plates rivets. Built once after paintBG. */
 const bgHD=document.createElement("canvas");bgHD.width=W*2;bgHD.height=H*2;
+/*z21 desk2x*/
+/* STYLE SHEET (all pieces share it): 2x pixel grid (1 art px = 1 bgHD px = half a map px); light from the top-left; every object = base fill + 1 px top highlight + 1 px bottom shade;
+   outline = darker mix of the base, never black; wood #7a5a40 (top #a07a52, edge #4e3726); plastics #14171d/#3a3f4a; venture colour only on screen, chair stripe, mug; dorm (venture off) = desaturated greys. */
+const D2={on:(()=>{if(/[?&]nodesk2x(&|=|$)/.test(location.search))return false;if(/[?&]desk2x(&|=|$)/.test(location.search))return true;try{return localStorage.getItem("trib3-d2x")==="1"}catch(e){return false}})()};
+function d2Bg(){if(!D2.on)return;const q=bgHD.getContext("2d");q.save();q.setTransform(1,0,0,1,0,0);q.imageSmoothingEnabled=false;q.globalCompositeOperation="source-over";q.globalAlpha=1;
+ const R=(x,y,w,h,c)=>{q.fillStyle=c;q.fillRect(x,y,w,h)};
+ for(const v of VEN){const M=MOD[v];if(!M)continue;const col=P[v].color,dorm=!on(v),tx=M.x*TS,ty=M.ty*TS;
+  DESKS.forEach(([dx,dy],i)=>{if(i>=TEAM[v].length-1)return;const X=(tx+dx*TS)*2,Y=(ty+dy*TS)*2;
+   const wood=dorm?"#5c4a3a":"#7a5a40",wt=dorm?"#7a6450":"#a07a52",we=dorm?"#3c2f24":"#4e3726";
+   /* soft shadows on the floor (outside the old footprint, translucent) */
+   R(X+3,Y+16,28,3,"rgba(0,0,0,.22)");R(X+22,Y+30,9,2,"rgba(0,0,0,.2)");
+   /* desk top: footprint (X+2,Y+2,28,14) */
+   R(X+2,Y+2,28,14,wood);R(X+2,Y+2,28,5,wt);R(X+2,Y+2,28,1,mix(wt,"#ffffff",.25));R(X+2,Y+14,28,2,we);R(X+2,Y+13,28,1,mix(wood,"#000000",.22));
+   for(let k=0;k<4;k++)R(X+2+k*7,Y+7,1,6,mix(wood,"#000000",.14));R(X+2,Y+7,28,1,mix(wood,"#000000",.1));
+   R(X+2,Y+2,1,14,mix(wt,"#ffffff",.12));R(X+29,Y+2,1,14,mix(we,"#000000",.1));
+   /* keyboard, mouse */
+   R(X+7,Y+9,11,3,"#2a2f3a");R(X+7,Y+9,11,1,"#4c5361");for(let k=0;k<5;k++)R(X+8+k*2,Y+10,1,1,"#8a93a3");
+   R(X+20,Y+10,2,2,"#3a3f4a");R(X+20,Y+10,2,1,"#5a6272");
+   /* mug and papers are drawn by later layers already */
+   /* monitor: footprint (X+10,Y-6,14,12) */
+   R(X+10,Y-6,14,12,"#14171d");R(X+10,Y-6,14,1,"#2a2f3a");R(X+10,Y+5,14,1,"#0a0c10");
+   const sc=dorm?"#20242a":mix(col,"#0a0c10",.45);R(X+12,Y-4,10,7,sc);
+   if(!dorm){R(X+12,Y-4,10,1,mix(col,"#ffffff",.25));R(X+13,Y-2,5,1,mix(col,"#ffffff",.45));R(X+13,Y,7,1,mix(col,"#ffffff",.3));R(X+13,Y+2,3,1,mix(col,"#ffffff",.4))}
+   R(X+21,Y+4,1,1,dorm?"#3a3f4a":"#5fe3a1");
+   R(X+16,Y+6,2,2,"#14171d");R(X+13,Y+8,8,1,"#2a2f3a");
+   /* chair: footprint (X+20,Y+22,8,8) */
+   const cc=dorm?"#2a2f38":"#3a3f4a";R(X+20,Y+22,8,8,cc);R(X+20,Y+22,8,3,mix(cc,dorm?"#555a66":col,.35));R(X+20,Y+22,8,1,mix(cc,"#ffffff",.3));
+   R(X+21,Y+25,6,1,mix(cc,"#000000",.35));R(X+20,Y+29,8,1,mix(cc,"#000000",.4));R(X+20,Y+26,1,3,mix(cc,"#ffffff",.12));
+   R(X+21,Y+30,2,1,"#14171d");R(X+25,Y+30,2,1,"#14171d");R(X+23,Y+30,2,1,"#2a2f3a")})}
+ q.restore()}
 function paintHD(){const W2=W*2,H2=H*2,q=bgHD.getContext("2d");q.setTransform(1,0,0,1,0,0);q.imageSmoothingEnabled=false;q.clearRect(0,0,W2,H2);q.drawImage(bg,0,0,W2,H2);
   const S=bg.getContext("2d").getImageData(0,0,W,H).data,im=q.getImageData(0,0,W2,H2),d=im.data,
     same=(i,j)=>S[i]===S[j]&&S[i+1]===S[j+1]&&S[i+2]===S[j+2],
@@ -7693,7 +7723,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","d9eec95"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","e33b935"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -12790,6 +12820,7 @@ const ROWS=[
  {id:"text",g:"Ship",i:"🔠",t:"Larger text",s:"Bigger type on this device",k:"font size a+ accessibility larger text",el:"aplus",run:clk("aplus")},
  {id:"intro",g:"Ship",i:"▶️",t:"Replay the ship intro",s:"The opening flythrough",k:"intro replay start",el:"introbtn",run:clk("introbtn")},
  {id:"tour",g:"Ship",i:"🧭",t:"Guided tour",s:"Jarvie walks you room to room, with voiceover",k:"guided tour jarvie walk rooms voiceover script intro",run:()=>W_TOUR.launch()},
+ {id:"d2x",g:"Ship",i:"🪑",t:"Desk art 2x (preview)",s:"Sharper desks and chairs; saved, reloads the ship",k:"desk chair furniture 2x sharp art preview",run:()=>{try{localStorage.setItem("trib3-d2x",D2.on?"0":"1")}catch(e){}location.reload()}},
  {id:"bcycle",g:"Ship",i:"🌌",t:"Biome cycle on/off",s:"Scenery fades through space, tropical, desert and ice",k:"biome cycle scenery environment loop",run:()=>bzToggleCycle()},
   {id:"build",g:"Ship",i:"🧾",t:"Check this build",s:"Is everyone on the same version",k:"build version update reload stamp settings",el:"bld",run:clk("bld")},
  /* Crew */
@@ -12895,7 +12926,7 @@ window.__w3={rows:()=>ROWS.map(r=>({id:r.id,g:r.g,t:r.t,a:avail(r)})),open,close
 
 /* ================= boot ================= */
 {const l=document.getElementById("logo").getContext("2d");l.fillStyle="#ff6a4d";l.fillRect(1,4,8,3);l.fillRect(3,2,4,7);l.fillStyle="#ffc547";l.fillRect(9,5,2,1);l.fillStyle="#7ff0ff";l.fillRect(6,4,2,2)}
-paintBG();try{ccPaint();xmPaint()}catch(e){}paintHD();deriveStates();try{u8Bg()}catch(e){U8.err=String(e)}try{b5Bg()}catch(e){}try{dr7Bg()}catch(e){DR7.err=String(e)}try{u6PoolsBg()}catch(e){}try{u5Bg()}catch(e){U5.err=String(e)}try{if(typeof b1Bg==="function")b1Bg()}catch(e){}try{if(typeof ar3Bg==="function")ar3Bg()}catch(e){}try{ar38Bg()}catch(e){}try{ar43Bg()}catch(e){}requestAnimationFrame(frame);renderAll();
+paintBG();try{ccPaint();xmPaint()}catch(e){}paintHD();deriveStates();try{d2Bg()}catch(e){}try{u8Bg()}catch(e){U8.err=String(e)}try{b5Bg()}catch(e){}try{dr7Bg()}catch(e){DR7.err=String(e)}try{u6PoolsBg()}catch(e){}try{u5Bg()}catch(e){U5.err=String(e)}try{if(typeof b1Bg==="function")b1Bg()}catch(e){}try{if(typeof ar3Bg==="function")ar3Bg()}catch(e){}try{ar38Bg()}catch(e){}try{ar43Bg()}catch(e){}requestAnimationFrame(frame);renderAll();
 function setMode(){const prev=S.mode;
   S.mode=!S.owner?"spectator":(S.lock&&SS.get("deck-unlocked")!==S.lock.hash)?"locked":"captain";
   ME.L=look(S.mode==="captain"?"captain":"guest");ME.tag.querySelector("span").textContent=S.mode==="captain"?"TRIB3":"You";
@@ -13787,7 +13818,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"d9eec95",at:"2026-12-26T04:06:37Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"e33b935",at:"2026-12-26T04:14:48Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
