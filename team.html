@@ -919,7 +919,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 6eecd5b</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 083ab2f</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -7508,13 +7508,13 @@ function w1Space(g,t){if(!W1.fsp)return;{const hw=VW/2/cam.z,hh=VH/2/cam.z;if(ca
   const sc=4,pw=S.pl.width*sc,ph=S.pl.height*sc,pcx=VW*.86+px*.03,pcy=VH*.82+py*.03;if(pcx+pw/2>0&&pcx-pw/2<VW&&pcy+ph/2>0&&pcy-ph/2<VH)g.drawImage(S.pl,Math.round(pcx-pw/2),Math.round(pcy-ph/2),pw,ph);
   const ms=2.5,mw=S.mo.width*ms,mx=VW*.1+px*.055,my=VH*.07+py*.055;if(mx+mw>0&&mx-mw<VW&&my+mw>0&&my-mw<VH)g.drawImage(S.mo,Math.round(mx-mw/2),Math.round(my-mw/2),mw,mw);
   /* twinkling stars: a few fillRects, one parallax layer */
-  for(const s of S.tw){const k=reduce?.8:.15+.85*(.5+.5*Math.sin(tt*s.s*6+s.p)),x=(((s.x+mx_)%VW)+VW)%VW,y=(((s.y+my_)%VH)+VH)%VH;g.globalAlpha=k;g.fillStyle=s.c;g.fillRect(x|0,y|0,s.b,s.b)}
+  for(const s of S.tw){const k=(reduce||S27B6())?.8:.15+.85*(.5+.5*Math.sin(tt*s.s*6+s.p)),x=(((s.x+mx_)%VW)+VW)%VW,y=(((s.y+my_)%VH)+VH)%VH;g.globalAlpha=k;g.fillStyle=s.c;g.fillRect(x|0,y|0,s.b,s.b)}
   g.globalAlpha=1}
 /* ---- G15 eye adaptation ---- */
 function w1Lum(x,y){if(!FX.lm)return 1;if(W1.gsrc!==FX.lm){const gw=Math.ceil(W/4),gh=Math.ceil(H/4),c=document.createElement("canvas");c.width=gw;c.height=gh;const q=c.getContext("2d");q.imageSmoothingEnabled=true;q.drawImage(FX.lm,0,0,gw,gh);try{W1.grid=q.getImageData(0,0,gw,gh).data;W1.gw=gw;W1.gh=gh}catch(e){W1.grid=null}W1.gsrc=FX.lm}
   if(!W1.grid)return 1;const cx=Math.max(0,Math.min(W1.gw-1,(x/4)|0)),cy=Math.max(0,Math.min(W1.gh-1,(y/4)|0));return 1-W1.grid[(cy*W1.gw+cx)*4+3]/255}
-function w1Eye(g,t,dt){if(!W1.fad||reduce)return;const T=cam.mode==="follow"?w1Lum(ME.x,ME.y):W1.eye;if(W1.eye<0&&cam.mode==='follow')W1.eye=T;let d=T-(W1.eye<0?T:W1.eye);W1.eye+=d*(1-Math.exp(-dt/700));W1.ev=d;
-  const a=d>0?Math.min(.17,d*.6):Math.min(.24,-d*.6);if(a<.012||cam.mode!=="follow")return;
+function w1Eye(g,t,dt){if(!W1.fad||reduce)return;/* s27 b7 */const S27B7=(typeof CALM!=="undefined"&&CALM.on&&!/[?&]nos27b7/.test(location.search));const T=cam.mode==="follow"?w1Lum(ME.x,ME.y):W1.eye;if(W1.eye<0&&cam.mode==='follow')W1.eye=T;let d=T-(W1.eye<0?T:W1.eye);W1.eye+=d*(1-Math.exp(-dt/(S27B7?1400:700)));W1.ev=d;
+  const S27B7k=S27B7?.5:1;const a=d>0?Math.min(.17*S27B7k,d*.6*S27B7k):Math.min(.24*S27B7k,-d*.6*S27B7k);if(a<.012||cam.mode!=="follow")return;
   g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=d>0?"rgba(255,244,226,"+a+")":"rgba(2,4,12,"+a+")";g.fillRect(0,0,cv.width,cv.height);g.restore()}
 /* ---- G13 camera ---- */
 function w1Cam(tx,ty,dt,hw,hh){const C=W1.c,ME=TOURF();if(!W1.fcam||reduce){cam.x+=(tx-cam.x)*(reduce?1:.15);cam.y+=(ty-cam.y)*(reduce?1:.15);return}
@@ -7614,11 +7614,11 @@ function fxPrac(){const L=[],C=(c,r)=>[c*TS,r*TS],A=(p,r,c,a,o)=>L.push(Object.a
   VEN.forEach(v=>{if(!on(v))return;const M=MOD[v],col=mix(P[v].color,"#ffffff",.3);
     DESKS.forEach(([dx,dy],i)=>{if(i>=TEAM[v].length-1)return;const x=(M.x+dx)*TS,y=(M.ty+dy)*TS;A([x+8.5,y-.5],11,col,.36,{scr:[x+6,y-2,5,3]})});
     A([(M.x+3)*TS+4,(M.ly+1)*TS-1],10,col,.24,{np:1,scr:[(M.x+3)*TS,(M.ly+1)*TS-3,8,4]})});
-  [[44.5,26.5],[51.5,26.5],[44.5,37.5],[51.5,37.5]].forEach(p=>A(C(...p),20,"#5fe3a1",.6,{fl:1}));A(C(42.5,31),20,"#7ff0ff",.55,{fl:1});A(C(53.5,31),20,"#7ff0ff",.55,{fl:1});
-  A(C(84.5,32),40,"#39d5e6",.55,{fl:1,np:1});A(C(84.5,24.6),26,"#4fc3e8",.6,{fl:1});
-  A(C(67.5,31),28,"#ffd9a0",.6);
-  A(C(9.5,28.5),24,"#5fe3a1",.7,{fl:1});A(C(9.5,35.5),24,"#5fe3a1",.7,{fl:1});A(C(16.5,32),18,"#ffc547",.5);
-  A(C(30.5,25.6),14,"#6cc6ff",.7,{fl:1});A(C(32.5,25.6),14,"#ffc547",.7,{fl:1});
+  [[44.5,26.5],[51.5,26.5],[44.5,37.5],[51.5,37.5]].forEach(p=>A(S27B10C(...p),20,"#5fe3a1",.6,{fl:1}));A(S27B10C(42.5,31),20,"#7ff0ff",.55,{fl:1});A(S27B10C(53.5,31),20,"#7ff0ff",.55,{fl:1});
+  A(S27B10C(84.5,32),40,"#39d5e6",.55,{fl:1,np:1});A(S27B10C(84.5,24.6),26,"#4fc3e8",.6,{fl:1});
+  A(S27B10C(67.5,31),28,"#ffd9a0",.6);
+  A(S27B10C(9.5,28.5),24,"#5fe3a1",.7,{fl:1});A(S27B10C(9.5,35.5),24,"#5fe3a1",.7,{fl:1});A(S27B10C(16.5,32),18,"#ffc547",.5);
+  A(S27B10C(30.5,25.6),14,"#6cc6ff",.7,{fl:1});A(S27B10C(32.5,25.6),14,"#ffc547",.7,{fl:1});
   ENGR.forEach(([a,b])=>A([4*TS-8,(a+b)/2*TS],46,"#ff7a3d",.5,{np:1}));
   [22+DT,41+BY].forEach(r=>{for(let c=0;c<COLS;c++)if(G[K(c,r)]===3&&c%4===0)A([c*TS+4,r===22+DT?r*TS+1.5:r*TS+6.5],9,"#ffc547",.55,{sm:1})});
   return L}
@@ -8378,7 +8378,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","6eecd5b"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","083ab2f"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -12581,6 +12581,184 @@ window.__ar3={state:()=>({on:AR3.on,cabs:AR3.n,hi:AR3.hi,err:AR3.err}),AR3};
 /* f26 shiplook G13: k6's damped follow trails a moving target by 2v/omega (14 px walking, 25 px running), more than its 0.8-tile look-ahead, so the camera ended up BEHIND the walker. Feed that lag forward so the view really leads by k6's look-ahead. Unchanged when k6 is off, in the tour / reduced motion (k6 already steps aside) and with the Comfort "Reduce camera motion" switch. */
 if(F26L.on&&typeof KK6!=="undefined"&&KK6.on){const la0=KK6.la;KK6.la=function(){const b=la0();if(!F26L.on)return b;try{if(window.__k12&&window.__k12.reduceCam())return b}catch(e){}return b+ME.speed*250/* 2v/omega: px per ms x 1000 x 2 / 8 */}}
 window.__f26look={state:F26L,la:()=>typeof KK6!=="undefined"?KK6.la():null,k6:()=>typeof KK6!=="undefined"?{lx:KK6.lx,sx:KK6.sx,on:KK6.on}:null};
+/* s27 b3 */
+/* G08 part 2: 2x consoles, shelves, jukebox baked into bgHD once. Flag ?nos27b3. */
+const S27B3={on:!/[?&]nos27b3(&|=|$)/.test(location.search),n:0,err:null};
+function s27b3Bg(){if(!S27B3.on)return;S27B3.n=0;const q=bgHD.getContext("2d");q.save();q.setTransform(1,0,0,1,0,0);q.imageSmoothingEnabled=false;q.globalCompositeOperation="source-over";q.globalAlpha=1;
+ const R=(x,y,w,h,c)=>{q.fillStyle=c;q.fillRect(x,y,w,h)},lt=(c,t)=>mix(c,"#ffffff",t),dk=(c,t)=>mix(c,"#000000",t),oy=CY*TS;
+ /* console: 16x16 (2x px) cabinet, bezel, 12x6 cyan screen with 3 readout bars + graph, key row, 3 status lamps */
+ CONSOLES.forEach(([c,r],i)=>{const x=c*TS*2,y=(r*TS+oy)*2;S27B3.n++;
+  R(x,y,16,16,"#1c2634");R(x,y,16,1,"#4a5c78");R(x,y+1,16,1,"#2c3a50");R(x,y,1,16,"#34445c");R(x+15,y,1,16,"#0e1520");R(x,y+15,16,1,"#070b12");
+  R(x+1,y+2,14,8,"#05090d");R(x+1,y+2,14,1,"#0f1a24");R(x+2,y+3,12,6,"#0c2630");R(x+2,y+3,12,1,"#3c8aa0");R(x+2,y+3,1,6,"#1c5668");
+  const k=(c*5+r*3+i)%3;for(let b=0;b<3;b++){const w=3+((b*2+k)%3)*2;R(x+3,y+4+b*2,w,1,b===1?"#ffd37a":"#7ff0ff");R(x+3+w+1,y+4+b*2,1,1,"#2f6f85")}
+  R(x+10,y+6,3,2,"#15414f");R(x+10,y+7,1,1,"#7ff0ff");R(x+11,y+6,1,1,"#7ff0ff");R(x+12,y+7,1,1,"#4fb8c8");
+  R(x+1,y+10,14,1,"#0b1018");
+  for(let b=0;b<5;b++){R(x+2+b*2+(b>2?1:0),y+11,1,1,"#566378");R(x+2+b*2+(b>2?1:0),y+12,1,1,"#2a3546")}
+  R(x+2,y+13,2,1,"#ff6a4d");R(x+6,y+13,2,1,"#ffc547");R(x+11,y+13,2,1,"#5fe3a1");R(x+2,y+13,2,1,"#ff6a4d");
+  R(x+2,y+14,12,1,"#101824")});
+ /* shelves: 16x24 wooden case with planks, side posts, three rows of books with varied heights, a small box on top rows */
+ const books=["#c0392b","#2e86c1","#d4ac0d","#239b56","#8e44ad","#e67e22","#ecf0f1"];
+ [].forEach(([c,r],i)=>{ /* D1 Dec 27: shelves left at the old art (read darker/busier); consoles + jukebox only */const x=c*TS*2,y=(r*TS+oy)*2;S27B3.n++;R(x-1,y+16,18,2,"rgba(0,0,0,.24)");
+  R(x,y-8,16,24,"#4a3222");R(x,y-8,16,1,"#8a6244");R(x,y-8,1,24,"#6a4a32");R(x+15,y-8,1,24,"#2a1b12");R(x+1,y-7,14,1,"#5e402a");R(x,y+15,16,1,"#24170f");
+  for(let s2=0;s2<3;s2++){const by=y-6+s2*7;R(x+1,by,14,5,"#2a1b12");R(x+1,by+5,14,1,"#7a5438");R(x+1,by+6,14,1,"#24170f");
+   let bx=x+1;for(let b=0;b<7;b++){const h=3+((c*3+r+b*2+s2*5)%3),w=1+((b+s2+c)%3===0?1:0);if(bx+w>x+15)break;const col=books[(c*3+r+b+s2*2)%7];
+    R(bx,by+5-h,w,h,col);R(bx,by+5-h,w,1,lt(col,.3));if(w>1)R(bx+w-1,by+5-h+1,1,h-1,dk(col,.28));bx+=w}
+   if(bx<x+14&&(c+s2)%2===0){R(bx+1,by+2,3,3,"#d8cdb4");R(bx+1,by+2,3,1,"#f2ead8")}}});
+ /* jukebox: footprint (x-1,y-8,TS+2,TS+8) 1x -> 20x32 2x. Cabinet, chrome arch, record window, dark 12x8 lamp slot at (X+4,Y-8) kept for the live lamp */
+ {const X=34*TS*2,Y=(26*TS+oy)*2;S27B3.n++;R(X-2,Y+16,20,2,"rgba(0,0,0,.26)");
+  R(X-2,Y-16,20,32,"#3e220e");R(X-2,Y-16,20,1,"#a06a3a");R(X-2,Y-16,1,32,"#6a3e1c");R(X+17,Y-16,1,32,"#24130a");R(X-2,Y+15,20,1,"#1a0d06");
+  R(X-1,Y-15,18,7,"#ffc547");R(X-1,Y-15,18,1,"#fff0b0");R(X-1,Y-9,18,1,"#c98a20");R(X,Y-14,16,1,"#ffe08a");R(X+1,Y-13,14,3,"#ff8a3d");R(X+1,Y-13,14,1,"#ffb070");R(X+2,Y-12,12,1,"#ffe0a0");
+  R(X+2,Y-7,12,8,"#1a0d06");R(X+3,Y-6,10,7,"#2a160a");R(X+3,Y-6,10,1,"#4a2a12");
+  R(X+4,Y+2,8,1,"#6a3e1c");R(X+3,Y+3,10,6,"#120a05");for(let g=0;g<4;g++){R(X+4,Y+4+g*1,8,1,g%2?"#24140a":"#3a2210")}
+  for(let b=0;b<3;b++){R(X+3+b*4,Y+10,3,2,["#ff4fa3","#5fe3a1","#6cc6ff"][b]);R(X+3+b*4,Y+10,3,1,lt(["#ff4fa3","#5fe3a1","#6cc6ff"][b],.4))}
+  R(X-2,Y+12,20,4,"#2a160a");R(X-2,Y+12,20,1,"#7a4a20");R(X+1,Y+13,14,1,"#1a0d06");R(X-1,Y-16,1,31,lt("#3e220e",.18))}
+ q.restore()}
+(function(){try{if(typeof ar43Bg==="function"){const o=ar43Bg;ar43Bg=function(){try{o.apply(this,arguments)}finally{try{s27b3Bg()}catch(e){S27B3.err=String(e)}}}}}catch(e){S27B3.err=String(e)}})();
+/* s27 b1 */
+/* G23 normal-mapped lighting (Dec 27): walls and props catch the light of the room they stand in. Shade = N.L minus the flat-surface N.L, so flat faces and open floor keep their exact colours; only edges
+   facing a light warm up in its colour and edges facing away sink. Static, baked ONCE into the 2x ship map (bgHD) after every other bake; 0 ms per frame, no DOM, no listeners. Skips the Takeoff annex. Flag ?nos27b1 */
+const S27B1={on:!/[?&]nos27b1(&|=|$)/.test(location.search),ms:0,px:0,lights:0,err:null};
+function s27b1Lights(){const L=fxLights().map(l=>({p:l.p,r:l.r*1.15,R:l.r*(l.fl?1.4:1),c:l.c,a:l.a,z:l.r>=40?16:7,src:l})),C=(c,r,rad,col,a)=>{const p=[c*TS,(r+CY)*TS];L.push({p,r:rad*1.3,R:rad*1.5,c:col,a,z:7,src:{p,r:rad,c:col,a}})};
+  /* desk monitors (fxPrac entries that own a screen) */
+  fxPrac().forEach(l=>{if(l.scr&&l.p[1]<H)L.push({p:l.p,r:l.r*1.3,R:l.r*1.5,c:l.c,a:l.a,z:5,src:l})});
+  /* central band practicals, in shifted rows (+CY) */
+  [[44.5,26.5],[51.5,26.5],[44.5,37.5],[51.5,37.5]].forEach(q=>C(q[0],q[1],20,"#5fe3a1",.5));C(42.5,31,20,"#7ff0ff",.5);C(53.5,31,20,"#7ff0ff",.5);
+  C(84.5,32,40,"#39d5e6",.5);C(67.5,31,28,"#ffd9a0",.6);C(9.5,28.5,24,"#5fe3a1",.6);C(9.5,35.5,24,"#5fe3a1",.6);
+  /* engine flames light the aft hull */
+  ENGR.forEach(([a,b])=>{const p=[4*TS-8,(a+b)/2*TS];L.push({p,r:60,R:69,c:"#ff7a3d",a:.6,z:8,src:{p,r:46,c:"#ff7a3d",a:.6}})});
+  return L}
+function s27b1Bg(){if(!S27B1.on)return;const t0=performance.now(),W2=W*2,H2=H*2,T=TS*2,q=bgHD.getContext("2d"),im=q.getImageData(0,0,W2,H2),d=im.data,N=COLS*ROWS;
+  /* which tiles are solid: 1 wall / hull, 2 prop, 3 the open tile right above a prop (tall props lean 4 px into it) */
+  const kd=new Uint8Array(N),wl=(c,r)=>c>=0&&r>=0&&c<COLS&&r<ROWS&&(G[r*COLS+c]===1||G[r*COLS+c]===7);
+  for(let k=0;k<N;k++){const v=G[k];if(v===1||v===7)kd[k]=1;else if(v&&BLK[k])kd[k]=2}
+  try{if(W7.on){const M=MOD["house-bl3nd"];for(let a=0;a<7;a++)for(let b=-1;b<4;b++){const k=K(M.x+W7C[0]+a,M.ty+W7C[1]+b);if(kd[k]!==1)kd[k]=0}}}catch(e){}
+  for(let k=COLS;k<N;k++)if(kd[k]===2&&!kd[k-COLS]&&G[k-COLS])kd[k-COLS]=3;
+  /* normals per solid tile (2x px): nx, ny as Float32, nz follows */
+  let ns=0;const slot=new Int32Array(N).fill(-1);for(let k=0;k<N;k++)if(kd[k])slot[k]=ns++;
+  const tiles=[],nx=new Float32Array(ns*256),ny=new Float32Array(ns*256),lum=new Float32Array(20*20),h=new Float32Array(18*18);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=r*COLS+c,kk=kd[k];if(!kk)continue;const X=c*T,Y=r*T;let any=0;
+    if(kk===1){/* wall: rounded 4 px bevel wherever the neighbour tile is open */
+      const u=!wl(c,r-1),dn=!wl(c,r+1),l=!wl(c-1,r),rt=!wl(c+1,r),ul=!wl(c-1,r-1),ur=!wl(c+1,r-1),dl=!wl(c-1,r+1),dr=!wl(c+1,r+1);if(!(u||dn||l||rt||ul||ur||dl||dr))continue;
+      const B=5,e=i=>i<B?(B-i)/B:0;
+      for(let y=0;y<T;y++)for(let x=0;x<T;x++){const eu=e(y),ed=e(T-1-y),el=e(x),er=e(T-1-x);let gx=0,gy=0;
+        if(l)gx-=el;if(rt)gx+=er;if(u)gy-=eu;if(dn)gy+=ed;
+        if(ul&&!u&&!l){const m=Math.min(el,eu);gx-=m*.7;gy-=m*.7}if(ur&&!u&&!rt){const m=Math.min(er,eu);gx+=m*.7;gy-=m*.7}if(dl&&!dn&&!l){const m=Math.min(el,ed);gx-=m*.7;gy+=m*.7}if(dr&&!dn&&!rt){const m=Math.min(er,ed);gx+=m*.7;gy+=m*.7}
+        if(gx||gy){const o=slot[k]*256+y*T+x;nx[o]=gx*1.1;ny[o]=gy*1.1;any=1}}}
+    else{/* prop: height = brightness of its own art, 3x3 smoothed, slope capped so screens and lettering stay readable */
+      for(let y=0;y<20;y++){const yy=Math.max(0,Math.min(H2-1,Y+y-2))*W2;for(let x=0;x<20;x++){const i=(yy+Math.max(0,Math.min(W2-1,X+x-2)))*4;lum[y*20+x]=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)*(d[i+3]/255)}}
+      for(let y=0;y<18;y++)for(let x=0;x<18;x++){const o=y*20+x;h[y*18+x]=(lum[o]+lum[o+1]*2+lum[o+2]+lum[o+20]*2+lum[o+21]*4+lum[o+22]*2+lum[o+40]+lum[o+41]*2+lum[o+42])/16}
+      for(let y=kk===3?T/2:0;y<T;y++)for(let x=0;x<T;x++){const o=(y+1)*18+x+1,gx=(h[o-1]-h[o+1])*.028,gy=(h[o-18]-h[o+18])*.028;if(Math.abs(gx)+Math.abs(gy)<.12)continue;const j=slot[k]*256+y*T+x;nx[j]=Math.max(-.8,Math.min(.8,gx));ny[j]=Math.max(-.8,Math.min(.8,gy));any=1}}
+    if(any)tiles.push(k)}
+  const nzI=new Float32Array(ns*256);for(let o=0;o<ns*256;o++)if(nx[o]||ny[o])nzI[o]=1/Math.sqrt(nx[o]*nx[o]+ny[o]*ny[o]+1);
+  const acc=new Float32Array(ns*256*4);
+  S27B1.t1=Math.round(performance.now()-t0);/* light every normal; each light reaches the pixels through its G03 visibility mask */
+  let tm=0;for(const l of s27b1Lights()){const tq=performance.now();const lx=l.p[0],ly=l.p[1],R=l.r,R2=R*R,rgb=[1,3,5].map(i=>parseInt(l.c.slice(i,i+2),16)/255);let M=null,md=null;try{M=g3Mask(l.src,l.R)}catch(e){}
+    if(M)md=M.c1.getContext("2d").getImageData(0,0,M.n,M.n).data;tm+=performance.now()-tq;S27B1.mask=Math.round(tm);S27B1.lights++;
+    for(let r=Math.max(0,Math.floor((ly-R)/TS));r<=Math.min(ROWS-1,Math.floor((ly+R)/TS));r++)for(let c=Math.max(0,Math.floor((lx-R)/TS));c<=Math.min(COLS-1,Math.floor((lx+R)/TS));c++){const k=r*COLS+c,s=slot[k];if(s<0)continue;
+      for(let y=0;y<T;y++){const py=r*TS+y*.5+.25,dy=ly-py;for(let x=0;x<T;x++){const o=s*256+y*T+x,iv=nzI[o];if(!iv)continue;const px=c*TS+x*.5+.25,dx=lx-px,dd=dx*dx+dy*dy;if(dd>=R2)continue;let vis=1;
+        if(md){const mx=(px-M.x)>>1,my=(py-M.y)>>1;if(mx<0||my<0||mx>=M.n||my>=M.n)continue;vis=md[(my*M.n+mx)*4+3]/255;if(!vis)continue}
+        const f=1-dd/R2,iL=1/Math.sqrt(dd+l.z*l.z),lz=l.z*iL,nl=(nx[o]*dx*iL+ny[o]*dy*iL+lz)*iv,s2=(Math.max(0,nl)-lz)*f*l.a*vis*2.4,j=o*4;
+        if(s2>0){acc[j]+=s2*rgb[0];acc[j+1]+=s2*rgb[1];acc[j+2]+=s2*rgb[2]}else acc[j+3]-=s2}}}}
+  S27B1.t2=Math.round(performance.now()-t0);/* bake: lit edges = own colour lifted + a little of the light's colour, shaded edges = own colour down (walls at most 38%, props 16% so small art stays readable) */
+  for(const k of tiles){const i=slot[k],X=(k%COLS)*T,Y=((k/COLS)|0)*T,wall=kd[k]===1,w=wall?1.35:.75,cap=wall?.38:.16;for(let y=0;y<T;y++)for(let x=0;x<T;x++){const j=(i*256+y*T+x)*4,a=acc[j],b=acc[j+1],c=acc[j+2],s=acc[j+3];if(!a&&!b&&!c&&!s)continue;
+      const p=((Y+y)*W2+X+x)*4;if(d[p+3]<200)continue;const dk=1-Math.min(cap,s*.6*w);S27B1.px++;
+      for(let n=0;n<3;n++){const e=Math.min(.75,acc[j+n]*w),v=d[p+n]*dk;d[p+n]=Math.min(255,v+(v*.9+46)*e*(1-v/330))}}}
+  q.putImageData(im,0,0);S27B1.ms=Math.round(performance.now()-t0)}
+window.__s27b1=S27B1;
+/* s27 b2 */
+const S27B2={on:!/[?&]nos27b2(&|=|$)/.test(location.search),pl:null,n:0,R:null,G:null,B:null,I:null,D:null,S:null,err:null,ms:0,fr:0};
+if(S27B2.on&&typeof fxWorld==="function"){const fw0=fxWorld;
+ function s27b2Hex(c){const m=/^#?([0-9a-f]{6})$/i.exec(c||"");if(!m)return[255,255,255];const v=parseInt(m[1],16);return[v>>16,(v>>8)&255,v&255]}
+ function s27b2Probe(k){/* light at tile k: summed colour, strength, side of the strongest light (-1 left,0 none,1 right) */
+  const PL=S27B2.pl,cx=(k%COLS)*TS+4,cy=((k/COLS)|0)*TS+4;let r=0,g=0,b=0,best=0,bd=0;
+  for(let i=0;i<PL.length;i++){const l=PL[i];if(l.sm)continue;const dx=l.p[0]-cx,dy=l.p[1]-cy,R=l.r*1.1;if(dx>R||dx<-R||dy>R||dy<-R)continue;const d=Math.sqrt(dx*dx+dy*dy);if(d>=R)continue;
+   const f=1-d/R,w=f*f*l.a,c=l.rgb||(l.rgb=s27b2Hex(l.c));r+=c[0]*w;g+=c[1]*w;b+=c[2]*w;if(w>best){best=w;bd=Math.abs(dx)<3?0:dx>0?1:-1}}
+  const m=Math.max(r,g,b,1),I=Math.min(1,best*1.6+Math.sqrt(r*r+g*g+b*b)/700);
+  S27B2.R[k]=Math.round(r/m*255);S27B2.G[k]=Math.round(g/m*255);S27B2.B[k]=Math.round(b/m*255);S27B2.I[k]=Math.round(I*255);S27B2.D[k]=bd+1;
+  S27B2.S[k]=I<.07?"":"rgb("+S27B2.R[k]+","+S27B2.G[k]+","+S27B2.B[k]+")";S27B2.n++}
+ fxWorld=function(g,t,dt,all){fw0(g,t,dt,all);
+  if(!S27B2.on||S27B2.err)return;
+  try{const t0=performance.now();if(typeof PXS==="number"&&PXS<1.5)return;const PL=FX.pl;if(!PL)return;
+   if(S27B2.pl!==PL){S27B2.pl=PL;const N=COLS*ROWS;S27B2.R=new Uint8Array(N);S27B2.G=new Uint8Array(N);S27B2.B=new Uint8Array(N);S27B2.I=new Uint8Array(N);S27B2.D=new Uint8Array(N);S27B2.S=new Array(N).fill(null);S27B2.n=0}
+   const ga=g.globalAlpha,gc=g.globalCompositeOperation;g.globalCompositeOperation="lighter";
+   for(let i=0;i<all.length;i++){const e=all[i];if(e.state==="off")continue;
+    const ex=Math.round(e.x),ey=Math.round(e.y),k=((ey/TS)|0)*COLS+((ex/TS)|0);if(k<0||k>=S27B2.I.length)continue;
+    if(S27B2.S[k]===null)s27b2Probe(k);const sc=S27B2.S[k];if(!sc)continue;const I=S27B2.I[k]/255;
+    g.fillStyle=sc;g.globalAlpha=Math.min(.34,.1+I*.3);g.fillRect(ex-3,ey,7,2);g.globalAlpha=Math.min(.2,.05+I*.17);g.fillRect(ex-4,ey-1,9,1);g.fillRect(ex-2,ey+2,5,1);
+    const d=S27B2.D[k]-1;if(d&&I>.18){g.globalAlpha=Math.min(.42,I*.45);g.fillRect(d>0?ex+3:ex-4,ey-11,1,7)}}
+   g.globalAlpha=ga;g.globalCompositeOperation=gc;S27B2.ms+=performance.now()-t0;S27B2.fr++}
+  catch(e){S27B2.err=String(e&&e.message||e)}};
+}
+window.__s27b2=S27B2;
+/* s27 b4 */
+/* s27 b4 room soundscapes (Dec 27, G19): opt-in, muted by default, follows jukebox mute. ?nos27b4 removes it. Pure WebAudio, no network. */
+const S27B4={on:false,ok:!/[?&]nos27b4(&|=|$)/.test(location.search),g:null,src:null,tm:0,btn:null,nb:null};
+function s27b4Noise(a){if(S27B4.nb&&S27B4.nb.sampleRate===a.sampleRate)return S27B4.nb;const n=a.sampleRate*2,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}S27B4.nb=b;return b}
+function s27b4Build(a){
+ const g=a.createGain();g.gain.value=0;g.connect(a.destination);const src=[];
+ const mk=(room,R,vol,fn)=>{const o=a.createGain();o.gain.value=0;const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=300;lp.connect(o);o.connect(g);fn(lp);src.push({room,R,vol,o,lp})};
+ const noise=(to,type,f,q)=>{const n=a.createBufferSource();n.buffer=s27b4Noise(a);n.loop=true;let t=n;if(type){const b=a.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;n.connect(b);t=b}t.connect(to);n.start(0)};
+ const osc=(to,ty,f,v)=>{const o=a.createOscillator();o.type=ty;o.frequency.value=f;const x=a.createGain();x.gain.value=v;o.connect(x);x.connect(to);o.start(0)};
+ mk("engine",30,.9,lp=>{osc(lp,"sine",55,.5);osc(lp,"sawtooth",55.6,.05);osc(lp,"sine",110,.12);noise(lp,"lowpass",260)});
+ mk("trib3",26,.5,lp=>{osc(lp,"sine",82,.22);osc(lp,"sine",123.5,.1)});
+ mk("lounge",24,.5,lp=>{osc(lp,"triangle",220,.1);osc(lp,"triangle",277,.07);osc(lp,"triangle",330,.05);noise(lp,"lowpass",300)});
+ mk("archive",22,.35,lp=>{noise(lp,"highpass",900,.5)});
+ mk("war",22,.4,lp=>{noise(lp,"bandpass",520,.8)});
+ S27B4.g=g;S27B4.src=src;S27B4.ctx=a}
+function s27b4Tick(){
+ const S=S27B4,a=S.ctx;if(!S.on||!a||!S.src)return;
+ const mute=document.hidden||(typeof JB!=="undefined"&&JB.vol<=0.001);
+ const t=a.currentTime;S.g.gain.setTargetAtTime(mute?0:.22,t,.4);
+ const px=ME.x/TS,py=ME.y/TS;
+ for(const s of S.src){const c=CORE.find(x=>x[0]===s.room);if(!c){s.o.gain.setTargetAtTime(0,t,.3);continue}
+  const d=Math.hypot(px-c[4][0],py-c[4][1]),k=Math.max(0,1-d/s.R);
+  s.o.gain.setTargetAtTime(k*k*s.vol,t,.5);s.lp.frequency.setTargetAtTime(d<8?2600:Math.max(260,2600-(d-8)*140),t,.5)}}
+function s27b4Set(on,persist){
+ const S=S27B4;if(!S.ok)return;
+ if(on){const a=actx();if(!a)return;if(!S.g||S.ctx!==a)s27b4Build(a);S.on=true;clearInterval(S.tm);S.tm=setInterval(s27b4Tick,250);s27b4Tick()}
+ else{S.on=false;clearInterval(S.tm);if(S.g&&S.ctx)S.g.gain.setTargetAtTime(0,S.ctx.currentTime,.15)}
+ if(persist){try{localStorage.setItem("s27b4",on?"1":"0")}catch(e){}}
+ if(S.btn){S.btn.setAttribute("aria-pressed",String(on));S.btn.textContent=on?"🔊 Room sound: on":"🔇 Room sound: off"}}
+setTimeout(()=>{try{
+ if(!S27B4.ok)return;window.__s27b4={S:S27B4,tick:s27b4Tick,set:s27b4Set,get ME(){return ME},CORE,TS,get JB(){return JB}};const row=document.querySelector("#jbm .ctl");if(!row)return;
+ const b=document.createElement("button");b.type="button";b.className="btn";b.id="s27b4btn";b.style.cssText="min-height:44px;min-width:44px;font-size:14px";
+ b.title="Room sounds: engine hum, lounge music and archive hush. Quieter as you walk away. Off by default. Silent when the jukebox is muted.";b.setAttribute("aria-label","Room sound");
+ b.setAttribute("aria-pressed","false");b.textContent="🔇 Room sound: off";b.onclick=()=>s27b4Set(!S27B4.on,true);row.appendChild(b);S27B4.btn=b;
+}catch(e){}},0);
+/* s27 b8 */
+const S27B8={on:!/[?&]nos27b8(&|=|$)/.test(location.search),a:{},rc:null,col:{"trib3.lead":"#7ff0ff",need:"#ffc547"}};
+if(S27B8.on){
+ {const c=document.createElement("style");c.textContent=".nt.approval{box-shadow:0 0 0 2px #ffc547}";document.head.appendChild(c)}
+ const o=fxWorld;
+ const ring=(g,ex,ey,c)=>{const q=(y,x0,w)=>g.fillRect(ex+x0,y,w,1);
+  g.fillStyle="rgba(6,8,14,.85)";q(ey+1,-4,9);q(ey+2,-7,3);q(ey+2,5,3);q(ey+3,-8,2);q(ey+3,6,2);q(ey+4,-7,3);q(ey+4,5,3);q(ey+5,-4,9);
+  g.fillStyle=c;q(ey,-4,9);q(ey+1,-6,2);q(ey+1,5,2);q(ey+2,-7,1);q(ey+2,6,1);q(ey+3,-6,2);q(ey+3,5,2);q(ey+4,-4,9)};
+ fxWorld=function(g,t,dt,all){o(g,t,dt,all);
+  if(typeof W8!=="undefined"&&W8.v)return;
+  try{
+   if(!S27B8.rc){S27B8.rc=VEN.map(v=>{const M=MOD[v];return {v,x:M.x*TS,y:Math.min(M.ty,M.ly)*TS,w:15*TS,h:(17+(M.top?DT:DB))*TS}})}
+   const need={};let pop=null;
+   for(let i=0;i<all.length;i++){const e=all[i];if(e.state==="approval"){need[String(e.id).split(".")[0]]=1;(pop||(pop=[])).push(e)}else if(e.id==="trib3.lead"&&e.state!=="off")(pop||(pop=[])).push(e)}
+   const hw=VW/2/cam.z+8,hh=VH/2/cam.z+8,follow=cam.mode==="follow",k=reduce?1:Math.min(1,dt/450);
+   for(let i=0;i<S27B8.rc.length;i++){const R=S27B8.rc[i],v=R.v;
+    let tg=0;if(follow&&on(v)&&!need[v]&&S.sel!==v){const dx=Math.max(R.x-ME.x,0,ME.x-(R.x+R.w)),dy=Math.max(R.y-ME.y,0,ME.y-(R.y+R.h));if(dx*dx+dy*dy>2304)tg=0}
+    let a=S27B8.a[v]||0;a+=(tg-a)*k;if(Math.abs(tg-a)<.004)a=tg;S27B8.a[v]=a;
+    if(a>0&&R.x<cam.x+hw&&R.x+R.w>cam.x-hw&&R.y<cam.y+hh&&R.y+R.h>cam.y-hh){g.fillStyle="rgba(6,10,22,"+a.toFixed(3)+")";g.fillRect(R.x,R.y,R.w,R.h)}}
+   if(pop)for(let i=0;i<pop.length;i++){const e=pop[i];ring(g,Math.round(e.x),Math.round(e.y),e.state==="approval"?S27B8.col.need:S27B8.col["trib3.lead"])}
+  }catch(er){}}
+}
+/* s27 b9 */const S27B9TM=/[?&]nos27b9(&|=|$)/.test(location.search)?"":"vec3 s9v=normalize(C-wp);float s9f=pow(1.-clamp(abs(s9v.z),0.,1.),3.);c+=vec3(.25,.5,.9)*s9f*.2*step(-.5,wp.z)*(1.-clamp((d-900.)/2600.,0.,1.));vec3 s9a=c*.92;c=mix(c,clamp((s9a*(2.51*s9a+.03))/(s9a*(2.43*s9a+.59)+.14),0.,1.),.6);";
+/* s27 b12 */
+(function(){if(/[?&]nos27b12(&|=|$)/.test(location.search))return;try{
+ const S27B12CSS="html body .rd-p,html body .rd-s em,html body .tk3 .sv,html body .tk3 .nw,html body #gns.gsc li i,html body #w20 .lcd .f{font-size:12px}"
+  +"html body .tk3 .tks{font-size:12px}html body #gns.gsc h2{font-size:12px}@media(max-width:760px){html body #gns.gsc .gsk,html body #gns.gsc .gss{font-size:12px}}";
+ const st=document.createElement("style");st.id="s27b12";st.textContent=S27B12CSS;document.head.appendChild(st);
+}catch(e){}})();
+/* s27 b6 */const S27B6_OFF=/[?&]nos27b6(&|=|$)/.test(location.search);function S27B6(){return !S27B6_OFF&&typeof CALM!=="undefined"&&CALM.on===true}
+/* s27 b10 */
+/* Glow-row fix (Dec 27): the nucleus / archive / war / lounge-arcade / engine practical lights and the war-room window shafts were placed in unshifted rows, 7 rows (CY) above the rooms they light. Shifted here, same as fxLights()/fx motes. Baked in fxBuild, 0 per-frame. Flag ?nos27b10 */
+const S27B10={on:!/[?&]nos27b10(&|=|$)/.test(location.search)};
+function S27B10C(c,r){return[c*TS,(r+(S27B10.on?CY:0))*TS]}
 const JOY={on:false,dirs:[],run:false};let RUNKEY=false;
 /* z16 timegrade */
 (function(){if(/[?&]nograde(&|=|$)/.test(location.search))return;try{
@@ -14814,7 +14992,7 @@ window.__w3={rows:()=>ROWS.map(r=>({id:r.id,g:r.g,t:r.t,a:avail(r)})),open,close
 
 /* ================= boot ================= */
 {const l=document.getElementById("logo").getContext("2d");l.fillStyle="#ff6a4d";l.fillRect(1,4,8,3);l.fillRect(3,2,4,7);l.fillStyle="#ffc547";l.fillRect(9,5,2,1);l.fillStyle="#7ff0ff";l.fillRect(6,4,2,2)}
-paintBG();try{ccPaint();xmPaint()}catch(e){}paintHD();deriveStates();try{d2Bg()}catch(e){}try{u8Bg()}catch(e){U8.err=String(e)}try{b5Bg()}catch(e){}try{dr7Bg()}catch(e){DR7.err=String(e)}try{u6PoolsBg()}catch(e){}try{u5Bg()}catch(e){U5.err=String(e)}try{if(typeof b1Bg==="function")b1Bg()}catch(e){}try{if(typeof ar3Bg==="function")ar3Bg()}catch(e){}try{ar38Bg()}catch(e){}try{cabInit()}catch(e){}try{ar43Bg()}catch(e){}requestAnimationFrame(frame);renderAll();
+paintBG();try{ccPaint();xmPaint()}catch(e){}paintHD();deriveStates();try{d2Bg()}catch(e){}try{u8Bg()}catch(e){U8.err=String(e)}try{b5Bg()}catch(e){}try{dr7Bg()}catch(e){DR7.err=String(e)}try{u6PoolsBg()}catch(e){}try{u5Bg()}catch(e){U5.err=String(e)}try{if(typeof b1Bg==="function")b1Bg()}catch(e){}try{if(typeof ar3Bg==="function")ar3Bg()}catch(e){}try{ar38Bg()}catch(e){}try{cabInit()}catch(e){}try{ar43Bg()}catch(e){}try{s27b1Bg()}catch(e){S27B1.err=String(e)}requestAnimationFrame(frame);renderAll();
 function setMode(){const prev=S.mode;
   S.mode=!S.owner?"spectator":(S.lock&&SS.get("deck-unlocked")!==S.lock.hash)?"locked":"captain";
   ME.L=look(S.mode==="captain"?"captain":"guest");ME.tag.querySelector("span").textContent=S.mode==="captain"?"TRIB3":"You";
@@ -15130,7 +15308,7 @@ function playIntroGL(force){
    `precision highp float;uniform sampler2D T;uniform vec3 C;uniform float TM;varying vec2 vu;varying float vs;varying float ve;varying vec3 wp;void main(){vec3 c=texture2D(T,vu).rgb*vs;
     float nd=length(wp.xy-vec2(388.,252.));c+=vec3(.2,.85,1.)*exp(-nd*nd/2600.)*(.35+.15*sin(TM*2.5))*step(-.5,wp.z);
     if(ve>.5)c=mix(vec3(1.,.75,.35),vec3(.5,.9,1.),step(.5,fract(wp.x*.013)))*(.8+.2*sin(TM*4.+wp.y));
-    float d=length(wp-C);c=mix(c,vec3(.05,.04,.12),clamp((d-900.)/2600.,0.,.8));gl_FragColor=vec4(c,1.);}`);
+    float d=length(wp-C);c=mix(c,vec3(.05,.04,.12),clamp((d-900.)/2600.,0.,.8));${S27B9TM}gl_FragColor=vec4(c,1.);}`);
   const shipTex=mkTex(bg,true,true);
   // ---------- sky ----------
   const P0=prog(`attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,.9999,1.);}`,`precision highp float;varying vec2 q;uniform vec3 F,R,U;uniform vec2 A;float h(vec2 x){return fract(sin(dot(x,vec2(12.9898,78.233)))*43758.5453);}
@@ -15710,7 +15888,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"6eecd5b",at:"2026-12-26T20:58:43Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"083ab2f",at:"2026-12-27T07:17:53Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
