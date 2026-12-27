@@ -920,7 +920,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 5f89f68</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build df6800b</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8379,7 +8379,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","5f89f68"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","df6800b"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -15889,7 +15889,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"5f89f68",at:"2026-12-27T17:09:53Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"df6800b",at:"2026-12-27T17:30:30Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -16102,8 +16102,8 @@ const EDD=/*EDDATA*/{"clips":[{"id":"1075-aerial-grey-a","prop":"1075","sec":8.0
 const ED={sel:new Set(),prop:"all",where:"cloud",tab:"line",out:null};
 function edBrandFor(){const ps=new Set([...ED.sel].map(i=>(EDD.clips.find(c=>c.id===i)||{}).prop));return ps.size===1?[...ps][0]:null}
 function edTab(t){ED.tab=t;const ed=t==="ed";["mlstat","mldz","mlfac","mljobs"].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display=ed?"none":""});
- document.getElementById("edp").hidden=!ed;document.querySelectorAll("#edtabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));if(ed)edRender()}
-function edInit(){if(!EDON)return;const w=document.querySelector("#mlm .mlw");if(!w||document.getElementById("edtabs"))return;
+ document.getElementById("edp").hidden=!ed;document.querySelectorAll("#edtabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));if(ed){edRender();edPoll()}}
+function edInit(){if(!EDON||window.TRIB3_GUEST||window.TRIB3_TEAM)return;const w=document.querySelector("#mlm .mlw");if(!w||document.getElementById("edtabs"))return;
  const tb=document.createElement("div");tb.className="edtabs";tb.id="edtabs";tb.setAttribute("role","tablist");
  tb.innerHTML='<button type="button" role="tab" data-t="line" aria-selected="true">Line</button><button type="button" role="tab" data-t="ed" aria-selected="false">Editor</button>';
  const pn=document.createElement("div");pn.className="edp";pn.id="edp";pn.hidden=true;w.insertBefore(tb,w.firstChild);w.appendChild(pn);
@@ -16119,7 +16119,29 @@ function edGo(){const j=edJob(),tot=j.clips.reduce((n,i)=>n+((EDD.clips.find(c=>
  if(!j.clips.length)return edMsg("Pick at least one clip first.");
  if(!bp||(brp&&brp!==bp))return edMsg("Clips and brand do not match: pick clips from one building and the matching brand, so the tagline is right.");
  ED.out={j,tot,line:"Run edit job: "+JSON.stringify(j)};try{const q=JSON.parse(localStorage.getItem("ed-queue")||"[]");q.unshift({...j,at:Date.now()});localStorage.setItem("ed-queue",JSON.stringify(q.slice(0,20)))}catch(_){}
- edRender();if(ED.where==="mac"){edCopy();window.open("http://localhost:7780","_blank","noopener")}}
+ ED.sub=null;edRender();if(ED.where==="mac"){edCopy();window.open("http://localhost:7780","_blank","noopener")}else edSubmit(j)}
+/*z49 cloud*/
+const EDQ_DS="43a8aa53-76aa-8196-9315-000b0298740f",EDUUID=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
+function edKeep(id,v){try{const q=JSON.parse(localStorage.getItem("ed-sub")||"{}");if(v)q[id]=v;localStorage.setItem("ed-sub",JSON.stringify(q))}catch(_){}}
+function edCap(){return !(window.TRIB3_GUEST||window.TRIB3_TEAM)&&typeof S!=="undefined"&&S&&S.mode==="captain"}
+async function edSubmit(j){if(!edCap()){ED.sub={st:"nocap"};return edRender()}ED.sub={st:"send"};edRender();
+ if(typeof mcp==="undefined"||!mcp||typeof notionCall!=="function"){ED.sub={st:"paste"};return edRender()}
+ try{const r=await notionCall("notion-create-pages",{parent:{type:"data_source_id",data_source_id:EDQ_DS},allow_async:false,pages:[{properties:{Task:"Edit job "+j.id+": "+j.clips.length+" clips, "+j.style+", "+j.brand+", "+j.len+"s",Status:"Open",Kind:"Captain chat",Applied:"__NO__",Agent:"ship-editor","Agent Name":"Ship editor",Venture:"trib3",Desk:"General",Priority:1,"Created By":"captain","date:Queued:start":new Date().toISOString(),"date:Queued:is_datetime":1},content:"## Edit job\nSubmitted from the ship Editor tab. The Ship edit poller renders it with the cloud worker. Nothing is posted or sent.\n\n```json\n"+JSON.stringify(j)+"\n```\n"}]});
+  const t=typeof r==="string"?r:JSON.stringify(r),m=t.match(EDUUID);if(!m)throw new Error("Notion did not return a row id");
+  ED.sub={st:"queued",pid:m[0],at:Date.now(),status:"Open"};edKeep(j.id,{pid:m[0],at:Date.now()})}catch(e){ED.sub={st:"err",msg:String(e&&e.message||e).slice(0,140)}}
+ edRender()}
+async function edPoll(){const s=ED.sub;if(!s||s.st!=="queued"||s.status==="Done"||s.status==="Needs TRIB3"||typeof mcp==="undefined"||!mcp)return;
+ try{const r=await notionCall("notion-fetch",{id:s.pid}),t=typeof r==="string"?r:JSON.stringify(r),m=t.match(/Status\\?["']?\s*[:=]\s*\\?["']?(Open|Working|Done|Needs TRIB3)/);
+  if(m){s.status=m[1];const o=t.match(/Output\\?["']?\s*[:=]\s*\\?["']([^"\\]{3,220})/);if(o)s.out=o[1]}s.last=Date.now()}catch(e){s.last=Date.now()}
+ if(ED.tab==="ed")edRender()}
+setInterval(()=>{if(EDON&&ED.tab==="ed")edPoll()},45000);
+function edSubHtml(){const s=ED.sub;if(!s)return"";
+ if(s.st==="nocap")return'<small>Only the captain can queue a cloud edit. Nothing was sent.</small>';
+ if(s.st==="send")return'<small>Sending the job to the queue...</small>';
+ if(s.st==="paste")return'<small>This view has no Notion link, so nothing was queued. Paste the job line in the Media thread, or open the ship from Claude (artifact) to queue it by itself.</small>';
+ if(s.st==="err")return'<div class="edwarn" role="alert">Could not queue it: '+esc(s.msg)+'. Paste the job line in the Media thread instead.</div>';
+ const lab={Open:"Waiting for pickup",Working:"Rendering now","Needs TRIB3":"Needs you",Done:"Ready"}[s.status]||"Queued",mins=Math.max(0,Math.round((Date.now()-s.at)/60000));
+ return'<div class="mltag '+(s.status==="Done"?"ok":s.status==="Needs TRIB3"?"bad":"run")+'" style="display:inline-block">'+esc(lab)+'</div><small>'+(s.status==="Done"?"Finished. The preview was posted in the Ship edit thread."+(s.out?" "+esc(s.out):""):s.status==="Working"?"Rendering takes about 3 minutes for 15 seconds.":"Queued "+mins+" min ago. A check runs once an hour (at :17 past), 8 AM to 10 PM Detroit, so pickup can take up to an hour, then about 3 minutes to render. Outside those hours it waits until 8 AM.")+'</small>'}
 function edMsg(t){ED.out={err:t};edRender()}
 function edCopy(){const t=ED.out&&ED.out.line;if(!t)return;const done=()=>{ED.copied=true;edRender()};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{});else{const x=document.getElementById("edtxt");if(x){x.select();try{document.execCommand("copy");done()}catch(_){}}}}
@@ -16136,7 +16158,7 @@ function edRender(){const pn=document.getElementById("edp");if(!pn)return;const 
  h+='<button type="button" class="btn edgo" data-a="go">'+(ED.where==="mac"?"Copy brief and open Mac drop zone":"Queue cloud edit")+'</button>';
  if(o.err)h+='<div class="edwarn" role="alert">'+esc(o.err)+'</div>';
  if(o.j){h+='<div class="edcard" aria-live="polite"><b>'+(ED.where==="mac"?"Brief ready":"Cloud edit queued on this device")+': '+esc(o.j.id)+'</b><small>'+o.j.clips.length+' clips, '+Math.round(o.tot)+'s of footage, '+esc(o.j.style)+', '+esc(o.j.brand)+', '+o.j.len+'s.'+(o.tot<o.j.len*.8?" Short footage: shots may repeat.":"")+'</small>'
-  +(ED.where==="mac"?'<small>Brief copied. Drop the same clips in the Mac drop zone, paste the brief when asked.</small>':'<small>Cloud edits start when Claude picks the job up: paste this line in the Media thread (or say "run my edit"). There is no automatic pickup yet.</small>')
+  +(ED.where==="mac"?'<small>Brief copied. Drop the same clips in the Mac drop zone, paste the brief when asked.</small>':edSubHtml())
   +'<textarea id="edtxt" readonly aria-label="Job line">'+esc(o.line)+'</textarea><button type="button" class="btn sm" data-a="copy" style="min-height:44px">'+(ED.copied?"Copied":"Copy job line")+'</button><small>Nothing is posted or sent. Finished reels wait for your approval.</small></div>'}
  const J=EDD.jobs||[];h+='<div><h4>Recent edits</h4>'+(J.length?J.map(j=>'<div class="mlrow"><b>'+esc(j.id)+'</b><span class="mltag '+(j.status==="ready"?"ok":j.status==="failed"?"bad":"run")+'">'+esc(j.status)+(j.quality?" · "+esc(j.quality):"")+'</span><small>'+esc(j.style||"")+" · "+esc(j.brand||"")+" · "+(j.clips||0)+' clips'+(j.secs?" · "+j.secs+"s render":"")+'</small></div>').join(""):'<small>No cloud edits yet.</small>')+'<small>List refreshes with each ship release.</small></div>';
  pn.innerHTML=h;ED.copied=false}
