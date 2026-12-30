@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 4c3039d</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 830d605</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8380,7 +8380,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","4c3039d"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","830d605"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -15140,6 +15140,7 @@ const ROWS=[
  {id:"dm",g:"Sell",i:"💬",t:"DM Hub",s:"Copy the drafted message, then send by hand",k:"dm direct message outreach hub instagram",el:"dmhubbtn",run:clk("dmhubbtn")},
  {id:"insta",g:"Sell",i:"📷",t:"Trib3 EXP on Instagram",s:"Open the account",k:"instagram social exp",run:()=>openInsta()},
  /* Make */
+ {id:"studio",g:"Make",i:"🎬",t:"Studio video editor",s:"Cut a video by tapping or asking",k:"video editor studio edit reel cut clip trim",el:"stbtn",run:clk("stbtn")},
  {id:"media",g:"Make",i:"🎞️",t:"Media assembly line",s:"Clips in, reels out for review",k:"media video reel clip line",el:"mlbtn",run:clk("mlbtn")},
  {id:"ideas",g:"Make",i:"💡",t:"Idea Translator",s:"Say it messy, get a build spec",k:"ideas idea machine spark translator",el:"idbtn",run:clk("idbtn")},
  {id:"library",g:"Make",i:"📚",t:"Library",s:"77 Commandments bookshelf and reader",k:"library book books 77 commandments read shelf",when:()=>typeof bookOk==="function"&&bookOk(),run:()=>bkOpenLib()},
@@ -16167,7 +16168,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"4c3039d",at:"2026-12-30T18:10:10Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"830d605",at:"2026-12-30T18:12:32Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -16468,12 +16469,21 @@ function uxRender(){const pn=document.getElementById("edp");if(!pn)return;const 
   +'<button type="button" class="btn edgo" data-a="go" data-k="go">'+(mac?"Copy brief and open Mac drop zone":o.j&&ED.sub&&ED.sub.st==="queued"?"Queued. Queue it again":"Make it: queue cloud edit")+'</button></div>';
  const sc=pn.parentNode,sy=sc.scrollTop;pn.innerHTML=h;ED.copied=false;if(sc.scrollTop!==sy)sc.scrollTop=sy;if(fk){const f=pn.querySelector('[data-k="'+String(fk).replace(/["\\]/g,"")+'"]')||document.getElementById(fk);if(f&&!f.disabled)try{f.focus({preventScroll:true})}catch(_){}}}
 /*z51 ed2*/
-const ED2ON=(function(){try{if(/[?&]noed2(&|=|$)/.test(location.search)){localStorage.removeItem("ed2");return false}if(/[?&]ed2(&|=|$)/.test(location.search))localStorage.setItem("ed2","1");return localStorage.getItem("ed2")==="1"}catch(_){return /[?&]ed2(&|=|$)/.test(location.search)}})();
+const ED2ON=(function(){try{if(/[?&]noed2(&|=|$)/.test(location.search)){localStorage.setItem("noed2","1");return false}if(/[?&]ed2(&|=|$)/.test(location.search))localStorage.removeItem("noed2");return localStorage.getItem("noed2")!=="1"}catch(_){return !/[?&]noed2(&|=|$)/.test(location.search)}})();
 function ed2Open(){if(!edCap())return;const t=document.getElementById("ed2doc");if(!t||document.getElementById("ed2ov"))return;let h;try{h=JSON.parse(t.textContent)}catch(_){return}
  const ov=document.createElement("div");ov.id="ed2ov";ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#0b0d12;display:flex;flex-direction:column";
- const x=document.createElement("button");x.type="button";x.textContent="Close editor";x.style.cssText="flex:0 0 auto;min-height:44px;margin:env(safe-area-inset-top) 0 0;background:#1b2030;color:#fff;border:0;border-bottom:1px solid #2c3550;font:600 15px -apple-system,system-ui,sans-serif";x.onclick=()=>ov.remove();
+ const x=document.createElement("button");x.type="button";x.textContent="← Back to the ship";x.style.cssText="flex:0 0 auto;min-height:44px;margin:env(safe-area-inset-top) 0 0;background:#1b2030;color:#fff;border:0;border-bottom:1px solid #2c3550;font:600 15px -apple-system,system-ui,sans-serif";x.onclick=()=>ov.remove();
  const fr=document.createElement("iframe");fr.setAttribute("sandbox","allow-scripts allow-same-origin allow-downloads allow-modals");fr.setAttribute("allow","autoplay");fr.style.cssText="flex:1 1 auto;border:0;width:100%;background:#0b0d12";fr.srcdoc=h;ov.append(x,fr);document.body.append(ov)}
-(function(){const o=edRender;edRender=function(){const r=o.apply(this,arguments);try{if(ED2ON&&edCap()){const pn=document.getElementById("edp");if(pn&&!pn.querySelector("#ed2go")){const b=document.createElement("button");b.type="button";b.id="ed2go";b.className="btn";b.textContent="Open phone editor (beta)";b.style.cssText="display:block;width:100%;min-height:44px;margin:0 0 10px";b.onclick=ed2Open;pn.insertBefore(b,pn.firstChild)}}}catch(_){}return r}})();
+(function(){const o=edRender;edRender=function(){const r=o.apply(this,arguments);try{if(ED2ON&&edCap()){const pn=document.getElementById("edp");if(pn&&!pn.querySelector("#ed2go")){const b=document.createElement("button");b.type="button";b.id="ed2go";b.className="btn";b.textContent="Open Studio editor";b.style.cssText="display:block;width:100%;min-height:44px;margin:0 0 10px";b.onclick=ed2Open;pn.insertBefore(b,pn.firstChild)}}}catch(_){}return r}})();
+/*z63 studio*//*z63 ab0afeb583*/
+window.addEventListener("message",async e=>{const f=document.querySelector("#ed2ov iframe");if(!f||e.source!==f.contentWindow)return;const d=e.data;if(!d||d.type!=="ed3-ai"||typeof d.id!=="string")return;
+ const back=o=>{try{f.contentWindow&&f.contentWindow.postMessage(Object.assign({type:"ed3-ai-result",id:d.id},o),"*")}catch(_){}};
+ if(!edCap()||typeof sample==="undefined"||!sample||typeof d.prompt!=="string"||d.prompt.length>12000)return back({off:true});
+ try{back({result:await sample.json(d.prompt,{cache:false})})}catch(err){back({off:!!(err&&err.code==="not_granted")})}});
+(function(){if(window.TRIB3_GUEST||window.TRIB3_TEAM||!ED2ON)return;const ml=document.getElementById("mlbtn");
+ if(ml&&!document.getElementById("stbtn")){const b=document.createElement("button");b.type="button";b.className="btn sm";b.id="stbtn";b.title="Trib3 Studio: the video editor";b.setAttribute("aria-label","Open the video editor");b.innerHTML='🎬 <span class="bl">Studio</span>';
+  b.onclick=()=>{if(edCap())ed2Open();else if(typeof toast==="function")toast("Studio is captain only")};ml.parentNode.insertBefore(b,ml)}
+ const o=edTab;edTab=function(t){const r=o.apply(this,arguments);if(t==="ed"){try{ed2Open()}catch(_){}}return r}})();
 /*z52 ed2lib*//*z53 8c7ccc3877*/
 let ED2Q=null;
 function ed2Post(st,d){const f=document.querySelector("#ed2ov iframe");try{if(f&&f.contentWindow)f.contentWindow.postMessage(Object.assign({type:"ed2-status",state:st},d||{}),"*")}catch(_){}}
@@ -16752,7 +16762,7 @@ tk.onclick=()=>{const on=de.classList.toggle("tickon");try{localStorage.setItem(
 const slot=document.createElement("div");slot.id="m2slot";slot.className="m2slot";
 grp("Status",["mode","rbadge","gjb","bld","frc"]);
 grp("Crew",["stats"]);
-grp("Panels",["fnbtn","libbtn","shiftbtn","dmhubbtn","mlbtn","idbtn"]);
+grp("Panels",["stbtn","fnbtn","libbtn","shiftbtn","dmhubbtn","mlbtn","idbtn"]);
 const vg=grp("View",["v3btn","aplus",tk,"introbtn"]);vg.appendChild(slot);
 const x=document.createElement("button");x.type="button";x.className="btn sm";x.textContent="Close";x.onclick=()=>cl();pn.appendChild(x);x.style.marginTop="12px";
 hd.appendChild(mb);document.body.appendChild(pn);
@@ -16762,7 +16772,7 @@ function cl(){pn.hidden=true;mb.setAttribute("aria-expanded","false");mb.focus()
 mb.onclick=()=>pn.hidden?op():cl();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pn.hidden)cl()});
 document.addEventListener("click",e=>{if(pn.hidden)return;if(e.target.closest("#m2p,#m2b"))return;pn.hidden=true;mb.setAttribute("aria-expanded","false")});
-pn.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.id&&/^(fnbtn|libbtn|shiftbtn|dmhubbtn|mlbtn|idbtn|introbtn)$/.test(b.id))setTimeout(()=>{pn.hidden=true;mb.setAttribute("aria-expanded","false")},0)});
+pn.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.id&&/^(stbtn|fnbtn|libbtn|shiftbtn|dmhubbtn|mlbtn|idbtn|introbtn)$/.test(b.id))setTimeout(()=>{pn.hidden=true;mb.setAttribute("aria-expanded","false")},0)});
 })();
 
 /* w11 slim */
@@ -16804,7 +16814,7 @@ const mo=new MutationObserver(sync);[bld,rb].forEach(e=>e&&mo.observe(e,{childLi
 /* sheet rebuild */
 const take=ids=>ids.map(i=>typeof i==="string"?$(i):i).filter(Boolean);
 const mk=(tag,txt,fn,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(fn)e.onclick=fn;if(tag==="button")e.type="button";return e};
-const tk=$("m2tick"),A={tools:$("w3t"),fn:$("fnbtn"),lib:$("libbtn"),shift:$("shiftbtn"),dm:$("dmhubbtn"),ml:$("mlbtn"),id:$("idbtn"),v3:$("v3btn"),ap:$("aplus"),intro:$("introbtn"),stats:$("stats"),mode:$("mode"),gjb:$("gjb"),frc:$("frc"),cine:$("cineb"),snd:$("w4s"),vol:$("w4v"),bio:$("biome"),chat:$("chatb"),lgd:$("lgdb"),zoom:$("zoom"),more:$("w3more"),zb:$("v3zoom")};
+const tk=$("m2tick"),A={tools:$("w3t"),fn:$("fnbtn"),lib:$("libbtn"),shift:$("shiftbtn"),dm:$("dmhubbtn"),st:$("stbtn"),ml:$("mlbtn"),id:$("idbtn"),v3:$("v3btn"),ap:$("aplus"),intro:$("introbtn"),stats:$("stats"),mode:$("mode"),gjb:$("gjb"),frc:$("frc"),cine:$("cineb"),snd:$("w4s"),vol:$("w4v"),bio:$("biome"),chat:$("chatb"),lgd:$("lgdb"),zoom:$("zoom"),more:$("w3more"),zb:$("v3zoom")};
 pn.textContent="";pn.setAttribute("aria-label","Menu");
 const grp=(t,list,cls)=>{const L=take(list);if(!L.length)return null;const h=mk("h2",t),g=mk("div",null,null,"m2g"+(cls?" "+cls:""));g.id="m2g-"+t.toLowerCase().replace(/\W+/g,"");pn.appendChild(h);pn.appendChild(g);L.forEach(e=>g.appendChild(e));return g};
 /* views: 2D/3D, zoom slider, rotate, overview, biome */
@@ -16812,7 +16822,7 @@ const zl=mk("span","Zoom",null,"m2lb"),zr=document.createElement("input");zr.typ
 const zw=mk("div",null,null,"m2g");zw.style.cssText="width:100%;flex-wrap:nowrap";zw.appendChild(zl);zw.appendChild(zr);
 const rl=mk("button","⟲ Rotate",()=>{try{w8Turn(-1)}catch(e){}}),rr=mk("button","Rotate ⟳",()=>{try{w8Turn(1)}catch(e){}});rl.className=rr.className="btn sm";rl.id="m2rl";rr.id="m2rr";
 const vg=grp("Views",[A.v3,A.zoom,rl,rr,A.bio]);if(vg){vg.insertBefore(zw,vg.firstChild)}
-grp("Panels",[A.tools,A.fn,A.lib,A.shift,A.dm,A.ml,A.id,A.lgd,A.chat]);
+grp("Panels",[A.st,A.tools,A.fn,A.lib,A.shift,A.dm,A.ml,A.id,A.lgd,A.chat]);
 grp("Crew",[A.stats]);
 grp("Settings",[A.snd,A.vol,A.cine,A.ap,tk,A.intro]);
 const stg=grp("Status",[A.mode,rb,A.gjb,bld,A.frc]);
