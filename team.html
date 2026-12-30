@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 1b5177c</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 4c3039d</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8380,7 +8380,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","1b5177c"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","4c3039d"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -13816,7 +13816,33 @@ const label=a=>a.kind==="todo"?"checklist item "+a.text:a.kind==="report"?"page 
 function setAction(mid,aid,patch){if(RUN){if(patch.state==="skipped")rsend({type:"reject",id:aid});else if(patch.state==="pending")rsend({type:"approve",id:aid});return}patchTask(mid,m=>{const actions=(m.actions||[]).map(x=>x.id===aid?{...x,...patch}:x);return {actions,status:actions.some(x=>x.state==="pending"||x.state==="running")?"approval":"done"}})}
 
 /* ================= Jarvie ================= */
+/*z64 jvchat*/
+const JVC={t:0,until:0,busy:0,note:"",last:0,eta:""};
+const jvUrl=()=>{const u=String((REG.hub&&REG.hub.runner)||"").replace(/\/+$/,"");return /^https:\/\/[a-z0-9.-]+\.ts\.net$/.test(u)?u:""};
+const jvOn=()=>!RUN&&!window.TRIB3_GUEST&&!window.TRIB3_TEAM&&!/claude/.test(location.hostname)&&!/[?&]nojvchat(&|=|$)/.test(location.search)&&!!jvUrl()&&typeof offPass==="function"&&!!offPass();
+const jvHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function jvSign(body){const e=new TextEncoder(),h=await crypto.subtle.digest("SHA-256",e.encode("jarvie-chat|"+offPass())),k=await crypto.subtle.importKey("raw",h,{name:"HMAC",hash:"SHA-256"},false,["sign"]),t=Date.now();
+  return t+"."+jvHex(await crypto.subtle.sign("HMAC",k,e.encode(t+"."+body)))}
+async function jvCall(text){const body=text==null?"":JSON.stringify({text}),c=new AbortController(),to=setTimeout(()=>c.abort(),20000);
+  try{const r=await fetch(jvUrl()+"/api/jarvie",{method:body?"POST":"GET",body:body||undefined,headers:body?{"content-type":"application/json","x-jarvie":await jvSign(body)}:{"x-jarvie":await jvSign(body)},cache:"no-store",signal:c.signal});
+    let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||"Your Mac answered with an error ("+r.status+").");jvLog(d.log||[]);JVC.eta=d.eta||"";JVC.instant=!!d.instant;return d}
+  catch(e){throw e.name==="AbortError"||e instanceof TypeError?new Error("Can't reach your Mac right now. Try again, or use Talk to Jarvie now."):e}finally{clearTimeout(to)}}
+function jvLog(log){let nw=0,jr=0;log.forEach(m=>{const id="jv"+m.id;if(S.comms[id])return;S.comms[id]={id,t:+m.t||Date.now(),kind:"chat",role:m.role==="captain"?"captain":"jarvis",text:String(m.text||"")};nw++;if(m.role!=="captain"){jr++;JVC.last=Math.max(JVC.last,+m.t||0)}});
+  if(jr){if(JVC.seen&&S.tab!=="comms"){S.unread+=jr;renderBadge()}if(S.jbusy){S.jbusy=0;JVC.note=""}live("Jarvie replied")}JVC.seen=1;if(nw){schedule();renderFeed()}jvNote()}
+function jvNote(){const n=document.getElementById("jvn");if(n&&n.textContent!==JVC.note)n.textContent=JVC.note;const b=document.querySelector("#jf button.go");if(b)b.disabled=!!S.jbusy}
+async function jvSend(text){text=text.slice(0,2000);S.jbusy=1;JVC.note="Sending…";jvNote();
+  try{const d=await jvCall(text),answered=JVC.last&&(d.log||[]).slice(-1)[0]?.role!=="captain";
+    if(answered)JVC.note="";else if(d.how==="live"){S.jbusy=1;JVC.note="Jarvie is answering…";JVC.until=Date.now()+75000}
+    else{S.jbusy=0;JVC.note="Delivered. Jarvie answers here "+(d.eta||"soon")+". For an answer now, tap Talk to Jarvie now."}
+    if(answered)S.jbusy=0}
+  catch(e){S.jbusy=0;JVC.note="Not sent. "+e.message;const i=document.getElementById("ji");if(i&&!i.value)i.value=text}
+  jvNote();jvTick()}
+function jvTick(){clearTimeout(JVC.t);if(!jvOn())return;const w=S.jbusy&&Date.now()<JVC.until;if(S.jbusy&&JVC.until&&!w&&JVC.note==="Jarvie is answering…"){S.jbusy=0;JVC.note="Still working on it. The answer will show up here.";jvNote()}
+  JVC.t=setTimeout(async()=>{if(!document.hidden&&(w||S.tab==="comms"||!JVC.seen))try{await jvCall(null)}catch(e){}jvTick()},w?2500:JVC.seen?30000:4000)}
+setTimeout(jvTick,3000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.tab==="comms")jvTick()});
 async function askJarvis(text,shift=false){
+  if(jvOn()){if(shift)return;return jvSend(text)}
   if(RUN){if(shift)return;if(rsend({type:"jarvis",text:text.slice(0,2000)})){S.jbusy=1;pulse("trib3.lead","trib3.scribe");setTimeout(()=>{if(S.jbusy){S.jbusy=0;schedule()}},90000);schedule()}return}
   if(!shift){const id=uid();await put("comms",id,{id,t:Date.now(),kind:"chat",role:"captain",text:text.slice(0,2000)})}
   if(!sample){event("Jarvie needs Claude access in this view.",null,true);return}
@@ -14286,7 +14312,7 @@ function renderCompose(){const el=document.getElementById("compose");
   if(!can()){el.innerHTML=`<p class="note">${S.mode==="locked"?'Locked. <button class="btn sm" id="unl">Unlock</button>':"You're watching live. Only the captain can talk to Jarvie."}${!/claude/.test(location.hostname)&&!RUN&&S.mode!=="locked"?' <button class="btn sm go" id="jcon" type="button">Captain? Connect your Mac to talk to Jarvie</button>':""}</p>`;const jc=el.querySelector("#jcon");if(jc)jc.onclick=()=>document.getElementById("mode").click();return}
   if(el.querySelector("#jf")){el.querySelector("#jf button.go").disabled=!!S.jbusy;return}
   el.innerHTML=`${typeof tcQA==="function"?tcQA():""}<div class="chips">${["Morning briefing: what matters today?","What's blocked across the ship?","Swarm House Bl3nd and Trib3 Media on TAKEOFF promo","Get Acorp leads moving this week"].map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-   <form id="jf"><label class="sr" for="ji">Message Jarvie</label><textarea id="ji" placeholder="Tell Jarvie what you need…" maxlength="2000" required></textarea><button class="btn go">Send to Jarvie</button><div class="jnow"><a class="btn sm go" href="${esc(JCHAT())}" target="_blank" rel="noopener">💬 Talk to Jarvie now</a><span class="note">Opens the project chat for an instant answer. Here, status questions answer right away; other asks wait for Jarvie's hourly pass.</span></div>${sample?"":RUN?'<p class="note">Live through your Mac runner. Jarvie\'s Notion edits and outreach come back as approvals for you to tap.</p>':'<p class="note">Jarvie answers when this page runs on claude.ai or is connected to your Mac.</p>'}</form>`;
+   <form id="jf"><label class="sr" for="ji">Message Jarvie</label><textarea id="ji" placeholder="Tell Jarvie what you need…" maxlength="2000" required></textarea><button class="btn go">Send to Jarvie</button><div class="jnow"><a class="btn sm go" href="${esc(JCHAT())}" target="_blank" rel="noopener">💬 Talk to Jarvie now</a><span class="note">Opens the project chat, where Jarvie answers right away.</span></div>${sample?"":RUN?'<p class="note">Live through your Mac runner. Jarvie\'s Notion edits and outreach come back as approvals for you to tap.</p>':jvOn()?'<p class="note" id="jvn" role="status" aria-live="polite"></p>':'<p class="note">Jarvie answers when this page runs on claude.ai or is connected to your Mac.</p>'}</form>`;
   el.querySelector("#jf button.go").disabled=!!S.jbusy}
 function renderBadge(){const b=document.getElementById("cbadge");b.hidden=!S.unread;b.textContent=S.unread}
 let lastSig="";
@@ -16141,7 +16167,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"1b5177c",at:"2026-12-30T18:00:53Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"4c3039d",at:"2026-12-30T18:10:10Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
