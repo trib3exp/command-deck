@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build c4f4745</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build ce71b3d</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8380,7 +8380,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","c4f4745"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","ce71b3d"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -10956,9 +10956,9 @@ function w8Post(t,dt){
   if(W8.last){const d=Math.min(200,t-W8.last);W8.ema=W8.ema*.93+d*.07;W8.n++;
     if(!W8.force&&W8.n>40&&W8.ema>(FB.coarse?43:70)){W8.slow+=d;if(W8.slow>2500){if(!W8.low){W8.low=true;W8.slow=0;W8.ema=16;W8.n=0;const b=document.getElementById("v3q");if(b)b.textContent="LQ";try{live("3D set to low quality for speed.")}catch(e){}}else{w8Set(false,"3D view was too slow on this device, so the ship went back to 2D.");return}}}else W8.slow=Math.max(0,W8.slow-d)}
   W8.last=t;
-  if(Math.abs(W8.yawT-W8.yaw)>.0005)W8.yaw+=(W8.yawT-W8.yaw)*(reduce?1:.2);else W8.yaw=W8.yawT;
+  if(Math.abs(W8.yawT-W8.yaw)>.0005)W8.yaw+=(W8.yawT-W8.yaw)*(reduce?1:1-Math.exp(-dt/75));else W8.yaw=W8.yawT;
   W8.sampled=0;w8Floor(t);w8Space(dw,dh);
-  if(cam.mode!=="follow"){const c0=Math.abs(Math.cos(W8.yaw)),s0=Math.abs(Math.sin(W8.yaw)),ex=(W*c0+H*s0+16)*1.1,ey=(W*s0+H*c0+16)/.95*W8.Z,tg=Math.min(dw/ex,dh/ey)*(W8ZMIN<.5?W8.zm:Math.max(1,W8.zm));W8.psO=W8.psO?W8.psO+(tg-W8.psO)*(reduce?1:.15):tg}else W8.psO=0;
+  if(cam.mode!=="follow"){const c0=Math.abs(Math.cos(W8.yaw)),s0=Math.abs(Math.sin(W8.yaw)),ex=(W*c0+H*s0+16)*1.1,ey=(W*s0+H*c0+16)/.95*W8.Z,tg=Math.min(dw/ex,dh/ey)*(W8ZMIN<.5?W8.zm:Math.max(1,W8.zm));W8.psO=W8.psO?W8.psO+(tg-W8.psO)*(reduce?1:1-Math.exp(-dt/103)):tg}else W8.psO=0;
   const C=w8C(),PS=C.PS,cs=C.cs,sn=C.sn,M=W8.M,ax=M+cam.x,ay=M+cam.y,lod=PS<2.6;
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over";q.imageSmoothingEnabled=true;q.imageSmoothingQuality="low";
   q.drawImage(W8.spc,-dw*.2-W8.yaw*dw*.08,0);u6Stars3(q,dw,dh);
@@ -11142,7 +11142,7 @@ function wngA(q,C,dw,dh,t){if(!WNG.on)return;try{wngBuild();const PS=C.PS;q.save
 function wngB(q,C,dw,dh,t){if(!WNG.on)return;try{const PS=C.PS;for(let s=0;s<2;s++)if(wngNear(C,s)){wngPod(q,C,t,s,PS);wngFin(q,C,t,s,PS)}q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over"}catch(e){WNG.err=String(e)}}
 function frame(t){
   const dt=Math.min(50,t-last||16);fbTick(t,t-last);last=t;
-  const zt=zTarget();{const wz=W8ZMIN<.5&&W8.zm<.5;if(wz!==!!W8.wz){W8.wz=wz;const st0=document.getElementById("stage");if(st0)st0.classList.toggle("wz",wz)}}cam.z+=(zt-cam.z)*(reduce?1:0.12);if(Math.abs(cam.z-zt)<.004)cam.z=zt;
+  const zt=zTarget();{const wz=W8ZMIN<.5&&W8.zm<.5;if(wz!==!!W8.wz){W8.wz=wz;const st0=document.getElementById("stage");if(st0)st0.classList.toggle("wz",wz)}}cam.z+=(zt-cam.z)*(reduce?1:1-Math.exp(-dt/130));if(Math.abs(cam.z-zt)<.004)cam.z=zt;
   const TF=TOURF();let tx=cam.mode==="follow"?TF.x:W/2,ty=cam.mode==="follow"?TF.y:H/2;const hw=VW/2/cam.z,hh=VH/2/cam.z;
   tx=W<=hw*2?W/2:Math.max(hw,Math.min(W-hw,tx));ty=H<=hh*2?H/2:Math.max(hh,Math.min(H-hh,ty));
   w1Cam(tx,ty,dt,hw,hh);
@@ -11937,6 +11937,46 @@ if(KK6.on){const w0=w1Cam;w1Cam=function(tx,ty,dt,hw,hh){
   if(TOURON||reduce||!W1.fcam){KK6.has=0;KK6.lx=KK6.ly=KK6.sx=KK6.sy=0;return w0(tx,ty,dt,hw,hh)}
   if(cam.mode!=="follow"){KK6.has=0;KK6.lx=KK6.ly=KK6.sx=KK6.sy=0;return w0(tx,ty,dt,hw,hh)}
   try{if(!KK6.has){KK6.z=cam.z;KK6.has=1}KK6.zoom(dt);KK6.step(tx,ty,dt,hw,hh)}catch(e){KK6.on=false;return w0(tx,ty,dt,hw,hh)}}}
+/*z60 smoothzoom*/
+const Z60={on:!/[?&]nosmoothzoom(&|=|$)/.test(location.search)&&!!Element.prototype.animate,ms:520,n:0,pend:null,act:null,runs:0,err:"",
+ /* what the visible canvas shows now: scale in css px per world px, plus the 3D anchor and tilt factors */
+ view(){const w=cv.offsetWidth,h=cv.offsetHeight;if(W8.v){const C=w8C(),d=.01;return{x:cam.x,y:cam.y,k:C.PS*w/C.dw,w,ay:w8Y(.5,C.dh)/C.dh*h,fx:w8S(.5)*W8.Z,fy:(w8Y(.5+d,C.dh)-w8Y(.5-d,C.dh))/(2*d*C.dh),cs:C.cs,sn:C.sn}}
+  return{x:cam.x,y:cam.y,k:cam.z*w/VW,w,ay:h/2,fx:1,fy:1,cs:1,sn:0}},
+ snap(){const zt=zTarget();cam.z=zt;KK6.z=zt;KK6.has=0;KK6.lx=KK6.ly=KK6.sx=KK6.sy=0;W1.c.sx=W1.c.sy=W1.c.lx=W1.c.ly=W1.c.vcx=W1.c.vcy=0;W8.psO=0;
+  const f=cam.mode==="follow",hw=VW/2/zt,hh=VH/2/zt;cam.x=W<=hw*2?W/2:Math.max(hw,Math.min(W-hw,f?ME.x:W/2));cam.y=H<=hh*2?H/2:Math.max(hh,Math.min(H-hh,f?ME.y:H/2))},
+ begin(){const src=W8.v?W8.c:cv,b=document.createElement("canvas"),out=cam.mode!=="follow";b.width=src.width;b.height=src.height;b.setAttribute("aria-hidden","true");
+  b.style.cssText="position:absolute;pointer-events:none;image-rendering:auto;left:"+cv.offsetLeft+"px;top:"+cv.offsetTop+"px;width:"+cv.offsetWidth+"px;height:"+cv.offsetHeight+"px";
+  b.getContext("2d",{alpha:false}).drawImage(src,0,0);const a={b,src,out,v0:Z60.view(),an:[],rev:false,run:false};Z60.snap();return a},
+ /* called right after the new view was drawn in full, in the same task, so nothing flashes */
+ start(a){const v0=a.v0,v1=Z60.view(),N=24,lo=Math.min(v0.k,v1.k),hi=Math.max(v0.k,v1.k);if(!(lo>0)||hi/lo<1.08){a.b.width=1;return false}
+  const A=[],B=[],near=[],ik0=1/v0.k,ik1=1/v1.k,m=(v,c,k)=>{const q=k/v.k,dx=v.x-c[0],dy=v.y-c[1],rx=dx*v.cs+dy*v.sn,ry=-dx*v.sn+dy*v.cs;return"matrix("+q.toFixed(5)+",0,0,"+q.toFixed(5)+","+(rx*k*v.fx+v.w/2*(1-q)).toFixed(2)+","+(ry*k*v.fy+v.ay*(1-q)).toFixed(2)+")"};
+  for(let i=0;i<=N;i++){const u=i/N,e=u*u*(3-2*u),k=v0.k*Math.pow(v1.k/v0.k,e),r=(1/k-ik0)/(ik1-ik0),c=[v0.x+(v1.x-v0.x)*r,v0.y+(v1.y-v0.y)*r];
+   A.push({transform:m(v1,c,k),offset:u});B.push({transform:m(v0,c,k),offset:u});near.push({opacity:Math.max(0,Math.min(1,(k/hi-.4)/.45)),offset:u})}
+  /* the wide picture stays solid underneath; the close picture fades over it */
+  if(a.out)a.src.after(a.b);else a.src.before(a.b);
+  const o={duration:Z60.ms,easing:"linear",fill:"both"},st=(el,K)=>{K.forEach(x=>{x.transformOrigin="0 0"});el.style.transformOrigin="0 0";const n=el.animate(K.map(({transform,offset})=>({transform,offset})),o);a.an.push(n);return n};
+  const main=st(a.src,A);st(a.b,B);a.an.push((a.out?a.b:a.src).animate(near,o));a.an.push(tagsEl.animate([{opacity:0,offset:0},{opacity:0,offset:.7},{opacity:1,offset:1}],o));
+  a.run=true;Z60.runs++;Z60.act=a;main.onfinish=()=>{if(Z60.act!==a)return;if(a.rev){Z60.snap();a.fin=true}else Z60.clear()};
+  a.to=setTimeout(()=>{if(Z60.act===a)Z60.clear()},Z60.ms*2+1500);return true},
+ clear(){const a=Z60.act;Z60.act=null;if(!a)return;clearTimeout(a.to);for(const n of a.an)try{n.cancel()}catch(e){}a.src.style.transformOrigin="";a.b.remove();a.b.width=1},
+ stop(){Z60.pend=null;Z60.clear()}};
+if(Z60.on){
+ const s0=setCam;setCam=function(m){const was=cam.mode;s0(m);if(was===m)return;
+  try{const a=Z60.act;if(a){/* toggled back mid-zoom: play it backwards */a.rev=!a.rev;a.fin=false;for(const n of a.an)n.reverse();return}
+   if(Z60.pend){Z60.pend=null;return}
+   if(Z60.n<4||reduce||TOURON||INTRO.on||document.hidden)return;Z60.pend=1}catch(e){Z60.err=String(e)}};
+ const f0=frame;frame=function(t){Z60.n++;let a=null;
+  try{if(Z60.act&&TOURON)Z60.stop();
+   const c=Z60.act;
+   if(c&&c.fin){f0(t);Z60.clear();return}
+   /* hold the heavy whole-ship redraw while the browser zooms the pictures */
+   if(c&&(c.out||c.rev)){last=t;requestAnimationFrame(frame);return}
+   if(Z60.pend){Z60.pend=null;if(!TOURON)a=Z60.begin()}}catch(e){Z60.err=String(e);a=null;Z60.stop()}
+  f0(t);if(a)try{if(W8.v===(a.src!==cv))Z60.start(a)}catch(e){Z60.err=String(e);Z60.act=a;Z60.clear()}};
+ const v0=fitView;fitView=function(){const h=!!Z60.act;Z60.stop();const r=v0();if(h)try{Z60.snap()}catch(e){}return r};fitView.sc=v0.sc;
+ const w0=w8Set;w8Set=function(on,why){const h=!!Z60.act;Z60.stop();const r=w0(on,why);if(h)try{Z60.snap()}catch(e){}return r};
+}
+window.__z60=Z60;
 /* k7 footsteps (Dec 23 swarm4): opt-in footsteps + room ambience, WebAudio synth only. Works ONLY while the existing w4 sound toggle (#w4s) is on: with sound off there is no timer, no audio node and this code never calls actx() (it borrows the context w4 already made). Footstep tick on every 2nd step by floor type (metal corridor / carpet rooms / deck engine); quiet engine hum scaled by distance to the Engine room; lounge murmur by distance to the Lounge. Own master gain .15 x w4 volume, ducked while any modal/panel/tour/arcade is open. Replaces w4's own footstep puff while on (one call-site flag, window.K7OWN). Flag ?nok7 */
 const K7={on:!/[?&]nok7(&|=|$)/.test(location.search),iv:0,m:null,hum:null,mur:null,px:0,py:0,lastStep:0,n:0,dk:1,ex:0,ey:0,lx:0,ly:0,nb:null,cnt:0,
  live:new Set(),
@@ -15990,7 +16030,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"c4f4745",at:"2026-12-30T17:37:54Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"ce71b3d",at:"2026-12-30T17:53:40Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
