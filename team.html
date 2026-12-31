@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build eedd735</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 4d2e511</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8941,7 +8941,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","eedd735"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","4d2e511"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -16887,7 +16887,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"eedd735",at:"2026-12-31T01:05:16Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"4d2e511",at:"2026-12-31T01:09:59Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -17975,7 +17975,7 @@ const chLive=r=>r.s>=0&&r.s<4&&!r.park&&!r.dnc;
 function chScore(r){const why=[];let n=r.num!=null&&isFinite(r.num)?Math.min(100,Math.max(0,r.num)):({A:80,B:60,C:40,1:80,2:60,3:40}[r.tier]||50);why.push([Math.round(n),r.num!=null?"CRM score":r.tier?"Tier "+r.tier:"No score yet"]);
  const add=(d,t)=>{n+=d;why.push([d,t])},t=chToday(),v=chV(r.v);
  if(r.heat==="Hot")add(15,"Hot");if(r.s>=2&&r.s<4)add(10,"In conversation");if(r.email)add(4,"Has email");if(r.phone)add(4,"Has phone");
- if(!r.email&&!r.phone)add(-10,"No email or phone");if(r.due&&r.due<t&&chLive(r))add(-8,"Follow-up is overdue");if(chRot(r))add(-10,"No touch in over "+v.rot+" days");
+ if(!r.email&&!r.phone&&!r.has)add(-10,"No email or phone");if(r.due&&r.due<t&&chLive(r))add(-8,"Follow-up is overdue");if(chRot(r))add(-10,"No touch in over "+v.rot+" days");
  return {n:Math.round(Math.min(100,Math.max(0,n))),why}}
 function chRot(r){const v=chV(r.v);return chLive(r)&&r.s>=1&&!!r.touch&&chDays(r.touch,chToday())>v.rot&&!(r.due&&r.due>=chToday())}
 function chAction(r){if(r.dnc||r.s<0)return null;const t=chToday();
@@ -18013,7 +18013,7 @@ function chTabFind(){return `<input id="chq" type="search" placeholder="Name, pe
 function chFound(){const q=CH.q.trim().toLowerCase();if(q.length<2)return `<p class="m">Type two letters or more. Searches every loaded CRM at once.</p>`;
  const L=chRows().filter(r=>(r.name+" "+r.who+" "+r.email+" "+r.next+" "+r.info.map(x=>x[1]).join(" ")).toLowerCase().includes(q));return `<p class="m">${L.length} found</p>${L.slice(0,CH.lim).map(r=>chLine(r,r.who||r.email||r.next)).join("")}${chMore(L.length)}`}
 function chTabHealth(){const vs=CH.V.filter(v=>CH.v==="all"||CH.v===v.k);const pc=(a,b)=>b?Math.round(a/b*100)+"%":"-";let h=`<p class="m">How usable each CRM is, on live records.</p>`;
- for(const v of vs){const L=(CH.R[v.k]||[]).filter(chLive),n=L.length;h+=`<section class="s"><h3>${v.i} ${esc(v.n)} <small>${CH.R[v.k]?n+" live":"not loaded yet"}</small></h3><div class="kp"><div><b>${pc(L.filter(r=>r.email||r.phone).length,n)}</b>reachable</div><div><b>${pc(L.filter(r=>r.next||r.due).length,n)}</b>have a next step</div><div><b>${L.filter(r=>r.due&&r.due<chToday()).length}</b>overdue</div><div><b>${L.filter(chRot).length}</b>going cold</div></div></section>`}
+ for(const v of vs){const L=(CH.R[v.k]||[]).filter(chLive),n=L.length;h+=`<section class="s"><h3>${v.i} ${esc(v.n)} <small>${CH.R[v.k]?n+" live":"not loaded yet"}</small></h3><div class="kp"><div><b>${pc(L.filter(r=>r.email||r.phone||r.has).length,n)}</b>reachable</div><div><b>${pc(L.filter(r=>r.next||r.due).length,n)}</b>have a next step</div><div><b>${L.filter(r=>r.due&&r.due<chToday()).length}</b>overdue</div><div><b>${L.filter(chRot).length}</b>going cold</div></div></section>`}
  const d=chDupes(chRows()),x=CH.v==="all"?chCross(chRows()):[];
  h+=`<h3>Possible duplicates (${d.length})</h3>${d.slice(0,20).map(a=>chLine(a[0],a.length+" rows with this name")).join("")||"<p>None found.</p>"}`;
  if(x.length)h+=`<h3>Same email in two ventures (${x.length})</h3><p class="m">Check before two teams write to one person.</p>${x.slice(0,20).map(a=>chLine(a[0],[...new Set(a.map(r=>chV(r.v).n))].join(" and "))).join("")}`;
@@ -18112,7 +18112,7 @@ async function crlSnap(){if(CRL.busy||!crlSnapOk())return false;CRL.busy=true;
    const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(m.salt),iterations:m.it,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
    const bin=await fetch("crm/feed.enc?t="+encodeURIComponent(m.at),{cache:"no-store"});if(!bin.ok)throw new Error("copy missing");
    const b=new Uint8Array(await bin.arrayBuffer()),F=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12))));
-   for(const v of CH.V)if(F.v[v.k])CH.R[v.k]=F.v[v.k].map(p=>chRow(v,p));
+   for(const v of CH.V)if(F.v[v.k])CH.R[v.k]=F.v[v.k].map(p=>Object.assign(chRow(v,p),{has:!!p._has}));/* the copy carries no contact details */
    CRL.upd=m.at}
   CH.at=Date.parse(CRL.upd);CRL.msg="Copy of Notion from "+crlTime(CH.at)+". Open the ship in Claude for live data and saving.";CH.msg=CRL.msg;return true}
  catch(e){CRL.msg="Could not load the CRM copy: "+((e&&e.message)||"unknown error")+". Open the ship in Claude for live data.";CH.msg=CRL.msg;return false}
