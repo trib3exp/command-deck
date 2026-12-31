@@ -1,0 +1,8 @@
+const V='t3-8',FILES=["./", "manifest.webmanifest", "icon.png", "app.js?v=8", "engine.js?v=8", "skin.js?v=8"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('t3-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.startsWith(self.registration.scope))return;
+e.respondWith(caches.open(V).then(async c=>{const nav=q.mode==='navigate',key=nav?new URL('./',self.registration.scope).href:q;
+const net=fetch(q).then(r=>{if(r.ok)c.put(key,r.clone());return r}).catch(()=>null);
+const hit=await c.match(key,{ignoreVary:true,ignoreSearch:nav});if(!hit)return(await net)||Response.error();
+return(await Promise.race([net,new Promise(r=>setTimeout(r,3000))]))||hit}))});
