@@ -1,0 +1,1 @@
+{"name": "T3 pocket deck", "short_name": "T3 deck", "display": "fullscreen", "orientation": "landscape", "start_url": "./", "background_color": "#08090b", "theme_color": "#08090b", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}
