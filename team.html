@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build d186427</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 9b9cbec</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -1463,6 +1463,7 @@ const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,HQ=q=>{q.imageSmo
 let cc={},cK=0,cH=0,fitN=0;const wipe=()=>{cc={}};try{document.fonts.ready.then(wipe)}catch(e){}
 const spr=(key,w,h,pad,fn)=>{let e=cc[key];if(e)return e;const c=document.createElement("canvas");c.width=Math.ceil((w+2*pad)*K);c.height=Math.ceil((h+2*pad)*K);const q=c.getContext("2d");q.scale(K,K);q.translate(pad,pad);HQ(q);fn(q);return cc[key]={c,pad,w:c.width/K,h:c.height/K}};
 const put=(e,x,y)=>{g.drawImage(e.c,x-e.pad,y-e.pad,e.w,e.h)};
+/*sw1231c*/(window.SWcFree=window.SWcFree||{}).tbl=()=>{wipe();cK=0};
 const E01=()=>cl((H-320)/80,0,1),Y=(a,b)=>a+(b-a)*E01();
 LK.fit=()=>{if(cvs.width&&cK&&fitN++%30)return cK;const arc=cvs.closest(".arc"),nar=innerWidth<=600&&innerHeight>innerWidth&&arc&&!cvs.closest(".hhfit");let h=320;
   if(nar){const mh=parseFloat(getComputedStyle(arc).maxHeight)||innerHeight-100,hd=arc.querySelector("header"),ft=arc.querySelector(".ft"),w=arc.clientWidth||innerWidth;h=cl(Math.floor((mh-(hd?hd.offsetHeight:60)-(ft?ft.offsetHeight:30)-16)/w*240),320,412)}
@@ -1747,6 +1748,14 @@ obj("trib3-ar11",function(o){return po(o)&&Object.keys(o).every(function(q){retu
 obj("trib3-ar36",function(o){return po(o)&&(und(o.seen)||po(o.seen))});
 }catch(e){A.err=String(e)}
 try{var c=document.getElementById("pkv");if(c&&!c.getAttribute("role"))c.setAttribute("role","application")}catch(e){}})();</script>
+<script>/*sw1231c*/(function(){if(/[?&]noswc(&|=|$)/.test(location.search))return;
+const M=[["pkm","pkv",["pk","cab"]],["arcm","arcv",[]],["stkm","stkv",[]],["tblm","tblv",["tbl"]]];
+function free(m){const el=document.getElementById(m[0]),c=document.getElementById(m[1]);if(!el||!c||!el.hidden||c.width*c.height<=76800)return;
+for(const k of m[2])try{const f=window.SWcFree&&window.SWcFree[k];f&&f()}catch(e){}
+c.width=240;c.height=320;c.__k=0;c.__fc=0;window.SWcN=(window.SWcN||0)+1}
+const cover=()=>{window.SWcCover=M.some(m=>{const el=document.getElementById(m[0]);return el&&!el.hidden})};
+function hook(){let n=0;for(const m of M){const el=document.getElementById(m[0]);if(!el)continue;n++;if(el.__swc)continue;el.__swc=1;new MutationObserver(()=>{cover();if(el.hidden)free(m)}).observe(el,{attributes:true,attributeFilter:["hidden"]})}return n===M.length}
+let t=0;(function go(){if(!hook()&&++t<40)setTimeout(go,500)})()})();</script>
 <script type="text/plain" id="pkcode">/* v33 Space Arcade pack v2 (A01 + audio/juice/medals pass). Lazy-loaded on first cabinet use. window.__PKLOAD(C) -> {open,close}. 7 new games + menu + attract.
    Shared: 3-layer parallax starfield, particles, screen shake, fixed 60Hz step, sound via gated blip (off by default), per-game high scores. */
 window.__PKLOAD=function(C){
@@ -2004,6 +2013,7 @@ const BGC={};
 function bgOf(k){if(BGC[k])return BGC[k];const c=document.createElement("canvas");c.width=W*K;c.height=H*K;const x=c.getContext("2d");x.scale(K,K);const p=BGP[k]||BGP.menu,gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,p[0]);gr.addColorStop(.5,p[1]);gr.addColorStop(1,p[0]);x.fillStyle=gr;x.fillRect(0,0,W,H);
  let sd=k.length*7+3;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<7;i++){const bx=rnd()*W,by=rnd()*H,r=50+rnd()*80;for(const o of [-H,0,H]){const rg=x.createRadialGradient(bx,by+o,0,bx,by+o,r);rg.addColorStop(0,p[2]+"30");rg.addColorStop(1,p[2]+"00");x.fillStyle=rg;x.fillRect(bx-r,by+o-r,r*2,r*2)}}return BGC[k]=c}
 let OVL=null;function ovl(){if(OVL)return OVL;const c=document.createElement("canvas");c.width=W*K;c.height=H*K;const x=c.getContext("2d");x.scale(K,K);const rg=x.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.72);rg.addColorStop(0,"rgba(0,0,0,0)");rg.addColorStop(1,"rgba(0,0,0,.42)");x.fillStyle=rg;x.fillRect(0,0,W,H);return OVL=c}
+/*sw1231c*/(window.SWcFree=window.SWcFree||{}).pk=()=>{for(const q in BGC)delete BGC[q];OVL=null};
 const medalName=["","BRONZE","SILVER","GOLD"],medalCol=["#9fb3c8","#cd8b4a","#dfe7f2","#ffc547"];
 function starRow(cx,y,n,sz){for(let i=0;i<3;i++){const x=cx+(i-1)*(sz*3+2),c=i<n?"#ffc547":"#5b5490";g.fillStyle=c;g.fillRect(x-sz/2,y-sz*1.5,sz,sz*3);g.fillRect(x-sz*1.5,y-sz/2,sz*3,sz);if(i<n){g.fillStyle="#fff3c2";g.fillRect(x-sz/2,y-sz/2,sz,sz)}}}
 function over(v){const id=GAMES[PK.gi].id;PK.daily=id===DAILY();if(PK.daily)v=Math.round(v*1.25);PK.score=v|0;const h=getHi(id);PK.newhi=PK.score>h;PK.pre=MED[id].filter(m=>h>=m).length;PK.medals=MED[id].filter(m=>PK.score>=m).length;if(PK.newhi)setHi(id,PK.score);if(PK.newhi||PK.medals>PK.pre)jingle(1);PK.st="over";PK.ovT=0;sync();for(const f of OVR){try{f(id,PK.score,PK.medals,PK.newhi,PK.pre)}catch(e){console.warn("pkx onOver",e)}}}
@@ -5282,6 +5292,7 @@ const match=(m,f)=>!f||(f===4?isNew(m):catOf(m)===f);
 /* ---- bake cache (canvas px = logical * K; cleared when the canvas scale changes or the menu is re-entered) ---- */
 let KB=0;const BK={};
 const clr=()=>{for(const q in BK)delete BK[q]};
+/*sw1231c*/(window.SWcFree=window.SWcFree||{}).cab=clr;
 const mk=(w,h,f)=>{const c=document.createElement("canvas");c.width=Math.ceil(w*KB);c.height=Math.ceil(h*KB);const x=c.getContext("2d");x.scale(KB,KB);x.imageSmoothingEnabled=false;c.w=w;c.h=h;f(x);return c};
 const bake=(k,w,h,f)=>BK[k]||(BK[k]=mk(w,h,f));
 const put=(c,x,y)=>g.drawImage(c,x,y,c.w,c.h);
@@ -6970,7 +6981,7 @@ return{open(){streakTouch();PK.open=true;PK.last=0;PK.acc=0;PK.st="menu";PK.gi=-
 <p class="sr" id="live" aria-live="polite"></p>
 <script>
 {
-const REG={"version": 2, "generatedAt": "2026-12-14", "syncedAt": "2026-12-30T12:22:59Z", "statusLegend": {"priority": "top focus", "active": "running", "building": "setting up", "concept": "designed, not built", "pipeline": "ideas", "finished": "close-out only", "dormant": "not activated", "parked": "no owner, work paused"}, "hub": {}, "timeline": [], "projects": [{"id": "trib3", "name": "Trib3", "emoji": "🔵", "color": "#3B82F6", "status": "active", "statusLabel": "Active", "kind": "umbrella", "priority": 2, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "trib3-os", "name": "Trib3 OS", "emoji": "📱", "color": "#6366F1", "status": "building", "statusLabel": "Restarted Dec 27 · toward production", "kind": "product", "priority": 6, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "trib3-media", "name": "Trib3 Media", "emoji": "📸", "color": "#EC4899", "status": "active", "statusLabel": "Active", "kind": "media", "priority": 7, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "house-bl3nd", "name": "House Bl3nd", "emoji": "🏠", "color": "#EF4444", "status": "active", "statusLabel": "Active · TAKEOFF series", "kind": "events", "priority": 1, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "run-club", "name": "Run Club", "emoji": "🏃", "color": "#22C55E", "status": "active", "statusLabel": "Active · relaunch prep (Kyle Cabanas)", "kind": "community", "priority": 8, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "acorp", "name": "Acorp", "emoji": "🟠", "color": "#F97316", "status": "priority", "statusLabel": "Priority", "kind": "real-estate", "priority": 0, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "s3ssions", "name": "S3ssions", "emoji": "🎧", "color": "#A855F7", "status": "building", "statusLabel": "Building", "kind": "studio", "priority": 3, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "sandbox", "name": "Sandbox", "emoji": "🧰", "color": "#06B6D4", "status": "active", "statusLabel": "Early stage", "kind": "vendors", "priority": 4, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "noi", "name": "NOI", "emoji": "🏝️", "color": "#14B8A6", "status": "building", "statusLabel": "Restarted Dec 27 · internal only", "kind": "syndication", "priority": 9, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "wecare", "name": "WeCare", "emoji": "🏥", "color": "#64748B", "status": "active", "statusLabel": "Active build-out since Dec 27", "kind": "health", "priority": 10, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "new-initiatives", "name": "New Initiatives", "emoji": "💡", "color": "#EAB308", "status": "pipeline", "statusLabel": "20 in pipeline", "kind": "pipeline", "priority": 5, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}]};
+const REG={"version": 2, "generatedAt": "2026-12-14", "syncedAt": "2026-12-31T23:47:49Z", "statusLegend": {"priority": "top focus", "active": "running", "building": "setting up", "concept": "designed, not built", "pipeline": "ideas", "finished": "close-out only", "dormant": "not activated", "parked": "no owner, work paused"}, "hub": {}, "timeline": [], "projects": [{"id": "trib3", "name": "Trib3", "emoji": "🔵", "color": "#3B82F6", "status": "active", "statusLabel": "Active", "kind": "umbrella", "priority": 2, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "trib3-os", "name": "Trib3 OS", "emoji": "📱", "color": "#6366F1", "status": "building", "statusLabel": "Restarted Dec 27 · toward production", "kind": "product", "priority": 6, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "trib3-media", "name": "Trib3 Media", "emoji": "📸", "color": "#EC4899", "status": "active", "statusLabel": "Active", "kind": "media", "priority": 7, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "house-bl3nd", "name": "House Bl3nd", "emoji": "🏠", "color": "#EF4444", "status": "active", "statusLabel": "Active · TAKEOFF series", "kind": "events", "priority": 1, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "run-club", "name": "Run Club", "emoji": "🏃", "color": "#22C55E", "status": "active", "statusLabel": "Active · relaunch prep (Kyle Cabanas)", "kind": "community", "priority": 8, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "acorp", "name": "Acorp", "emoji": "🟠", "color": "#F97316", "status": "priority", "statusLabel": "Priority", "kind": "real-estate", "priority": 0, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "s3ssions", "name": "S3ssions", "emoji": "🎧", "color": "#A855F7", "status": "building", "statusLabel": "Building", "kind": "studio", "priority": 3, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "sandbox", "name": "Sandbox", "emoji": "🧰", "color": "#06B6D4", "status": "active", "statusLabel": "Early stage", "kind": "vendors", "priority": 4, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "noi", "name": "NOI", "emoji": "🏝️", "color": "#14B8A6", "status": "building", "statusLabel": "Restarted Dec 27 · internal only", "kind": "syndication", "priority": 9, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "wecare", "name": "WeCare", "emoji": "🏥", "color": "#64748B", "status": "active", "statusLabel": "Active build-out since Dec 27", "kind": "health", "priority": 10, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}, {"id": "new-initiatives", "name": "New Initiatives", "emoji": "💡", "color": "#EAB308", "status": "pipeline", "statusLabel": "20 in pipeline", "kind": "pipeline", "priority": 5, "summary": "", "people": [], "deals": [], "openTasks": [], "nextActions": [], "links": [], "related": []}]};
 /* Crew 24/7 (v16) data + helpers: declared right after REG so renderRoom()/deriveStates() can use them at startup. */
 const CREW=REG.crew||null;
 const CKC={night:"#b48cff",crew:"#6cc6ff",research:"#5fe3a1",optimize:"#ffc547",intake:"#ff9f43",outreach:"#ff7ac8",briefing:"#7ff0ff",sync:"#55606f",jarvis:"#ffd56b",apollo:"#a6afbc",content:"#ff4fd8",manual:"#8fa3b8"};
@@ -9069,7 +9080,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","d186427"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","9b9cbec"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -9507,12 +9518,37 @@ w20Open=function(){ccOpen();ccFit()};
 window.__w20.open=w20Open;
 }
 /*z77 end*/
+/*SWE1231*/
+var SWE=!/[?&]noswe(&|=|$)/.test(location.search);
+function sweJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v===null?d:v}catch(e){return d}}
+/* write; when storage is full, drop copies that can be fetched again and try once more */
+function swePut(k,v){try{localStorage.setItem(k,v)}catch(e){if(!SWE)throw e;["t3-crmhub-v1","deck-lastsnap"].forEach(x=>localStorage.removeItem(x));localStorage.setItem(k,v)}}
+/* notepad: keep notes another tab added, never bring back deleted ones */
+function sweGone(id){if(!SWE)return;try{swePut("swe-w21gone",JSON.stringify(sweJ("swe-w21gone",[]).concat(id).slice(-300)))}catch(e){}}
+function sweNotes(){const g=sweJ("swe-w21gone",[]),m=new Map(W21.notes.map(n=>[n.id,n]));for(const n of sweJ("trib3-w21notes",[])){if(!n||!n.text)continue;const a=m.get(n.id);if(!a)m.set(n.id,n);else if(n.st==="synced"&&a.st!=="synced")Object.assign(a,n)}W21.notes=[...m.values()].filter(n=>!g.includes(n.id)).sort((a,b)=>b.ts-a.ts)}
+/* call desk: another tab may have written since we read */
+function sweCdSync(){let raw=null,d=null;try{raw=localStorage.getItem(CD_KEY)}catch(e){return}if(raw===CD.raw||raw===null)return;CD.raw=raw;try{d=JSON.parse(raw)}catch(e){}if(!d||!Array.isArray(d.q))return;
+ Object.keys(CD.mem).forEach(k=>delete CD.mem[k]);Object.assign(CD.mem,{log:{},q:[],name:"",cb:null,skip:{},pull:[],b:""},d);if(CD.mem.cb===null)CD.mem.cb=CD.cb0}
+/* call desk: note / call-back day typed for a lead but not yet logged */
+function sweCdSave(){if(!SWE||!CD.cur)return;const a=sweJ("swe-cdraft",{}),m=a.m||{};if(CD.note||CD.back||CD.dialed)m[CD.cur]={note:CD.note,back:CD.back,dialed:!!CD.dialed,at:Date.now()};else delete m[CD.cur];
+ for(const k in m)if(Date.now()-m[k].at>6048e5)delete m[k];try{swePut("swe-cdraft",JSON.stringify({cur:CD.cur,m}))}catch(e){}}
+function sweCdBack(r){if(!SWE||CD.note||CD.back||CD.dialed)return;const d=(sweJ("swe-cdraft",{}).m||{})[r.id];if(!d)return;CD.note=d.note||"";CD.back=d.back||"";CD.dialed=!!d.dialed&&Date.now()-d.at<432e5}
+function sweCdDrop(id){const a=sweJ("swe-cdraft",{});if(a.m&&a.m[id]){delete a.m[id];try{swePut("swe-cdraft",JSON.stringify(a))}catch(e){}}}
+/* other text boxes: keep what is typed until the app itself clears it */
+if(SWE)(function(){const Q=["#w21in","#ji","#chak","textarea[data-sof]"],seen=new Map();
+ const key=t=>t.id||"sof:"+t.dataset.sof,mine=t=>t&&t.matches&&t.matches(Q.join(","));
+ function keep(t){const a=sweJ("swe-drafts",{}),k=key(t);if((a[k]||"")===t.value)return;if(t.value)a[k]=t.value;else delete a[k];try{swePut("swe-drafts",JSON.stringify(a))}catch(e){}}
+ function tick(){document.querySelectorAll(Q.join(",")).forEach(t=>{const k=key(t);if(seen.get(k)===t)return keep(t);seen.set(k,t);if(!t.value){const v=sweJ("swe-drafts",{})[k];if(v)t.value=v}else keep(t)})}
+ document.addEventListener("input",e=>{if(mine(e.target)){seen.set(key(e.target),e.target);keep(e.target)}},true);
+ document.addEventListener("focusin",tick);setInterval(tick,700);
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-sor]");setTimeout(()=>{if(b&&b.disabled){const t=document.querySelector(`textarea[data-sof="${CSS.escape(b.dataset.sor)}"]`);if(t){t.value="";keep(t)}}tick()},0)});
+ document.addEventListener("submit",()=>setTimeout(tick,0));addEventListener("pagehide",tick);document.addEventListener("visibilitychange",tick)})();
 /* ---- notepad ---- */
-function w21Load(){try{W21.notes=JSON.parse(localStorage.getItem("trib3-w21notes")||"[]").filter(n=>n&&n.text)}catch(e){W21.notes=[]}}
-function w21Save(){try{localStorage.setItem("trib3-w21notes",JSON.stringify(W21.notes.slice(0,200)))}catch(e){W21.err="This browser would not save the note. Copy it somewhere safe."}}
+function w21Load(){if(SWE&&W21.unsaved)return sweNotes();try{W21.notes=JSON.parse(localStorage.getItem("trib3-w21notes")||"[]").filter(n=>n&&n.text)}catch(e){W21.notes=[]}}
+function w21Save(){if(SWE)sweNotes();try{swePut("trib3-w21notes",JSON.stringify(W21.notes.slice(0,200)));W21.unsaved=0}catch(e){W21.unsaved=1;W21.err="This browser would not save the note. Copy it somewhere safe."}}
 function w21Ago(t){const s=(Date.now()-t)/1000;return s<60?"just now":s<3600?Math.floor(s/60)+"m ago":s<86400?Math.floor(s/3600)+"h ago":new Date(t).toLocaleDateString()}
 function w21Live(){try{return !!(ideasLive()&&can())}catch(e){return false}}
-function w21Pump(){if(W21.sendId||!W21.notes.length)return;if(!w21Live())return;const n=[...W21.notes].reverse().find(x=>x.st==="pending");if(!n)return;n.st="sending";W21.sendId=n.id;
+function w21Pump(){if(W21.sendId||!W21.notes.length)return;if(!w21Live())return;if(SWE)sweNotes();const n=[...W21.notes].reverse().find(x=>x.st==="pending");if(!n)return;n.st="sending";W21.sendId=n.id;
  clearTimeout(W21.sendT);W21.sendT=setTimeout(()=>{if(W21.sendId===n.id){n.st="failed";W21.sendId=null;w21Save();w21Render()}},20000);
  rsend({type:"idea_drop",text:(n.tag==="idea"?"IDEA (notepad): ":"NOTE (notepad, not a build ask): ")+n.text,venture:""});w21Save();w21Render()}
 function w21Saved(d){const n=W21.notes.find(x=>x.id===W21.sendId);if(!n)return false;clearTimeout(W21.sendT);W21.sendId=null;if(d.error){n.st="failed";n.err=String(d.error).slice(0,80)}else{n.st="synced";n.title=d.title||"";n.at=Date.now()}w21Save();w21Render();setTimeout(w21Pump,50);return true}
@@ -9534,7 +9570,7 @@ function w21Build(){if(W21.el)return;const st=document.createElement("style");st
  d.innerHTML='<div class="pad"><div class="ph"><span>📝 Notepad</span><em>syncs to Notion</em></div><p class="stl" id="w21st"></p><label class="sr" for="w21in">New note</label><textarea id="w21in" maxlength="4000" placeholder="An idea or a random note…"></textarea><div class="row"><label class="sr" for="w21tag">Kind</label><select id="w21tag"><option value="idea">💡 Idea</option><option value="note">📝 Note</option></select><button class="go" id="w21add" type="button">Save note</button><button id="w21sy" type="button" hidden>Sync now</button></div><p class="err" id="w21e" role="status"></p><ul id="w21l" aria-label="Saved notes"></ul></div><button class="x" id="w21x" type="button" aria-label="Close the notepad">✕ Close</button>';
  document.body.appendChild(d);W21.el=d;d.querySelector("#w21add").onclick=w21Add;d.querySelector("#w21x").onclick=w21Close;
  d.querySelector("#w21sy").onclick=()=>{W21.notes.forEach(n=>{if(n.st==="failed")n.st="pending"});W21.sendId=null;w21Pump();w21Render()};
- d.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;W21.notes=W21.notes.filter(n=>n.id!==b.dataset.del);w21Save();w21Render()});
+ d.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;sweGone(b.dataset.del);W21.notes=W21.notes.filter(n=>n.id!==b.dataset.del);w21Save();w21Render()});
  d.querySelector("#w21in").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();w21Add()}});
  addEventListener("keydown",e=>{if(!W21.open)return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();w21Close();return}e.stopImmediatePropagation()},true)}
 function w21Open(){if(!W21.on)return;w21Load();w21Build();held.clear();W21.open=true;W21.err="";W21.el.hidden=false;try{jbConnect()}catch(e){}w21Render();W21.notes.forEach(n=>{if(n.st==="sending")n.st="pending"});W21.sendId=null;w21Pump();W21.el.querySelector("#w21in").focus()}
@@ -10730,6 +10766,18 @@ window.__eco=ecoSkip;
 const W22={on:!/[?&]noloadout(&|=|$)/.test(location.search),open:false,btn:null,tray:null};
 function w22Items(){return[[W19.on,"🎧","MP3 player",()=>w19Open()],[W20.on,"🧮","Calculator",()=>w20Open()],[W21.on,"📝","Notepad",()=>w21Open()],[typeof bookOk==="function"&&bookOk(),"📚","Library",()=>bkOpenLib()]].concat(window.hhOpen?[[true,"🎮","Handheld arcade",()=>window.hhOpen()]]:[]).concat([[FC.on,"📷","Film camera",()=>fcOpen()]]).concat([[T3D.on,"🎛️","DJ deck",()=>t3Open()]]).filter(x=>x[0])}
 function w22Set(o){W22.open=o;if(!W22.tray)return;W22.tray.hidden=!o;W22.btn.setAttribute("aria-expanded",o?"true":"false");if(o){const f=W22.tray.querySelector("button");if(f)f.focus()}}
+/*sw1231b*/
+(()=>{if(/[?&]noswb(&|=|$)/.test(location.search))return;const st=document.createElement("style");st.id="swbcss";
+st.textContent="#stage #w22t{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;grid-auto-rows:max-content}#stage #w22t>b{grid-column:1/-1}#stage #w22t>button{min-width:0;padding-left:8px;padding-right:8px}"
++"body:has(#w22t:not([hidden])) #k11c,body:has(#w22t:not([hidden])) #k11r{display:none}"
++"#w21 .pad select{color-scheme:light}"
++"@media (max-width:440px){header.bar>#crmq#crmq#crmq#crmq{padding:0 4px;font-size:12px}html header.bar .brand>h1{flex:none}}";
+const fit=()=>{const t=document.getElementById("w22t"),g=document.getElementById("stage");if(!t||!g||t.hidden)return;const c=t.style;c.maxHeight=c.width=c.gridTemplateColumns="";
+const h=document.querySelector("header.bar"),s=g.getBoundingClientRect(),r=t.getBoundingClientRect(),room=Math.floor(r.bottom-Math.max(s.top,h?h.getBoundingClientRect().bottom:0)-4);
+if(t.scrollHeight+4>room){const n=innerWidth>600?3:2;c.gridTemplateColumns="repeat("+n+",minmax(0,1fr))";c.width=Math.min(n*180,r.right-s.left-4)+"px"}
+if(room>120)c.maxHeight=room+"px"};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#w22b"))requestAnimationFrame(fit)},true);addEventListener("resize",()=>requestAnimationFrame(fit));
+document.head.append(st)})();
 function w22Init(){if(!W22.on||W22.btn)return;const stg=document.getElementById("stage");if(!stg)return;
  const st=document.createElement("style");st.textContent="#w22b{position:absolute;right:10px;bottom:10px;z-index:20;width:52px;height:52px;border-radius:16px;border:2px solid #6b7a99;background:linear-gradient(#2a3550,#161d30);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 14px rgba(108,198,255,.25)}#w22b:focus-visible,#w22t button:focus-visible{outline:3px solid #ffc547;outline-offset:2px}#w22b[aria-expanded=true]{border-color:#ffc547;box-shadow:0 0 0 2px rgba(255,197,71,.35),0 3px 10px rgba(0,0,0,.55)}#w22t{position:absolute;right:10px;bottom:70px;z-index:21;display:grid;gap:6px;padding:8px;border-radius:14px;background:rgba(12,16,28,.96);border:2px solid #6b7a99;box-shadow:0 8px 24px rgba(0,0,0,.6)}#w22t[hidden]{display:none}#w22t b{font:700 12px system-ui;letter-spacing:.14em;color:#9fb0d0;padding:0 4px}#w22t button{display:flex;align-items:center;gap:10px;min-width:176px;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #3d4a69;background:#1b2338;color:#eaf2ff;font:600 16px system-ui;cursor:pointer;text-align:left}#w22t button:active{background:#2b3a5e}@media (pointer:coarse){#w22b{bottom:92px}#w22t{bottom:152px}}";document.head.appendChild(st);
  const b=document.createElement("button");b.id="w22b";b.type="button";b.setAttribute("aria-label","Loadout: MP3 player, calculator, notepad, handheld arcade, film camera, DJ deck");b.setAttribute("aria-haspopup","true");b.setAttribute("aria-expanded","false");b.textContent="🎒";
@@ -12295,7 +12343,9 @@ function wngPod(q,C,t,s,PS){const N=WNG.POD,ya=wngY(N[1],s),yb=wngY(N[3],s),y0=M
 function wngNear(C,s){const c=w8P(C,W/2,H/2,0)[3],t=w8P(C,300,wngY(-290,s),0)[3];return t>c+20}
 function wngA(q,C,dw,dh,t){if(!WNG.on)return;try{wngBuild();const PS=C.PS;q.save();for(let s=0;s<2;s++){wngWing(q,C,dw,dh,t,s,PS,W8.low);if(!wngNear(C,s)){wngFin(q,C,t,s,PS);wngPod(q,C,t,s,PS)}}q.restore();q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over"}catch(e){WNG.err=String(e)}}
 function wngB(q,C,dw,dh,t){if(!WNG.on)return;try{const PS=C.PS;for(let s=0;s<2;s++)if(wngNear(C,s)){wngPod(q,C,t,s,PS);wngFin(q,C,t,s,PS)}q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation="source-over"}catch(e){WNG.err=String(e)}}
-function frame(t){if(window.__mvpUp){last=t;requestAnimationFrame(frame);return}
+/*sw1231a*/const SWACOV=!/[?&]nofastcover(&|=|$)/.test(location.search);
+function frame(t){if(window.__mvpUp||SWACOV&&(document.getElementById("ed2ov")||document.getElementById("swadmov"))){last=t;requestAnimationFrame(frame);return}
+  /*sw1231c*/if(window.SWcCover&&innerWidth<=600){last=t;requestAnimationFrame(frame);return}
   const dt=Math.min(50,t-last||16);fbTick(t,t-last);last=t;
   const zt=zTarget();{const wz=W8ZMIN<.5&&W8.zm<.5;if(wz!==!!W8.wz){W8.wz=wz;const st0=document.getElementById("stage");if(st0)st0.classList.toggle("wz",wz)}}cam.z+=(zt-cam.z)*(reduce?1:1-Math.exp(-dt/130));if(Math.abs(cam.z-zt)<.004)cam.z=zt;
   const TF=TOURF();let tx=cam.mode==="follow"?TF.x:W/2,ty=cam.mode==="follow"?TF.y:H/2;const hw=VW/2/cam.z,hh=VH/2/cam.z;
@@ -16497,7 +16547,10 @@ body .bld::after{content:"";position:absolute;inset:-11px -4px}
 `;document.head.appendChild(css);
 
 /* ---- the catalogue. Each row reuses an existing control (click) or the same open function the map uses ---- */
-const shown=el=>!!el&&!el.hidden&&!el.closest("[hidden]")&&(!!el.closest(".ov")||getComputedStyle(el).display!=="none");
+/*swd nav*/const SWD=!/[?&]noswd(&|=|$)/.test(location.search);
+/* controls parked in the closed More menu: only their own hidden flags count (team view also keeps its CSS hides). No DOM writes. */
+const shown=el=>{const M=SWD&&el&&el.closest("#m2p");if(!M)return shown0(el);for(let a=el;a&&a!==M;a=a.parentElement)if(a.hidden)return false;return !document.body.classList.contains("tm")||getComputedStyle(el).display!=="none"};
+const shown0=el=>!!el&&!el.hidden&&!el.closest("[hidden]")&&(!!el.closest(".ov")||getComputedStyle(el).display!=="none");
 const clk=id=>()=>{const e=$(id);if(e)e.click()};
 const toSide=t=>()=>{try{const sd=document.querySelector(".side");if(sd.classList.contains("min"))sideToggle(true);setTab(t);sd.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}};
 const ROWS=[
@@ -16564,6 +16617,25 @@ const ROWS=[
  {id:"unlock",g:"Crew",i:"🔐",t:"Captain unlock",s:"Enter the captain passcode",k:"unlock captain passcode lock login",when:()=>{try{return S.mode==="locked"}catch(e){return false}},run:()=>openLock()}
 ];
 const GROUPS=["Work now","Sell","Make","Ship","Crew"];
+if(SWD){
+ /* new rows sit in their own group at the bottom, so nothing he knows moves; venture jumps lead the list but only while searching */
+ GROUPS.unshift("Go to");GROUPS.push("More panels");
+ const add=(id,i,t,sub,k,el)=>ROWS.push({id,g:"More panels",i,t,s:sub,k,el,run:clk(el)});
+ add("swd-replies","📥","Replies","What came back from outreach","replies inbox responses answers email","tcf3b");
+ add("swd-calendar","📅","Calendar","Tours, events and dates","calendar schedule tours events dates","tcf5b");
+ add("swd-command","🧭","Command view","The whole board on one screen","command view overview board status","tbu8b");
+ add("swd-briefing","🌀","Briefing portal","Morning briefing video and report","briefing portal morning report video pdf jarvie","y1b");
+ add("swd-forecast","📈","Forecast","Where the pipeline is heading","forecast pipeline money projection","tbf2b");
+ add("swd-gallery","🖼","Content gallery","Made content to look through","content gallery posts images video","tbf4b");
+ add("swd-ospreview","📱","TRIB3 OS preview","Try the app preview","os app preview trib3 rsvp events","mvpbtn");
+ add("swd-shiplog","📜","Ship log","What changed on the ship","ship log changes updates what is new history","tcd4b");
+ add("swd-older","🕰","Older versions","Open an earlier build","older versions rollback previous build","olvb");
+ /* venture jumps: only while searching, so the list stays as short as before */
+ if(!window.TRIB3_TEAM)VEN.forEach(v=>ROWS.push({id:"swd-v-"+v,g:"Go to",i:"📍",t:P[v].name,s:"Open this venture's panel",k:"venture go to open "+v,
+  when:()=>Q.value.trim().length>0&&on(v),run:()=>{select(v,false);const b=document.querySelector('#mnav [data-go="room"]');if(b&&b.offsetParent)b.click()}}));
+ const w=ROWS.find(r=>r.id==="war"),j=ROWS.find(r=>r.id==="jump-war");
+ if(w&&j){j.k+=" meeting call swarm";w.run=j.run;w.when=()=>pins().includes("war")}
+}
 /* availability = exactly what the existing UI shows: hidden attribute or body.tm rules hide the control, so the row goes too */
 function avail(r){
  if(r.when&&!r.when())return 0;
@@ -16599,7 +16671,7 @@ function render(){
  if(!n){const e=document.createElement("p");e.id="w3e";e.textContent="No tool matches \""+Q.value.trim()+"\". Try a shorter word.";L.appendChild(e)}
  vis=[...L.querySelectorAll(".w3r")];$("w3s").textContent=n?n+" tools":"No tools found";
  vis.forEach(b=>b.classList.remove("w3on"));if(words.length&&vis[0])vis[0].classList.add("w3on")}
-function open(){if(!m.hidden)return;try{held.clear()}catch(e){}last=document.activeElement;Q.value="";m.hidden=false;render();Q.focus({preventScroll:true})}
+function open(){if(!m.hidden)return;try{held.clear()}catch(e){}last=document.activeElement;Q.value="";m.hidden=false;render();if(SWD&&matchMedia("(pointer:coarse)").matches){P_.tabIndex=-1;P_.style.outline="none";P_.focus({preventScroll:true})}else Q.focus({preventScroll:true})}
 function close(restore){if(m.hidden)return;m.hidden=true;if(restore!==false&&last&&last.focus&&document.contains(last)){try{last.focus({preventScroll:true})}catch(e){}}last=null}
 function run(id){const r=byId[id];if(!r||avail(r)!==1)return;
  const rc=recent().filter(x=>x!==id);rc.unshift(id);LS("deck-w3-recent",JSON.stringify(rc.slice(0,6)));
@@ -17545,7 +17617,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"d186427",at:"2026-12-31T22:51:01Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"9b9cbec",at:"2026-12-31T23:49:44Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -18460,9 +18532,9 @@ const CD_OFFDAYS=["2026-12-31","2027-01-01","2027-01-18"]; /* no calls: year end
 const CD_TZ={ET:"America/New_York",CT:"America/Chicago",MT:"America/Denver",PT:"America/Los_Angeles"};
 const CD_WHERE={"11 Canal Center":"11 Canal Center in Old Town Alexandria","901 Tower":"901 Tower in Troy","1075 W Entrance":"1075 West Entrance Drive in Auburn Hills"};
 const CD_OUT=[["No answer","No answer"],["Left voicemail","Voicemail"],["Gatekeeper","Gatekeeper"],["Spoke: interested","Interested"],["Spoke: not now","Not now"],["Wrong number","Wrong number"],["Do not call","Do not call"]];
-const cdD=()=>{if(!CD.mem){let d=null;try{d=JSON.parse(localStorage.getItem(CD_KEY)||"null")}catch(e){}CD.mem=Object.assign({log:{},q:[],name:"",cb:null,skip:{},pull:[],b:""},d||{});if(CD.mem.cb===null)CD.mem.cb=CD.cb0;
+const cdD=()=>{if(SWE&&CD.mem&&!CD.nosave&&!CD.synced){CD.synced=1;queueMicrotask(()=>CD.synced=0);sweCdSync()}if(!CD.mem){let d=null,raw=null;try{raw=localStorage.getItem(CD_KEY);CD.raw=raw;d=JSON.parse(raw||"null")}catch(e){if(SWE&&raw)try{localStorage.setItem(CD_KEY+"-bad",raw)}catch(_){}}CD.mem=Object.assign({log:{},q:[],name:"",cb:null,skip:{},pull:[],b:""},d||{});if(CD.mem.cb===null)CD.mem.cb=CD.cb0;
   for(const id in CD.base){const b=CD.base[id],l=CD.mem.log[id];if(!CD.mem.q.some(x=>x.id===id)&&(!l||(b.ed||"")>(l.ed||"")))CD.mem.log[id]=b}}return CD.mem};
-const cdSave=()=>{try{localStorage.setItem(CD_KEY,JSON.stringify(cdD()));CD.nosave=false}catch(e){CD.nosave=true}};
+const cdSave=()=>{try{const v=JSON.stringify(cdD());swePut(CD_KEY,v);CD.raw=v;CD.nosave=false}catch(e){CD.nosave=true}};
 const cdParts=(tz,t)=>{const o={};for(const p of new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(t))o[p.type]=p.value;return{day:o.year+"-"+o.month+"-"+o.day,wd:o.weekday,h:+o.hour}};
 const cdDay=t=>cdParts(CD_TZ.ET,t||new Date()).day;
 const cdAdd=(d,n)=>{const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
@@ -18473,7 +18545,7 @@ const cdShow=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"sh
 function cdOpen(tz,t){t=t||new Date();const e=cdParts(CD_TZ.ET,t),l=cdParts(CD_TZ[tz]||CD_TZ.ET,t);return cdWork(e.day)&&e.h>=9&&e.h<17&&l.h>=9&&l.h<17}
 function cdOpens(tz){let t=new Date(Math.ceil(Date.now()/18e5)*18e5);for(let i=0;i<48*10;i++,t=new Date(+t+18e5))if(cdOpen(tz,t))return t.toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:CD_TZ.ET})+" ET";return "the next work day"}
 /* same rules as the Lane formula in Notion */
-function cdLane(r){const D=cdD(),l=D.log[r.id],d=cdDay();if(!l||!l.st)return r.from<=d||D.pull.includes(r.id)?"now":"up";
+function cdLane(r){const D=cdD(),l=D.log[r.id],d=cdDay();if(SWE&&D.dnc&&D.dnc[r.id])return "done";if(!l||!l.st)return r.from<=d||D.pull.includes(r.id)?"now":"up";
  if(l.st==="Do not call"||l.st==="Wrong number")return "done";if(l.back)return l.back<=d?"now":"later";if(l.st==="Spoke: interested"||l.st==="Spoke: not now")return "done";
  if((l.n||0)>=CD_TRIES)return "done";return cdAdd(l.last||d,CD_GAP)<=d?"now":"later"}
 function cdList(k){const D=cdD(),d=cdDay(),sk=D.skip.day===d?D.skip.ids||{}:{};const L=CD.R.filter(r=>(!D.b||r.b===D.b)&&cdLane(r)===k);
@@ -18482,10 +18554,10 @@ function cdList(k){const D=cdD(),d=cdDay(),sk=D.skip.day===d?D.skip.ids||{}:{};c
 const cdFmt=t=>"("+t.slice(0,3)+") "+t.slice(3,6)+"-"+t.slice(6);
 const cdTel=(t,x)=>"tel:+1"+t+(x?",,"+x:"");
 /* every number is tappable. In calling hours it opens the Phone app straight away; outside them it asks once first. Never for a do-not-call lead. */
-const cdNo=r=>{const l=cdD().log[r.id];return !!l&&(l.st==="Do not call"||l.st==="Wrong number")};
+const cdNo=r=>{const l=cdD().log[r.id];if(SWE&&(cdD().dnc||{})[r.id])return true;return !!l&&(l.st==="Do not call"||l.st==="Wrong number")};
 const cdThere=r=>new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:CD_TZ[r.tz]||CD_TZ.ET});
 const cdNum=(r,t,x)=>`${cdFmt(t)}${x?" ext "+esc(x):""}`;
-function cdDial(r,alts){const x=cdNum(r,r.tel,r.ext);if(cdNo(r))return `<div class="call off" role="note"><span>${esc(cdD().log[r.id].st)}</span><span>This number is off the list.</span></div>`;
+function cdDial(r,alts){const x=cdNum(r,r.tel,r.ext);if(cdNo(r))return `<div class="call off" role="note"><span>${esc(SWE&&(cdD().dnc||{})[r.id]||cdD().log[r.id].st)}</span><span>This number is off the list.</span></div>`;
  if(cdOpen(r.tz))return `<a class="call" href="${cdTel(r.tel,r.ext)}" data-dial="${r.tel}">📞 Call ${x}</a>`;
  if(CD.ask!==r.id)return `<button type="button" class="call ask" data-ask="${esc(r.id)}"><span>📞 Call ${x}</span><small>Closed now. Best from ${esc(cdOpens(r.tz))}</small></button>`;
  return `<div class="wa" style="display:grid;gap:10px"><p><b>It's ${esc(cdThere(r))} where this rings, outside calling hours.</b> Best from ${esc(cdOpens(r.tz))}.</p><a class="call" href="${cdTel(r.tel,r.ext)}" data-dial="${r.tel}" data-any="1">📞 Open in Phone anyway</a><button type="button" class="tbbtn" data-cd="wait">Wait until then</button></div>`}
@@ -18506,26 +18578,34 @@ async function cdWrite(pg,x,f){const p=await cdProps(pg),old=p["Call notes"]||""
 function cdViaRunner(x,r){return new Promise((ok,no)=>{const ws=RW.ws,id=x.k,t=setTimeout(()=>{ws.removeEventListener("message",h);no(new Error("The runner did not answer"))},20000);
  const h=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.type!=="call_logged"||m.k!==id)return;clearTimeout(t);ws.removeEventListener("message",h);m.error?no(new Error(m.error)):ok(m)};
  ws.addEventListener("message",h);ws.send(JSON.stringify({type:"call_log",k:id,page:r.pg,crm:r.crm||"",st:x.st,day:x.day,back:x.back||"",line:cdLine(x),rep:!!x.rep}))})}
-async function cdFlush(){if(CD.busy||!cdOk())return;const D=cdD();if(!D.q.length)return;const via=cdLink();if(!via)return cdHead();CD.busy=true;
- try{for(const x of D.q.slice()){/*DBG-OUTREACH*/if(!D.q.includes(x)||Date.now()-x.t<CD_HOLD||(x.next||0)>Date.now())continue;const r=CD.by[x.id];if(!r||!r.pg){D.q=D.q.filter(y=>y.k!==x.k);cdSave();continue}
-   x.sending=1;cdHead();
-   try{if(via==="runner"){const m=await cdViaRunner(x,r);if(D.log[x.id]&&m.n)D.log[x.id].n=m.n}
-     else{if(!x.a){const p=await cdWrite(r.pg,x.pa?Object.assign({},x,{rep:true}):x,"Outcome");x.a=1;if(D.log[x.id]&&p.Calls)D.log[x.id].n=p.Calls;cdSave()}if(r.crm)await cdWrite(r.crm,x,"Call outcome")}
-     D.q=D.q.filter(y=>y.k!==x.k);if(D.log[x.id])D.log[x.id].ed=new Date().toISOString();if(CD.last&&CD.last.k===x.k)CD.last=null;CD.err=""}
-   catch(e){delete x.sending;x.tries=(x.tries||0)+1;x.next=Date.now()+Math.min(6e5,3e4*x.tries);CD.err=(e&&(e.message||e.code))||"unknown error"}
+function cdFlush(){let ran=0;if(SWE&&navigator.locks)return navigator.locks.request("swe-calls",{ifAvailable:true},l=>{ran=1;return l?sweFlush():0}).catch(e=>{if(!ran)return sweFlush();throw e});return sweFlush()}
+async function sweFlush(){if(CD.busy||!cdOk())return;const D=cdD();if(!D.q.length)return;const via=cdLink();if(!via)return cdHead();CD.busy=true;
+ try{for(const x0 of D.q.slice()){let x=cdD().q.find(z=>z.k===x0.k);/*DBG-OUTREACH*/if(!x||Date.now()-x.t<CD_HOLD||(x.next||0)>Date.now())continue;const r=CD.by[x.id]||(SWE&&x.pg?{id:x.id,pg:x.pg,crm:x.crm,co:x.co}:null);if(!r||!r.pg){if(!SWE){D.q=D.q.filter(y=>y.k!==x.k);cdSave()}continue}
+   x.sending=1;if(SWE)cdSave();cdHead();
+   try{if(via==="runner"){const m=await cdViaRunner(x,r);if(SWE)cdD();if(D.log[x.id]&&m.n)D.log[x.id].n=m.n}
+     else{if(!x.a){const p=await cdWrite(r.pg,x.pa?Object.assign({},x,{rep:true}):x,"Outcome");x.a=1;(cdD().q.find(z=>z.k===x.k)||x).a=1;if(D.log[x.id]&&p.Calls)D.log[x.id].n=p.Calls;cdSave()}if(r.crm)await cdWrite(r.crm,x,"Call outcome")}
+     if(SWE)cdD();D.q=D.q.filter(y=>y.k!==x.k);if(D.log[x.id])D.log[x.id].ed=new Date().toISOString();if(CD.last&&CD.last.k===x.k)CD.last=null;CD.err=""}
+   catch(e){x=cdD().q.find(z=>z.k===x.k)||x;delete x.sending;x.tries=(x.tries||0)+1;x.next=Date.now()+Math.min(6e5,3e4*x.tries);CD.err=(e&&(e.message||e.code))||"unknown error"}
    cdSave();cdHead()}}finally{CD.busy=false;cdHead()}}
 /* a card that comes up is checked against Notion, so a call logged there is never repeated here */
 async function cdPeek(r){if(!mcp||!r||!r.pg||CD.seen[r.id]>Date.now()-12e4)return;CD.seen[r.id]=Date.now();
+ if(SWE&&r.crm)sweDnc(r);
  try{const p=await cdProps(r.pg),D=cdD();if(D.q.some(x=>x.id===r.id))return;const st=p.Outcome||"",l=D.log[r.id];
   if(st||l){if(st)D.log[r.id]={st,n:+p.Calls||1,last:p["date:Last call:start"]||cdDay(new Date(p.Edited||Date.now())),back:p["date:Call back on:start"]||"",ed:p.Edited||""};else delete D.log[r.id];cdSave()}
   if(st&&CD.cur===r.id&&!CD.edit&&!CD.ask&&cdLane(r)!=="now"&&!CD.pend&&!CD.note&&!CD.back&&!CD.dialed){CD.msg=r.co+" is already logged in Notion ("+st+"), so it was passed over.";CD.cur=null;cdPaint()}}catch(e){delete CD.seen[r.id]}}
+async function sweDnc(r){try{const yes=o=>Object.keys(o).some(k=>/^do not (contact|call)$/i.test(k)&&(o[k]==="__YES__"||o[k]===true));
+ const c=await cdProps(r.crm);let why=c["Call outcome"]==="Do not call"?"Do not call on the CRM lead":yes(c)?"Do Not Contact on the CRM lead":"";
+ let dm=c["Decision Makers"];if(typeof dm==="string")try{dm=JSON.parse(dm)}catch(e){dm=[]}
+ for(const u of (Array.isArray(dm)?dm:[]).slice(0,4)){if(why)break;if(yes(await cdProps(u)))why="Do Not Contact on a CRM contact"}
+ const D=cdD(),was=(D.dnc||{})[r.id]||"";if(was===why)return;D.dnc=D.dnc||{};if(why)D.dnc[r.id]=why;else delete D.dnc[r.id];cdSave();
+ if(why&&CD.cur===r.id)CD.msg=r.co+": "+why+", so it is off the call list.";cdPaint()}catch(e){delete CD.seen[r.id]}}
 function cdLog(st){const D=cdD(),r=CD.by[CD.cur];if(!r)return;const t=new Date(),d=cdDay(t),prev=D.log[r.id]?Object.assign({},D.log[r.id]):null,rep=!!CD.edit;
  const at=t.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:CD_TZ.ET})+" ET",k=r.id+"-"+t.getTime().toString(36);
- const old=rep&&D.q.find(x=>x.id===r.id&&!x.sending),x={k,id:r.id,st,note:CD.note.trim(),back:st==="Do not call"||st==="Wrong number"?"":CD.back,day:d,at,t:+t,rep:rep&&!old||!!(old&&old.rep)};if(old&&(old.a||old.pa))x.pa=1;
+ const old=rep&&D.q.find(x=>x.id===r.id&&!x.sending),x={k,id:r.id,pg:r.pg||"",crm:r.crm||"",co:r.co,st,note:CD.note.trim(),back:st==="Do not call"||st==="Wrong number"?"":CD.back,day:d,at,t:+t,rep:rep&&!old||!!(old&&old.rep)};if(old&&(old.a||old.pa))x.pa=1;
  if(old)D.q=D.q.filter(y=>y!==old);
  D.q.push(x);D.log[r.id]={st,n:rep?Math.max(1,(prev&&prev.n)||1):((prev&&prev.n)||0)+1,last:d,back:x.back,ed:t.toISOString()};
  D.tally=D.tally&&D.tally.day===d?D.tally:{day:d,calls:0};if(!rep)D.tally.calls++;if(x.back&&x.back<=d){if(D.skip.day!==d)D.skip={day:d,ids:{},n:0};D.skip.ids[r.id]=++D.skip.n}
- CD.last={k,id:r.id,prev,old,rep,co:r.co,st};CD.msg="";cdSave();cdNew();cdPaint(true);setTimeout(cdFlush,CD_HOLD+200)}
+ sweCdDrop(r.id);CD.last={k,id:r.id,prev,old,rep,co:r.co,st};CD.msg="";cdSave();cdNew();cdPaint(true);setTimeout(cdFlush,CD_HOLD+200)}
 function cdUndo(){const D=cdD(),u=CD.last;if(!u)return;const x=D.q.find(y=>y.k===u.k);if(!x||x.sending||x.a)return;D.q=D.q.filter(y=>y!==x);if(u.old)D.q.push(u.old);if(u.prev)D.log[u.id]=u.prev;else delete D.log[u.id];if(!u.rep&&D.tally)D.tally.calls=Math.max(0,D.tally.calls-1);
  CD.last=null;CD.cur=u.id;CD.tab="now";CD.edit=u.rep?u.id:"";CD.note=x.note;CD.back=x.back;CD.pend="";cdSave();cdPaint(true)}
 function cdNew(){CD.cur=null;CD.pend="";CD.dnc=0;CD.edit="";CD.note="";CD.back="";CD.dialed=false;CD.ask="";CD.tab="now"}
@@ -18545,7 +18625,7 @@ const CD_CSS=`#cdm{display:flex;flex-direction:column;overflow:hidden;padding:0}
 function cdMake(){if(CD.el)return CD.el;const st=document.createElement("style");st.textContent=CD_CSS;document.head.appendChild(st);const m=document.createElement("div");m.id="cdm";m.className="tbm";m.hidden=true;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Call desk");
  m.innerHTML='<header><h2>📞 Call desk</h2><button type="button" class="tbx" id="cdset">Setup</button><button type="button" class="tbx" id="cdx">Close</button></header><div id="cds"></div><div id="cdt" role="group" aria-label="Lists"></div><div id="cdb"></div><div id="cdu" role="status" hidden></div><div id="cdf"></div>';document.body.appendChild(m);CD.el=m;
  document.getElementById("cdx").onclick=cdClose;document.getElementById("cdset").onclick=()=>{CD.tab=CD.tab==="set"?"now":"set";cdPaint(true)};
- m.addEventListener("click",cdClick);m.addEventListener("input",e=>{const t=e.target;if(t.id==="cdn")CD.note=t.value;else if(t.id==="cdd"){CD.back=t.value;cdChips()}else if(t.id==="cdname"){cdD().name=t.value.trim();cdSave()}else if(t.id==="cdcb"){cdD().cb=t.value.trim();cdSave()}});
+ m.addEventListener("click",cdClick);m.addEventListener("click",()=>setTimeout(sweCdSave,0));m.addEventListener("change",sweCdSave);m.addEventListener("input",e=>{const t=e.target;if(t.id==="cdn")CD.note=t.value;else if(t.id==="cdd"){CD.back=t.value;cdChips()}else if(t.id==="cdname"){cdD().name=t.value.trim();cdSave()}else if(t.id==="cdcb"){cdD().cb=t.value.trim();cdSave()}if(t.id==="cdn"||t.id==="cdd")sweCdSave()});addEventListener("pagehide",sweCdSave);document.addEventListener("visibilitychange",sweCdSave);
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden){e.stopPropagation();cdClose()}},true);return m}
 function cdHead(){if(!CD.el||CD.el.hidden)return;const D=cdD(),n=D.q.length,d=cdDay(),c=D.tally&&D.tally.day===d?D.tally.calls:0,via=cdLink();
  let s=!n?(via?"Synced with Notion":""):via?(CD.err&&!CD.busy?`<span class="w">${n} not in Notion yet, retrying</span>`:`${n} saving to Notion`):`<span class="w">${n} on this device, not in Notion</span> <button type="button" class="tbbtn" data-cd="copylog">Copy log</button>`;
@@ -18578,15 +18658,15 @@ function cdPaint(top){const m=CD.el;if(!m||m.hidden)return;const D=cdD(),b=docum
   <p class="m">You dial every call yourself. Calling hours are weekdays 9 AM to 5 PM, Eastern and where the phone rings, and closed Dec 31, Jan 1 and Jan 18. Outside them the number still opens, after one check. No answer, voicemail and gatekeeper come back after 3 days, up to 3 tries.</p>
   ${/\d{10}/.test(D.cb.replace(/\D/g,"").slice(-10))?`<p><a class="tbbtn" href="tel:+1${D.cb.replace(/\D/g,"").slice(-10)}" data-test="${D.cb.replace(/\D/g,"").slice(-10)}">📞 Test it: call my own number</a></p>`:""}
   <div class="r"><button type="button" class="tbbtn go" data-cd="setok">Start calling</button>${CD.db?`<a class="tbbtn" href="${esc(CD.db)}" target="_blank" rel="noopener">Open the list in Notion</a>`:""}<button type="button" class="tbbtn" data-cd="copylog">Copy log</button></div></div>`;
- else if(CD.tab==="up")h=cdRows(up,r=>cdShow(r.from));else if(CD.tab==="later")h=cdRows(lat,r=>cdShow(lg(r).back||cdAdd(lg(r).last||cdDay(),CD_GAP)));else if(CD.tab==="done")h=cdRows(don,r=>lg(r).st);
+ else if(CD.tab==="up")h=cdRows(up,r=>cdShow(r.from));else if(CD.tab==="later")h=cdRows(lat,r=>cdShow(lg(r).back||cdAdd(lg(r).last||cdDay(),CD_GAP)));else if(CD.tab==="done")h=cdRows(don,r=>SWE&&(D.dnc||{})[r.id]||lg(r).st);
  else{let r=CD.cur&&CD.by[CD.cur];if(r&&!CD.edit&&!CD.keep&&!CD.pend&&!CD.note&&!CD.back&&!CD.dialed&&cdLane(r)!=="now")r=null;if(!r){CD.note="";CD.back="";CD.pend="";CD.dialed=false;CD.ask="";r=now[0]||null;CD.cur=r?r.id:null;CD.keep=false}
   if(!r){const nx=up[0];h=`<div><h3>That's everyone for today.</h3><p>${nx?up.length+" more are lined up, starting "+cdShow(nx.from)+".":"No more leads are waiting."}</p>${nx?'<div class="r"><button type="button" class="tbbtn go" data-cd="pull">Bring the next 25 forward</button></div>':""}</div>`}
-  else{h=cdCard(r);const nq=now.filter(x=>x!==r);if(nq.length&&!CD.edit)h=h.replace(/<\/div>$/,()=>`<button type="button" class="tbbtn" data-cd="queue" aria-expanded="${!!CD.qo}">${CD.qo?"Hide the queue":"Show the queue ("+nq.length+" more)"}</button>${CD.qo?cdRows(nq,x=>cdOpen(x.tz)?"Open now":"Opens "+cdOpens(x.tz).replace(/^\w+, /,""),true):""}</div>`);
+  else{sweCdBack(r);h=cdCard(r);const nq=now.filter(x=>x!==r);if(nq.length&&!CD.edit)h=h.replace(/<\/div>$/,()=>`<button type="button" class="tbbtn" data-cd="queue" aria-expanded="${!!CD.qo}">${CD.qo?"Hide the queue":"Show the queue ("+nq.length+" more)"}</button>${CD.qo?cdRows(nq,x=>cdOpen(x.tz)?"Open now":"Opens "+cdOpens(x.tz).replace(/^\w+, /,""),true):""}</div>`);
    if(CD.pend)ft=`<div><p>${esc(CD.pend==="Do not call"?"They will not be called again.":"Add a note or a call-back day above if you have one.")}</p><button type="button" class="w2" data-cd="cancel">Back</button><button type="button" class="w2 ${CD.pend==="Do not call"?"x":"g"}" data-cd="save">${CD.pend==="Do not call"?"Yes, do not call":"Save, next lead"}</button></div>`;
    else ft=`<div>${CD.dialed?"<p>How did it go?</p>":""}${CD_OUT.map(x=>`<button type="button" data-out="${x[0]}" class="${x[0]==="Spoke: interested"?"g":x[0]==="Spoke: not now"?"y":x[0]==="Do not call"?"x":""}">${x[1]}</button>`).join("")}<button type="button" data-cd="skip">${CD.edit?"Cancel":"Skip"}</button></div>`;
    cdPeek(r);if(now[1]&&now[1]!==r)setTimeout(()=>cdPeek(now[1]),1500)}}
  const y=b.scrollTop;b.innerHTML=h;b.scrollTop=top?0:y;f.innerHTML=ft;f.className=ft?"":"e";cdHead()}
-function cdPick(r){CD.tab="now";CD.cur=r.id;CD.keep=true;CD.edit="";CD.note="";CD.back="";CD.pend="";CD.dialed=false;CD.ask=""}
+function cdPick(r){CD.tab="now";CD.cur=r.id;CD.keep=true;CD.edit="";CD.note="";CD.back="";CD.pend="";CD.dialed=false;CD.ask="";sweCdBack(r)}
 function cdClick(e){const t=e.target.closest("button,a");if(!t||!CD.el.contains(t))return;const d=t.dataset,D=cdD();
  if(d.ask){const r=CD.by[d.ask];if(CD.cur!==r.id||CD.tab!=="now")cdPick(r);CD.ask=r.id;return cdPaint(!t.classList.contains("ask"))}
  if(d.test){cdCopy(cdFmt(d.test),null,"Number copied");return}
@@ -18598,8 +18678,8 @@ function cdClick(e){const t=e.target.closest("button,a");if(!t||!CD.el.contains(
  if(d.out){if(d.out==="Do not call"||d.out.startsWith("Spoke")){CD.pend=d.out;cdPaint();if(d.out!=="Do not call"){const n=document.getElementById("cdn");n&&n.scrollIntoView({block:"center"})}return}return cdLog(d.out)}
  const c=d.cd;if(c==="save")return cdLog(CD.pend);if(c==="cancel"){CD.pend="";return cdPaint()}if(c==="wait"){CD.ask="";return cdPaint()}if(c==="queue"){CD.qo=!CD.qo;return cdPaint()}if(c==="skip")return cdSkip();if(c==="undo")return cdUndo();if(c==="setok"){CD.tab="now";return cdPaint(true)}
  if(c==="pull"){const up=cdList("up").slice(0,25);D.pull=D.pull.concat(up.map(r=>r.id));cdSave();return cdPaint(true)}
- if(c==="copylog"){const L=D.q.length?D.q:[];return cdCopy(L.length?"Acorp call log\n"+L.map(x=>{const r=CD.by[x.id]||{};return x.id+" | "+r.co+" | "+cdLine(x)+(x.back?" | call back "+x.back:"")}).join("\n"):"Acorp call log: nothing waiting",t,L.length?"Log copied":"Nothing waiting")}}
-function openCallDesk(){if(!cdOk())return;try{held.clear()}catch(e){}const m=cdMake();m.hidden=false;if(!cdD().name&&!CD.asked){CD.asked=true;CD.tab="set"}cdPaint(true);document.getElementById("cdx").focus({preventScroll:true});cdFlush();clearInterval(CD.t);
+ if(c==="copylog"){const L=D.q.length?D.q:[];return cdCopy(L.length?"Acorp call log\n"+L.map(x=>{const r=CD.by[x.id]||{};return x.id+" | "+(r.co||x.co)+" | "+cdLine(x)+(x.back?" | call back "+x.back:"")}).join("\n"):"Acorp call log: nothing waiting",t,L.length?"Log copied":"Nothing waiting")}}
+function openCallDesk(){if(!cdOk())return;try{held.clear()}catch(e){}const m=cdMake();m.hidden=false;if(!cdD().name&&!CD.asked){CD.asked=true;CD.tab="set"}if(SWE&&!CD.cur){const a=sweJ("swe-cdraft",{});if(a.cur&&a.m&&a.m[a.cur]&&CD.by[a.cur]&&cdLane(CD.by[a.cur])!=="done")cdPick(CD.by[a.cur])}cdPaint(true);document.getElementById("cdx").focus({preventScroll:true});cdFlush();clearInterval(CD.t);
  let open=null;CD.t=setInterval(()=>{if(m.hidden)return clearInterval(CD.t);cdHead();cdFlush();const r=CD.by[CD.cur],o=r&&cdOpen(r.tz);if(open!==null&&o!==open&&!m.contains(document.activeElement&&document.activeElement.closest("textarea,input")))cdPaint();open=o},5000)}
 function cdClose(){CD.el.hidden=true;clearInterval(CD.t);const b=document.getElementById("m2b");b&&b.focus({preventScroll:true})}
 if(CD.on){tbKit.entry("cdbtn","📞","Call desk",()=>openCallDesk());const v=()=>{const b=document.getElementById("cdbtn");if(b)b.hidden=!cdOk();cdFlush()};v();setInterval(v,15000);setTimeout(v,3000);window.addEventListener("online",v);window.__calls={CD,open:openCallDesk,lane:cdLane,list:cdList,isOpen:cdOpen,flush:cdFlush}}
@@ -19750,7 +19830,7 @@ const pr=$("p-room");if(pr){const ins=()=>{if(S.sel!=="trib3"||!can()||pr.queryS
 <script>/* v32 dmhub-inship */(function(){var b=document.getElementById("dmhubbtn");if(!b)return;
 var ov=null;function close(){if(ov){ov.remove();ov=null}}
 b.addEventListener("click",function(){if(ov)return close();
-ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;z-index:70;background:#0e1116;display:flex;flex-direction:column";
+ov=document.createElement("div");ov.id="swadmov";ov.style.cssText="position:fixed;inset:0;z-index:70;background:#0e1116;display:flex;flex-direction:column";
 var bar=document.createElement("div");bar.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:#171c24;color:#e8edf3;font:600 14px -apple-system,system-ui,sans-serif";
 var t=document.createElement("span");t.textContent="DM Hub: you send by hand, nothing sends itself";var x=document.createElement("button");x.textContent="Close \u2715";x.style.cssText="background:none;border:1px solid #262d38;color:#e8edf3;border-radius:9px;padding:6px 12px;font:inherit";x.addEventListener("click",close);bar.append(t,x);
 var fr=document.createElement("iframe");fr.style.cssText="flex:1;border:0;width:100%";fr.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-modals");fr.setAttribute("allow","clipboard-write");

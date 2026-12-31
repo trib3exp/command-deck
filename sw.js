@@ -27,7 +27,7 @@ async function netFirst(req, cacheName, key, ms) {
   const c = await caches.open(cacheName);
   const net = fetch(new Request(req.url, { cache: "no-cache", credentials: "same-origin" })).then(r => { if (r && r.ok) c.put(key || req, r.clone()); return r }).catch(() => null);
   const first = await Promise.race([net, timeout(ms || 6000, "t")]);
-  if (first && first !== "t") return first;
+  if (first && first !== "t" && first.ok) return first;
   const hit = await c.match(key || req, { ignoreSearch: !!key });
   if (hit) { const h = new Headers(hit.headers); h.set("x-from-cache", "1"); return new Response(hit.body, { status: hit.status, statusText: hit.statusText, headers: h }) }
   const late = await net;
@@ -89,11 +89,11 @@ self.addEventListener("message", e => {
       } catch (x) { out.err.push(String(url).slice(-48) + ": " + (x && x.message || x)); return null }
     };
     /* efficiency: the 10 MB deck and the briefing are only fetched again when the build id changed (or the person pressed Save latest now) */
-    let same = false;
+    let same = false, stamp = "";
     try { const dc = await caches.open(D), old = await dc.match(KEY("build.json")), had = await (await caches.open(V)).match(KEY("index.html"));
-      const nb = await fetch(new Request("build.json", { cache: "reload" })); if (nb.ok) { const nt = await nb.clone().text(); same = !!(old && had && (await old.text()) === nt && !m.force); await dc.put(KEY("build.json"), nb); out.bytes += nt.length; out.files++ } } catch (x) {}
+      const nb = await fetch(new Request("build.json", { cache: "reload" })); if (nb.ok) { stamp = await nb.clone().text(); const got = await dc.match(KEY("saved-build")); same = !!(old && had && got && (await got.text()) === stamp && !m.force); await dc.put(KEY("build.json"), nb); out.bytes += stamp.length; out.files++ } } catch (x) {}
     out.skipped = same;
-    if (!same) { say("The ship"); await put(V, "index.html", KEY("index.html")) }
+    if (!same) { say("The ship"); if ((await put(V, "index.html", KEY("index.html"))) && stamp) await (await caches.open(D)).put(KEY("saved-build"), new Response(stamp)) }
     await put(V, "manifest.webmanifest"); await put(V, "icon-192.png"); await put(V, "icon-180.png");
     say("Your lists and briefing");
     await put(D, "offline/pack.meta.json", KEY("offline/pack.meta.json")); await put(D, "offline/pack.enc", KEY("offline/pack.enc"));
