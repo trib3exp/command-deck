@@ -584,11 +584,19 @@ function buildMixer(root) {
 /* ---------------- screen ---------------- */
 const fmt = s => { s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
 let zoom = 6, sctx, scv, fullBtn;
-const OV = 436; /* overview width on the screen canvas */
+const OV = 320; /* overview width on the screen canvas */
+/* back to the command deck: close this tab if the phone allows it, otherwise go there */
+const DECK_URL = 'https://trib3exp.github.io/command-deck/';
+let leaveAsked = 0;
+function leave() {
+  if (decks.some(d => d.playing) && Date.now() - leaveAsked > 3500) { leaveAsked = Date.now(); return toast('Music will stop. Tap again to leave.', 3500); }
+  saveSession(); window.close(); setTimeout(() => location.assign(DECK_URL), 300);
+}
 function buildScreen(root) {
   const s = el('div', '', root); s.id = 'screen'; scv = el('canvas', '', s); scv.id = 'wave'; scv.width = 772; scv.height = 360; sctx = scv.getContext('2d');
   btn(s, '♫ MUSIC', null, null, 60, 22, () => openBrowse(), null, 'sbtn music').style.cssText = 'right:3px;bottom:3px;width:62px;height:24px';
   btn(s, 'ZOOM', null, null, 42, 22, () => { zoom = zoom === 6 ? 3 : zoom === 3 ? 12 : 6; }, null, 'sbtn').style.cssText = 'right:68px;bottom:3px;width:42px;height:24px';
+  btn(s, '‹ BACK', null, null, 56, 22, null, leave, 'sbtn').style.cssText = 'right:168px;bottom:3px;width:56px;height:24px';
   fullBtn = btn(s, 'FULL ⛶', null, null, 50, 22, null, toggleFull, 'sbtn'); fullBtn.style.cssText = 'right:113px;bottom:3px;width:52px;height:24px';
   /* stopped decks only: touch the overview to jump, drag a waveform to search */
   let drag = null;
@@ -838,6 +846,7 @@ function acceptDrops() {
 const HELP = [['Jog', 'Centre = scratch (VINYL on). Outer ring = nudge. Paused = search.'], ['Cue', 'Paused: tap to set, hold to preview, add PLAY to keep it running.'],
   ['Pads', 'HOT CUE sets and jumps. Tap HOT CUE again for delete mode. GRID fixes BPM and beats.'], ['Knobs', 'Drag up or down. Double tap to centre.'],
   ['Music', 'Tap ♫ MUSIC (or LOAD on a deck), then Add songs.'],
+  ['Upright', 'Swipe from the side edges or any gap to slide between Deck A, the mixer and Deck B.'],
   ['Full screen', 'FULL turns the unit sideways. For no Safari bars: Share, then Add to Home Screen.'], ['Headphones', 'SPLIT sends the speakers mix to the left ear and CUE to the right (wired splitter).'],
   ['Phone', 'Turn it sideways for the full unit. Keep this page on screen: the phone may stop audio in the background.']];
 function showHelp() {
@@ -871,6 +880,39 @@ function toggleFull() {
   if (on && !req && !standalone()) toast('No Safari bars: tap Share, then Add to Home Screen', 5000);
   layout(); setTimeout(layout, 400);
 }
+/* upright: Deck A, mixer and Deck B sit side by side; SPOT is each tab's place in that row */
+const SPOT = { 0: 0, 2: 1, 1: 2 }, TAB_AT = [0, 2, 1];
+let upright = false, mode = '', painted = '', paintTabs = () => {};
+function slideTo(at, smooth) {
+  for (const [n, id] of [[decks[0].panel, 0], [mixEl, 2], [decks[1].panel, 1]]) {
+    n.style.transition = smooth ? 'translate .32s cubic-bezier(.22,.8,.24,1)' : 'none';
+    n.style.translate = at == null ? 'none' : (SPOT[id] - at) * 394 + 'px 0px';
+  }
+}
+function showTab(id) { deckTab = id; paintTabs(); slideTo(SPOT[id], true); lastSig = ''; }
+function swipes() {
+  let s = null;
+  unit.addEventListener('pointerdown', e => {
+    if (!upright || s || e.target.closest('button, .knob, .fader, .jog, #screen, #xfbar, #decktabs')) return;
+    const k = unit.getBoundingClientRect().width / 394; s = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), k, on: false };
+  });
+  addEventListener('pointermove', e => {
+    if (!s || e.pointerId !== s.id) return;
+    const dx = (e.clientX - s.x) / s.k, dy = (e.clientY - s.y) / s.k;
+    if (!s.on) { if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { s = null; return; } if (Math.abs(dx) < 10) return; s.on = true; }
+    const from = SPOT[deckTab]; let at = from - dx / 394;
+    if (at < 0) at /= 3; if (at > 2) at = 2 + (at - 2) / 3; /* a soft stop at both ends */
+    s.dx = dx; slideTo(at, false);
+  });
+  const end = e => {
+    if (!s || e.pointerId !== s.id) return;
+    const g = s; s = null; if (!g.on) return;
+    const quick = Date.now() - g.t < 300 && Math.abs(g.dx) > 24, far = Math.abs(g.dx) > 90;
+    const step = e.type !== 'pointercancel' && (quick || far) ? (g.dx < 0 ? 1 : -1) : 0;
+    showTab(TAB_AT[clamp(SPOT[deckTab] + step, 0, 2)]);
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+}
 function layout() {
   const st = $('#stage'), sw = st.clientWidth, sh = st.clientHeight;
   rot = sideways && sh > sw; document.body.classList.toggle('rot', rot);
@@ -878,18 +920,24 @@ function layout() {
   const W = land ? 970 : 394, H = land ? 446 : 714;
   unit.style.width = W + 'px'; unit.style.height = H + 'px';
   const k = rot ? Math.min(sh / W, sw / H) : Math.min(sw / W, sh / H); unit.style.transform = `${rot ? 'rotate(90deg) ' : ''}scale(${k}) translate(-50%,-50%)`;
+  upright = !land; unit.classList.toggle('upright', upright);
   sharpen(k);
   if (fullBtn) fullBtn.textContent = sideways || fsEl() ? 'EXIT ⛶' : 'FULL ⛶';
   if (land) {
     place(decks[0].panel, 2, 3); place(decks[1].panel, 682, 3); place(screenEl, 289, 4); place(mixEl, 289, 192); place(xfBar, 289, 402);
-    decks.forEach(d => d.panel.style.display = ''); mixEl.style.display = ''; tabs.style.display = 'none';
+    tabs.style.display = 'none'; slideTo(null);
   } else {
     place(screenEl, 1, 2); place(tabs, 6, 190, 382, 30); tabs.style.display = 'block';
-    decks.forEach((d, i) => { place(d.panel, 54, 223); d.panel.style.display = deckTab === i ? '' : 'none'; });
-    place(mixEl, 1, 320); mixEl.style.display = deckTab === 2 ? '' : 'none'; place(xfBar, 1, 668);
+    decks.forEach(d => place(d.panel, 54, 223)); place(mixEl, 1, 320); place(xfBar, 1, 668); slideTo(SPOT[deckTab], false);
   }
   lastSig = '';
-  if (window.T3Skin) T3Skin.paint(unit, W, H, clamp(k * (window.devicePixelRatio || 1), 1, 2.6));
+  /* turning the phone swaps the whole arrangement: fade it in so it does not jump */
+  const now = land + '/' + rot;
+  if (mode && mode !== now && unit.animate) unit.animate([{ opacity: 0 }, { opacity: 0, offset: 0.15 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+  mode = now;
+  /* the phone reports several sizes while turning: only redraw the shell when it really changes */
+  const q = clamp(k * (window.devicePixelRatio || 1), 1, 2.6), key = [W, H, q.toFixed(2)].join();
+  if (window.T3Skin && key !== painted) { painted = key; T3Skin.paint(unit, W, H, q); }
 }
 function buildUI() {
   unit = $('#unit');
@@ -898,10 +946,10 @@ function buildUI() {
   mixEl = buildMixer(unit);
   tabs = el('div', '', unit); tabs.id = 'decktabs';
   const TABS = [[0, 'DECK A', '#ff7a1a'], [2, 'MIXER + FX', '#e8e6e1'], [1, 'DECK B', '#19c9c0']];
-  const tb = TABS.map(([id, label], n) => btn(tabs, label, n * 129, 0, 124, 29, () => { deckTab = id; paint(); layout(); }, null, 'abs'));
+  const tb = TABS.map(([id, label], n) => btn(tabs, label, n * 129, 0, 124, 29, () => showTab(id), null, 'abs'));
   const paint = () => tb.forEach((b, n) => { b.classList.toggle('on', TABS[n][0] === deckTab); b.style.setProperty('--c', TABS[n][2]); });
-  paint();
-  buildBrowse(unit);
+  paint(); paintTabs = paint;
+  buildBrowse(unit); swipes();
   addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 250));
   if (window.visualViewport) visualViewport.addEventListener('resize', layout);
   for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { if (!fsEl() && sw0()) sideways = false; layout(); });
@@ -914,7 +962,7 @@ const sw0 = () => !!(document.documentElement.requestFullscreen || document.docu
 /* ---------------- boot ---------------- */
 async function startEngine() {
   if (ctx.audioWorklet) {
-    try { await ctx.audioWorklet.addModule('engine.js?v=4'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
+    try { await ctx.audioWorklet.addModule('engine.js?v=7'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
     /* sandboxed viewers can refuse the file; the same code from a blob still keeps audio off the screen thread */
     try { const u = URL.createObjectURL(new Blob(['(' + window.T3Engine + ')(globalThis)'], { type: 'text/javascript' })); await ctx.audioWorklet.addModule(u); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet blob failed', e); }
   }
@@ -943,6 +991,7 @@ $('#go').addEventListener('click', async () => {
 });
 for (const id of ['#file', '#folder']) $(id).addEventListener('change', e => { if (ctx) ctx.resume(); addFiles([...e.target.files]); e.target.value = ''; });
 acceptDrops();
+$('#back').addEventListener('click', leave);
 addEventListener('focus', () => ctx && ctx.resume());
 addEventListener('pagehide', saveSession);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx) { ctx.resume(); stayAwake(); } });

@@ -1,5 +1,5 @@
 /* TRIB3 Backpack offline worker. Scope = this folder only. Saved copy first (opens instantly with no signal); a new version installs in the background when online. */
-const V = "pack-2fcf70aa1f", FONT = "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap";
+const V = "pack-417a38828a", FONT = "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap";
 const FILES = ["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "arcade/", "t3/", "t3/app.js", "t3/engine.js", "t3/icon.png", "t3/skin.js"];
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(V);

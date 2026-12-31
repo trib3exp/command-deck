@@ -102,9 +102,15 @@ body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) ro
 .fader .cap{background:linear-gradient(#ffffffee,#b9d4e699 45%,#5d758688 55%,#eaf6ffdd);border:1px solid #ffffffaa}
 .jog{background:repeating-conic-gradient(#e6f4ff66 0 2deg,#0d141a55 2deg 6deg);box-shadow:0 8px 18px #000b,inset 0 0 0 2px #e8f6ffaa,inset 0 0 14px #cfeaff66}
 #screen{border-color:#bfe3ff99;box-shadow:0 0 0 3px #0009,0 6px 14px #000c}
+#power #back{background:none;border:1px solid #666;color:#e8e6e1;font:700 13px Helvetica,Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:8px}
+/* upright: sliding panels */
+#unit.upright{overflow:clip}
+canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
+.upright canvas.pcb{display:block}
+#unit:not(.upright) .tape{display:none}
 </style>
 </head>
-<body><a href="../" aria-label="Back to the backpack" style="position:fixed;z-index:2147483000;left:max(6px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));font:700 20px/34px system-ui;width:38px;height:38px;text-align:center;border-radius:12px;background:rgba(10,12,20,.82);color:#fff;border:1px solid #6b7a99;text-decoration:none">🎒</a>
+<body>
 <div id="stage"><div id="unit"></div></div>
 <div id="power">
   <h1>“T3<em>”</em></h1>
@@ -112,13 +118,14 @@ body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) ro
   <p>Pocket two-deck unit. Turn your volume up. For the whole screen, turn the phone sideways or tap FULL.</p>
   <button id="go">Power on</button>
   <p id="boot"></p>
+  <button id="back">‹ Command deck</button>
 </div>
 <div id="help"></div>
 <div id="toast"></div>
 <input type="file" id="file" multiple style="display:none">
 <input type="file" id="folder" webkitdirectory style="display:none">
-<script src="engine.js?v=4"></script>
-<script src="skin.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="engine.js?v=7"></script>
+<script src="skin.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
