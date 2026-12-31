@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build e257a06</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 85172fa</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -2032,7 +2032,7 @@ function draw(){fit();g.setTransform(K,0,0,K,0,0);g.imageSmoothingEnabled=false;
   if(PK.st==="menu"){T(g,"SPACE ARCADE",W/2,34,"#ff8fd0",20);T(g,"DAY STREAK "+STREAK+"   TODAY: "+GAMES.find(x=>x.id===DAILY()).n+" +25%",W/2,48,"#ffc547",7);
    GAMES.forEach((m,i)=>{if(pgOf(i)!==pgOf(PK.sel))return;const x=TX(i),y=TY(i),on=i==PK.sel,dl=m.id===DAILY();g.fillStyle=on?"#2a1f58":"#150f2e";g.fillRect(x,y,72,64);if(on){g.globalCompositeOperation="lighter";g.fillStyle=m.col+"30";g.fillRect(x,y,72,64);g.globalCompositeOperation="source-over"}g.strokeStyle=on?(PK.t>>3&1?"#ffc547":"#fff3c2"):dl?"#ffc547":m.col;g.lineWidth=on?2:1;g.strokeRect(x+.5,y+.5,71,63);
     const s=Math.max(1,Math.min(3,Math.floor(26/Math.max(m.ic.width,m.ic.height))));spr(m.ic,x+36,y+17+(on?Math.sin(PK.t*.15)*2:0),s);const nl=m.n.split(" ");if(nl.length>1){T(g,nl[0],x+36,y+38,"#ffffff",7);T(g,nl.slice(1).join(" "),x+36,y+49,"#ffffff",7)}else T(g,m.n,x+36,y+44,"#ffffff",7);if(MED[m.id])starRow(x+36,y+59,stars(m.id),2);else T(g,"HI "+getHi(m.id),x+36,y+60,"#5fe3a1",7)});
-   T(g,GAMES[PK.sel].tag,W/2,276,GAMES[PK.sel].col,8);pager();for(const f of DEC){try{f(g,PK,pgOf(PK.sel))}catch(e){}}T(g,"PRESS START",W/2,NP()>1?308:300,"#ffc547",10)}
+   T(g,GAMES[PK.sel].tag,W/2,276,GAMES[PK.sel].col,8);pager();for(const f of DEC){try{f(g,PK,pgOf(PK.sel))}catch(e){}}if(!(window.AR11&&AR11.isOpen()))T(g,"PRESS START",W/2,NP()>1?308:300,"#ffc547",10)}
   else if(PK.st==="attract"){const m=GAMES[(PK.att/260|0)%GAMES.length],tt=PK.att%260,bx=W/2+Math.sin(PK.att*.03)*50,by=120+Math.sin(PK.att*.06)*14;
    const s=Math.max(3,Math.floor(60/Math.max(m.ic.width,m.ic.height)));spr(m.ic,bx,by,s);for(let i=0;i<5;i++){g.fillStyle=m.col;g.fillRect((W/2+Math.sin((PK.att-i*8)*.03)*50)|0,(by+40+i*10)|0,2,4)}
    T(g,m.n,W/2,210,m.col,16);T(g,m.tag,W/2,228,"#eef1f5",8);T(g,"HIGH SCORE "+getHi(m.id),W/2,248,"#5fe3a1",9);if(PK.att>>5&1)T(g,"TAP OR PRESS ANY KEY",W/2,290,"#ffc547",9);
@@ -2061,7 +2061,7 @@ cvs.addEventListener("keyup",e=>{const k=e.key.toLowerCase(),m=KM[k];if(m)PK.key
 cvs.addEventListener("blur",()=>PK.keys.clear());
 document.getElementById("pkmenu").onclick=()=>{menu();cvs.focus()};
 window.__PKX=window.__PKX||[];
-const API={G,GAMES,g,W,H,PK,AU,MU,MED,BGP,C,spr,ASPR,T,sfx,note,pop,ring,ft,flash,shake,hs,boom,jingle,over,mx,my,steer,cl,rr,R,dist,TAU,planet,starStep,starDraw,reduce,live,getS:()=>S,setS:o=>(S=o),hiGet:getHi,DAILY,
+const API={G,GAMES,g,W,H,PK,AU,MU,MED,BGP,C,spr,ASPR,T,sfx,note,pop,ring,ft,flash,shake,hs,boom,jingle,over,mx,my,steer,cl,rr,R,dist,TAU,planet,starStep,starDraw,reduce,live,getS:(window.__pkS=()=>S),setS:o=>(S=o),hiGet:getHi,DAILY,
  onOver:f=>{OVR.push(f)},menuDecor:f=>{DEC.push(f)}};
 API.G=o=>{if(GAMES.some(x=>x.id===o.id))return;MED[o.id]=MED[o.id]||[100,300,600];if(!o.ic)o.ic=planet(9,S0);G(o)};
 /*PKX:relay*/ /*v2*/window.__PKX.push(function(API){
@@ -2272,7 +2272,7 @@ const unl=c=>c===0||P.c[c-1]>=6;
 function demo(s){const b=scr(parse(BD[s.dch*12+(R()*12|0)]));setB(s,b,s.dch);s.dw=0}
 function toTitle(s){s.md=0;s.hi=hiGet("relay");s.dch=s.tsel<3?s.tsel:s.dch||0;demo(s);live("Signal Relay. Choose chapter 1 to 3, daily relay, or workshop. Arrows and Space, or tap.")}
 function go(s){const k=s.tsel;if(k<3){if(!unl(k)){sfx(180,.1,"sawtooth",.04);return say(s,"SOLVE 6 BOARDS IN CHAPTER "+k+" FIRST","#ff8a6a",120)}sfx(880,.08,"square",.04);begin(s,k,0)}else if(k===3){sfx(880,.08,"square",.04);begin(s,0,1)}else{sfx(660,.08,"square",.04);toEd(s)}}
-const H1="Tap tiles to turn them · or arrows + Space · match colours · H = hint (-5s)",H2="Tap a tile to turn it · drag a pinned tile to an empty cell · or arrows, Space to turn, X to pick up and drop · H or the HINT button: a hint that costs 5 s";
+const H1="Tap tiles to turn them · or arrows + Space · match colors · H = hint (-5s)",H2="Tap a tile to turn it · drag a pinned tile to an empty cell · or arrows, Space to turn, X to pick up and drop · H or the HINT button: a hint that costs 5 s";
 const TOOLS=[0,1,2,3,9,10,4,7,8,11,13,14,5,12,6],TN=["ERASE","MIRROR","SPLITTER","COLOR MIRROR","CORNER PRISM","TUNNEL","WALL","TINT LENS","PORTAL","ICE","CRYSTAL","FUSE","EMITTER","LASER","RECEIVER"],
  EB=[["PLAY",8],["TODAY",65],["CLEAR",122],["BACK",179]];
 function toEd(s){s.md=2;s.ph=0;if(!s.ed){s.ed=parse(P.e||">...n."+"......"+"..*..."+"......"+"....m0"+"......");s.tool=1}setB(s,s.ed,1);s.cs=30;s.bx=30;s.by=22;s.ok=trace(s.ed);s.cur=14;say(s,"");live("Workshop. Pick a tile, tap a cell to place or turn it. Light every receiver, then Play.")}
@@ -3465,7 +3465,7 @@ const TD=[{n:"PULSE",c:"#5fe3d8",cost:20,dm:[6,10,16],rt:[22,18,14],rg:[56,62,70
  {n:"CHAIN",c:"#ffc547",cost:45,dm:[9,14,22],rt:[58,52,44],rg:[52,58,64],jp:[2,3,4],tip:"Arcs to many"},
  {n:"MORTAR",c:"#ff9a5c",cost:40,dm:[20,32,50],rt:[110,98,86],rg:[84,92,100],br:[24,27,30],tip:"Big blast, no air"},
  {n:"BEAM",c:"#ff6ad0",cost:55,dm:[.2,.32,.48],rt:[1,1,1],rg:[50,56,62],tip:"Heats up on a target"},
- {n:"AMP",c:"#b4a4ff",cost:35,dm:[0,0,0],rt:[1,1,1],rg:[29,29,29],bz:[1.25,1.4,1.6],tip:"Speeds up neighbours"}];
+ {n:"AMP",c:"#b4a4ff",cost:35,dm:[0,0,0],rt:[1,1,1],rg:[29,29,29],bz:[1.25,1.4,1.6],tip:"Speeds up neighbors"}];
 const TR=[["...aa....","..abba...",".abbbaaaa",".abcbbbbb",".abbbaaaa","..abba...","...aa...."],["..a.a..",".a.b.a.","a.bbb.a",".bbcbb.","a.bbb.a",".a.b.a.","..a.a.."],["..aaa....",".abbba.bb",".abcbaab.",".abbba.bb","..aaa...."],["..aaaa...",".abbbbaa.",".abccbbba",".abbbbaa.","..aaaa..."],["..aa.....",".abba....","abccbaaab",".abba....","..aa....."],["...a...","..aba..",".ab.ba.","ab.c.ba",".ab.ba.","..aba..","...a..."]];
 const TH=TR.map((r,i)=>ASPR(r,{a:TD[i].c,b:"#eef6ff",c:"#1a2030"}));
 const ED=[{n:"SCOUT",hp:16,sp:.85,bp:2,sc:5},{n:"BRUTE",hp:58,sp:.5,bp:5,sc:12},{n:"AEGIS",hp:34,sp:.7,bp:4,sc:8},{n:"MITE",hp:6,sp:1.05,bp:1,sc:2},{n:"DASHER",hp:22,sp:.8,bp:3,sc:8},{n:"MENDER",hp:40,sp:.6,bp:5,sc:12},{n:"SPLITTER",hp:46,sp:.6,bp:4,sc:10},{n:"WASP",hp:20,sp:.32,bp:4,sc:10},{n:"GHOST",hp:30,sp:.75,bp:5,sc:12},
@@ -3715,7 +3715,7 @@ onOver((id,score,medals,newHi,pre)=>{const o=own(),gm=GAMES.find(x=>x.id===id),n
  if(L.length)showToast(L.join(" · ")+" · "+nm)});
 const starsAt=(x,y,n,m)=>{for(let i=0;i<m;i++){g.fillStyle=i<n?"#ffc547":"#3a3166";g.fillRect(x+i*9,y-3,7,7)}};
 menuDecor((g_,pk,page)=>{
- if(!open){const r=rankOf(tot());T(g,RK[r],26,12,RC[r],7);T(g,"B BOARD",W-26,12,"#c9d3e3",7);return}
+ if(!open){const r=rankOf(tot());T(g,RK[r],26,12,RC[r],7);T(g,document.querySelector("#hh.on")?"BOARD":"B BOARD",W-26,12,"#c9d3e3",7);return}
  pk.idle=0;if(sc>maxSc())sc=maxSc();
  g.fillStyle="rgb(8,6,20)";g.fillRect(0,0,W,H);
  T(g,"CABINET BOARD",W/2,18,"#ff8fd0",14);
@@ -3752,8 +3752,8 @@ window.AR12={cap:CAP,master:MV,active:()=>act,dropped:()=>drop}})();
    Each entry swaps only when the current text is exactly the old text, so a later owner edit is never overwritten (skipped text is warned). Idempotent. Flag ?noar13. Global AR13. */
 const AR13={n:0,skip:[],dom:0};window.AR13=AR13;
 const SW=[
- ["sort","help","Tap a lane or ←→ to aim the gate · hold Space or SLOW button for slow-mo (needed for glass crates) · match colour + shape","Tap a lane or use ← → to aim the gate · hold Space or the bottom strip for slow motion (needed for glass crates) · match color and shape"],
- ["relay","help","Tap tiles to turn them · or arrows + Space · match colours · H = hint (-5s)","Tap a tile to turn it, or use arrows and Space · match colors · H or the HINT button: a hint that costs 5 s"],
+ ["sort","help","Tap a lane or ←→ to aim the gate · hold Space or SLOW button for slow-mo (needed for glass crates) · match color + shape","Tap a lane or use ← → to aim the gate · hold Space or the bottom strip for slow motion (needed for glass crates) · match color and shape"],
+ ["relay","help","Tap tiles to turn them · or arrows + Space · match colors · H = hint (-5s)","Tap a tile to turn it, or use arrows and Space · match colors · H or the HINT button: a hint that costs 5 s"],
  ["tether","help","Hold Space / touch to grab the nearest anchor · let go to launch · cells refuel · skim walls for bonus","Hold Space or touch to grab the nearest anchor · let go to launch · fuel cells refill you · skim past walls for a graze bonus"],
  ["reactor","help","Hold Space or press to cool · release to heat · cells glow only in the hot zone · never reach the top","Hold Space or touch to cool · let go to heat up · energy cells glow only in the hot zone · keep the gauge away from MELT at the top"],
  ["drone","help","Tap ground to build, tap a turret twice to upgrade. Keys: arrows, 1-3, Space, N sends wave, X sells","Tap ground to build a turret, tap a turret twice to upgrade it · tap the bottom bar for UPGRADE, SELL or SEND NOW · keys: arrows, 1-3, Space, N sends the wave, X sells"],
@@ -5435,8 +5435,8 @@ menuDecor(()=>{mark();if(boardOpen())return;const p0=PROF.on?performance.now():0
  put(frame(),0,0);
  if(an){g.globalCompositeOperation="lighter";g.globalAlpha=.55+.25*Math.sin(tk*.026);put(halo(),45,-3);g.globalAlpha=1;g.globalCompositeOperation="source-over"}
  if(tk-hud.at>90){hud.at=tk;try{hud.rank=window.AR11?window.AR11.rank():""}catch(e){hud.rank=""}try{const o=JSON.parse(localStorage.getItem("trib3-pk-streak")||"{}");hud.streak=o.n||1}catch(e){hud.streak=1}}
- if(hud.rank){T(g,hud.rank,29,12,"#6cc6ff",7);T(g,"B BOARD",W-29,12,"#c9d3e3",7)}
- tx(g,"STREAK "+hud.streak,29,23,"#ffc547",8.5,"center",50);tx(g,"C FILTER",W-29,23,"#9fb3c8",8.5,"center",50);
+ if(hud.rank){T(g,hud.rank,29,12,"#6cc6ff",7);T(g,document.querySelector("#hh.on")?"BOARD":"B BOARD",W-29,12,"#c9d3e3",7)}
+ tx(g,"STREAK "+hud.streak,29,23,"#ffc547",8.5,"center",50);tx(g,document.querySelector("#hh.on")?"":"C FILTER",W-29,23,"#9fb3c8",8.5,"center",50);
  put(chips(),0,30);put(info(),0,260);
  if(lastSel!==PK.sel){if(lastSel>=0&&an&&(lastSel/PG|0)===pg)fx("stardust",8+(PK.sel%3)*76+36,54+((PK.sel%PG)/3|0)*70+16,6);lastSel=PK.sel}
  if(PROF.on)PROF.decor+=performance.now()-p0});
@@ -6024,7 +6024,7 @@ function sy(s,r){return 306-(r*RH-s.cam)}
 MED.nova=[500,1600,3600];BGP.nova=["#10061f","#2a0f4f","#ff7ad9"];
 MU.nova={bpm:100,root:277,sc:[0,2,4,7,9],prog:[0,-3,-5,-7],bs:[1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0],ap:[0,-1,4,-1,2,-1,5,-1,4,-1,2,-1,7,-1,4,-1],bw:"sine",lw:"triangle",ld:.2};
 const NC=9,NR=11,CS=24,GX=12,GY=44,COL=["#ff5d8f","#ffb347","#5fe3a1","#4ac8ff","#b48cff"];
-G({id:"nova",cat:"puzzle",isNew:true,n:"NOVA BLAST",col:"#ff7ad9",tag:"Pop colour clusters before they rise",help:"Tap a cluster of 2+ matching orbs to pop · bigger = more points · pop 6+ to forge a NOVA star that wipes a colour · rows keep rising",
+G({id:"nova",cat:"puzzle",isNew:true,n:"NOVA BLAST",col:"#ff7ad9",tag:"Pop color clusters before they rise",help:"Tap a cluster of 2+ matching orbs to pop · bigger = more points · pop 6+ to forge a NOVA star that wipes a color · rows keep rising",
  ic:ASPR(["..aa..",".abba.","abccba","abccba",".abba.","..aa.."],{a:"#b0369a",b:"#ff7ad9",c:"#fff"}),
  lv(){const s=getS();return s?cl(s.sc/2500,0,1):.3},
  init(){const s={sc:0,t:0,g:[],rise:620,rt:620,end:0,chain:0,dead:0,hov:-1};for(let c=0;c<NC;c++){s.g.push([]);for(let r=0;r<NR;r++)s.g[c].push(r>=NR-5?R()*5|0:-1)}setS(s);live("Nova Blast. Tap matching clusters to pop them.")},
@@ -6213,7 +6213,7 @@ MU.lander={bpm:76,root:196,sc:[0,2,3,7,10],prog:[0,-2,-5,-3],bs:[1,0,0,0,0,0,0,0
 const LANDER=ASPR([".bbbbbb.","baaaaaab","baaccaab","baaaaaab",".bbbbbb.","..d..d..",".dd..dd."],{a:"#dbe4ff",b:"#7f93c8",c:"#4ac8ff",d:"#9aa3b8"});
 function terrain(lv){const pts=[],n=13,pad=[1+(R()*3|0),6+(R()*3|0)];let y=250;for(let i=0;i<=n;i++){const x=i*240/n;y=cl(y+rr(-34,34),170,300);if(i==pad[0]||i==pad[1]){const p=pts.length?pts[pts.length-1][1]:y;pts.push([x,p,1,i==pad[0]?2:4]);pts.push([x+240/n,p,1,i==pad[0]?2:4]);i++;continue}pts.push([x,y,0,0])}pts[0][0]=0;pts[pts.length-1][0]=240;return pts}
 function lvl(s){s.T=terrain(s.lv);s.x=rr(40,200);s.y=50;s.vx=rr(-.5,.5);s.vy=0;s.a=0;s.fuel=Math.max(70,150-s.lv*10);s.th=0;s.st=0}
-G({id:"lander",cat:"skill",isNew:true,n:"SOFT LANDING",col:"#9ab4ff",tag:"Thrust, tilt, touch down gently",help:"← → rotate · ↑ / Space thrust · touch: hold left/right side to rotate, centre to thrust · land on a pad slowly & upright · x2 / x4 pads",
+G({id:"lander",cat:"skill",isNew:true,n:"SOFT LANDING",col:"#9ab4ff",tag:"Thrust, tilt, touch down gently",help:"← → rotate · ↑ / Space thrust · touch: hold left/right side to rotate, center to thrust · land on a pad slowly & upright · x2 / x4 pads",
  ic:LANDER,lv(){const s=getS();return s?cl(s.lv/6,0,1):.3},
  init(){const s={sc:0,t:0,lv:1,lives:3,g:.017,end:0,msg:0};lvl(s);setS(s);live("Soft Landing. Rotate and thrust, land slowly on a pad.")},
  step(){const s=getS();if(!s)return;s.t++;if(s.end){if(--s.end==0){jingle(0);over(s.sc)}return}
@@ -6372,7 +6372,7 @@ try{for(const g of GAMES)if(C[g.id]&&!g.cat)g.cat=C[g.id]}catch(e){}
 });
 /*PKX:cabcore*/window.__PKX.push(function(API){if(/[?&]nocab(&|=|$)/.test(location.search))return;const GAMES=API.GAMES,PK=API.PK;
 /* Cabinet games: written with API.CG(def) instead of G(def). They never show in the picker/finder; the ship cabinet opens ONE of them (__CABG.open(id) -> index to start) and __CABG.close() takes it out again. */
-const ROOMOF={lap:"run-club",topout:"acorp",rope:"house-bl3nd",deck:"s3ssions",chef:"sandbox",lens:"trib3-media",ufo:"trib3-os",spark:"new-initiatives",stars:"noi",siren:"wecare",link:"nucleus",cart:"archive",sweep:"war",pour:"lounge",pistons:"engine",gate:"cmd",blind:"sec",taps:"eff"};const defs={};API.CG=function(def){def.cab=ROOMOF[def.id]||true;if(!def.how&&def.help){const t=def.help.split(" \u00b7 ").map(x=>x.trim()).filter(Boolean).map(x=>x.charAt(0).toUpperCase()+x.slice(1));def.how={w:(def.tag||"").slice(0,40),touch:t.slice(0,4)}}def.cat=def.cat||"cab";if(!def.ic)def.ic=API.ASPR(["aaa","aba","aaa"],{a:def.col||"#fff",b:"#fff"});defs[def.id]=def};
+const ROOMOF={lap:"run-club",topout:"acorp",rope:"house-bl3nd",deck:"s3ssions",chef:"sandbox",lens:"trib3-media",ufo:"trib3-os",spark:"new-initiatives",stars:"noi",siren:"wecare",link:"nucleus",cart:"archive",sweep:"war",pour:"lounge",pistons:"engine",gate:"cmd",blind:"sec",taps:"eff"};const defs={};API.CG=function(def){def.cab=ROOMOF[def.id]||true;if(!def.how&&def.help){const t=def.help.split(" \u00b7 ").map(x=>x.trim()).filter(Boolean).map(x=>x.charAt(0).toUpperCase()+x.slice(1));def.how={w:(def.tag||"").slice(0,60),touch:t.slice(0,4)}}def.cat=def.cat||"cab";if(!def.ic)def.ic=API.ASPR(["aaa","aba","aaa"],{a:def.col||"#fff",b:"#fff"});defs[def.id]=def};
 window.__CABG={defs,S:()=>API.getS(),open(id){const d=defs[id];if(!d)return -1;if(GAMES.indexOf(d)<0)GAMES.push(d);return GAMES.indexOf(d)},all(on){for(const k in defs){const d=defs[k],i=GAMES.indexOf(d);if(on){if(d.cabRoom===undefined)d.cabRoom=d.cab;d.cab=false;if(i<0)GAMES.push(d)}else{if(d.cabRoom!==undefined){d.cab=d.cabRoom;delete d.cabRoom}if(i>=0&&window.__cabMode!==d.id&&!(window.__cabMode&&0))GAMES.splice(i,1)}}if(PK.sel>=GAMES.length)PK.sel=0},close(){for(let i=GAMES.length-1;i>=0;i--)if(GAMES[i].cab)GAMES.splice(i,1);if(PK.sel>=GAMES.length)PK.sel=0}}
 /* Cartridges (handheld): pick a cartridge, the menu then lists only its games. */
 {const CART={space:{n:"Space Arcade",s:"",c:"#6cc6ff"},venture:{n:"Venture Rooms",s:"",c:"#ffc547",ids:"lap topout rope deck chef lens ufo spark stars siren".split(" ")},decks:{n:"Ship Decks",s:"Nucleus, archive, war room and the decks",c:"#ff8fd0",ids:"link cart sweep pour pistons gate blind taps".split(" ")}};
@@ -6393,10 +6393,10 @@ for(const k in CART){const c=CART[k],n=k==="space"?all.filter(d=>!defs[d.id]).le
 b.setAttribute("aria-label",c.n+" cartridge, "+n+" games");
 b.innerHTML='<img src="'+CIMG[k]+'" alt="" width="140" height="123" style="display:block;flex:none;width:min(140px,48%);height:auto;margin:-6px 0"><span style="display:block;text-align:left;margin-left:6px;min-width:0"><b style="display:block;font:800 16px/1.15 system-ui,sans-serif;color:#fff">'+c.n+'</b><span style="display:block;font:700 11px/1.25 system-ui,sans-serif;color:'+c.c+'">'+n+' games</span><span style="display:block;font:500 10px/1.25 system-ui,sans-serif;color:#cfc8ee;margin-top:2px">'+BL[k]+'</span></span>';
 b.style.cssText="display:flex;align-items:center;width:min(94%,310px);background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,0));border:0;border-bottom:1px solid rgba(255,255,255,.08);border-radius:10px;padding:2px 4px;margin:0;color:#fff;-webkit-tap-highlight-color:transparent";
-b.onclick=()=>{G0.cart(k);ov.remove();ov=null;const p=pill();p.textContent="\u23CF "+c.n+" \u25BE";place()};ov.appendChild(b)}
+b.onclick=()=>{G0.cart(k);ov.remove();ov=null;const p=pill();p.textContent="\u23CF "+c.n+" \u25BE";p.style.display="";place()};ov.appendChild(b)}
 if(window.HHTAB)HHTAB.cart(ov,()=>{ov.remove();ov=null});
 m.appendChild(ov)};
-if(!window.__cabPillT)window.__cabPillT=setInterval(()=>{/*DBG-GAMES*/if(ov){const r=rect();if(r&&r.w>20)Object.assign(ov.style,{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px"})}const b=document.getElementById("cabcartb");if(!window.__cabHH){if(b)b.remove();return}if(b){b.style.display=(PK.st==="menu"&&!ov)?"":"none";place()}},400)}
+if(!window.__cabPillT)window.__cabPillT=setInterval(()=>{/*DBG-GAMES*/if(ov){const r=rect();if(r&&r.w>20)Object.assign(ov.style,{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px"})}const b=document.getElementById("cabcartb");if(!window.__cabHH){if(b)b.remove();return}if(b){b.style.display=(PK.st==="menu"&&!ov&&!(window.AR11&&AR11.isOpen()))?"":"none";place()}},400)}
 });
 /*PKX:topout*/window.__PKX.push(function(API){if(/[?&]nocab(&|=|$)/.test(location.search)||!API.CG)return;const {CG,MED,BGP,MU,T,g,W,H,PK,pop,ring,sfx,over,getS,setS,ft,flash,shake,jingle,cl,R,rr,TAU,live}=API;
 /* TOPPING OUT (Acorp cabinet): build a tower. A crane swings each new floor. Tap to drop it. Whatever hangs over the edge is sliced off and the next floor is narrower, so line it up. A perfect drop keeps the full width and grows it back. Highest tower wins. */
@@ -6480,7 +6480,7 @@ CG({id:"gate",n:"STAR GATE",col:"#4fd8ff",tag:"Time the probe through the spinni
   g.fillStyle="#010608";g.fillRect(0,0,W,40);T(g,"SCORE "+s.sc,8,13,"#fff7dc",10,"left");T(g,"GATE "+s.r,232,13,"#4fd8ff",9,"right");T(g,"PROBES",8,31,"#6ab0c8",7,"left");for(let i=0;i<3;i++){g.fillStyle=i<3-s.lost?"#4fd8ff":"#1c3a4a";g.fillRect(48+i*12,26,9,9)}
   if(s.t<240)T(g,"TAP TO LAUNCH. AIM FOR WHERE THE GAPS WILL BE",120,316,"#ffd84a",7)}})});
 /*PKX:taps*/window.__PKX.push(function(API){if(/[?&]nocab(&|=|$)/.test(location.search)||!API.CG)return;const {CG,MED,BGP,MU,T,g,W,H,PK,pop,ring,sfx,over,getS,setS,ft,flash,shake,jingle,cl,R,rr,TAU,live}=API;
-/* FEWEST TAPS (Efficiency cabinet): switch all the lights off. Tapping a light flips it and its four neighbours. Every board can be solved in a known minimum number of taps, the PAR. Match it for the big bonus. */
+/* FEWEST TAPS (Efficiency cabinet): switch all the lights off. Tapping a light flips it and its four neighbors. Every board can be solved in a known minimum number of taps, the PAR. Match it for the big bonus. */
 MED.taps=[700,1500,2400];BGP.taps=["#14200a","#2c4a14","#c0e060"];
 MU.taps={bpm:104,root:370,sc:[0,2,4,7,9],prog:[0,-2,-5,-2],bs:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],ap:[0,-1,4,-1,7,-1,4,-1,0,-1,4,-1,9,-1,7,-1],bw:"square",lw:"triangle",ld:.18};
 const N=5,CS=40,OX=20,OY=70;
@@ -6489,7 +6489,7 @@ function par(b0){let best=99;for(let m=0;m<32;m++){const b=b0.slice(),pr=[];let 
 function board(s){s.lv++;let b,p;do{b=new Array(25).fill(0);const k=Math.min(11,2+s.lv);const set=new Set();while(set.size<k)set.add(R()*25|0);set.forEach(i=>flip(b,i));p=par(b)}while(p<Math.min(3,1+s.lv)||p>12);s.b=b;s.par=p;s.tp=0;s.hist=[];s.msg=0}
 CG({id:"taps",n:"FEWEST TAPS",col:"#c0e060",tag:"Lights out in as few taps as possible",help:"Tap a light to flip it and the four lights around it · switch every light off · each board shows its PAR, the fewest taps possible · match the par for the biggest bonus · UNDO is free, 8 boards",
  lv(){const s=getS();return s?cl(s.lv/8,0,1):.2},
- init(){const s={sc:0,lv:0,b:[],par:0,tp:0,hist:[],t:0,end:0,msg:0};board(s);setS(s);live("Fewest Taps. Tap a light to flip it and its neighbours. Turn all the lights off in as few taps as the par.")},
+ init(){const s={sc:0,lv:0,b:[],par:0,tp:0,hist:[],t:0,end:0,msg:0};board(s);setS(s);live("Fewest Taps. Tap a light to flip it and its neighbors. Turn all the lights off in as few taps as the par.")},
  step(){const s=getS();if(!s)return;s.t++;if(s.end){if(--s.end==0){jingle(s.sc>1400);over(s.sc)}return}
   if(s.msg>0){if(--s.msg==0){if(s.lv>=8){s.end=30;s.sc+=300;ft(120,150,"ALL BOARDS +300","#ffd84a");return}board(s)}return}
   for(const t of PK.taps){if(t[1]>=270){if(t[0]<120){const h=s.hist.pop();if(h){s.b=h;s.tp=Math.max(0,s.tp-1);sfx(220,.05,"sine",.04)}}continue}
@@ -6576,9 +6576,9 @@ function spill(s,o,need){o.lv=Math.min(o.lv,1.02);s.sc=Math.max(0,s.sc-20);shake
 function fin(s,o,need,forced){const tg=need==0?o.t1:o.t2,err=Math.abs(o.lv-tg),pts=forced?0:Math.round(cl(1-err/.18,0,1)*100);o.res.push(pts);ft(GX,GY0-GH*Math.min(1,o.lv)-14,forced?"OVERFLOW":pts>85?"PERFECT":pts>40?"+"+pts:"OFF","#ffd84a");sfx(pts>60?800:200,.08,"triangle",.05);s.sc+=pts;if(need==0)o.f1=o.lv;o.ph++;o.pour=0;
  if(o.ph>=o.l){const bonus=Math.round(o.pat/o.p0*60);s.sc+=bonus;s.combo++;s.msg=70;s.mt=1;jingle(o.res.every(v=>v>70));ft(120,120,"SERVED +"+bonus,"#7cff4a")}}
 function order(s){const nb=s.n<2?1:2,a=R()*4|0;let b=(a+1+(R()*3|0))%4;const h1=nb==1?rr(.45,.85):rr(.25,.5),h2=nb==1?0:h1+rr(.2,.4);s.od={c:[a,b],l:nb,t1:h1,t2:Math.min(.95,h2),lv:0,ph:0,pour:0,res:[],pat:900-Math.min(300,s.n*30),p0:900-Math.min(300,s.n*30),r1:0,wait:0};s.n++}
-CG({id:"pour",n:"LAST POUR",col:"#ff4fd8",tag:"Hold to pour, let go on the line",help:"Read the order: the lines show how high each layer goes · HOLD the left half to pour the first colour, HOLD the right half for the second · let go on the line · over the top spills and costs points · 8 orders",
+CG({id:"pour",n:"LAST POUR",col:"#ff4fd8",tag:"Hold to pour, let go on the line",help:"Read the order: the lines show how high each layer goes · HOLD the left half to pour the first color, HOLD the right half for the second · let go on the line · over the top spills and costs points · 8 orders",
  lv(){const s=getS();return s?cl(s.n/8,0,1):.2},
- init(){const s={sc:0,n:0,done:0,od:null,t:0,end:0,combo:0,msg:0,mt:0,held:0};order(s);setS(s);live("Last Pour. Hold the left half of the screen to pour the first colour, then let go on the line.")},
+ init(){const s={sc:0,n:0,done:0,od:null,t:0,end:0,combo:0,msg:0,mt:0,held:0};order(s);setS(s);live("Last Pour. Hold the left half of the screen to pour the first color, then let go on the line.")},
  step(){const s=getS();if(!s)return;s.t++;if(s.end){if(--s.end==0){jingle(s.sc>900);over(s.sc)}return}
   const o=s.od;if(s.msg>0){if(--s.msg==0){if(s.n>=8){s.end=30;return}order(s)}return}
   o.pat--;if(o.pat<=0){s.msg=60;s.mt=2;s.combo=0;ft(120,120,"THEY LEFT","#ff7a7a");shake(4);flash("#ff4d4d",2);s.res=[0];s.done2=1;return}
@@ -6600,12 +6600,12 @@ CG({id:"pour",n:"LAST POUR",col:"#ff4fd8",tag:"Hold to pour, let go on the line"
   g.fillStyle="#0a0207";g.fillRect(0,0,W,40);T(g,"SCORE "+s.sc,8,13,"#fff7dc",10,"left");T(g,"ORDER "+Math.min(8,s.n)+"/8",232,13,"#ff9ae8",9,"right");g.fillStyle="#2a0a22";g.fillRect(8,28,224,5);g.fillStyle=o.pat<250?"#ff4d4d":"#ff4fd8";g.fillRect(8,28,224*cl(o.pat/o.p0,0,1),5);
   g.fillStyle="#2a0a22";g.fillRect(0,300,W,20);T(g,"HOLD LEFT = "+BT[o.c[0]][1]+(o.l==2?"   HOLD RIGHT = "+BT[o.c[1]][1]:""),120,311,"#ff9ae8",7)}})});
 /*PKX:spark*/window.__PKX.push(function(API){if(/[?&]nocab(&|=|$)/.test(location.search)||!API.CG)return;const {CG,MED,BGP,MU,T,g,W,H,PK,pop,ring,sfx,over,getS,setS,ft,flash,shake,jingle,cl,R,rr,TAU,live}=API;
-/* SPARK CHAIN (New Initiatives cabinet): one tap per round. Drop your spark among the floating ideas, it pops what it touches and every popped idea pops its neighbours. Pop enough ideas to move on to a bigger board. */
+/* SPARK CHAIN (New Initiatives cabinet): one tap per round. Drop your spark among the floating ideas, it pops what it touches and every popped idea pops its neighbors. Pop enough ideas to move on to a bigger board. */
 MED.spark=[500,1400,3000];BGP.spark=["#241c04","#5a460a","#eab308"];
 MU.spark={bpm:126,root:440,sc:[0,2,4,7,9],prog:[0,-3,-5,-3],bs:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,1],ap:[0,4,7,4,2,5,9,5,0,4,7,4,2,5,9,12],bw:"triangle",lw:"sine",ld:.2};
 const COL=["#ffd84a","#ff8fd0","#6cc6ff","#7cff4a","#c9a0ff","#ff8a3d"];
 function level(s){s.L++;const n=8+s.L*3;s.bub=[];for(let i=0;i<n;i++)s.bub.push({x:rr(16,224),y:rr(56,290),vx:rr(-.5,.5),vy:rr(-.5,.5),r:7,st:0,t:0,c:COL[R()*6|0],d:0});s.tgt=Math.max(3,Math.ceil(n*(.18+Math.min(.5,s.L*.035))));s.pop=0;s.ph=0;s.timer=0;s.ring=null}
-CG({id:"spark",n:"SPARK CHAIN",col:"#eab308",tag:"One tap. Start a chain reaction.",help:"Tap once to drop your spark · it pops every idea it touches and each popped idea pops its neighbours · reach the target before the chain dies · bigger chains score far more · one tap per round",
+CG({id:"spark",n:"SPARK CHAIN",col:"#eab308",tag:"One tap. Start a chain reaction.",help:"Tap once to drop your spark · it pops every idea it touches and each popped idea pops its neighbors · reach the target before the chain dies · bigger chains score far more · one tap per round",
  lv(){const s=getS();return s?cl(s.L/12,0,1):.2},
  init(){const s={sc:0,L:0,bub:[],tgt:0,pop:0,ph:0,timer:0,ring:null,end:0,msg:0,chain:0};level(s);setS(s);live("Spark Chain. Tap once to start a chain reaction among the floating ideas.")},
  step(){const s=getS();if(!s)return;if(s.end){if(--s.end==0){jingle(s.L>4);over(s.sc)}return}
@@ -6682,7 +6682,7 @@ const SPR=ASPR(["..aa..",".abba.","aabbaa","..bb..",".c..c."],{a:"#fff7dc",b:"#2
 function leg(x,y,ph,col){g.fillStyle=col;const o=Math.sin(ph)*5;g.fillRect(x-4,y+2+o,3,7);g.fillRect(x+1,y+2-o,3,7)}
 function runner(x,y,ph,col,hop,tum){y-=hop;g.fillStyle="rgba(0,0,0,.28)";g.beginPath();g.ellipse(x,y+hop+11,7,3,0,0,TAU);g.fill();leg(x,y,ph,"#1b2a22");
  const sw=Math.sin(ph)*4;g.fillStyle=col;g.fillRect(x-6+(tum?2:0),y-8+sw*.0,12,12);g.fillStyle="#fff7dc";g.fillRect(x-8,y-6+sw,3,8);g.fillRect(x+5,y-6-sw,3,8);g.fillStyle="#f2c9a0";g.fillRect(x-3,y-13,6,6);g.fillStyle="#1b2a22";g.fillRect(x-3,y-14,6,2)}
-CG({id:"lap",n:"LAP DASH",col:"#22c55e",tag:"400 metres. Beat the pacer.",help:"Tap LEFT then RIGHT pad, alternating, in a steady beat to run · tap high on the track to hop a hurdle · never tap the same pad twice · mashing too fast cramps your legs · outrun the pacer for a bonus",
+CG({id:"lap",n:"LAP DASH",col:"#22c55e",tag:"400 meters. Beat the pacer.",help:"Tap LEFT then RIGHT pad, alternating, in a steady beat to run · tap high on the track to hop a hurdle · never tap the same pad twice · mashing too fast cramps your legs · outrun the pacer for a bonus",
  lv(){const s=getS();return s?cl(s.v/10,0,1):.2},
  init(){setS({t:0,x:0,v:0,side:-1,last:-99,combo:0,heat:0,ph:0,jump:0,cooldown:0,stum:0,cleared:0,hit:0,hi:0,pace:0,pv:7.1,end:0,bt:0,cramp:0,tp:0});live("Lap Dash. Tap left, right, left, right to run. Tap high on the track to hop hurdles.")},
  step(){const s=getS();if(!s)return;s.t++;
@@ -6755,6 +6755,7 @@ CG({id:"chef",n:"MINI CHEF",col:"#06b6d4",tag:"Chop, stir, flip, season. Fast.",
   s.time--;if(s.time<=0){s.end=50;ft(120,150,"SERVICE OVER","#ffd84a");return}
   if(s.msg>0){if(--s.msg==0){s.qi++;if(s.qi>=3){const b=100+s.combo*20;s.sc+=b;s.combo++;s.time=Math.min(5400,s.time+240);ft(120,130,"DISH DONE +"+b,"#ffd84a");jingle(1);dish(s)}else step0(s)}return}
   s.tm++;const u=s.sub;let done=false;
+  for(const k of PK.kq){if(k.slice(0,5)!="arrow"||k===u.kl)continue;if(s.k=="chop"&&(k=="arrowleft"||k=="arrowright")){u.kl=k;s.p++;sfx(260+s.p*30,.04,"square",.05);shake(1)}else if(s.k=="stir"){u.kl=k;u.turn=(u.turn||0)+TAU/4;s.p=u.turn/TAU;sfx(330,.05,"sine",.04)}}
   if(s.k=="chop"){if(PK.pd){if(u.x===0)u.x=PK.px;const dx=PK.px-u.x;if(Math.abs(dx)>46){u.x=PK.px;s.p++;sfx(260+s.p*30,.04,"square",.05);pop(PK.px,180,FC[s.food],4,2.2);shake(1)}}else u.x=0;done=s.p>=s.need}
   else if(s.k=="stir"){if(PK.pd){const a=Math.atan2(PK.py-190,PK.px-120),d=Math.hypot(PK.px-120,PK.py-190);if(u.ang!==null&&d>16&&d<100){let da=a-u.ang;da=Math.atan2(Math.sin(da),Math.cos(da));u.turn+=Math.abs(da);s.p=u.turn/TAU;if(s.t%8==0)sfx(300+d*2,.05,"sine",.04)}u.ang=a}else u.ang=null;done=s.p>=s.need}
   else if(s.k=="flip"){u.m+=u.mv*(.018+s.dn*.002);if(u.m>=1||u.m<=0){u.mv*=-1;u.m=cl(u.m,0,1)}if(PK.taps.length||PK.kq.some(k=>k==" ")){u.tries++;if(Math.abs(u.m-u.z)<.09){s.p++;u.z=.2+R()*.6;sfx(700,.08,"triangle",.06);pop(120,190,"#ffd84a",8,2.4);ft(120,150,"FLIP!","#fff")}else{sfx(160,.1,"sawtooth",.05,-40);ft(120,150,"MISS","#ff7a7a");s.tm+=30}}done=s.p>=s.need}
@@ -6807,7 +6808,7 @@ CG({id:"blind",n:"BLIND SPOT",col:"#ff5577",tag:"Slip past the guards in the dar
 MED.lens=[500,1000,1600];BGP.lens=["#2a0a1e","#5a1440","#ec4899"];
 MU.lens={bpm:118,root:349,sc:[0,3,5,7,10],prog:[0,-4,-2,-5],bs:[1,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0],ap:[0,-1,-1,3,-1,-1,5,-1,7,-1,-1,5,-1,3,-1,-1],bw:"triangle",lw:"sine",ld:.3};
 const FW=[78,62,50];
-CG({id:"lens",n:"VIEWFINDER",col:"#ec4899",tag:"Frame it. Focus it. Shoot it.",help:"Drag on the stage to move the camera frame · keep the performer centred until FOCUS locks · tap SHOOT · shoot during ACTION poses for 3x · 12 shots on the roll · tighter frames later",
+CG({id:"lens",n:"VIEWFINDER",col:"#ec4899",tag:"Frame it. Focus it. Shoot it.",help:"Drag on the stage to move the camera frame · keep the performer centered until FOCUS locks · tap SHOOT · shoot during ACTION poses for 3x · 12 shots on the roll · tighter frames later",
  lv(){const s=getS();return s?cl(s.shots/12+(s.act>0?.2:0),0,1):.2},
  init(){setS({t:0,sc:0,shots:0,fx:120,fy:150,px:120,py:150,ph:0,foc:0,act:0,actT:300,flash:0,last:null,end:0,best:0,spd:1,fw:FW[0]});live("Viewfinder. Drag to follow the performer, wait for focus, then tap shoot.")},
  step(){const s=getS();if(!s)return;s.t++;if(s.flash>0)s.flash--;if(s.end){if(--s.end==0){jingle(s.sc>800);over(s.sc)}return}
@@ -9065,7 +9066,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","e257a06"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","85172fa"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -13069,7 +13070,8 @@ let pick=0,seen=null;
 const panel=()=>$("gns")||$("cabcart");
 const opts=()=>{const o=panel();return o?[...o.querySelectorAll("button")]:[]};
 function paint(){opts().forEach((e,i)=>{const on=i===pick;e.style.outline=on?"3px solid #ffc547":"";e.style.outlineOffset=on?"-3px":"";if(e.parentNode.id==="cabcart"){e.style.borderRadius="12px";e.style.boxShadow=on?"0 0 18px rgba(255,197,71,.55)":""}e.setAttribute("aria-current",on?"true":"false")})}
-function sync(){const o=panel();if(o!==seen){seen=o;if(o){pick=o.id==="cabcart"?Math.max(0,["space","venture","decks"].indexOf(window.__cabCart)):0;if($("hh")&&$("hh").classList.contains("on"))paint()}}}
+function sync(){const o=panel();if(o!==seen){seen=o;if(o){pick=o.id==="cabcart"?Math.max(0,["space","venture","decks"].indexOf(window.__cabCart)):0;if(o.id==="cabcart"&&window.__hhPick){pick=3;window.__hhPick=null}if($("hh")&&$("hh").classList.contains("on"))paint()}}}
+window.HHSYNC=sync;
 /* mid-run B: the game's second action where it has one, otherwise pause / resume. It never leaves the game. */
 const BKEY={nebula:["x","overdrive"],reactor:["Enter","vent"],lanes:["x","burst"],drone:["n","next wave"],mem:["x","scan"],stack:["p",""]};
 let told=false;
@@ -13097,7 +13099,7 @@ const ART="data:image/webp;base64,UklGRqyLAABXRUJQVlA4WAoAAAAQAAAAGwIA2QEAQUxQSD
 const tbl=()=>{const m=$("tblm");return m&&!m.hidden&&window.__tables&&__tables.m&&__tables.m.hh};
 const hhOn=()=>!!($("hh")&&$("hh").classList.contains("on"));
 function swallow(){const sw=c=>{if(!c.isTrusted||(c.target.classList&&c.target.classList.contains('hz')))return;c.stopImmediatePropagation();c.preventDefault()};addEventListener("click",sw,true);setTimeout(()=>removeEventListener("click",sw,true),450)}
-function toCarts(){closeSheet();try{closeTables()}catch(e){}openPack();setTimeout(()=>{try{__CABG.chooser()}catch(e){}},80)}
+function toCarts(){closeSheet();try{closeTables()}catch(e){}window.__hhPick="tables";openPack();try{window.HHFIT&&HHFIT();__CABG.chooser();window.HHSYNC&&HHSYNC()}catch(e){}}
 /* a small sheet over the screen; hh2 already drives #gns with the D-pad and A */
 let sheet=null;
 function closeSheet(){if(sheet){sheet.remove();sheet=null}}
@@ -13173,6 +13175,50 @@ function ended(){try{const v=id=>{const m=$(id);return !!m&&!m.hidden};
  if(v("arcm"))return ARC.st==="over";if(v("stkm"))return STK.st==="over";
  if(v("pkm")){const P=window.__arcade&&__arcade.pk&&__arcade.pk._PK;return !!P&&P.st==="over"}}catch(e){}return false}
 setInterval(()=>{if(!$("hh")||!$("hh").classList.contains("on"))return;build();const n=ended();if(n&&!was)buzz([60,50,90]);was=n},200);
+})();
+/*hh5 polish*/(function(){
+const $=id=>document.getElementById(id),MD=["pkm","arcm","stkm","tblm"];
+window.HHFIT=function(){const h=$("hh");if(!h||!h.classList.contains("on"))return;for(const i of MD){const m=$(i);if(m)m.classList.toggle("hhfit",!m.hidden)}};
+for(const i of MD){const m=$(i);if(m)new MutationObserver(HHFIT).observe(m,{attributes:true,attributeFilter:["hidden"]})}
+const k=$("pkm");if(k)new MutationObserver(()=>{try{window.HHSYNC&&HHSYNC()}catch(e){}}).observe(k,{childList:true});
+})();
+/*hh5 pad*/(function(){
+const $=id=>document.getElementById(id);
+const NOTE={taps:"D-pad picks a light \u00b7 A flips it \u00b7 bottom row is UNDO",stars:"D-pad jumps between stars \u00b7 A taps",link:"D-pad picks a node \u00b7 A selects",sweep:"D-pad picks a cell \u00b7 A probes \u00b7 bottom row switches PROBE and FLAG",
+spark:"D-pad aims \u00b7 A drops the spark",pistons:"\u25c0 \u25bc \u25b2 \u25b6 fire pistons 1 to 4",chef:"\u25c0 \u25b6 chop \u00b7 circle the D-pad to stir \u00b7 A flips and seasons",topout:"A drops the floor",rope:"\u25b6 lets in \u00b7 \u25c0 turns away",
+deck:"\u25c0 \u25bc \u25b2 \u25b6 are the four lanes \u00b7 A scratches",lap:"\u25c0 \u25b6 take turns to run \u00b7 \u25b2 or A hops",lens:"D-pad moves the frame \u00b7 A shoots",ufo:"\u25c0 \u25b6 fly \u00b7 hold A to beam",siren:"\u25c0 \u25b6 steer",
+pour:"Hold \u25c0 for the first color, \u25b6 for the second",cart:"D-pad rolls the cart",gate:"A launches the probe",blind:"D-pad moves",nova:"D-pad picks an orb \u00b7 A pops",drone:"D-pad moves \u00b7 A builds or upgrades"};
+let told=false;
+const P=()=>window.__arcade&&__arcade.pk&&__arcade.pk._PK;
+const gid=()=>{const p=P(),G=p&&__arcade.pk._G;return G&&G[p.gi]?G[p.gi].id:""};
+const on=()=>{const h=$("hh"),m=$("pkm"),p=P();return !!(h&&h.classList.contains("on")&&m&&!m.hidden&&p&&p.st==="play"&&!p.pz&&!$("gns"))};
+const grid=(x,y,w,h,nx,ny)=>{const o=[];for(let r=0;r<ny;r++)for(let c=0;c<nx;c++)o.push([x+c*w,y+r*h]);return o};
+function targets(id){const s=window.__pkS&&__pkS();
+ if(id==="taps")return grid(40,90,40,40,5,5).concat([[62,295]]);
+ if(id==="link")return grid(40,60,32,32,6,8);
+ if(id==="sweep"&&s&&s.w)return grid(Math.floor((240-s.w*26)/2)+13,75,26,26,s.w,s.h).concat([[60,292],[180,292]]);
+ if(id==="stars"&&s&&s.st)return s.st.map(p=>[p.x,p.y]);
+ if(id==="spark")return grid(24,64,24,24,9,10);
+ return null}
+let cur=null,ring=null,was="";
+const near=(t,c)=>t.reduce((a,b)=>Math.hypot(b[0]-c[0],b[1]-c[1])<Math.hypot(a[0]-c[0],a[1]-c[1])?b:a);
+function draw(){requestAnimationFrame(draw);
+ if(!told&&window.GN&&GN.HOW){told=true;setTimeout(()=>{for(const i in NOTE){const h=GN.HOW[i]||(GN.HOW[i]=[]);h[2]=NOTE[i]+" \u00b7 B pause"}},700)}
+ const id=on()?gid():"",t=id&&targets(id),cv=$("pkv");
+ if(!t||!t.length||!cv){if(ring)ring.hidden=true;return}
+ if(was!==id){was=id;cur=null}
+ cur=near(t,cur||[120,160]);
+ if(!ring){ring=document.createElement("div");ring.id="hhcur";ring.setAttribute("aria-hidden","true");ring.style.cssText="position:fixed;pointer-events:none;z-index:9040;border:2px solid #ffc547;border-radius:50%;box-shadow:0 0 8px #ffc547,inset 0 0 6px rgba(255,197,71,.7)";document.body.appendChild(ring)}
+ const r=cv.getBoundingClientRect(),k=r.width/240,d=(id==="sweep"?22:28)*k;ring.hidden=false;
+ ring.style.width=ring.style.height=d+"px";ring.style.left=(r.left+cur[0]*k-d/2-2)+"px";ring.style.top=(r.top+cur[1]*k-d/2-2)+"px"}
+requestAnimationFrame(draw);
+const DIR={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]},PIST={arrowleft:"1",arrowdown:"2",arrowup:"3",arrowright:"4"};
+addEventListener("keydown",e=>{if(!on())return;const k=String(e.key).toLowerCase(),id=gid(),p=P();
+ if(id==="pistons"&&PIST[k]){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)p.kq.push(PIST[k]);return}
+ const t=targets(id);if(!t||!t.length||!(DIR[k]||k===" "||k==="enter"))return;
+ e.preventDefault();e.stopImmediatePropagation();cur=near(t,cur||[120,160]);
+ if(DIR[k]){const [dx,dy]=DIR[k];let best=null,bs=1e9;for(const q of t){const x=q[0]-cur[0],y=q[1]-cur[1],f=x*dx+y*dy,side=Math.abs(x*dy-y*dx);if(f<=1)continue;const v=f+side*2.5;if(v<bs){bs=v;best=q}}if(best)cur=best}
+ else if(!e.repeat){p.taps.push([cur[0],cur[1]]);p.px=cur[0];p.py=cur[1]}},true);
 })();
 /*z33 handheld*/(function(){if(/[?&]nohandheld(&|=|$)/.test(location.search))return;
 const $=id=>document.getElementById(id);
@@ -17124,7 +17170,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"e257a06",at:"2026-12-31T06:50:58Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"85172fa",at:"2026-12-31T07:33:23Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
