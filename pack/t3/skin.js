@@ -94,7 +94,8 @@
     const land = W > H, boards = land ? [[5, 6, 279, 434], [295, 196, 380, 244], [686, 6, 279, 434]] : [[30, 224, 334, 436]];
     if (!land) boards.push([4, 224, 22, 436], [368, 224, 22, 436]);
     boards.forEach(b => board(g, ...b));
-    const shown = [...unit.querySelectorAll('button, .knob, .fader, .jog')].filter(n => n.offsetParent && n.offsetWidth);
+    /* upright, the three panels slide, so their wiring is drawn on each panel (below) and not on this board */
+    const shown = W > H ? [...unit.querySelectorAll('button, .knob, .fader, .jog')].filter(n => n.offsetParent && n.offsetWidth) : [];
     /* a trace from every control down to its processor, so the wiring means something */
     const hubs = boards.map(b => [b[0] + b[2] / 2, b[1] + b[3] * .66]);
     g.lineWidth = 1.2;
@@ -150,15 +151,42 @@
       t.fillStyle = fg || '#111'; t.fillText(text, 0, .5); t.restore();
     };
     const white = '#f1efe8e8', orange = '#ff6a13';
-    unit.querySelectorAll('.jog').forEach((n, i) => {
-      if (!n.offsetParent) return; const p = where(n, unit), deck = n.closest('.deck').classList.contains('B') ? 'B' : 'A';
+    unit.querySelectorAll('.jog').forEach(n => {
+      if (!n.offsetParent || !land) return; const p = where(n, unit), deck = n.closest('.deck').classList.contains('B') ? 'B' : 'A';
       tag('\u201cSPIN\u201d', p.x + 19, p.y + p.h - 9, -.06, white);
       tag('T3 / ' + (deck === 'A' ? '001' : '002'), p.x + p.w - 21, p.y + p.h - 9, .05, deck === 'A' ? orange : white);
       tag('\u201cDECK ' + deck + '\u201d', p.x + 22, p.y + 9, 0, null, '#f4f4f0', 7);
     });
     const side = 'TRIB3\u2002/\u2002T3\u2002\u201cPOCKET DECK\u201d\u2002\u2014\u2002UNIT 001\u2002\u2014\u2002\u201cFOR PLAYING LOUD\u201d';
     if (land) { tag(side, 290.5, 316, -Math.PI / 2, white, '#111', 6.5); tag('\u201cELECTRICITY\u201d \u2192', 679.5, 316, Math.PI / 2, orange, '#111', 6.5); }
-    else { tag(side, 15, 440, -Math.PI / 2, white, '#111', 8); tag('\u201cELECTRICITY\u201d \u2192', 379, 440, Math.PI / 2, orange, '#111', 8); }
   }
-  window.T3Skin = { paint };
+  /* one see-through board per sliding panel: traces, solder pads, the jog motor and its labels */
+  function panels(unit, q) {
+    unit.querySelectorAll('.deck, #mixer').forEach(panel => {
+      let c = panel.querySelector(':scope > canvas.pcb'); if (!c) { c = document.createElement('canvas'); c.className = 'pcb'; panel.prepend(c); }
+      const W = panel.offsetWidth, H = panel.offsetHeight, k = Math.min(q, 2); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.width = W + 'px'; c.style.height = H + 'px';
+      const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0);
+      const items = [...panel.querySelectorAll('button, .knob, .fader, .jog')].filter(n => n.offsetWidth), hub = [W / 2, H * .66];
+      g.lineWidth = 1.2;
+      items.forEach((n, i) => {
+        const p = where(n, panel), cx = p.x + p.w / 2, cy = p.y + p.h / 2, lane = (i % 9 - 4) * 3, dx = hub[0] + lane - cx, dy = hub[1] + lane - cy, d = Math.min(Math.abs(dx), Math.abs(dy));
+        g.strokeStyle = i % 3 ? '#caa65a88' : '#5fc79a77'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.sign(dx) * d, cy + Math.sign(dy) * d); g.lineTo(hub[0] + lane, hub[1] + lane); g.stroke();
+      });
+      items.forEach(n => {
+        const p = where(n, panel);
+        if (n.classList.contains('jog')) return motor(g, p.x + p.w / 2, p.y + p.h / 2, p.w / 2 - 4);
+        g.strokeStyle = '#d8dde055'; g.lineWidth = .8; g.strokeRect(p.x - 1.5, p.y - 1.5, p.w + 3, p.h + 3); via(g, p.x - 1.5, p.y - 1.5, 2); via(g, p.x + p.w + 1.5, p.y + p.h + 1.5, 2);
+      });
+      panel.querySelectorAll(':scope > .tape').forEach(n => n.remove());
+      const jog = panel.querySelector('.jog'); if (!jog) return;
+      const p = where(jog, panel), b = panel.classList.contains('B');
+      [['\u201cSPIN\u201d', p.x + 19, p.y + p.h - 9, -3, '#f1efe8'], ['T3 / ' + (b ? '002' : '001'), p.x + p.w - 21, p.y + p.h - 9, 3, b ? '#f1efe8' : '#ff6a13'], ['\u201cDECK ' + (b ? 'B' : 'A') + '\u201d', p.x + 22, p.y + 9, 0, ''],
+        /* the long side labels travel with the decks, so they never sit on the mixer's knobs */
+        ['TRIB3\u2002/\u2002T3\u2002\u201cPOCKET DECK\u201d\u2002\u2014\u2002UNIT 001\u2002\u2014\u2002\u201cFOR PLAYING LOUD\u201d', -39, 217, -90, '#f1efe8'], ['\u201cELECTRICITY\u201d \u2192', 325, 217, 90, '#ff6a13']].forEach(([text, x, y, turn, bg]) => {
+        const s = document.createElement('span'); s.className = 'tape'; s.textContent = text; panel.append(s);
+        s.style.cssText = `position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${turn}deg);pointer-events:none;white-space:nowrap;padding:2px 4px;font:800 7.5px "Helvetica Neue",Arial,sans-serif;background:${bg || 'none'};color:${bg ? '#111' : '#f4f4f0'}`;
+      });
+    });
+  }
+  window.T3Skin = { paint(unit, W, H, q) { paint(unit, W, H, q); if (W < H) panels(unit, q); } };
 })();
