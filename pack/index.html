@@ -623,16 +623,19 @@ const CWA={"body": "data:image/webp;base64,UklGRso9AgBXRUJQVlA4IDYnAgDQpQqdASqSC
 Object.assign(FCA,CWA);
 const tall=()=>innerHeight>innerWidth;
 const css=document.createElement("style");css.textContent=`
+/* corner to corner: under the status bar and home bar, and past the short page iOS reports to Home Screen apps */
+#fc{top:0;left:0;right:0;bottom:auto;height:var(--full,100%);overflow:hidden}
+#fc #fcbox{left:0;right:0;top:0;bottom:0}
 #fcs{width:844px;height:390px;background-size:844px 390px}
 #fcvf{left:170px;top:46px;width:396px;height:264px}
 #fcvf video{position:absolute;left:0;top:0}
 #fc.tall #fcvf video{left:66px;top:-66px;width:264px;height:396px;transform:rotate(-90deg)!important}
 #fc.tall #fcvf video[style*="scaleX"]{transform:rotate(-90deg) scaleX(-1)!important}
 #fchead{left:312px;top:5px;width:112px;height:30px}
-#fcx{left:22px;top:18px}
+#fcx{left:58px;top:18px}
 #fcs button#fcroll{left:23px;top:96px}
-#fcprev,#fcnext{top:308px}#fcprev{left:18px}#fcnext{left:82px}
-#fcname{left:9px;top:357px}
+#fcprev,#fcnext{top:308px}#fcprev{left:48px}#fcnext{left:98px}
+#fcname{left:30px;top:357px}
 #fcs button#fcsh{left:716px;top:20px}
 #fclamp{left:679px;top:49px}
 #fcn{left:691px;top:127px}
@@ -649,8 +652,10 @@ const css=document.createElement("style");css.textContent=`
 const build=fcBuild;
 fcBuild=function(){build();document.head.appendChild(css);
  const g=FC.el.querySelectorAll(".fcg");[[612,4],[612,326]].forEach((p,i)=>{if(g[i]){g[i].style.left=p[0]+"px";g[i].style.top=p[1]+"px"}})};
-fcFit=function(){if(!FC.open)return;const b=fc$("#fcbox"),t=tall(),w=b.clientWidth,h=b.clientHeight,k=Math.min((t?h:w)/844,(t?w:h)/390);
- FC.el.classList.toggle("tall",t);fc$("#fcs").style.transform="translate(-50%,-50%) "+(t?"rotate(90deg) ":"")+"scale("+k+")"};
+fcFit=function(){if(!FC.open)return;const b=fc$("#fcbox"),t=tall(),w=b.clientWidth,h=b.clientHeight;
+ /* a phone's own shape is within a hair of the camera's, so fill it exactly; a much squarer window (a browser with toolbars) keeps the shape */
+ let kx=(t?h:w)/844,ky=(t?w:h)/390;if(Math.abs(kx/ky-1)>.15)kx=ky=Math.min(kx,ky);
+ FC.el.classList.toggle("tall",t);fc$("#fcs").style.transform="translate(-50%,-50%) "+(t?"rotate(90deg) ":"")+"scale("+kx+","+ky+")"};
 addEventListener("resize",()=>fcFit());if(window.visualViewport)visualViewport.addEventListener("resize",()=>fcFit());
 /* crop to what the finder shows and turn it level. live = a frame from the viewfinder while the camera is drawn turned */
 let live=false;
