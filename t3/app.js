@@ -596,7 +596,7 @@ function buildScreen(root) {
   const s = el('div', '', root); s.id = 'screen'; scv = el('canvas', '', s); scv.id = 'wave'; scv.width = 772; scv.height = 360; sctx = scv.getContext('2d');
   btn(s, '♫ MUSIC', null, null, 60, 22, () => openBrowse(), null, 'sbtn music').style.cssText = 'right:3px;bottom:3px;width:62px;height:24px';
   btn(s, 'ZOOM', null, null, 42, 22, () => { zoom = zoom === 6 ? 3 : zoom === 3 ? 12 : 6; }, null, 'sbtn').style.cssText = 'right:68px;bottom:3px;width:42px;height:24px';
-  btn(s, '‹ DECK', null, null, 56, 22, null, leave, 'sbtn').style.cssText = 'right:168px;bottom:3px;width:56px;height:24px';
+  btn(s, '‹ BACK', null, null, 56, 22, null, leave, 'sbtn').style.cssText = 'right:168px;bottom:3px;width:56px;height:24px';
   fullBtn = btn(s, 'FULL ⛶', null, null, 50, 22, null, toggleFull, 'sbtn'); fullBtn.style.cssText = 'right:113px;bottom:3px;width:52px;height:24px';
   /* stopped decks only: touch the overview to jump, drag a waveform to search */
   let drag = null;
@@ -922,7 +922,7 @@ const sw0 = () => !!(document.documentElement.requestFullscreen || document.docu
 /* ---------------- boot ---------------- */
 async function startEngine() {
   if (ctx.audioWorklet) {
-    try { await ctx.audioWorklet.addModule('engine.js?v=5'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
+    try { await ctx.audioWorklet.addModule('engine.js?v=6'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
     /* sandboxed viewers can refuse the file; the same code from a blob still keeps audio off the screen thread */
     try { const u = URL.createObjectURL(new Blob(['(' + window.T3Engine + ')(globalThis)'], { type: 'text/javascript' })); await ctx.audioWorklet.addModule(u); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet blob failed', e); }
   }
