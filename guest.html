@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 4d2e511</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 1216aac</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8941,7 +8941,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","4d2e511"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","1216aac"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -16887,7 +16887,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"4d2e511",at:"2026-12-31T01:09:59Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"1216aac",at:"2026-12-31T01:13:27Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -18169,6 +18169,14 @@ async function tksAfter(root){const v=tksView(),st=(CH.st||{}).sponsor;if(!v||!m
  try{chRestore();const p=chLoad(v);root.innerHTML=tksHtml();await p;if(!CH.st.sponsor.err)chStore()}catch(e){}
  if(root.isConnected)root.innerHTML=tksHtml()}
 setTimeout(()=>{try{if(window.__rdx)window.__rdx.addTab("house-bl3nd",{k:"tks",t:"Takeoff sponsors",ok:()=>typeof chOk==="function"&&chOk()&&!!tksView(),html:tksHtml,after:tksAfter})}catch(e){}},0);
+/* one tap from the main screen to the CRM dashboard (stays visible on the phone bar) */
+function crmqAdd(){const h=document.querySelector("header.bar"),n=document.getElementById("inbtn");if(!h||!n||document.getElementById("crmq"))return;
+ const st=document.createElement("style");st.textContent="header.bar>#crmq#crmq#crmq{display:inline-flex!important;align-items:center;justify-content:center;flex:none;min-height:44px;min-width:44px;font-weight:800}header.bar>#crmq#crmq#crmq[hidden]{display:none!important}";document.head.append(st);
+ const b=document.createElement("button");b.type="button";b.id="crmq";b.className="btn sm";b.textContent="🗂 CRM";b.setAttribute("aria-label","Open the CRM dashboard");b.onclick=()=>openCrmHub();h.insertBefore(b,n);
+ const v=()=>{b.hidden=!(typeof chOk==="function"&&chOk())};v();setTimeout(v,3000);setInterval(v,15000)}
+setTimeout(()=>{try{crmqAdd()}catch(e){}},0);
+/* TRIB3 Dec 31: the cover pictures on the All ventures page move like the ship's (z62 only animated a single venture's cover) */
+setInterval(()=>{try{const x=window.__rdx&&window.__rdx.RDX;if(x&&x.open&&x.v==="all"&&x.tab==="ov"&&!reduce&&!document.hidden)rdxArts()}catch(e){}},200);
 /* /z72 tksponsors */
 /* f02 Forecast */
 (function(){if(/[?&]nof02(&|=|$)/.test(location.search)||!tbKit.ok())return;
