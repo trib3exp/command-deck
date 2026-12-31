@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build eb54331</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build eedd735</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8941,7 +8941,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","eb54331"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","eedd735"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -16887,7 +16887,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"eb54331",at:"2026-12-30T22:14:02Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"eedd735",at:"2026-12-31T01:05:16Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
@@ -18004,7 +18004,7 @@ function chTabToday(){const q=chQueue(),c=i=>q.filter(x=>i.includes(x.a[0])).len
  <p class="m">Ranked: replies, then tours, then dates, then cold or stalled. Tap one to act.</p>${q.slice(0,CH.lim).map(x=>chLine(x.r,x.a[1],x.sc)).join("")||"<p>Nothing is waiting.</p>"}${chMore(q.length)}`}
 function chTabPipe(){const vs=CH.V.filter(v=>CH.v==="all"||CH.v===v.k);let h=`<p class="m">Every CRM on the same five stages. The percent is how many records got that far. Parked, closed and do-not-contact rows are left out.</p>`;
  for(const v of vs){const rows=(CH.R[v.k]||[]).filter(r=>r.s>=0&&!r.dnc&&!r.park),tot=rows.length,val=rows.filter(r=>r.s<4).reduce((a,r)=>a+r.value*[.05,.1,.3,.6][r.s],0);
-  h+=`<section class="s"><h3>${v.i} ${esc(v.n)} <small>${tot} live</small></h3>${CH_STAGES.map((n,i)=>{const at=rows.filter(r=>r.s===i).length,reach=rows.filter(r=>r.s>=i).length,pc=tot?Math.round(reach/tot*100):0;
+  h+=`<section class="s"><h3>${v.i} ${esc(v.n)} <small>${CH.R[v.k]?tot+" live":"not loaded yet"}</small></h3>${CH_STAGES.map((n,i)=>{const at=rows.filter(r=>r.s===i).length,reach=rows.filter(r=>r.s>=i).length,pc=tot?Math.round(reach/tot*100):0;
     return `<button type="button" class="bar" data-pipe="${v.k}|${i}"><span class="l">${n}</span><span class="g"><span style="width:${tot?Math.max(at?3:0,at/tot*100):0}%"></span></span><span class="c">${at}</span><span class="c m">${pc}%</span></button>`}).join("")}${val?`<p class="m">Rough weighted sponsor value from the estimates on file: $${Math.round(val).toLocaleString("en-US")}. A guess, not a forecast.</p>`:""}</section>`}
  if(CH.stage>=0&&CH.v!=="all"){const L=(CH.R[CH.v]||[]).filter(r=>r.s===CH.stage&&!r.dnc&&!r.park).map(r=>({r,sc:chScore(r).n})).sort((a,b)=>b.sc-a.sc);
   h+=`<h3 id="chst">${CH_STAGES[CH.stage]} (${L.length})</h3>${L.slice(0,CH.lim).map(x=>chLine(x.r,x.r.next||x.r.who||x.r.email||"",x.sc)).join("")}${chMore(L.length)}`}
@@ -18013,7 +18013,7 @@ function chTabFind(){return `<input id="chq" type="search" placeholder="Name, pe
 function chFound(){const q=CH.q.trim().toLowerCase();if(q.length<2)return `<p class="m">Type two letters or more. Searches every loaded CRM at once.</p>`;
  const L=chRows().filter(r=>(r.name+" "+r.who+" "+r.email+" "+r.next+" "+r.info.map(x=>x[1]).join(" ")).toLowerCase().includes(q));return `<p class="m">${L.length} found</p>${L.slice(0,CH.lim).map(r=>chLine(r,r.who||r.email||r.next)).join("")}${chMore(L.length)}`}
 function chTabHealth(){const vs=CH.V.filter(v=>CH.v==="all"||CH.v===v.k);const pc=(a,b)=>b?Math.round(a/b*100)+"%":"-";let h=`<p class="m">How usable each CRM is, on live records.</p>`;
- for(const v of vs){const L=(CH.R[v.k]||[]).filter(chLive),n=L.length;h+=`<section class="s"><h3>${v.i} ${esc(v.n)} <small>${n} live</small></h3><div class="kp"><div><b>${pc(L.filter(r=>r.email||r.phone).length,n)}</b>reachable</div><div><b>${pc(L.filter(r=>r.next||r.due).length,n)}</b>have a next step</div><div><b>${L.filter(r=>r.due&&r.due<chToday()).length}</b>overdue</div><div><b>${L.filter(chRot).length}</b>going cold</div></div></section>`}
+ for(const v of vs){const L=(CH.R[v.k]||[]).filter(chLive),n=L.length;h+=`<section class="s"><h3>${v.i} ${esc(v.n)} <small>${CH.R[v.k]?n+" live":"not loaded yet"}</small></h3><div class="kp"><div><b>${pc(L.filter(r=>r.email||r.phone).length,n)}</b>reachable</div><div><b>${pc(L.filter(r=>r.next||r.due).length,n)}</b>have a next step</div><div><b>${L.filter(r=>r.due&&r.due<chToday()).length}</b>overdue</div><div><b>${L.filter(chRot).length}</b>going cold</div></div></section>`}
  const d=chDupes(chRows()),x=CH.v==="all"?chCross(chRows()):[];
  h+=`<h3>Possible duplicates (${d.length})</h3>${d.slice(0,20).map(a=>chLine(a[0],a.length+" rows with this name")).join("")||"<p>None found.</p>"}`;
  if(x.length)h+=`<h3>Same email in two ventures (${x.length})</h3><p class="m">Check before two teams write to one person.</p>${x.slice(0,20).map(a=>chLine(a[0],[...new Set(a.map(r=>chV(r.v).n))].join(" and "))).join("")}`;
@@ -18096,6 +18096,80 @@ function openCrmHub(){if(!chOk())return;try{held.clear()}catch(e){}const m=chMak
 function chClose(){CH.el.hidden=true;const b=document.getElementById("m2b");b&&b.focus({preventScroll:true})}
 if(CH.on){tbKit.entry("chbtn","🗂","CRM hub",()=>openCrmHub());const v=()=>{const b=document.getElementById("chbtn");if(b)b.hidden=!chOk()};v();setInterval(v,15000);setTimeout(v,3000);window.__crm={CH,open:openCrmHub,action:chAction,score:chScore,row:chRow}}
 /* /z67 crmhub */
+/*z71 crmlive*/
+/* Keeps the CRM screens current (TRIB3 Dec 30: the Acorp CRM page and the venture view showed zero live).
+   In Claude: re-reads Notion every 2 min while a CRM screen is open. Passcode deck (no Notion there): loads the encrypted copy in crm/. */
+var CRL={upd:"",busy:false,msg:"",at:{}};
+const crlSnapOk=()=>!mcp&&/^https:/.test(location.protocol)&&!/claude\.ai|claudeusercontent|anthropic/.test(location.host)&&offCap();
+const crlTime=t=>new Date(t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+const crlTyping=()=>/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"");
+async function crlSnap(){if(CRL.busy||!crlSnapOk())return false;CRL.busy=true;
+ try{let pw=null;try{pw=sessionStorage.getItem("deck-pass-s")||localStorage.getItem("deck-pass")}catch(e){}
+  if(!pw)throw new Error("no passcode saved on this device");
+  const res=await fetch("crm/manifest.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error("no copy published yet");const m=await res.json();
+  if(m.at!==CRL.upd||CH.V.some(v=>m.v.includes(v.k)&&!CH.R[v.k])){const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+   const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+   const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(m.salt),iterations:m.it,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+   const bin=await fetch("crm/feed.enc?t="+encodeURIComponent(m.at),{cache:"no-store"});if(!bin.ok)throw new Error("copy missing");
+   const b=new Uint8Array(await bin.arrayBuffer()),F=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12))));
+   for(const v of CH.V)if(F.v[v.k])CH.R[v.k]=F.v[v.k].map(p=>chRow(v,p));
+   CRL.upd=m.at}
+  CH.at=Date.parse(CRL.upd);CRL.msg="Copy of Notion from "+crlTime(CH.at)+". Open the ship in Claude for live data and saving.";CH.msg=CRL.msg;return true}
+ catch(e){CRL.msg="Could not load the CRM copy: "+((e&&e.message)||"unknown error")+". Open the ship in Claude for live data.";CH.msg=CRL.msg;return false}
+ finally{CRL.busy=false}}
+/* the venture overview's numbers come from the rows just read, not from the build-time count */
+function crlTiles(){const R=CH.R.acorp,o=RDX.D&&RDX.D.rooms&&RDX.D.rooms.acorp;if(!R||!R.length||!o)return;
+ const c=h=>R.filter(r=>r.heat===h).length;
+ o.tiles=[[String(R.length),"leads"],[String(c("Hot")),"hot"],[String(c("Active")),"active"],[String(R.filter(r=>r.tier==="A").length),"tier A"]];
+ o.bars=[["HOT",c("Hot")],["ACTIVE",c("Active")],["NURTURE",c("Nurture")],["WATCH",c("Watch")]];delete o.asof}
+function crlPipe(v){const k=RDXC[v],R=CH.R[k];if(!R)return `<h3>Pipeline</h3><p>${esc(CRL.msg||"Loading the CRM…")}</p>`;
+ const L=R.filter(r=>r.s>=0&&!r.dnc&&!r.park),when=CRL.msg||"Read from Notion "+crlTime(CRL.at[k]||CH.at)+".";
+ return `<h3>Pipeline: ${L.length} live${rdxMore("crm","Open the CRM")}</h3>${rdxTiles(CH_STAGES.map((n,i)=>[String(L.filter(r=>r.s===i).length),n]))}<p>${esc(when)}</p>`}
+/* read one venture's CRM if what we hold is older than 2 minutes */
+async function crlSync(k){if(!CH.on||!chV(k))return false;chRestore();
+ if(!mcp){const ok=await crlSnap();if(ok)crlTiles();return ok}
+ if(CH.busy||(CRL.at[k]&&Date.now()-CRL.at[k]<115000))return false;
+ CH.busy=true;try{await chLoad(chV(k));const st=CH.st[k];if(st.err){CRL.msg="Could not read Notion: "+st.err.slice(0,100);return true}
+  CRL.msg="";CH.msg="";CRL.at[k]=st.at;CH.at=st.at;chStore();crlTiles();return true}finally{CH.busy=false;chPaint()}}
+function crlRedraw(){if(!RDX.open||RDX.tab!=="ov"||crlTyping())return;const B=document.getElementById("rdb"),y=B.scrollTop;
+ B.innerHTML="<div>"+(RDX.v===RDX_ALL?rdxAllUi():rdxVenUi(RDX.v))+"</div>";rdxArts();rdxList();B.scrollTop=y}
+if(CH.on){
+ const refresh0=chRefresh;chRefresh=async function(){if(!mcp&&crlSnapOk()){CH.msg="Loading the CRM copy…";chPaint();await crlSnap();crlTiles();return chPaint()}
+  await refresh0();if(mcp){CRL.msg="";for(const v of CH.V){const st=CH.st[v.k];if(st&&!st.err)CRL.at[v.k]=st.at}crlTiles()}};
+ const ven0=rdxVenUi;rdxVenUi=function(v){crlTiles();let h=ven0(v);if(rdxCrm(v)){const i=h.indexOf('<div class="rd2">');const p=crlPipe(v);h=i<0?h+p:h.slice(0,i)+p+h.slice(i)}return h};
+ const tab0=rdxTab;rdxTab=function(k){tab0(k);if(RDX.tab!=="ov")return;const v=RDX.v,c=v===RDX_ALL?"acorp":rdxCrm(v)?RDXC[v]:"";
+  if(c)crlSync(c).then(ch=>{if(ch&&RDX.v===v)crlRedraw()}).catch(e=>{CRL.msg=String(e&&e.message||e)})};
+ const tick=async()=>{if(document.hidden||crlTyping())return;const hub=CH.el&&!CH.el.hidden&&!CH.open;
+  if(!hub&&!(RDX.open&&RDX.tab==="ov"))return;
+  const c=hub?(CH.v==="all"?"acorp":CH.v):RDX.v===RDX_ALL?"acorp":rdxCrm(RDX.v)?RDXC[RDX.v]:"";
+  if(c&&await crlSync(c))hub?chPaint():crlRedraw()};
+ setInterval(()=>tick().catch(()=>{}),120000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick().catch(()=>{})});
+ window.__crl={CRL,sync:crlSync,tick}}
+/* /z71 crmlive */
+/*z72 tksponsors*/
+/* House Bl3nd dashboard tab: the TAKEOFF slice of the Sponsor Tracker. Live read through the CRM hub when opened in Claude,
+   otherwise the newest of this device's last read and the built-in snapshot. Read only. */
+const TKS_ST=["Negotiating","Pitched","Renewal","Signed","Fulfilled","Researched","Prospecting","Passed"];
+const tksView=()=>typeof CH!=="undefined"&&CH.V.find(x=>x.k==="sponsor");
+const tksWhen=t=>new Date(t).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+function tksData(){const snap=(P["house-bl3nd"]||{}).sponsorPipeline||{},st=(CH.st||{}).sponsor||{};try{chRestore()}catch(e){}
+ const at=st.at||CH.at||0,L=CH.R.sponsor;
+ if(L&&L.length&&(st.at||(at&&new Date(at).toLocaleDateString("en-CA")>=String(snap.asOf||""))))
+  return {src:"Read from the Sponsor Tracker "+tksWhen(at),rows:L.map(r=>({name:r.name,status:r.raw,event:(r.info.find(x=>x[0]==="Related Event")||[])[1]||"",due:r.due,next:r.next,url:r.url}))};
+ return {src:snap.asOf?"Saved copy from "+fmtD(snap.asOf):"No sponsor data yet",rows:(snap.rows||[]).map(r=>({name:r.company,status:r.status,event:r.event||"",due:r.nextFollowUp||"",next:"",url:""}))}}
+function tksHtml(){const D=tksData(),R=D.rows.filter(r=>/takeoff/i.test(r.event)),T=today(),st=(CH.st||{}).sponsor||{},tr="#";
+ const by=s=>R.filter(r=>r.status===s).sort((a,b)=>String(a.due||"9").localeCompare(String(b.due||"9"))||a.name.localeCompare(b.name));
+ const li=r=>{const late=r.due&&r.due<T&&!/^(Signed|Fulfilled|Passed)$/.test(r.status),u=/^https:\/\//.test(r.url)?r.url:"";
+  return `<li><b>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}</b><span>${r.due?(late?"Follow-up overdue since ":"Follow up ")+esc(fmtD(r.due)):"No follow-up date"}${r.next?" · "+esc(r.next):""}</span></li>`};
+ const sec=s=>{const L=by(s);if(!L.length)return "";const list=`<ul class="rdr">${L.map(li).join("")}</ul>`;
+  return /^(Researched|Prospecting|Passed)$/.test(s)?`<details><summary style="min-height:44px;line-height:44px;cursor:pointer;font-weight:700">${s} · ${L.length}</summary>${list}</details>`:`<section><h3>${s} · ${L.length}</h3>${list}</section>`};
+ return `<h3>TAKEOFF sponsor pipeline · ${R.length}</h3><p>${esc(st.busy?"Reading the Sponsor Tracker now…":D.src)}${st.err?" · live read failed, showing the last copy":""}</p>${TKS_ST.map(sec).join("")}<div class="rdl"><a href="${tr}" target="_blank" rel="noopener">Open the Sponsor Tracker ↗</a></div>`}
+async function tksAfter(root){const v=tksView(),st=(CH.st||{}).sponsor;if(!v||!mcp||(st&&(st.busy||Date.now()-(st.at||0)<3e5)))return;
+ try{chRestore();const p=chLoad(v);root.innerHTML=tksHtml();await p;if(!CH.st.sponsor.err)chStore()}catch(e){}
+ if(root.isConnected)root.innerHTML=tksHtml()}
+setTimeout(()=>{try{if(window.__rdx)window.__rdx.addTab("house-bl3nd",{k:"tks",t:"Takeoff sponsors",ok:()=>typeof chOk==="function"&&chOk()&&!!tksView(),html:tksHtml,after:tksAfter})}catch(e){}},0);
+/* /z72 tksponsors */
 /* f02 Forecast */
 (function(){if(/[?&]nof02(&|=|$)/.test(location.search)||!tbKit.ok())return;
 const K=tbKit,START="2026-12-17",dd=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
