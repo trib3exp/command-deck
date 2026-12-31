@@ -348,6 +348,7 @@ class Deck {
   snap(p) { if (!this.quant || !this.bpm) return p; const L = this.beatLen(), f = this.first * this.sr; return clamp(f + Math.round((p - f) / L) * L, 0, this.len - 2); }
   seek(p) { if (!this.len || !Number.isFinite(p)) return; if (this.loop && (p < this.loop.in || p >= this.loop.out)) this.setLoop(null); this.pos = p; this.at = ctx.currentTime; this.send({ t: 'seek', pos: p }); if (this.playing && this.sync && this.quant) this.align(); }
   setPlay(on) {
+    if (this.loading) return toast('Still loading this deck');
     if (!this.len) { openBrowse(); return; }
     if (on && this.curPos() >= this.len - 4) this.seek(this.cue);
     this.playing = on; this.send({ t: 'play', on }); mix.ch[this.i].live = on; setColor(this.i);
@@ -387,17 +388,19 @@ class Deck {
     lastSig = ''; this.ui();
   }
   save() { if (this.key) store.set('t3:' + this.key, { cue: this.cue / this.sr, hot: this.hot.map(h => h == null ? null : h / this.sr), bpm: this.bpm, first: this.first, grid: 2 }); }
-  load(track, buf, an) {
+  /* empty the deck first, so the old track's memory is free while the next one is read */
+  eject() {
     this.setLoop(null); this.loopIn = this.lastLoop = this.rollIn = null; this.previewing = false; this.taps = []; clearTimeout(this.delT); clearInterval(this.seekT);
-    this.name = track.name; this.key = track.key; this.sr = buf.sampleRate; this.len = buf.length;
+    this.send({ t: 'unload' }); mix.ch[this.i].live = false; setColor(this.i);
+    Object.assign(this, { name: 'No track', key: '', len: 0, bpm: 0, first: 0, wave: null, over: null, playing: false, pos: 0, v: 0, rolling: false, cue: 0, hot: Array(8).fill(null) });
+    lastSig = ''; this.ui();
+  }
+  load(track, src, an) {
+    this.name = track.name; this.key = track.key; this.sr = src.sr; this.len = src.len;
     this.bpm = an.bpm; this.first = an.first; this.wave = an; this.over = null; this.playing = false; this.pos = 0; this.v = 0; this.rolling = false;
-    /* 16 bit in the deck: half the memory of float, and the old track is freed before the new one arrives */
     this.grid0 = { bpm: an.bpm, first: an.first };
-    this.send({ t: 'unload' });
-    const chs = [buf.getChannelData(0)]; if (buf.numberOfChannels > 1) chs.push(buf.getChannelData(1));
-    let pk = 1; for (const c of chs) for (let i = 0; i < c.length; i++) { const v = c[i] < 0 ? -c[i] : c[i]; if (v > pk) pk = v; }
-    const k = 32767 / pk, [L, R] = chs.map(c => { const o = new Int16Array(c.length); for (let i = 0; i < c.length; i++) o[i] = (c[i] * k + 32768.5 | 0) - 32768; return o; });
-    this.send({ t: 'load', L, R: R || null, sr: buf.sampleRate, scale: 1 / k }, R ? [L.buffer, R.buffer] : [L.buffer]);
+    const { L, R } = src;
+    this.send({ t: 'load', L, R, sr: src.sr, scale: src.scale }, R ? [L.buffer, R.buffer] : [L.buffer]);
     const s = store.get('t3:' + this.key);
     this.hot = Array(8).fill(null); this.cue = this.bpm ? this.first * this.sr : 0;
     if (s) { this.cue = s.cue * this.sr; this.hot = s.hot.map(h => h == null ? null : h * this.sr); if (s.bpm && s.grid === 2) { this.bpm = s.bpm; this.first = s.first; } }
@@ -674,11 +677,13 @@ const idb = {
   async run(mode, fn) { const db = await this.open(); return new Promise((ok, no) => { const tx = db.transaction('tracks', mode), q = fn(tx.objectStore('tracks')); tx.oncomplete = () => { db.close(); ok(q && q.result); }; tx.onerror = tx.onabort = () => { db.close(); no(tx.error); }; }); },
   /* stored as raw bytes: Safari is unreliable at keeping File objects */
   async put(t) { const bytes = await t.file.arrayBuffer(); return this.run('readwrite', s => s.put({ key: t.key, name: t.name, bpm: t.bpm || 0, bytes, type: t.file.type })); },
+  async blob(key) { const r = await this.run('readonly', s => s.get(key)); return r && (r.file || new Blob([r.bytes], { type: r.type })); },
   del(key) { return this.run('readwrite', s => s.delete(key)); },
-  all() { return this.run('readonly', s => s.getAll()); }
+  /* one record at a time: reading every song at once is what a phone cannot afford */
+  async names() { const out = []; await this.run('readonly', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; out.push({ key: c.value.key, name: c.value.name, bpm: c.value.bpm, stored: true }); c.continue(); }; return q; }); return out; }
 };
 async function restoreLibrary() {
-  try { for (const t of await idb.all() || []) if (!library.some(x => x.key === t.key)) library.push({ key: t.key, name: t.name, bpm: t.bpm, file: t.file || new Blob([t.bytes], { type: t.type }) }); } catch (e) { console.warn('library not kept here', e); }
+  try { for (const t of await idb.names()) if (!library.some(x => x.key === t.key)) library.push(t); } catch (e) { console.warn('library not kept here', e); }
 }
 function addFiles(files) {
   const added = []; let skipped = 0;
@@ -717,22 +722,25 @@ function renderList() {
     const r = el('div', 'row' + (t.played ? ' played' : ''), list); el('div', 'n', r, t.name); el('div', 'm', r, t.bpm ? t.bpm.toFixed(1) : '');
     const order = browseFor === 1 ? [1, 0] : [0, 1];
     order.forEach(i => { const b = el('button', '', r, 'Load ' + 'AB'[i]); b.style.borderColor = i ? '#19c9c0' : '#ff7a1a'; b.addEventListener('click', () => loadTo(i, t)); });
-    if (t.file) { const x = el('button', 'rm', r, '✕'); x.setAttribute('aria-label', 'Remove'); x.addEventListener('click', () => { library.splice(library.indexOf(t), 1); idb.del(t.key).catch(() => {}); renderList(); }); }
+    if (t.file || t.stored) { const x = el('button', 'rm', r, '✕'); x.setAttribute('aria-label', 'Remove'); x.addEventListener('click', () => { library.splice(library.indexOf(t), 1); idb.del(t.key).catch(() => {}); renderList(); }); }
   });
   el('div', 'hint', list, 'Tap "Add songs", then Browse, and pick files from the phone, iCloud or a USB stick (under Locations). Then tap Load A or Load B. Apple Music and Spotify downloads are locked and cannot be used.');
 }
 function openBrowse(i) { browseFor = i == null ? null : i; title.textContent = browseFor == null ? 'YOUR MUSIC' : 'LOAD DECK ' + 'AB'[browseFor]; renderList(); browse.classList.add('open'); }
 /* beat analysis in a background worker so the screen never freezes; runs inline if workers are blocked */
+function analyseMono(a) {
+  const f = new Float32Array(a.mono.length); for (let i = 0; i < f.length; i++) f[i] = a.mono[i] * a.scale;
+  return analyse({ sampleRate: a.sr, numberOfChannels: 1, getChannelData: () => f });
+}
 let anWorker;
-function analyseAsync(buf) {
-  const a = { sr: buf.sampleRate, L: buf.getChannelData(0).slice(), R: buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0).slice() };
+function analyseAsync(a) {
   return new Promise(ok => {
-    const inline = () => ok(analyse(buf));
+    const inline = () => ok(analyseMono(a));
     try {
-      if (!anWorker) anWorker = new Worker(URL.createObjectURL(new Blob(['onmessage=e=>{const a=e.data;postMessage((' + analyse + ')({sampleRate:a.sr,numberOfChannels:2,getChannelData:i=>i?a.R:a.L}))}'], { type: 'text/javascript' })));
+      if (!anWorker) anWorker = new Worker(URL.createObjectURL(new Blob([analyse + '\n' + analyseMono + '\nonmessage=e=>postMessage(analyseMono(e.data))'], { type: 'text/javascript' })));
       const w = anWorker, fail = () => { clearTimeout(t); w.terminate(); anWorker = null; inline(); }, t = setTimeout(fail, 30000);
       w.onmessage = e => { clearTimeout(t); ok(e.data); }; w.onerror = fail;
-      w.postMessage(a, [a.L.buffer, a.R.buffer]);
+      w.postMessage(a);
     } catch (e) { inline(); }
   });
 }
@@ -743,25 +751,68 @@ function quickWave(buf) {
   for (let w = 0; w < n; w++) { let p = 0; for (let k = w * wbin, e = Math.min(L.length, k + wbin); k < e; k += 4) { const v = Math.abs(L[k] + R[k]) / 2; if (v > p) p = v; } peak[w] = p; }
   return { bpm: 0, first: 0, peak, low, high, wbin, quick: true };
 }
-let loadSeq = 0;
+const breathe = () => new Promise(r => setTimeout(r, 0));
+/* 16 bit for the deck (half the memory of float) and a mono copy for analysis, in small slices so playback and touch stay smooth */
+async function prepare(buf) {
+  const chs = [buf.getChannelData(0)]; if (buf.numberOfChannels > 1) chs.push(buf.getChannelData(1));
+  const len = buf.length, STEP = 1 << 18;
+  let pk = 1; for (const c of chs) for (let a = 0; a < len; a += STEP) { for (let i = a, e = Math.min(len, a + STEP); i < e; i++) { const v = c[i] < 0 ? -c[i] : c[i]; if (v > pk) pk = v; } await breathe(); }
+  const k = 32767 / pk, [L, R] = chs.map(() => new Int16Array(len)), mono = new Int16Array(len);
+  for (let a = 0; a < len; a += STEP) {
+    const e = Math.min(len, a + STEP);
+    chs.forEach((c, n) => { const o = n ? R : L; for (let i = a; i < e; i++) o[i] = (c[i] * k + 32768.5 | 0) - 32768; });
+    for (let i = a; i < e; i++) mono[i] = R ? (L[i] + R[i]) >> 1 : L[i];
+    await breathe();
+  }
+  return { sr: buf.sampleRate, len, L, R: R || null, scale: 1 / k, mono };
+}
+/* length from the file header, so an hour long mix is refused before it fills the memory */
+function probeSeconds(file) {
+  return new Promise(ok => {
+    const a = new Audio(), url = URL.createObjectURL(file), done = v => { clearTimeout(t); a.onloadedmetadata = a.onerror = null; a.removeAttribute('src'); URL.revokeObjectURL(url); ok(v); };
+    const t = setTimeout(() => done(0), 1200);
+    a.onloadedmetadata = () => done(Number.isFinite(a.duration) ? a.duration : 0); a.onerror = () => done(0); a.preload = 'metadata'; a.src = url;
+  });
+}
+const decodeWith = (c, ab) => new Promise((res, rej) => { const p = c.decodeAudioData(ab, res, rej); if (p) p.catch(() => {}); });
+/* decode below the phone's 48 kHz to save memory; long tracks a step lower still */
+async function decode(file, secs) {
+  const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  try { return await decodeWith(new OC(2, 1, secs > 420 ? 32000 : 44100), await file.arrayBuffer()); }
+  catch (e) { return decodeWith(ctx, await file.arrayBuffer()); }
+}
+let loadSeq = 0, loadChain = Promise.resolve();
 const newest = [0, 0];
-async function loadTo(i, t) {
+/* one load at a time: two decodes at once is enough to make a phone close the page */
+function loadTo(i, t) {
   if (decks[i].playing) return toast('Deck ' + 'AB'[i] + ' is playing. Load the other deck.', 3000);
-  const seq = newest[i] = ++loadSeq; toast('Loading ' + t.name + '…', 15000);
+  const seq = newest[i] = ++loadSeq; toast('Loading ' + t.name + '…', 30000); browse.classList.remove('open');
+  return loadChain = loadChain.then(() => doLoad(i, t, seq));
+}
+async function doLoad(i, t, seq) {
+  const d = decks[i];
+  if (seq !== newest[i]) return; /* a later pick for this deck wins */
+  if (d.playing) return toast('Deck started playing. Load cancelled.', 4500);
+  d.loading = true;
   try {
-    await new Promise(r => setTimeout(r, 0));
-    const buf = t.make ? t.make() : await decode(await t.file.arrayBuffer());
-    if (buf.duration > 720) throw new Error('long');
-    if (seq !== newest[i]) return; /* a later pick for this deck wins */
-    if (decks[i].playing) throw new Error('busy');
-    decks[i].load(t, buf, t.an || quickWave(buf)); t.played = true; browse.classList.remove('open'); toast('Deck ' + 'AB'[i] + ': ' + t.name);
-    if (!t.an) {
-      const an = await analyseAsync(buf); t.an = an; t.bpm = an.bpm;
-      if (seq === newest[i]) decks[i].analysed(an);
+    let file = null, secs = 0;
+    if (!t.make) {
+      file = t.file || await idb.blob(t.key); if (!file) throw new Error('gone');
+      secs = await probeSeconds(file); if (secs > 720) throw new Error('long');
     }
-    if (t.file) idb.put(t).catch(() => {});
+    d.eject(); toast('Loading ' + t.name + '…', 30000); await breathe();
+    let buf = t.make ? t.make() : await decode(file, secs);
+    if (buf.duration > 720) throw new Error('long');
+    const wave = t.an || quickWave(buf), src = await prepare(buf); buf = null;
+    if (seq !== newest[i]) return;
+    const mono = src.mono; src.mono = null;
+    d.load(t, src, wave); d.loading = false; t.played = true; toast('Deck ' + 'AB'[i] + ': ' + t.name);
+    if (!t.an) { const an = await analyseAsync({ sr: src.sr, scale: src.scale, mono }); t.an = an; t.bpm = an.bpm; if (seq === newest[i]) d.analysed(an); }
+    /* very big files (long WAV or AIFF) are not copied into the phone's storage */
+    if (t.file && !t.stored && t.file.size < 6e7) idb.put(t).then(() => { t.stored = true; }).catch(() => {});
     saveSession();
-  } catch (e) { console.error(e); toast(e.message === 'long' ? 'Tracks over 12 minutes are too big for this test' : e.message === 'busy' ? 'Deck started playing. Load cancelled.' : 'Could not read "' + t.name + '". Try an MP3, M4A or WAV copy.', 4500); }
+  } catch (e) { console.error(e); toast(e.message === 'long' ? 'Tracks over 12 minutes are too big for the phone' : e.message === 'gone' ? 'That song is no longer on the phone. Add it again.' : 'Could not read "' + t.name + '". Try an MP3 or M4A copy.', 4500); }
+  finally { d.loading = false; }
 }
 /* what is on the decks, so a reload (or iOS closing the page) puts it back */
 function saveSession() { if (decks.length) store.set('t3:session', decks.map(d => ({ key: d.key, pos: d.len ? d.curPos() / d.sr : 0 }))); }
@@ -782,7 +833,6 @@ function acceptDrops() {
     addFiles([...e.dataTransfer.files]);
   });
 }
-const decode = ab => new Promise((res, rej) => { const p = ctx.decodeAudioData(ab, res, rej); if (p) p.catch(() => {}); });
 
 /* ---------------- help + keep awake ---------------- */
 const HELP = [['Jog', 'Centre = scratch (VINYL on). Outer ring = nudge. Paused = search.'], ['Cue', 'Paused: tap to set, hold to preview, add PLAY to keep it running.'],
@@ -864,7 +914,7 @@ const sw0 = () => !!(document.documentElement.requestFullscreen || document.docu
 /* ---------------- boot ---------------- */
 async function startEngine() {
   if (ctx.audioWorklet) {
-    try { await ctx.audioWorklet.addModule('engine.js?v=3'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
+    try { await ctx.audioWorklet.addModule('engine.js?v=4'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
     /* sandboxed viewers can refuse the file; the same code from a blob still keeps audio off the screen thread */
     try { const u = URL.createObjectURL(new Blob(['(' + window.T3Engine + ')(globalThis)'], { type: 'text/javascript' })); await ctx.audioWorklet.addModule(u); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet blob failed', e); }
   }
@@ -884,7 +934,10 @@ $('#go').addEventListener('click', async () => {
     boot.textContent = 'Loading practice tracks…';
     const last = store.get('t3:session');
     await loadTo(0, library[0]); await loadTo(1, library[1]);
-    $('#power').style.display = 'none'; loop(); await restoreLibrary(); await restoreSession(last); setInterval(saveSession, 4000); if (!store.get('t3:seen')) showHelp();
+    $('#power').style.display = 'none'; loop(); await restoreLibrary();
+    /* if the page was closed while putting the last tracks back, do not try again and close it again */
+    if (store.get('t3:restoring')) { store.set('t3:restoring', 0); toast('Your last tracks were not reloaded. Tap ♫ MUSIC to pick them.', 5000); }
+    else { store.set('t3:restoring', 1); await restoreSession(last); store.set('t3:restoring', 0); } setInterval(saveSession, 4000); if (!store.get('t3:seen')) showHelp();
     window.T3 = { decks, mix, library, bfx, get ctx() { return ctx; }, get engine() { return engineMode; } };
   } catch (e) { console.error(e); boot.textContent = 'Could not start audio: ' + e.message; $('#go').disabled = false; }
 });
