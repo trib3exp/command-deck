@@ -104,6 +104,11 @@ body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) ro
 .jog{background:repeating-conic-gradient(#e6f4ff66 0 2deg,#0d141a55 2deg 6deg);box-shadow:0 8px 18px #000b,inset 0 0 0 2px #e8f6ffaa,inset 0 0 14px #cfeaff66}
 #screen{border-color:#bfe3ff99;box-shadow:0 0 0 3px #0009,0 6px 14px #000c}
 #power #back{background:none;border:1px solid #666;color:#e8e6e1;font:700 13px Helvetica,Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:8px}
+/* upright: sliding panels */
+#unit.upright{overflow:clip}
+canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
+.upright canvas.pcb{display:block}
+#unit:not(.upright) .tape{display:none}
 </style>
 </head>
 <body>
@@ -120,8 +125,8 @@ body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) ro
 <div id="toast"></div>
 <input type="file" id="file" multiple style="display:none">
 <input type="file" id="folder" webkitdirectory style="display:none">
-<script src="engine.js?v=6"></script>
-<script src="skin.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="engine.js?v=7"></script>
+<script src="skin.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
