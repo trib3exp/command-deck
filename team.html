@@ -921,7 +921,7 @@ html.f26a body::before{content:"";position:fixed;left:0;right:0;top:0;height:env
 <body>
 <div class="tick" id="tick" role="region" aria-label="This week's priorities ticker"></div>
 <header class="bar">
-  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build 3f861ce</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
+  <div class="brand"><canvas class="logo" id="logo" width="11" height="11" aria-hidden="true"></canvas><h1>TRIB3 command deck</h1><button type="button" class="bld" id="bld" title="Build stamp. Tap to check that Claude, GitHub and the Mac run the same build.">build e7a7b13</button><button type="button" class="frc off" id="frc" aria-label="Data freshness"><span aria-hidden="true">○</span><span id="frt">Offline copy</span></button></div>
   <span class="mode" id="mode">Spectator</span><span class="mode rb" id="rbadge" hidden></span><button class="btn sm" id="gjb" type="button" hidden>Join as guest</button><button class="btn sm" id="introbtn" type="button" title="Replay the ship intro" aria-label="Replay the ship intro">▶<span class="bl"> Intro</span></button><button class="btn sm" id="fnbtn" type="button" title="Funnels: progress across ventures" aria-label="Open the funnels board" aria-haspopup="dialog"><span class="ic" aria-hidden="true">📊</span><span class="bl">Funnels</span></button><button class="btn sm" id="libbtn" type="button" title="Open the Scribe's archive (L)" aria-label="Open the Scribe's archive"><span class="ic" aria-hidden="true">📚</span><span class="bl">Archive</span></button><button class="btn sm" id="shiftbtn" type="button" title="Crew shifts 24/7" aria-label="Crew shifts 24/7" hidden><i class="shdot" aria-hidden="true"></i><span class="ic" aria-hidden="true">🛰</span><span class="bl" id="shiftbl">Crew 24/7</span></button>
   <button class="btn sm" id="v3btn" type="button" aria-pressed="false" title="Tilt the ship into a 3D view (tap again for 2D)">🧊 <span class="bl">3D view</span></button><button class="btn sm" id="dmhubbtn" type="button" title="DM Hub: open an account, copy the drafted message, tap Sent. You send by hand." aria-label="DM Hub">💬 <span class="bl">DM Hub</span></button><button class="btn sm" id="mlbtn" type="button" title="Media assembly line: clips in, reels out for your review" aria-label="Media assembly line">🎞️ <span class="bl">Media</span></button><button class="btn sm" id="inbtn" type="button" title="Needs you inbox" aria-label="Needs you inbox" aria-haspopup="dialog"><span class="ib" aria-hidden="true">🔔</span><span class="bl">Needs you</span><b class="inct" id="inct">0</b></button><button class="btn sm" id="idbtn" type="button" title="Idea Translator: say it messy, get a build spec" aria-label="Idea Translator" aria-haspopup="dialog"><span class="ib" aria-hidden="true">💡</span><span class="bl">Ideas</span><b class="inct" id="idct">0</b></button><button class="btn sm" id="aplus" type="button" aria-pressed="false" title="Larger text on this device" aria-label="Larger text">A+</button>
   <div class="stats" id="stats"></div>
@@ -8567,7 +8567,7 @@ window.__rdx={RDX,RDK,tab:rdxTab,addTab:rdxAddTab,has:rdxHas,open:rdxOpen,close:
 /*z62 end*/
 /*z73 library*/
 /* Media library (TRIB3 Dec 31: media viewable and downloadable from the ship dashboard, straight from Drive too; Takeoff videos play in the ship; studio website opens from the ship).
-   A "Library" tab in every venture that has media, plus a "Website" tab for S3ssions. Videos are files beside the page (media/...); Drive folders are listed live through the viewer's own Google Drive connector.
+   A "Library" tab in every venture that has media, plus a "Website" tab for S3ssions. Videos are the ship artifact's stored assets (/_blob/...) or files beside the page (media/...); one page version holds 256 MB, assets 1 GB; Drive folders are listed live through the viewer's own Google Drive connector.
    Captain build only: #libdata is {} in src.html. Data: displays/library/. Kill switch ?nolib. */
 (()=>{try{
 if(/[?&]nolib(&|=|$)/.test(location.search)||typeof rdxAddTab!=="function")return;
@@ -8591,15 +8591,15 @@ let W=null;
 function shut(){if(!W)return;const {el,url,back}=W;W=null;const v=el.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load()}el.remove();if(url)URL.revokeObjectURL(url);if(back&&back.isConnected)back.focus({preventScroll:true})}
 function shell(t){const back=W?W.back:document.activeElement;if(W){W.back=null;shut()}const el=document.createElement("div");el.id="lbv";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",t);el.innerHTML='<header><b>'+E(t)+'</b><button type="button" class="lbb" data-x>Close</button></header><div class="lbst"></div><footer></footer>';document.body.appendChild(el);W={el,back};el.querySelector("[data-x]").onclick=shut;return el}
 const say=t=>{const s=W&&W.el.querySelector("[role=status]");if(s)s.textContent=t||""};
-function clip(set,i,k){const x=set.items[i],K=x.k||["m"];if(!K.includes(k))k=K[0];const el=shell(x.t),me=W,f=el.querySelector("footer"),v=document.createElement("video"),dr=set.drive[k]||set.drive.m,base="media/"+x.i+(K.length>1?"-"+k:"");
+function clip(set,i,k){const x=set.items[i],K=x.k||["m"];if(!K.includes(k))k=K[0];const el=shell(x.t),me=W,f=el.querySelector("footer"),v=document.createElement("video"),dr=set.drive[k]||set.drive.m,at=q=>{const n=(K.length>1?k+"-":"")+q;return x.u&&x.u[n]||"media/"+x.i+"-"+n+".mp4"};
  v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.poster=x.p;v.setAttribute("aria-label",x.t);el.querySelector(".lbst").appendChild(v);
  f.innerHTML=(K.length>1?'<div class="sg" role="group" aria-label="Sound">'+[["m","With music"],["s","Sound design only"]].map(([a,t])=>'<button type="button" data-k="'+a+'" aria-pressed="'+(a===k)+'">'+t+'</button>').join("")+'</div>':"")
  +'<button type="button" class="lbb p" data-dl>Download, '+mb(x.full[k])+'</button>'+(dr?'<a class="lbb" href="'+E(dr)+'" target="_blank" rel="noopener noreferrer">Drive</a>':"")+(set.items.length>1?'<button type="button" class="lbb" data-n="-1" aria-label="Previous video">‹</button><button type="button" class="lbb" data-n="1" aria-label="Next video">›</button>':"")+'<div role="status" aria-live="polite"></div>';
  /* straight from the file first (starts at once); if this viewer cannot stream it, load it whole */
- let tried=0;v.onerror=async()=>{if(W!==me||tried++)return tried>1&&W===me&&say(why());try{say("Loading the video");const b=await grab(base+"-play.mp4",(g,n)=>W===me&&say("Loading "+(n?Math.round(g/n*100)+"%":mb(g))));if(W!==me)return;me.url=URL.createObjectURL(b);v.src=me.url;say("");v.play().catch(()=>{})}catch(e){if(W===me)say(why(e))}};
- v.src=base+"-play.mp4";v.play().catch(()=>{});
+ let tried=0;v.onerror=async()=>{if(W!==me||tried++)return tried>1&&W===me&&say(why());try{say("Loading the video");const b=await grab(at("play"),(g,n)=>W===me&&say("Loading "+(n?Math.round(g/n*100)+"%":mb(g))));if(W!==me)return;me.url=URL.createObjectURL(b);v.src=me.url;say("");v.play().catch(()=>{})}catch(e){if(W===me)say(why(e))}};
+ v.src=at("play");v.play().catch(()=>{});
  f.onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k)return clip(set,i,b.dataset.k);if(b.dataset.n)return clip(set,(i+ +b.dataset.n+set.items.length)%set.items.length,k);
-  if("dl" in b.dataset){b.disabled=true;try{const bl=await grab(base+(x.same?"-play.mp4":"-full.mp4"),(g,n)=>{const T=n||x.full[k];if(W===me)say("Getting the file, "+Math.min(99,Math.round(g/T*100))+"%")});if(W===me)say("Ready. Confirm to save it.");await save(bl,x.f+(K.length>1?(k==="m"?" - with music":" - sound design only"):"")+".mp4");if(W===me)say("Saved.")}catch(er){if(W===me)say(why(er))}b.disabled=false}};
+  if("dl" in b.dataset){b.disabled=true;try{const bl=await grab(at(x.same?"play":"full"),(g,n)=>{const T=n||x.full[k];if(W===me)say("Getting the file, "+Math.min(99,Math.round(g/T*100))+"%")});if(W===me)say("Ready. Confirm to save it.");await save(bl,x.f+(K.length>1?(k==="m"?" - with music":" - sound design only"):"")+".mp4");if(W===me)say("Saved.")}catch(er){if(W===me)say(why(er))}b.disabled=false}};
  el.querySelector(K.length>1?"[data-k][aria-pressed=true]":"[data-dl]").focus({preventScroll:true})}
 addEventListener("keydown",e=>{if(!W)return;if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();shut()}else if(e.key==="Tab"){const F=[...W.el.querySelectorAll("button:not([disabled]),a,video")],i=F.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===F.length-1||i<0){e.preventDefault();F[e.shiftKey?F.length-1:0].focus()}}else e.stopPropagation()},true);
 /* ---- live Drive ---- */
@@ -9009,7 +9009,7 @@ function w18Future(key){const D=W18.D||{},m=w18Meta(key),p=m.p,o=[],today=new Da
  return h||w18Empty("Nothing queued for this one yet.")}
 function w18Ov(key){const m=w18Meta(key),p=m.p;let h="";
  if(key==="ship"){h+=`<p class="w18a">TRIB3's command deck: ten venture rooms, the nucleus, the archive, the war room and the lounge. Open any room terminal from here, or walk to its totem and press E.</p>`;
-  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","3f861ce"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
+  const cr=REG.crew||{};h+=w18Tiles([["Ventures",String(VEN.length)],["Crew runs open",String((cr.open||[]).length)],["Build","e7a7b13"],["Ship log rows",String(((W18.D||{}).past||[]).length)]]);
   h+=w18Sec("Rooms",`<div class="w18rb">${VEN.map(v=>`<button type="button" data-w18="${esc(v)}" style="--vc:${esc(P[v].color||"#5fe3a1")}">${esc(P[v].emoji||"")} ${esc(P[v].name)}</button>`).join("")}</div>`);
   h+=w18Sec("Machines",`<div class="w18rb">${Object.keys(W18M).filter(k=>k!=="arch").map(k=>`<button type="button" data-w18="${k}" style="--vc:${W18M[k].c}">${W18M[k].e} ${esc(W18M[k].n)}</button>`).join("")}</div>`);
   return h}
@@ -16955,7 +16955,7 @@ setTimeout(()=>{const b=document.getElementById("idbtn");b&&b.addEventListener("
 
 
 /* --- Build stamp: one id across Claude artifact, GitHub Pages and the Mac runner --- */
-const BUILD={id:"3f861ce",at:"2026-12-31T01:21:44Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
+const BUILD={id:"e7a7b13",at:"2026-12-31T01:34:46Z"},PAGES="https://trib3exp.github.io/command-deck/build.json";
 const BLD={remote:null,checked:0,err:""};
 function bldWhere(){return /claude/.test(location.hostname)?"Claude artifact":/github\.io$/.test(location.hostname)?"GitHub Pages":RUN&&!RUN.remote?"Mac runner":"This copy"}
 function bldFmt(t){try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t||"?"}}
