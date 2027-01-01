@@ -111,7 +111,7 @@ canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
 /* xc-mix: color-mix() needs iOS 16.2 / Chrome 111; without this a lit pad goes see-through with dark text */
 @supports not (color:color-mix(in srgb,red,blue)){.pad.lit,#unit .pad.lit{background:var(--pc,var(--c))}}
 </style>
-</head>
+<style>@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}</style></head>
 <body>
 <div id="stage"><div id="unit"></div></div>
 <div id="power">
