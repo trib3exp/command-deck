@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon.png">
@@ -13,51 +13,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
+@font-face{font-family:"T3 Cond";src:url(fonts/barlow-sc-600.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{--body:#15171b;--panel:#1d2026;--edge:#353a44;--ink:#e8e6e1;--dim:#8d929c;--a:#ff7a1a;--b:#19c9c0;--play:#35d06a;--cue:#ffb000}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#08090b;color:var(--ink);font:600 10px/1.2 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;touch-action:none}
 #stage{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#unit{position:absolute;left:50%;top:50%;transform-origin:0 0;background:linear-gradient(#1b1e23,#111317);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+#unit{position:absolute;left:50%;top:50%;transform-origin:0 0;background:#0b0c0e url(img/chassis_land.webp) 0 0/100% 100% no-repeat;border-radius:14px;overflow:hidden}
+#unit.upright{background-image:url(img/chassis_up.webp)}
 .abs{position:absolute}
-button{font:inherit;color:var(--ink);background:linear-gradient(#2b2f37,#20232a);border:1px solid #414753;border-bottom-color:#111;border-radius:5px;letter-spacing:.04em;touch-action:none;cursor:pointer}
-button.on{background:var(--c,#ff7a1a);color:#111;border-color:var(--c,#ff7a1a);box-shadow:0 0 9px var(--c,#ff7a1a)}
-.deck{--c:var(--a);position:absolute;width:284px;height:438px}
-.deck.B{--c:var(--b)}
+button{font:inherit;color:var(--ink);background:#1a1c20;border:1px solid #3a3e46;border-bottom-color:#0a0b0c;border-radius:4px;letter-spacing:.04em;touch-action:none;cursor:pointer}
+.deck{--c:var(--a);position:absolute;width:300px;height:438px;background:url(img/deck_a.webp) 0 0/100% 100% no-repeat}
+.deck.B{--c:var(--b);background-image:url(img/deck_b.webp)}
 .deck button{position:absolute}
-.jog{position:absolute;border-radius:50%;touch-action:none;background:repeating-conic-gradient(#4a505b 0 2deg,#22252c 2deg 6deg);box-shadow:0 6px 16px #000a,inset 0 0 0 2px #555c68}
+.jog{position:absolute;border-radius:50%;touch-action:none;background:url(img/jog.webp) 0 0/100% 100% no-repeat;box-shadow:0 5px 9px #000b}
 .jog canvas{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%}
-.jog.touch{box-shadow:0 0 0 3px var(--c),0 0 18px var(--c)}
-.pad{border-bottom:3px solid var(--c)!important;font-size:10px;line-height:1.15}
-.pad.lit{background:color-mix(in srgb,var(--pc,var(--c)) 70%,#222);color:#111}
-.pad:active,.pad.down{background:var(--pc,var(--c));color:#111}
-.round{border-radius:50%!important;font-size:12px;border-width:3px!important}
-.cueb{border-color:var(--cue)!important}.playb{border-color:var(--play)!important;font-size:18px!important}
-.cueb.on{--c:var(--cue)}.playb.on{--c:var(--play)}
+.jog.touch{box-shadow:0 0 0 1.5px var(--c),0 0 7px var(--c)}
 .fader{position:absolute;touch-action:none}
-.fader .slot{position:absolute;background:#050608;border-radius:3px;box-shadow:inset 0 0 0 1px #333}
-.fader .cap{position:absolute;background:linear-gradient(#e9e9e9,#8b8f97);border-radius:3px;box-shadow:0 3px 6px #000a}
-.fader.v .slot{left:50%;width:5px;margin-left:-2.5px;top:4px;bottom:4px}
-.fader.v .cap{left:2px;right:2px;height:16px;margin-top:-8px}
-.fader.v .cap:after{content:"";position:absolute;left:2px;right:2px;top:7px;height:2px;background:#222}
-.fader.h .slot{top:50%;height:5px;margin-top:-2.5px;left:4px;right:4px}
+.fader .slot{display:none}
+.fader .cap{position:absolute}
+.fader .cap:before{content:"";position:absolute;pointer-events:none;background:0 0/100% 100% no-repeat}
+.fader.v .cap{left:2px;right:2px;height:18px;margin-top:-9px}
+.fader.v .cap:before{left:-25%;right:-25%;top:-44.4%;bottom:-44.4%;background-image:url(img/cap_v.webp)}
 .fader.h .cap{top:2px;bottom:2px;width:20px;margin-left:-10px}
-.fader.h .cap:after{content:"";position:absolute;top:3px;bottom:3px;left:9px;width:2px;background:#222}
+.fader.h .cap:before{left:-40%;right:-40%;top:-23.5%;bottom:-23.5%;background-image:url(img/cap_h.webp)}
 .knob{position:absolute;width:40px;text-align:center;touch-action:none}
-.knob i{display:block;width:30px;height:30px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 40% 30%,#555b66,#1a1c21 70%);box-shadow:0 3px 5px #000a,inset 0 0 0 1px #5b616d;position:relative}
-.knob i:after{content:"";position:absolute;left:14px;top:2px;width:2px;height:10px;background:var(--mark,#fff);transform-origin:1px 13px;transform:rotate(var(--r,0deg))}
-.knob span{display:block;color:var(--dim);font-size:8px;letter-spacing:.06em;margin-top:1px;white-space:nowrap}
-#mixer{position:absolute;width:390px;height:250px}
-#screen{position:absolute;width:390px;height:184px;background:#000;border:2px solid #454b56;border-radius:8px;overflow:hidden}
+.knob{height:41px}
+.knob i{display:block;width:28px;height:28px;margin:11px auto 0;position:relative}
+.knob i:before{content:"";position:absolute;left:-6px;top:-6px;right:-6px;bottom:-6px;background:url(img/knob.webp) 0 0/100% 100% no-repeat}
+.knob i:after{content:"";position:absolute;left:13px;top:4px;width:2px;height:8px;border-radius:1px;background:var(--mark,#e6e8ea);transform-origin:1px 10px;transform:rotate(var(--r,0deg))}
+.knob span{position:absolute;left:0;right:0;top:0;line-height:10px;white-space:nowrap}
+.knob:after{content:"";position:absolute;inset:0 -6px}
+.knob.down i{border-radius:50%;box-shadow:0 0 0 1.5px var(--mark,#d5d8dd)}
+.fader.down .cap{border-radius:3px;box-shadow:0 0 0 1px #d5d8ddb0}
+#mixer{position:absolute;width:350px;height:200px;background:url(img/mixer.webp) 0 0/100% 100% no-repeat}
+#screen{position:absolute;width:350px;height:188px;background:#000;border:2px solid #050506;border-radius:7px;overflow:hidden}
 #wave{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
-#screen .sbtn{position:absolute;right:3px;padding:3px 6px;font-size:9px;height:20px}
+#screen .sbtn{position:absolute;padding:3px 6px;font-size:9px;height:20px}
 #browse{position:fixed;inset:0;z-index:40;background:#07080a;display:none;flex-direction:column;overflow:hidden;touch-action:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #browse.open{display:flex}
 #browse header{display:flex;gap:6px;padding:6px;border-bottom:1px solid var(--edge);align-items:center}
 #browse header b{flex:1;font-size:15px}
 #browse button{padding:11px 13px;font-size:13px;touch-action:manipulation}
 #browse .adds button{flex:1;font-size:15px;padding:14px}
-#browse .adds button.primary{background:var(--a);color:#111}
-.sbtn.music{background:var(--a);color:#111;border-color:var(--a)}
+#browse .adds button.primary{color:#f0a566}
 #list{flex:1;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .row{display:flex;gap:8px;align-items:center;padding:8px 8px;border-bottom:1px solid #1c1f25}
 .row .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
@@ -66,9 +64,10 @@ button.on{background:var(--c,#ff7a1a);color:#111;border-color:var(--c,#ff7a1a);b
 .mini{position:absolute;font-size:8px;color:var(--dim);letter-spacing:.08em;text-align:center}
 .seg{font-size:9px}
 #decktabs{position:absolute;display:none}
-#xfbar{position:absolute;width:390px;height:42px}
+#xfbar{position:absolute;width:350px;height:40px;background:url(img/xf.webp) 0 0/100% 100% no-repeat}
 .deck button.mode{font-size:8.5px;line-height:1.1;padding:0 1px;letter-spacing:0}
 .deck button:not(.round)::after,.sbtn::after{content:"";position:absolute;inset:-3px}
+#screen .sbtn::after{bottom:-8px}
 #browse input{flex:1;min-width:0;font:500 16px inherit;background:#14161a;border:1px solid var(--edge);border-radius:5px;color:var(--ink);padding:4px 7px;-webkit-user-select:text;user-select:text;font-family:-apple-system,system-ui,sans-serif}
 #browse button.primary{border-color:var(--a);white-space:nowrap}
 #browse.busy .row button{opacity:.35;pointer-events:none}
@@ -77,40 +76,76 @@ button.on{background:var(--c,#ff7a1a);color:#111;border-color:var(--c,#ff7a1a);b
 body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) rotate(90deg);width:max-content;max-width:70vh}
 #help{position:fixed;inset:0;z-index:55;background:#000c;display:none;align-items:center;justify-content:center;padding:14px}
 #help .box{background:#1b1e24;border:1px solid var(--edge);border-radius:14px;padding:14px 16px;max-width:520px;max-height:100%;overflow-y:auto;touch-action:pan-y;font-size:13px;font-weight:500;line-height:1.4}
-#help h2{font-size:16px;margin-bottom:8px}#help p{margin-bottom:6px}#help b{color:var(--a)}
+#help h2{font-size:16px;margin-bottom:8px}#help p{margin-bottom:6px}#help b{color:#e09355}
 #help button{margin-top:6px;padding:9px 22px;border-color:var(--a)}
 #power{position:fixed;inset:0;z-index:50;background:radial-gradient(#1c1f26,#07080a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
-#power h1{font-size:44px;letter-spacing:.04em;font-weight:800}#power h1 em{color:var(--a);font-style:normal}
+#power h1{font-size:44px;letter-spacing:.04em;font-weight:800}#power h1 em{color:#d98a4c;font-style:normal}
 #power p{color:var(--dim);font-size:13px;font-weight:500;max-width:340px;line-height:1.5}
-#power button{font-size:15px;padding:14px 34px;border-radius:30px;border-color:var(--a)}
+#power button{font-size:15px;padding:14px 34px;border-radius:6px;border-color:#b87441;text-transform:uppercase;letter-spacing:.12em}
 #toast{position:fixed;pointer-events:none;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);background:#000e;border:1px solid var(--edge);border-radius:8px;padding:7px 12px;font-size:12px;z-index:60;display:none;max-width:90%;text-align:center}
-/* clear shell */
-#board,#glass{position:absolute;left:0;top:0;pointer-events:none}
-#glass{z-index:15}
-#unit{border-color:#cfeaff66;background:#0c0f13}
+/* clear shell: the art under the controls is rendered (render/render.py); the controls are clear hit areas with legends.
+   --t --s --b are the cap inside the hit area (top, sides, bottom), the same numbers render.py builds it with */
+#unit{--cond:"T3 Cond","DIN Alternate","DIN Condensed","Avenir Next Condensed","Helvetica Neue",sans-serif}
 #unit>.deck,#mixer,#xfbar,#screen,#decktabs{z-index:1}
-#unit button{background:linear-gradient(#ffffff2b,#0b1014b8 38%,#0b1014a6 70%,#ffffff1f);border-color:#dff1ff80;border-bottom-color:#ffffff40;box-shadow:inset 0 1px 0 #ffffff5c,inset 0 -3px 6px #ffffff14,0 3px 5px #000a;text-shadow:0 1px 2px #000,0 0 3px #000}
-#unit button.on{background:linear-gradient(#ffffff8a,var(--c,#ff7a1a) 45%,var(--c,#ff7a1a));color:#111;text-shadow:none;border-color:var(--c,#ff7a1a);box-shadow:inset 0 1px 0 #fff9,0 0 12px var(--c,#ff7a1a)}
-#unit button.down,#unit button:active{filter:brightness(1.35)}
-#unit button.music{background:linear-gradient(#ffb06a,#ff7a1a 45%,#f26a08);color:#111;text-shadow:none;border-color:#ffc08a;font-weight:800}
-#unit .pad{box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 12px -6px var(--pc,var(--c)),0 3px 5px #000a}
-#unit .pad.lit{background:linear-gradient(#ffffff70,color-mix(in srgb,var(--pc,var(--c)) 82%,transparent) 45%,var(--pc,var(--c)));text-shadow:none;color:#111}
-#unit .pad.down{background:var(--pc,var(--c))}
-#unit .playb:not(.on){border-color:var(--play)}
-.knob i{background:radial-gradient(circle at 34% 26%,#fff 0 6%,#dcefff99 14%,#9fb4c433 40%,#0a0f14b0 62%,#e8f6ff99 92%,#ffffff55);box-shadow:0 4px 7px #000b,inset 0 0 0 1px #e8f6ff99,inset 0 -4px 6px #ffffff30}
-.knob span,.mini{color:#e6eef5;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 6px #000}
-.fader .slot{background:#020304d9;box-shadow:inset 0 0 0 1px #cfeaff66,0 0 6px #000}
-.fader .cap{background:linear-gradient(#ffffffee,#b9d4e699 45%,#5d758688 55%,#eaf6ffdd);border:1px solid #ffffffaa}
-.jog{background:repeating-conic-gradient(#e6f4ff66 0 2deg,#0d141a55 2deg 6deg);box-shadow:0 8px 18px #000b,inset 0 0 0 2px #e8f6ffaa,inset 0 0 14px #cfeaff66}
-#screen{border-color:#bfe3ff99;box-shadow:0 0 0 3px #0009,0 6px 14px #000c}
+.deck button,#mixer button,#decktabs button{--t:2px;--s:2px;--b:2px;background:transparent;border:0;border-radius:3px;color:#d5d8dd;font-family:var(--cond);font-weight:600;font-size:9.5px;line-height:1.05;letter-spacing:.08em;text-transform:uppercase;text-shadow:none;padding:0}
+#mixer button{position:absolute}
+#mixer button:after{content:"";position:absolute;inset:-2px -3px}
+/* utility keys: title printed on the panel above a short cap */
+.deck button.util,#mixer button.util,#decktabs button.util{--t:11px;--s:6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1px;font-size:8.8px;line-height:9px;white-space:nowrap}
+.deck button.util:not(.round):after{inset:-2px -5px}
+.deck button.util.load,.deck button.util:not(.srch){--b:2px}
+.deck button.util.srch{--t:13px;--s:8px;--b:3px;padding-top:2px;letter-spacing:0}
+#mixer button.util{--t:12px;--s:8px}
+#mixer button.util[style*="height: 27px"]{--t:11px;--s:3px;--b:1px}
+#decktabs button.util{--t:13px;--s:32px;font-size:10.5px;letter-spacing:.16em;padding-top:2px}
+.deck button.util.on:not(.round),#mixer button.util.on,#decktabs button.util.on{color:#fff}
+.deck button.util[style*="height: 20px"]{--t:9px;--b:1px;padding-top:0}
+/* lamps: a small recessed LED window in the cap */
+.deck button.util.on:not(.round):before,#mixer button.util.on:before,#decktabs button.util.on:before{content:"";position:absolute;left:50%;width:9px;margin-left:-4.5px;top:calc(var(--t) + (100% - var(--t) - var(--b))/2 - .8px);height:1.6px;border-radius:1px;background:var(--c);box-shadow:0 0 4px 1px var(--c)}
+#mixer button.hp{--t:2px;--s:2px;padding-top:6px;font-size:10px}
+#mixer button.hp.on:before{content:"";position:absolute;left:50%;width:9px;margin-left:-4.5px;top:6.2px;height:1.6px;background:var(--c);box-shadow:0 0 4px 1px var(--c)}
+/* loop and mode keys keep the legend on the cap */
+.deck button.loopb{--t:3px;--s:2px;--b:3px}
+.deck button.loopb.io{--t:3px;--s:18px;--b:3px;font-size:9px;letter-spacing:.04em}
+.deck button.loopb.io:before{content:"";position:absolute;left:50%;top:50%;width:21px;height:21px;margin:-10.5px 0 0 -10.5px;border-radius:50%;border:1.6px solid #d99a2e;opacity:0}
+.deck button.loopb.io.on:before{opacity:1;box-shadow:0 0 5px #d99a2e,inset 0 0 3px #d99a2e}
+.deck button.loopb.on:not(.io){color:var(--c);box-shadow:inset 0 -5px 0 -3px var(--c)}
+.deck button.mode{--t:1.5px;--s:1.5px;--b:1.5px;font-size:8.6px;line-height:8.6px;letter-spacing:.05em;padding:0 1px 4px}
+.deck button.mode.on{color:#fff}
+.deck button.mode.on:before{content:"";position:absolute;left:50%;top:auto;bottom:4.1px;width:11px;margin-left:-5.5px;height:1.6px;border-radius:1px;background:var(--c);box-shadow:0 0 4px 1px var(--c)}
+/* pressed: the cap sinks and takes an accent line */
+.deck button.down,#mixer button.down,#decktabs button.down,.deck button:active,#mixer button:active{transform:translateY(1px);background:linear-gradient(var(--c,#d5d8dd),var(--c,#d5d8dd)) left var(--s) bottom var(--b)/calc(100% - var(--s) - var(--s)) 1.5px no-repeat,linear-gradient(#0009,#0009) left var(--s) top var(--t)/calc(100% - var(--s) - var(--s)) calc(100% - var(--t) - var(--b)) no-repeat}
+#mixer button.lcd{font-family:ui-monospace,Menlo,monospace;color:#9fd2e8;letter-spacing:.05em;text-shadow:0 0 4px #2a86b0}
+#mixer button.lcd.down,#mixer button.lcd:active{background:#ffffff14}
+/* translucent silicone pads: dark until assigned, then a thin light round the edge */
+.deck button.pad{font-size:10.5px;border-radius:4px}
+.deck button.pad:before{content:"";position:absolute;inset:2.5px;border-radius:3px;border:1.2px solid var(--pc,var(--c));opacity:0}
+.deck button.pad.lit{color:#fff}
+.deck button.pad.lit:before{opacity:.92;box-shadow:0 0 5px var(--pc,var(--c)),inset 0 0 5px var(--pc,var(--c))}
+.deck button.pad.down{background:linear-gradient(#0006,#0006) 2px 2px/calc(100% - 4px) calc(100% - 4px) no-repeat}
+.deck button.pad.down:before{opacity:1;box-shadow:0 0 7px var(--pc,var(--c)),inset 0 0 8px var(--pc,var(--c))}
+/* transport: bezel and rubber cap are in the art, the lamp ring is drawn here */
+.deck button.round{border-radius:50%;font-size:13px;--s:7px;--t:7px;--b:7px;--lamp:#c98f2a;--glow:#eaa83a}
+.deck button.playb{--lamp:#36a862;--glow:#49d07c;font-size:13px;letter-spacing:.02em}
+.deck button.round:before{content:"";position:absolute;left:4.5px;top:4.5px;right:4.5px;bottom:4.5px;border-radius:50%;border:2.2px solid var(--lamp);opacity:.2}
+.deck button.round.on:before,.deck button.round.blink:before{opacity:1;border-color:var(--glow);box-shadow:0 0 6px var(--glow),inset 0 0 3px var(--glow)}
+.deck button.round.on,.deck button.round.blink{color:var(--glow)}
+.deck button.round.blink:before{animation:blink 1.1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:.16}}
+.deck button.round.down,.deck button.round:active{background:radial-gradient(circle closest-side,#0009 58%,#0000 60%)}
+/* screen soft keys */
+#screen .sbtn{background:#222428;border:0;border-top:1px solid #565a63;border-radius:2px;box-shadow:0 0 0 1px #000;color:#d5d8dd;font-family:var(--cond);font-weight:600;font-size:10px;letter-spacing:.14em;text-shadow:none}
+#screen .sbtn.music{color:#f0ae74}
+#screen .sbtn.down,#screen .sbtn:active{transform:translateY(1px);background:#101113}
+#browse button:active,#help button:active,#power button:active{transform:translateY(1px);background:#0d0e10;box-shadow:inset 0 0 0 1px #d98a4c}
+/* silkscreen */
+.knob span,.mini{color:#d5d8dd;font-family:var(--cond);font-weight:600;font-size:8.4px;letter-spacing:.08em;text-shadow:none}
+.mini{line-height:10px}
+.mini.sect{display:flex;align-items:center;justify-content:center;gap:3px;font-size:7px;letter-spacing:.14em;white-space:nowrap}
+.mini.sect:before,.mini.sect:after{content:"";flex:1;height:1px;background:#d5d8dd55;min-width:3px}
+.mini.readout{color:#9fd2e8;font-family:ui-monospace,Menlo,monospace;text-shadow:0 0 4px #2a86b0}
 #power #back{background:none;border:1px solid #666;color:#e8e6e1;font:700 13px Helvetica,Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:8px}
-/* upright: sliding panels */
 #unit.upright{overflow:clip}
-canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
-.upright canvas.pcb{display:block}
-#unit:not(.upright) .tape{display:none}
-/* xc-mix: color-mix() needs iOS 16.2 / Chrome 111; without this a lit pad goes see-through with dark text */
-@supports not (color:color-mix(in srgb,red,blue)){.pad.lit,#unit .pad.lit{background:var(--pc,var(--c))}}
 </style>
 </head>
 <body>
@@ -127,8 +162,9 @@ canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
 <div id="toast"></div>
 <input type="file" id="file" multiple style="display:none">
 <input type="file" id="folder" webkitdirectory multiple style="display:none">
-<script src="engine.js?v=8"></script>
-<script src="skin.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="engine.js?v=10"></script>
+<script src="skin.js?v=10"></script>
+<script src="display.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
