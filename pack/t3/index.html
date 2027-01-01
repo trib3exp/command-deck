@@ -145,6 +145,63 @@ body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) ro
 .mini.readout{color:#9fd2e8;font-family:ui-monospace,Menlo,monospace;text-shadow:0 0 4px #2a86b0}
 #power #back{background:none;border:1px solid #666;color:#e8e6e1;font:700 13px Helvetica,Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:8px}
 #unit.upright{overflow:clip}
+svg.ic{display:inline-block;height:1em;vertical-align:-.1em;pointer-events:none}
+.deck button.round svg.ic{height:1.05em}
+/* upright: a tall board, and the mixer's hardware drawn to whatever height the phone gives it (keys: img/key.webp) */
+#unit.upright{background:#0b0c0e url(img/chassis_up.webp) 50% 0/100% auto no-repeat;box-shadow:inset 0 0 0 1px #c8e1f040}
+.upright #screen{box-shadow:0 0 0 2px #262a31,0 0 0 3px #5b646f}
+.upright #mixer{background:linear-gradient(90deg,#0000 65px,#d5d8dd2e 65px 66px,#0000 66px 145px,#d5d8dd24 145px 146px,#0000 146px 240px,#d5d8dd24 240px 241px,#0000 241px 320px,#d5d8dd2e 320px 321px,#0000 321px),
+  url(img/mixer_up.webp) 0 0/100% 100% no-repeat;border:0;border-radius:9px;box-shadow:inset 0 1px 0 #e1f0ff55,inset 0 0 0 1px #c8e1f033,0 3px 8px #000a}
+.upright .knob{--d:30px}
+.upright .knob i{width:var(--d);height:var(--d);margin-top:11px;border-radius:50%;box-shadow:0 0 0 2.5px #05070aaa,0 0 0 3.5px #d5d8dd24}
+.upright .knob i:before{left:-21%;right:-21%;top:-21%;bottom:-21%}
+.upright .knob i:after{left:calc(50% - 1.25px);width:2.5px;top:13%;height:28%;transform-origin:1.25px calc(var(--d)*.37)}
+.upright .knob i:before{-webkit-mask-image:radial-gradient(closest-side,#000 80%,#0000);mask-image:radial-gradient(closest-side,#000 80%,#0000)}
+.upright .deck{transform-origin:0 0}
+.upright .knob.down i{box-shadow:0 0 0 1.5px var(--mark,#d5d8dd)}
+.upright #mixer .knob span{font-size:10px;top:-1px}
+.upright #mixer .knob:after{inset:0 -2px}
+.upright .mini{font-size:9px}
+.upright .mini.sect{font-size:7.6px}
+.upright #mixer .readout{font-size:10px}
+.upright #mixer .fader .slot{display:block;position:absolute;inset:14px 0;background:
+  linear-gradient(#000,#000) 50% 0/6px 100% no-repeat,
+  repeating-linear-gradient(#d5d8dd88 0 1px,#0000 1px 10%) 4px 6px/11px calc(100% - 11px) no-repeat,
+  repeating-linear-gradient(#d5d8dd88 0 1px,#0000 1px 10%) calc(100% - 4px) 6px/11px calc(100% - 11px) no-repeat}
+.upright #mixer .fader .slot:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:8px;margin-left:-4px;border-radius:4px;box-shadow:inset 0 1px 3px #000,0 0 0 1px #6a727e88;background:#000c}
+.upright #mixer .fader.v .cap{left:12px;right:12px;height:20px;margin-top:-10px}
+.upright #mixer .fader.v .cap:before{left:-23%;right:-23%;top:-38%;bottom:-38%}
+.upright #xfbar .fader.h .cap{top:6px;bottom:6px;width:22px;margin-left:-11px}
+.upright #xfbar{border-radius:8px}
+.upright canvas.meters{border-radius:4px;background:#05070a;box-shadow:0 0 0 2px #050608,0 0 0 3px #6a727e77}
+/* keys: the rendered cap stretched into the same --t --s --b box the sideways art uses */
+.upright #mixer button,.upright #decktabs button{--t:0px;--s:0px;--b:0px;justify-content:center;align-items:center;display:flex;flex-direction:column;padding:0;font-size:11px;letter-spacing:.1em;background:url(img/key.webp) 50% 50%/112% 118% no-repeat}
+.upright #mixer button:after{inset:-3px}
+.upright #mixer button.util.on:before,.upright #decktabs button.util.on:before,.upright #mixer button.hp.on:before{top:auto;bottom:6px;width:16px;margin-left:-8px;height:2px}
+.upright #mixer button.on,.upright #decktabs button.on{color:#fff;padding-bottom:5px}
+.upright #mixer button.down,.upright #mixer button:active,.upright #decktabs button.down{transform:translateY(1px);filter:brightness(.75);background:url(img/key.webp) 50% 50%/112% 118% no-repeat}
+.upright #mixer button.lcd,.upright #mixer button.lcd:active{background:#04090d;box-shadow:0 0 0 2px #050608,0 0 0 3px #6a727e99;border-radius:3px;font-size:13px}
+.upright #decktabs button{font-size:12px}
+.upright.short[data-tab="0"] #xfbar,.upright.short[data-tab="1"] #xfbar{visibility:hidden}
+/* glass over the screen: one fixed reflection and an inner edge, painted once */
+#screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:5px;
+  background:linear-gradient(112deg,#0000 30%,#d6ecff14 30.5%,#d6ecff08 44%,#0000 44.5%,#0000 49%,#d6ecff0e 49.4%,#0000 51%),linear-gradient(#cfe8ff12,#0000 22%);
+  box-shadow:inset 0 1px 0 #e6f4ff55,inset 0 0 0 1px #9fc4dd26,inset 0 3px 10px #000a}
+#screen{box-shadow:0 0 0 1px #8fa6b866,0 3px 10px #000b}
+/* light spilling from whatever is lit (static: it only changes when a lamp does) */
+.deck button.util.on:not(.round):before,#mixer button.util.on:before,#decktabs button.util.on:before{box-shadow:0 0 4px 1px var(--c),0 1px 11px 4px color-mix(in srgb,var(--c) 55%,transparent)}
+#mixer button.hp.on:before,.deck button.mode.on:before{box-shadow:0 0 4px 1px var(--c),0 0 11px 4px color-mix(in srgb,var(--c) 55%,transparent)}
+.deck button.pad.lit{background-image:radial-gradient(closest-side,color-mix(in srgb,var(--pc,var(--c)) 34%,transparent),#0000)}
+.deck button.pad.lit:before{box-shadow:0 0 5px var(--pc,var(--c)),0 0 15px 1px color-mix(in srgb,var(--pc,var(--c)) 65%,transparent),inset 0 0 9px var(--pc,var(--c))}
+.deck button.round.on::after,.deck button.round.blink::after{content:"";position:absolute;inset:-17px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,#0000 44%,color-mix(in srgb,var(--glow) 26%,transparent) 56%,color-mix(in srgb,var(--glow) 55%,transparent) 65%,color-mix(in srgb,var(--glow) 18%,transparent) 80%,#0000)}
+.deck button.round.blink::after{animation:blink 1.1s steps(1,end) infinite}
+.deck button.loopb.io.on:before{box-shadow:0 0 6px #ffb020,0 0 14px 3px #d99a2e99,inset 0 0 5px #ffb020}
+#mixer button.lcd{text-shadow:0 0 6px #3aa6da}
+/* a dark seat under printed titles so they read over the lit board */
+.knob span,.mini{text-shadow:0 1px 1px #000,0 0 4px #000,0 0 7px #000}
+.mini.readout{text-shadow:0 0 4px #2a86b0,0 0 5px #000}
+.upright #mixer .fader .slot:before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px;border-radius:7px;background:#06090bb0;box-shadow:inset 0 0 0 1px #c8e1f01c;z-index:-1}
 </style>
 <style>@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}</style></head>
 <body>
@@ -161,9 +218,12 @@ body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) ro
 <div id="toast"></div>
 <input type="file" id="file" multiple style="display:none">
 <input type="file" id="folder" webkitdirectory multiple style="display:none">
-<script src="engine.js?v=10"></script>
-<script src="skin.js?v=10"></script>
-<script src="display.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="engine.js?v=11"></script>
+<script src="skin.js?v=11"></script>
+<script src="display.js?v=11"></script>
+<script src="rekordbox.js?v=11"></script>
+<script src="serato.js?v=11"></script>
+<script src="pcm.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
