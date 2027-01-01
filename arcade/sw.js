@@ -1,5 +1,5 @@
 /* TRIB3 Arcade offline worker. Scope = this folder only. Network first (an update wins when online), saved copy with no signal. */
-const V = "arcade-43cda58134", FONT = "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap";
+const V = "arcade-bf102990c2", FONT = "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap";
 const FILES = ["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(V);
