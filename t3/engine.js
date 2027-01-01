@@ -49,6 +49,7 @@ function T3Engine(g) {
           for (const q of this.ghosts) q.on = false;
           this.report(0); break;
         case 'play':
+          this.n = m.n;
           if (m.on && !this.playing && !this.scratching && this.L) {
             /* start at full speed at once: the first beat stays sharp and sync has no lag */
             if (Math.abs(this.v) < 0.5) { this.ghost(); this.v = this.goal(true); this.start(); }
@@ -206,7 +207,7 @@ function T3Engine(g) {
     report(ahead) {
       const now = typeof currentTime !== 'undefined' ? currentTime + ahead / this.sr : this.time;
       this.time = now;
-      this.post({ t: 'pos', pos: this.pos, v: this.v, playing: this.playing, time: now, slip: this.shadow, loop: this.loop });
+      this.post({ t: 'pos', n: this.n, pos: this.pos, v: this.v, playing: this.playing, time: now, slip: this.shadow, loop: this.loop });
     }
     process(oL, oR, n) {
       if (!this.L) { oL.fill(0); oR.fill(0); return; }
