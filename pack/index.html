@@ -427,12 +427,37 @@ w20Open=function(){ccOpen();ccFit()};
 window.__w20.open=w20Open;
 }
 /*z77 end*/
+/*SWE1231*/
+var SWE=!/[?&]noswe(&|=|$)/.test(location.search);
+function sweJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v===null?d:v}catch(e){return d}}
+/* write; when storage is full, drop copies that can be fetched again and try once more */
+function swePut(k,v){try{localStorage.setItem(k,v)}catch(e){if(!SWE)throw e;["t3-crmhub-v1","deck-lastsnap"].forEach(x=>localStorage.removeItem(x));localStorage.setItem(k,v)}}
+/* notepad: keep notes another tab added, never bring back deleted ones */
+function sweGone(id){if(!SWE)return;try{swePut("swe-w21gone",JSON.stringify(sweJ("swe-w21gone",[]).concat(id).slice(-300)))}catch(e){}}
+function sweNotes(){const g=sweJ("swe-w21gone",[]),m=new Map(W21.notes.map(n=>[n.id,n]));for(const n of sweJ("trib3-w21notes",[])){if(!n||!n.text)continue;const a=m.get(n.id);if(!a)m.set(n.id,n);else if(n.st==="synced"&&a.st!=="synced")Object.assign(a,n)}W21.notes=[...m.values()].filter(n=>!g.includes(n.id)).sort((a,b)=>b.ts-a.ts)}
+/* call desk: another tab may have written since we read */
+function sweCdSync(){let raw=null,d=null;try{raw=localStorage.getItem(CD_KEY)}catch(e){return}if(raw===CD.raw||raw===null)return;CD.raw=raw;try{d=JSON.parse(raw)}catch(e){}if(!d||!Array.isArray(d.q))return;
+ Object.keys(CD.mem).forEach(k=>delete CD.mem[k]);Object.assign(CD.mem,{log:{},q:[],name:"",cb:null,skip:{},pull:[],b:""},d);if(CD.mem.cb===null)CD.mem.cb=CD.cb0}
+/* call desk: note / call-back day typed for a lead but not yet logged */
+function sweCdSave(){if(!SWE||!CD.cur)return;const a=sweJ("swe-cdraft",{}),m=a.m||{};if(CD.note||CD.back||CD.dialed)m[CD.cur]={note:CD.note,back:CD.back,dialed:!!CD.dialed,at:Date.now()};else delete m[CD.cur];
+ for(const k in m)if(Date.now()-m[k].at>6048e5)delete m[k];try{swePut("swe-cdraft",JSON.stringify({cur:CD.cur,m}))}catch(e){}}
+function sweCdBack(r){if(!SWE||CD.note||CD.back||CD.dialed)return;const d=(sweJ("swe-cdraft",{}).m||{})[r.id];if(!d)return;CD.note=d.note||"";CD.back=d.back||"";CD.dialed=!!d.dialed&&Date.now()-d.at<432e5}
+function sweCdDrop(id){const a=sweJ("swe-cdraft",{});if(a.m&&a.m[id]){delete a.m[id];try{swePut("swe-cdraft",JSON.stringify(a))}catch(e){}}}
+/* other text boxes: keep what is typed until the app itself clears it */
+if(SWE)(function(){const Q=["#w21in","#ji","#chak","textarea[data-sof]"],seen=new Map();
+ const key=t=>t.id||"sof:"+t.dataset.sof,mine=t=>t&&t.matches&&t.matches(Q.join(","));
+ function keep(t){const a=sweJ("swe-drafts",{}),k=key(t);if((a[k]||"")===t.value)return;if(t.value)a[k]=t.value;else delete a[k];try{swePut("swe-drafts",JSON.stringify(a))}catch(e){}}
+ function tick(){document.querySelectorAll(Q.join(",")).forEach(t=>{const k=key(t);if(seen.get(k)===t)return keep(t);seen.set(k,t);if(!t.value){const v=sweJ("swe-drafts",{})[k];if(v)t.value=v}else keep(t)})}
+ document.addEventListener("input",e=>{if(mine(e.target)){seen.set(key(e.target),e.target);keep(e.target)}},true);
+ document.addEventListener("focusin",tick);setInterval(tick,700);
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-sor]");setTimeout(()=>{if(b&&b.disabled){const t=document.querySelector(`textarea[data-sof="${CSS.escape(b.dataset.sor)}"]`);if(t){t.value="";keep(t)}}tick()},0)});
+ document.addEventListener("submit",()=>setTimeout(tick,0));addEventListener("pagehide",tick);document.addEventListener("visibilitychange",tick)})();
 /* ---- notepad ---- */
-function w21Load(){try{W21.notes=JSON.parse(localStorage.getItem("trib3-w21notes")||"[]").filter(n=>n&&n.text)}catch(e){W21.notes=[]}}
-function w21Save(){try{localStorage.setItem("trib3-w21notes",JSON.stringify(W21.notes.slice(0,200)))}catch(e){W21.err="This browser would not save the note. Copy it somewhere safe."}}
+function w21Load(){if(SWE&&W21.unsaved)return sweNotes();try{W21.notes=JSON.parse(localStorage.getItem("trib3-w21notes")||"[]").filter(n=>n&&n.text)}catch(e){W21.notes=[]}}
+function w21Save(){if(SWE)sweNotes();try{swePut("trib3-w21notes",JSON.stringify(W21.notes.slice(0,200)));W21.unsaved=0}catch(e){W21.unsaved=1;W21.err="This browser would not save the note. Copy it somewhere safe."}}
 function w21Ago(t){const s=(Date.now()-t)/1000;return s<60?"just now":s<3600?Math.floor(s/60)+"m ago":s<86400?Math.floor(s/3600)+"h ago":new Date(t).toLocaleDateString()}
 function w21Live(){try{return !!(ideasLive()&&can())}catch(e){return false}}
-function w21Pump(){if(W21.sendId||!W21.notes.length)return;if(!w21Live())return;const n=[...W21.notes].reverse().find(x=>x.st==="pending");if(!n)return;n.st="sending";W21.sendId=n.id;
+function w21Pump(){if(W21.sendId||!W21.notes.length)return;if(!w21Live())return;if(SWE)sweNotes();const n=[...W21.notes].reverse().find(x=>x.st==="pending");if(!n)return;n.st="sending";W21.sendId=n.id;
  clearTimeout(W21.sendT);W21.sendT=setTimeout(()=>{if(W21.sendId===n.id){n.st="failed";W21.sendId=null;w21Save();w21Render()}},20000);
  rsend({type:"idea_drop",text:(n.tag==="idea"?"IDEA (notepad): ":"NOTE (notepad, not a build ask): ")+n.text,venture:""});w21Save();w21Render()}
 function w21Saved(d){const n=W21.notes.find(x=>x.id===W21.sendId);if(!n)return false;clearTimeout(W21.sendT);W21.sendId=null;if(d.error){n.st="failed";n.err=String(d.error).slice(0,80)}else{n.st="synced";n.title=d.title||"";n.at=Date.now()}w21Save();w21Render();setTimeout(w21Pump,50);return true}
@@ -454,7 +479,7 @@ function w21Build(){if(W21.el)return;const st=document.createElement("style");st
  d.innerHTML='<div class="pad"><div class="ph"><span>📝 Notepad</span><em>saved on this phone</em></div><p class="stl" id="w21st"></p><label class="sr" for="w21in">New note</label><textarea id="w21in" maxlength="4000" placeholder="An idea or a random note…"></textarea><div class="row"><label class="sr" for="w21tag">Kind</label><select id="w21tag"><option value="idea">💡 Idea</option><option value="note">📝 Note</option></select><button class="go" id="w21add" type="button">Save note</button><button id="w21sy" type="button" hidden>Sync now</button></div><p class="err" id="w21e" role="status"></p><ul id="w21l" aria-label="Saved notes"></ul></div><button class="x" id="w21x" type="button" aria-label="Close the notepad">✕ Close</button>';
  document.body.appendChild(d);W21.el=d;d.querySelector("#w21add").onclick=w21Add;d.querySelector("#w21x").onclick=w21Close;
  d.querySelector("#w21sy").onclick=()=>{W21.notes.forEach(n=>{if(n.st==="failed")n.st="pending"});W21.sendId=null;w21Pump();w21Render()};
- d.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;W21.notes=W21.notes.filter(n=>n.id!==b.dataset.del);w21Save();w21Render()});
+ d.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;sweGone(b.dataset.del);W21.notes=W21.notes.filter(n=>n.id!==b.dataset.del);w21Save();w21Render()});
  d.querySelector("#w21in").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();w21Add()}});
  addEventListener("keydown",e=>{if(!W21.open)return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();w21Close();return}e.stopImmediatePropagation()},true)}
 function w21Open(){if(!W21.on)return;w21Load();w21Build();held.clear();W21.open=true;W21.err="";W21.el.hidden=false;try{jbConnect()}catch(e){}w21Render();W21.notes.forEach(n=>{if(n.st==="sending")n.st="pending"});W21.sendId=null;w21Pump();W21.el.querySelector("#w21in").focus()}

@@ -433,6 +433,7 @@ const BGC={};
 function bgOf(k){if(BGC[k])return BGC[k];const c=document.createElement("canvas");c.width=W*K;c.height=H*K;const x=c.getContext("2d");x.scale(K,K);const p=BGP[k]||BGP.menu,gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,p[0]);gr.addColorStop(.5,p[1]);gr.addColorStop(1,p[0]);x.fillStyle=gr;x.fillRect(0,0,W,H);
  let sd=k.length*7+3;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<7;i++){const bx=rnd()*W,by=rnd()*H,r=50+rnd()*80;for(const o of [-H,0,H]){const rg=x.createRadialGradient(bx,by+o,0,bx,by+o,r);rg.addColorStop(0,p[2]+"30");rg.addColorStop(1,p[2]+"00");x.fillStyle=rg;x.fillRect(bx-r,by+o-r,r*2,r*2)}}return BGC[k]=c}
 let OVL=null;function ovl(){if(OVL)return OVL;const c=document.createElement("canvas");c.width=W*K;c.height=H*K;const x=c.getContext("2d");x.scale(K,K);const rg=x.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.72);rg.addColorStop(0,"rgba(0,0,0,0)");rg.addColorStop(1,"rgba(0,0,0,.42)");x.fillStyle=rg;x.fillRect(0,0,W,H);return OVL=c}
+/*sw1231c*/(window.SWcFree=window.SWcFree||{}).pk=()=>{for(const q in BGC)delete BGC[q];OVL=null};
 const medalName=["","BRONZE","SILVER","GOLD"],medalCol=["#9fb3c8","#cd8b4a","#dfe7f2","#ffc547"];
 function starRow(cx,y,n,sz){for(let i=0;i<3;i++){const x=cx+(i-1)*(sz*3+2),c=i<n?"#ffc547":"#5b5490";g.fillStyle=c;g.fillRect(x-sz/2,y-sz*1.5,sz,sz*3);g.fillRect(x-sz*1.5,y-sz/2,sz*3,sz);if(i<n){g.fillStyle="#fff3c2";g.fillRect(x-sz/2,y-sz/2,sz,sz)}}}
 function over(v){const id=GAMES[PK.gi].id;PK.daily=id===DAILY();if(PK.daily)v=Math.round(v*1.25);PK.score=v|0;const h=getHi(id);PK.newhi=PK.score>h;PK.pre=MED[id].filter(m=>h>=m).length;PK.medals=MED[id].filter(m=>PK.score>=m).length;if(PK.newhi)setHi(id,PK.score);if(PK.newhi||PK.medals>PK.pre)jingle(1);PK.st="over";PK.ovT=0;sync();for(const f of OVR){try{f(id,PK.score,PK.medals,PK.newhi,PK.pre)}catch(e){console.warn("pkx onOver",e)}}}
@@ -3711,6 +3712,7 @@ const match=(m,f)=>!f||(f===4?isNew(m):catOf(m)===f);
 /* ---- bake cache (canvas px = logical * K; cleared when the canvas scale changes or the menu is re-entered) ---- */
 let KB=0;const BK={};
 const clr=()=>{for(const q in BK)delete BK[q]};
+/*sw1231c*/(window.SWcFree=window.SWcFree||{}).cab=clr;
 const mk=(w,h,f)=>{const c=document.createElement("canvas");c.width=Math.ceil(w*KB);c.height=Math.ceil(h*KB);const x=c.getContext("2d");x.scale(KB,KB);x.imageSmoothingEnabled=false;c.w=w;c.h=h;f(x);return c};
 const bake=(k,w,h,f)=>BK[k]||(BK[k]=mk(w,h,f));
 const put=(c,x,y)=>g.drawImage(c,x,y,c.w,c.h);
@@ -5839,6 +5841,7 @@ const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,HQ=q=>{q.imageSmo
 let cc={},cK=0,cH=0,fitN=0;const wipe=()=>{cc={}};try{document.fonts.ready.then(wipe)}catch(e){}
 const spr=(key,w,h,pad,fn)=>{let e=cc[key];if(e)return e;const c=document.createElement("canvas");c.width=Math.ceil((w+2*pad)*K);c.height=Math.ceil((h+2*pad)*K);const q=c.getContext("2d");q.scale(K,K);q.translate(pad,pad);HQ(q);fn(q);return cc[key]={c,pad,w:c.width/K,h:c.height/K}};
 const put=(e,x,y)=>{g.drawImage(e.c,x-e.pad,y-e.pad,e.w,e.h)};
+/*sw1231c*/(window.SWcFree=window.SWcFree||{}).tbl=()=>{wipe();cK=0};
 const E01=()=>cl((H-320)/80,0,1),Y=(a,b)=>a+(b-a)*E01();
 LK.fit=()=>{if(cvs.width&&cK&&fitN++%30)return cK;const arc=cvs.closest(".arc"),nar=innerWidth<=600&&innerHeight>innerWidth&&arc&&!cvs.closest(".hhfit");let h=320;
   if(nar){const mh=parseFloat(getComputedStyle(arc).maxHeight)||innerHeight-100,hd=arc.querySelector("header"),ft=arc.querySelector(".ft"),w=arc.clientWidth||innerWidth;h=cl(Math.floor((mh-(hd?hd.offsetHeight:60)-(ft?ft.offsetHeight:30)-16)/w*240),320,412)}
