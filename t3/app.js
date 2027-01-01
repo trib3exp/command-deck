@@ -492,8 +492,9 @@ function buildDeck(d, root) {
       else if (d.mode === 'BEAT JUMP') t = ['◀ 1', '1 ▶', '◀ 4', '4 ▶', '◀ 8', '8 ▶', '◀ 16', '16 ▶'][i];
       else if (d.mode === 'GRID') t = GRID_PADS[i];
       else t = SAMPLES[i];
-      b.textContent = t; T3Icons(b); b.classList.toggle('lit', !!lit); b.style.setProperty('--pc', pc || 'var(--c)');
+      b.textContent = t; T3Icons(b); b.classList.toggle('lit', !!lit); b.style.setProperty('--pc', pc || 'var(--mc)');
     });
+    p.dataset.mode = MODES.indexOf(d.mode); /* the pads' lamps take the mode's colour */
   };
   d.ui();
 }
@@ -1043,7 +1044,7 @@ $('#go').addEventListener('click', async () => {
     boot.textContent = 'Loading practice tracks…';
     const last = store.get('t3:session');
     await loadTo(0, library[0]); await loadTo(1, library[1]);
-    $('#power').style.display = 'none'; loop(); await restoreLibrary();
+    $('#power').style.display = 'none'; { const h = $('#power .hero'); if (h) h.remove(); } loop(); await restoreLibrary();
     /* if the page was closed while putting the last tracks back, do not try again and close it again */
     if (store.get('t3:restoring')) { store.set('t3:restoring', 0); toast('Your last tracks were not reloaded. Tap ♫ MUSIC to pick them.', 5000); }
     else { store.set('t3:restoring', 1); await restoreSession(last); store.set('t3:restoring', 0); } setInterval(saveSession, 4000); if (!store.get('t3:seen')) showHelp();
