@@ -3,8 +3,9 @@
 /* screen canvas in its own units (2 per css px). Soft keys cover y 0..48. app.js uses these for touch.
    Lane A: strip 50..94, wave 94..156. Phase meter 156..172. Lane B: wave 172..234, strip 234..278. */
 const SCR = { W: 692, H: 368, laneY: [50, 164], laneH: 114, ovY: [280, 324], ovH: 44, ovX: 6, ovW: 680 };
-const DCOL = ['#ff7a1a', '#19c9c0'], STRIPY = [50, 234], WAVEY = [94, 172], WH = 62, STRIPH = 44;
+const DCOL = ['#e8822f', '#2bb9b1'], STRIPY = [50, 234], WAVEY = [94, 172], WH = 62, STRIPH = 44;
 const FT = px => '700 ' + px + 'px system-ui';
+const CF = (px, w) => (w || 700) + ' ' + px + 'px "T3 Cond","DIN Alternate","Avenir Next Condensed","Helvetica Neue",sans-serif';
 const layer = (w, h, k) => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d'); g.scale(c.width / w, c.height / h); return [c, g]; };
 const remain = s => { s = Math.max(0, s); const t = Math.floor(s * 10); return '-' + fmt(t / 10) + '.' + t % 10; };
 const tempoText = r => { const v = (r - 1) * 100; return (v > 0.04 ? '+' : v < -0.04 ? '' : '±') + v.toFixed(1) + '%'; };
@@ -30,6 +31,7 @@ function drawOverview(d) {
 let scrBg = null, scrBgK = 0;
 function screenBg() {
   if (scrBg && scrBgK === sharp) return scrBg;
+  if (scrBg) scrBg.width = 0;
   const [c, g] = layer(SCR.W, SCR.H, sharp / 2); scrBgK = sharp; scrBg = c;
   g.fillStyle = '#000'; g.fillRect(0, 0, SCR.W, SCR.H);
   g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -127,10 +129,10 @@ function drawScreen() {
 let jogBg = null, jogBgK = 0;
 function jogBack() {
   if (jogBg && jogBgK === sharp) return jogBg;
+  if (jogBg) jogBg.width = 0;
   const [c, g] = layer(428, 428, sharp / 2), C = 214; jogBgK = sharp; jogBg = c;
   const ring = (r, w, s) => { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.arc(C, C, r, 0, 7); g.stroke(); };
-  ring(167, 46, '#0b0c0f4d'); for (let r = 172; r < 190; r += 7) ring(r, 1, '#cfe6ff2e');
-  ring(137, 18, '#101319f2'); ring(147, 2, '#aab4c2aa');
+  ring(136, 16, '#08090bf2'); ring(144.5, 1, '#5a5f6877');
   g.fillStyle = '#04050af2'; g.beginPath(); g.arc(C, C, 128, 0, 7); g.fill();
   ring(121, 6, '#20242c');
   return c;
@@ -139,16 +141,16 @@ function drawJog(d) {
   const g = d.U.cv, C = 214, col = DCOL[d.i], pos = d.len ? d.curPos() : 0, t = pos / d.sr, frac = d.len ? pos / d.len : 0, TAU = 2 * Math.PI, up = -Math.PI / 2;
   g.clearRect(0, 0, 428, 428); g.drawImage(jogBack(), 0, 0, 428, 428);
   const turn = up + t / 1.8 * TAU;
-  g.strokeStyle = col; g.lineWidth = 16; g.beginPath(); g.arc(C, C, 137, turn - 0.28, turn + 0.28); g.stroke();
-  g.strokeStyle = '#fff'; g.beginPath(); g.arc(C, C, 137, turn - 0.035, turn + 0.035); g.stroke();
-  if (frac > 0) { g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.arc(C, C, 121, up, up + frac * TAU); g.stroke(); }
+  g.strokeStyle = col; g.lineWidth = 7; g.beginPath(); g.arc(C, C, 136, turn - 0.28, turn + 0.28); g.stroke();
+  g.lineWidth = 12; g.strokeStyle = '#e9ebee'; g.beginPath(); g.arc(C, C, 136, turn - 0.022, turn + 0.022); g.stroke();
+  if (frac > 0) { g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); g.arc(C, C, 121, up, up + frac * TAU); g.stroke(); }
   if (d.len) d.hot.forEach((h, k) => { if (h == null) return; const a = up + h / d.len * TAU; g.fillStyle = HOTC[k]; g.beginPath(); g.arc(C + Math.cos(a) * 159, C + Math.sin(a) * 159, 9, 0, 7); g.fill(); });
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = col; g.fillRect(C - 22, C - 106, 44, 34); g.fillStyle = '#000'; g.font = '800 30px system-ui'; g.fillText('AB'[d.i], C, C - 88);
-  g.fillStyle = '#fff'; g.font = '800 62px system-ui'; g.fillText(d.bpm ? (d.bpm * d.rate).toFixed(1) : '---.-', C, C - 36);
+  g.strokeStyle = col; g.lineWidth = 2; g.strokeRect(C - 16, C - 101, 32, 26); g.fillStyle = col; g.font = CF(20); g.fillText('AB'[d.i], C, C - 87);
+  g.fillStyle = '#fff'; g.font = CF(58, 500); g.fillText(d.bpm ? (d.bpm * d.rate).toFixed(1) : '---.-', C, C - 36);
   g.font = FT(26); g.fillStyle = '#aab2bd'; g.fillText(tempoText(d.rate) + (master === d.i ? '  ★' : ''), C, C + 10);
-  g.font = FT(40); g.fillStyle = '#fff'; g.fillText(d.len ? remain((d.len - pos) / d.sr) : '--:--.-', C, C + 54);
-  const b = beatNo(d); for (let k = 0; k < 4; k++) { g.fillStyle = b != null && ((b % 4) + 4) % 4 === k ? col : '#2a2e36'; g.fillRect(C - 66 + k * 34, C + 84, 30, 10); }
+  g.font = CF(38, 500); g.fillStyle = '#e4e6e9'; g.fillText(d.len ? remain((d.len - pos) / d.sr) : '--:--.-', C, C + 54);
+  const b = beatNo(d); for (let k = 0; k < 4; k++) { g.fillStyle = b != null && ((b % 4) + 4) % 4 === k ? col : '#2a2e36'; g.fillRect(C - 66 + k * 34, C + 86, 30, 5); }
 }
 const tmp = new Float32Array(512);
 function drawMeter(g, an, w, h) {
@@ -161,8 +163,8 @@ let metOff, metOn;
 function meterFace(lit) {
   const [c, g] = layer(108, 212, 1); g.textAlign = 'center'; g.textBaseline = 'middle';
   [6, 42, 78].forEach((x, k) => {
-    for (let n = 0; n < 15; n++) { g.fillStyle = n > 12 ? (lit ? '#ff4444' : '#2a1214') : n > 9 ? (lit ? '#ffcc33' : '#282110') : lit ? '#33dd66' : '#0f2316'; g.fillRect(x, 188 - (n + 1) * 12.5, 24, 9.5); }
-    if (!lit) { g.font = '800 20px system-ui'; g.fillStyle = [DCOL[0], '#e8e8e8', DCOL[1]][k]; g.fillText(['A', 'M', 'B'][k], x + 12, 201); }
+    for (let n = 0; n < 15; n++) { g.fillStyle = n > 12 ? (lit ? '#e0463f' : '#1e0f10') : n > 9 ? (lit ? '#dba83a' : '#1d190e') : lit ? '#3fbf68' : '#0d1a11'; g.fillRect(x + 3, 188 - (n + 1) * 12.5, 18, 7); }
+    if (!lit) { g.font = CF(18); g.fillStyle = [DCOL[0], '#e8e8e8', DCOL[1]][k]; g.fillText(['A', 'M', 'B'][k], x + 12, 201); }
   });
   return c;
 }

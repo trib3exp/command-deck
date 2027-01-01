@@ -15,6 +15,8 @@ const library = [];
 let rot = false;
 const pt = e => rot ? { x: e.clientY, y: -e.clientX } : { x: e.clientX, y: e.clientY };
 const box = n => { const r = n.getBoundingClientRect(); return rot ? { left: r.top, top: -r.right, width: r.height, height: r.width } : r; };
+/* a short tick in the thumb where the phone allows it */
+const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} };
 function press(btn, down, up) {
   btn.addEventListener('pointerdown', e => { e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (x) {} btn.classList.add('down'); down && down(e); });
   const end = e => { if (!btn.classList.contains('down')) return; btn.classList.remove('down'); up && up(e); };
@@ -24,6 +26,7 @@ function press(btn, down, up) {
   return btn;
 }
 function btn(parent, label, x, y, w, h, down, up, cls) { const b = el('button', cls || '', parent, label); place(b, x, y, w, h); return press(b, down, up); }
+function grab(n) { n.addEventListener('pointerdown', () => n.classList.add('down')); for (const e of ['pointerup', 'pointercancel', 'lostpointercapture']) n.addEventListener(e, () => n.classList.remove('down')); }
 function knob(parent, label, x, y, def, onChange) {
   const k = el('div', 'knob', parent); place(k, x, y); const dial = el('i', '', k); const sp = el('span', '', k, label);
   let v = def, sy, sv, last = 0, moved = false;
@@ -31,6 +34,7 @@ function knob(parent, label, x, y, def, onChange) {
   k.addEventListener('pointerdown', e => { e.preventDefault(); try { k.setPointerCapture(e.pointerId); } catch (x) {} sy = pt(e).y; sv = v; const n = Date.now(); if (!moved && n - last < 300) { set(def); sv = def; } moved = false; last = n; });
   k.addEventListener('pointermove', e => { if (!k.hasPointerCapture(e.pointerId)) return; const y = pt(e).y; if (Math.abs(sy - y) > 4) moved = true; let n = sv + (sy - y) / 130; if (def === 0.5 && Math.abs(n - 0.5) < 0.03) n = 0.5; set(n); });
   dial.style.setProperty('--r', (v - 0.5) * 270 + 'deg');
+  grab(k);
   return { set, get: () => v, label: sp, el: k };
 }
 function fader(parent, x, y, w, h, vertical, def, onChange) {
@@ -41,6 +45,7 @@ function fader(parent, x, y, w, h, vertical, def, onChange) {
   let start, sv, last = 0, moved = false;
   f.addEventListener('pointerdown', e => { e.preventDefault(); try { f.setPointerCapture(e.pointerId); } catch (x) {} start = vertical ? pt(e).y : pt(e).x; const n = Date.now(); if (!moved && n - last < 300) set(def); moved = false; last = n; sv = v; });
   f.addEventListener('pointermove', e => { if (!f.hasPointerCapture(e.pointerId)) return; const r = box(f), p = pt(e); const d = vertical ? (start - p.y) / (r.height * 0.9) : (p.x - start) / (r.width * 0.9); if (Math.abs(d) > 0.02) moved = true; let n = sv + d; if (def === 0.5 && Math.abs(n - 0.5) < 0.015) n = 0.5; set(n); });
+  grab(f);
   draw();
   return { set, get: () => v, el: f };
 }
@@ -379,7 +384,7 @@ class Deck {
   scaleLoop(f) { if (this.loop) this.setLoop({ in: this.loop.in, out: this.loop.in + (this.loop.out - this.loop.in) * f }); }
   analysed(an) {
     const s = store.get('t3:' + this.key), mine = s && s.bpm && s.grid === 2, atStart = !this.playing && Math.abs(this.curPos() - this.cue) < 4;
-    this.wave = an; this.over = null; this.grid0 = { bpm: an.bpm, first: an.first };
+    this.wave = an; dropOver(this); this.grid0 = { bpm: an.bpm, first: an.first };
     if (!mine) {
       this.bpm = an.bpm; this.first = an.first;
       if (!s || !s.cue) { this.cue = this.bpm ? this.first * this.sr : 0; if (atStart) this.seek(this.cue); }
@@ -390,6 +395,7 @@ class Deck {
   save() { if (this.key) store.set('t3:' + this.key, { cue: this.cue / this.sr, hot: this.hot.map(h => h == null ? null : h / this.sr), bpm: this.bpm, first: this.first, grid: 2 }); }
   /* empty the deck first, so the old track's memory is free while the next one is read */
   eject() {
+    dropOver(this);
     this.setLoop(null); this.loopIn = this.lastLoop = this.rollIn = null; this.previewing = false; this.taps = []; clearTimeout(this.delT); clearInterval(this.seekT);
     this.send({ t: 'unload' }); mix.ch[this.i].live = false; setColor(this.i);
     Object.assign(this, { name: 'No track', key: '', len: 0, bpm: 0, first: 0, wave: null, over: null, playing: false, pos: 0, v: 0, rolling: false, cue: 0, hot: Array(8).fill(null) });
@@ -397,7 +403,7 @@ class Deck {
   }
   load(track, src, an) {
     this.name = track.name; this.key = track.key; this.sr = src.sr; this.len = src.len;
-    this.bpm = an.bpm; this.first = an.first; this.wave = an; this.over = null; this.playing = false; this.pos = 0; this.v = 0; this.rolling = false;
+    this.bpm = an.bpm; this.first = an.first; this.wave = an; dropOver(this); this.playing = false; this.pos = 0; this.v = 0; this.rolling = false;
     this.grid0 = { bpm: an.bpm, first: an.first };
     const { L, R } = src;
     this.send({ t: 'load', L, R, sr: src.sr, scale: src.scale }, R ? [L.buffer, R.buffer] : [L.buffer]);
@@ -414,7 +420,7 @@ function setMaster(i) { master = i; decks[i].sync = false; decks.forEach(d => { 
 /* ---------------- deck panel ---------------- */
 const MODES = ['HOT CUE', 'BEAT LOOP', 'SLIP LOOP', 'BEAT JUMP', 'SAMPLER', 'GRID'];
 const GRID_PADS = ['½ BPM', '2× BPM', 'BAR 1 HERE', 'TAP', '◀ GRID', 'GRID ▶', 'CLEAR CUES', 'AUTO GRID'];
-const HOTC = ['#ff4d4d', '#ff9a2e', '#ffd93b', '#57e06a', '#2fd8d0', '#4b9bff', '#a56bff', '#ff5fc0'];
+const HOTC = ['#d8605a', '#d68b45', '#ccb24e', '#5fb470', '#48b1ab', '#5a8ecc', '#8e78c0', '#c4699d'];
 function buildDeck(d, root) {
   const p = el('div', 'deck ' + 'AB'[d.i], root); d.panel = p;
   const U = {};
@@ -449,14 +455,18 @@ function buildDeck(d, root) {
   }
   /* transport, centred: search, CUE, PLAY, search */
   btn(p, '◀◀', 16, 391, 62, 38, () => holdSeek(d, -1), () => holdSeek(d, 0), 'srch');
-  U.cue = btn(p, 'CUE', 94, 386, 50, 50, () => cueDown(d), () => cueUp(d), 'round cueb');
-  U.play = btn(p, '▶❚❚', 156, 386, 50, 50, () => { if (d.previewing) { d.previewing = false; d.joined(); d.ui(); return; } d.setPlay(!d.playing); }, null, 'round playb');
+  U.cue = btn(p, 'CUE', 93, 383, 54, 54, () => { buzz(); cueDown(d); }, () => cueUp(d), 'round cueb');
+  U.play = btn(p, '▶❚❚', 153, 383, 54, 54, () => { buzz(); if (d.previewing) { d.previewing = false; d.joined(); d.ui(); return; } d.setPlay(!d.playing); }, null, 'round playb');
   btn(p, '▶▶', 222, 391, 62, 38, () => holdSeek(d, 1), () => holdSeek(d, 0), 'srch');
+  for (const n of [U.slip, U.rev, U.quant, U.vinyl, U.mt, U.range, U.sync, U.master, U.treset]) n.classList.add('util');
+  p.querySelectorAll('button.load, button.srch').forEach(n => n.classList.add('util'));
+  [...p.querySelectorAll('button')].filter(n => n.textContent === 'TAP').forEach(n => n.classList.add('util'));
+  U.loopBtns[0].classList.add('io'); U.loopBtns[1].classList.add('io');
   d.U = U;
   d.ui = () => {
     const c = (b, on) => b.classList.toggle('on', !!on);
-    c(U.slip, d.slip); c(U.quant, d.quant); c(U.vinyl, d.vinyl); c(U.sync, d.sync); c(U.master, master === d.i); c(U.mt, d.keylock); c(U.play, d.playing); c(U.cue, d.len && !d.playing);
-    c(U.loopBtns[2], d.loop); U.range.textContent = d.range === 100 ? 'WIDE' : '±' + d.range + '%';
+    c(U.slip, d.slip); c(U.quant, d.quant); c(U.vinyl, d.vinyl); c(U.sync, d.sync); c(U.master, master === d.i); c(U.mt, d.keylock); lamps(d);
+    c(U.loopBtns[0], d.loop); c(U.loopBtns[1], d.loop); c(U.loopBtns[2], d.loop); U.range.textContent = d.range === 100 ? 'WIDE' : '±' + d.range + '%';
     U.modes.forEach((b, i) => c(b, d.mode === MODES[i]));
     U.modes[0].textContent = d.del ? 'DELETE' : 'HOT CUE'; U.loopBtns[2].textContent = d.loop ? 'EXIT' : 'RELOOP';
     U.pads.forEach((b, i) => {
@@ -471,7 +481,14 @@ function buildDeck(d, root) {
   };
   d.ui();
 }
+/* CDJ lamps: PLAY blinks while paused; CUE is steady on the cue point and blinks once the deck is parked elsewhere */
+function lamps(d) {
+  const U = d.U, paused = !!d.len && !d.playing;
+  U.play.classList.toggle('on', d.playing); U.play.classList.toggle('blink', paused);
+  U.cue.classList.toggle('on', paused); U.cue.classList.toggle('blink', paused && Math.abs(d.curPos() - d.cue) > d.sr * 0.03);
+}
 function padDown(d, i) {
+  buzz();
   if (d.mode === 'SAMPLER') return playSample(i);
   if (!d.len) return;
   if (d.mode === 'GRID') return gridPad(d, i);
@@ -482,7 +499,9 @@ function padDown(d, i) {
       let to = d.hot[i];
       /* quantized jump while playing keeps the beat phase */
       if (d.playing && d.quant && d.bpm) { const x = (d.curPos() - d.first * d.sr) / d.beatLen(); let f = x - Math.floor(x); if (f > 0.5) f -= 1; to = clamp(to + f * d.beatLen(), 0, d.len - 2); }
-      d.seek(to); if (!d.playing) { d.previewing = true; d.previewPad = i; d.previewAt = d.hot[i]; d.setPlay(true); }
+      d.seek(to);
+      /* a hot cue starts a paused deck and leaves it running; it also takes over from a held CUE preview */
+      if (d.previewing) { d.previewing = false; d.joined(); d.ui(); } else if (!d.playing) d.setPlay(true);
     }
   } else if (d.mode === 'BEAT LOOP') d.beatLoop([0.25, 0.5, 1, 2, 4, 8, 16, 32][i]);
   else if (d.mode === 'SLIP LOOP') { if (!d.bpm) return; const bt = [0.125, 0.25, 0.5, 1, 0.0625, 2, 4, 8][i], a = d.curPos(); d.rolling = true; d.send({ t: 'roll', loop: { in: a, out: a + bt * d.beatLen() } }); }
@@ -502,7 +521,6 @@ function gridPad(d, i) {
   d.save(); d.ui(); if (d.sync) { d.follow(); if (d.playing) d.align(); }
 }
 function padUp(d, i) {
-  if (d.previewPad === i) { d.previewPad = null; if (d.previewing) { d.previewing = false; d.setPlay(false); d.seek(d.previewAt); } }
   if (d.mode === 'SLIP LOOP' && d.rolling) { d.rolling = false; d.send({ t: 'roll' }); d.send({ t: 'loop', loop: d.loop }); reroll(d); }
 }
 /* a slip loop borrows the roll; hand it back to the beat FX ROLL if that is still on */
@@ -570,22 +588,22 @@ function buildMixer(root) {
   const mv = el('canvas', 'abs meters', m); mv.width = 108; mv.height = 212; place(mv, 148, 46, 54, 106); mix.mg = mv.getContext('2d');
   knob(m, 'SAMPLER', 155, 160, 0.7, v => ramp(mix.sampler.gain, v * 1.2));
   /* left column: sound color FX, one button each, as on a club mixer */
-  label('COLOR FX', 0, 0, 56);
+  label('COLOR FX', 0, 0, 56, 'sect');
   const colors = ['FILTER', 'ECHO', 'NOISE', 'CRUSH'];
-  const cbs = colors.map((n, k) => btn(m, n, 2, 12 + k * 35, 52, 31, () => { mix.colorType = n; cbs.forEach((b, j) => b.classList.toggle('on', j === k)); setColor(0); setColor(1); }, null, 'seg abs cfx'));
+  const cbs = colors.map((n, k) => btn(m, n, 2, 12 + k * 35, 52, 31, () => { mix.colorType = mix.colorType === n ? '' : n; cbs.forEach((b, j) => b.classList.toggle('on', colors[j] === mix.colorType)); setColor(0); setColor(1); }, null, 'seg abs cfx util'));
   cbs.forEach((b, j) => { b.style.setProperty('--c', '#7fd4ff'); b.classList.toggle('on', colors[j] === mix.colorType); });
-  const split = btn(m, 'SPLIT', 2, 166, 52, 32, () => { mix.split = !mix.split; ramp(mix.out.gain, mix.split ? 0 : 1); ramp(mix.splitOut.gain, mix.split ? 1 : 0); split.classList.toggle('on', mix.split); toast(mix.split ? 'Split: speakers left ear, cue right ear' : 'Split off'); }, null, 'seg abs');
+  const split = btn(m, 'SPLIT', 2, 166, 52, 32, () => { mix.split = !mix.split; ramp(mix.out.gain, mix.split ? 0 : 1); ramp(mix.splitOut.gain, mix.split ? 1 : 0); split.classList.toggle('on', mix.split); toast(mix.split ? 'Split: speakers left ear, cue right ear' : 'Split off'); }, null, 'seg abs util');
   /* right column: beat FX */
-  label('BEAT FX', 294, 0, 56);
+  label('BEAT FX', 294, 0, 56, 'sect');
   const type = btn(m, bfx.types[0], 296, 12, 52, 31, () => { bfx.type = (bfx.type + 1) % bfx.types.length; type.textContent = bfx.types[bfx.type]; if (bfx.on) bfxOn(); }, null, 'seg abs lcd');
-  const tgt = btn(m, 'MASTER', 296, 47, 52, 31, () => { bfx.target = (bfx.target + 1) % 3; tgt.textContent = ['CH A', 'CH B', 'MASTER'][bfx.target]; if (bfx.on) bfxOn(); }, null, 'seg abs');
+  const tgt = btn(m, 'MASTER', 296, 47, 52, 31, () => { bfx.target = (bfx.target + 1) % 3; tgt.textContent = ['CH A', 'CH B', 'MASTER'][bfx.target]; if (bfx.on) bfxOn(); }, null, 'seg abs util tgt');
   let beat;
   const stepBeat = s => { bfx.beat = clamp(bfx.beat + s, 0, BEATS.length - 1); beat.textContent = beatLabel(BEATS[bfx.beat]) + ' BEAT'; if (bfx.on && bfx.unit) bfx.unit.update(); };
-  btn(m, '◀', 296, 82, 25, 27, () => stepBeat(-1), null, 'abs seg');
-  btn(m, '▶', 323, 82, 25, 27, () => stepBeat(1), null, 'abs seg');
+  btn(m, '◀', 296, 82, 25, 27, () => stepBeat(-1), null, 'abs seg util');
+  btn(m, '▶', 323, 82, 25, 27, () => stepBeat(1), null, 'abs seg util');
   beat = label('1 BEAT', 294, 111, 56, 'readout');
   knob(m, 'DEPTH', 302, 121, 0.6, v => { bfx.depth = v; if (bfx.on && bfx.unit && !bfx.unit.roll) bfx.unit.update(); });
-  const on = btn(m, 'FX ON', 296, 166, 52, 32, () => { bfx.on = !bfx.on; on.classList.toggle('on', bfx.on); if (bfx.on) bfxOn(); else bfxOff(); }, null, 'abs seg fxon');
+  const on = btn(m, 'FX ON', 296, 166, 52, 32, () => { bfx.on = !bfx.on; on.classList.toggle('on', bfx.on); if (bfx.on) bfxOn(); else bfxOff(); }, null, 'abs seg fxon util');
   on.style.setProperty('--c', '#7fd4ff');
   return m;
 }
@@ -622,9 +640,12 @@ function buildScreen(root) {
 }
 let frame = 0, lastSig = '';
 const signature = () => [zoom, master, deckTab, ...decks.map(d => [Math.round(d.curPos() / 256), d.len, d.name, d.rate, d.bpm, d.first, d.cue, d.sync, d.keylock, d.range, d.loop && d.loop.in, d.loop && d.loop.out, d.hot.join()].join())].join('|');
+/* upright only one panel is in view (all of them while a swipe is dragging the row) */
+const shown = tab => !upright || sliding || deckTab === tab;
 function loop() {
-  frame++; const sig = signature(); if (sig !== lastSig) { lastSig = sig; drawScreen(); decks.forEach(d => d.panel.offsetParent && drawJog(d)); }
-  drawMeters();
+  frame++; const sig = signature(); if (sig !== lastSig) { lastSig = sig; drawScreen(); decks.forEach(d => d.panel.offsetParent && shown(d.i) && drawJog(d)); }
+  if (shown(2)) drawMeters();
+  if (frame % 6 === 0) decks.forEach(lamps);
   if (frame % 30 === 0) decks.forEach(d => { if (d.sync && d.playing && !d.scratch) d.follow(); });
   requestAnimationFrame(loop);
 }
@@ -697,12 +718,24 @@ let anWorker;
 function analyseAsync(a) {
   return new Promise(ok => {
     const inline = () => ok(analyseMono(a));
+    let t;
     try {
-      if (!anWorker) anWorker = new Worker(URL.createObjectURL(new Blob([analyse + '\n' + analyseMono + '\nonmessage=e=>postMessage(analyseMono(e.data))'], { type: 'text/javascript' })));
-      const w = anWorker, fail = () => { clearTimeout(t); w.terminate(); anWorker = null; inline(); }, t = setTimeout(fail, 30000);
-      w.onmessage = e => { clearTimeout(t); ok(e.data); }; w.onerror = fail;
-      w.postMessage(a);
-    } catch (e) { inline(); }
+      if (!anWorker) {
+        anWorker = { w: new Worker(URL.createObjectURL(new Blob([analyse + '\n' + analyseMono + "\nonmessage=e=>{try{postMessage({an:analyseMono(e.data)})}catch(x){postMessage({back:e.data},[e.data.mono.buffer])}};postMessage({ready:1})"], { type: 'text/javascript' }))), ready: false };
+      }
+      const me = anWorker, w = me.w;
+      /* once the buffer has been handed over there is nothing left to analyse here, so a dead worker gives null */
+      let sent = false;
+      const fail = () => { clearTimeout(t); w.terminate(); if (anWorker === me) anWorker = null; if (sent) ok(null); else inline(); };
+      const send = () => { sent = true; w.postMessage(a, [a.mono.buffer]); };
+      t = setTimeout(fail, 30000); w.onerror = fail;
+      w.onmessage = e => {
+        const m = e.data;
+        if (m.ready) { me.ready = true; return send(); }
+        clearTimeout(t); if (m.an) ok(m.an); else { a = m.back; inline(); }
+      };
+      if (me.ready) send();
+    } catch (e) { clearTimeout(t); inline(); }
   });
 }
 /* waveform only, fast enough to show the track at once; tempo and grid arrive from the worker a moment later */
@@ -768,7 +801,7 @@ async function doLoad(i, t, seq) {
     if (seq !== newest[i]) return;
     const mono = src.mono; src.mono = null;
     d.load(t, src, wave); d.loading = false; t.played = true; toast('Deck ' + 'AB'[i] + ': ' + t.name);
-    if (!t.an) { const an = await analyseAsync({ sr: src.sr, scale: src.scale, mono }); t.an = an; t.bpm = an.bpm; if (seq === newest[i]) d.analysed(an); }
+    if (!t.an) { const an = await analyseAsync({ sr: src.sr, scale: src.scale, mono }); if (an) { t.an = an; t.bpm = an.bpm; if (seq === newest[i]) d.analysed(an); } }
     /* very big files (long WAV or AIFF) are not copied into the phone's storage */
     if (t.file && !t.stored && t.file.size < 6e7) idb.put(t).then(() => { t.stored = true; }).catch(() => {});
     saveSession();
@@ -814,12 +847,13 @@ async function stayAwake() { try { if (navigator.wakeLock && !document.hidden) w
 /* ---------------- layout ---------------- */
 let unit, deckTab = 0, tabs, screenEl, mixEl;
 let sideways = false, sharp = 2;
+function dropOver(d) { if (d.over) d.over.width = 0; d.over = null; }
 function sharpen(k) {
   const q = clamp(k * (window.devicePixelRatio || 1), 1.5, 3);
   if (q === sharp && scv.width === Math.round(346 * q)) return;
   sharp = q;
   scv.width = Math.round(346 * q); scv.height = Math.round(184 * q); sctx.setTransform(q / 2, 0, 0, q / 2, 0, 0);
-  for (const d of decks) { const c = d.U.cv.canvas; c.width = c.height = Math.round(214 * q); d.U.cv.setTransform(q / 2, 0, 0, q / 2, 0, 0); d.over = null; }
+  for (const d of decks) { const c = d.U.cv.canvas; c.width = c.height = Math.round(214 * q); d.U.cv.setTransform(q / 2, 0, 0, q / 2, 0, 0); dropOver(d); }
 }
 const standalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
 const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -835,6 +869,7 @@ function toggleFull() {
 }
 /* upright: Deck A, mixer and Deck B sit side by side; SPOT is each tab's place in that row */
 const SPOT = { 0: 0, 2: 1, 1: 2 }, TAB_AT = [0, 2, 1];
+let sliding = false;
 let upright = false, mode = '', painted = '', paintTabs = () => {};
 function slideTo(at, smooth) {
   /* xc-translate: the translate property needs Chrome 104; older Android and Samsung Internet would stack all three panels */
@@ -855,14 +890,14 @@ function swipes() {
   addEventListener('pointermove', e => {
     if (!s || e.pointerId !== s.id) return;
     const dx = (e.clientX - s.x) / s.k, dy = (e.clientY - s.y) / s.k;
-    if (!s.on) { if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { s = null; return; } if (Math.abs(dx) < 10) return; s.on = true; }
+    if (!s.on) { if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { s = null; return; } if (Math.abs(dx) < 10) return; s.on = true; sliding = true; lastSig = ''; }
     const from = SPOT[deckTab]; let at = from - dx / 394;
     if (at < 0) at /= 3; if (at > 2) at = 2 + (at - 2) / 3; /* a soft stop at both ends */
     s.dx = dx; slideTo(at, false);
   });
   const end = e => {
     if (!s || e.pointerId !== s.id) return;
-    const g = s; s = null; if (!g.on) return;
+    const g = s; s = null; if (!g.on) return; sliding = false;
     const quick = Date.now() - g.t < 300 && Math.abs(g.dx) > 24, far = Math.abs(g.dx) > 90;
     const step = e.type !== 'pointercancel' && (quick || far) ? (g.dx < 0 ? 1 : -1) : 0;
     showTab(TAB_AT[clamp(SPOT[deckTab] + step, 0, 2)]);
@@ -902,10 +937,12 @@ function buildUI() {
   mixEl = buildMixer(unit);
   tabs = el('div', '', unit); tabs.id = 'decktabs';
   const TABS = [[0, 'DECK A', '#ff7a1a'], [2, 'MIXER + FX', '#e8e6e1'], [1, 'DECK B', '#19c9c0']];
-  const tb = TABS.map(([id, label], n) => btn(tabs, label, n * 129, 0, 124, 29, () => showTab(id), null, 'abs'));
+  const tb = TABS.map(([id, label], n) => btn(tabs, label, n * 129, 0, 124, 29, () => showTab(id), null, 'abs util'));
   const paint = () => tb.forEach((b, n) => { b.classList.toggle('on', TABS[n][0] === deckTab); b.style.setProperty('--c', TABS[n][2]); });
   paint(); paintTabs = paint;
   buildBrowse(unit); swipes();
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  if (document.fonts && document.fonts.load) document.fonts.load('600 20px "T3 Cond"').then(() => { lastSig = ''; }, () => {});
   addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 250));
   if (window.visualViewport) visualViewport.addEventListener('resize', layout);
   for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { if (!fsEl() && sw0()) sideways = false; layout(); });
@@ -918,7 +955,7 @@ const sw0 = () => !!(document.documentElement.requestFullscreen || document.docu
 /* ---------------- boot ---------------- */
 async function startEngine() {
   if (ctx.audioWorklet) {
-    try { await ctx.audioWorklet.addModule('engine.js?v=9'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
+    try { await ctx.audioWorklet.addModule('engine.js?v=10'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
     /* sandboxed viewers can refuse the file; the same code from a blob still keeps audio off the screen thread */
     try { const u = URL.createObjectURL(new Blob(['(' + window.T3Engine + ')(globalThis)'], { type: 'text/javascript' })); await ctx.audioWorklet.addModule(u); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet blob failed', e); }
   }
