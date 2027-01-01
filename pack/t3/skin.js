@@ -5,7 +5,7 @@
   let seen = null;
   window.T3Skin = { paint(unit) {
     const up = unit.classList.contains('upright'); if (up === seen) return; seen = up;
-    (up ? ['chassis_up', 'mixer_up', 'key', 'deck_a', 'deck_b', 'jog'] : ['chassis_land', 'mixer', 'xf', 'deck_a', 'deck_b', 'jog']).forEach(n => { new Image().src = 'img/' + n + '.webp'; });
+    (up ? ['chassis_up', 'mixer_up', 'grain', 'deck_a', 'deck_b', 'jog'] : ['chassis_land', 'mixer', 'xf', 'grain', 'deck_a', 'deck_b', 'jog']).forEach(n => { new Image().src = 'img/' + n + '.webp'; });
   } };
 })();
 /* arrows, play, note and corner marks drawn as shapes: iOS turns the text characters into blue emoji */
