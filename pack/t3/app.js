@@ -884,9 +884,12 @@ function toggleFull() {
 const SPOT = { 0: 0, 2: 1, 1: 2 }, TAB_AT = [0, 2, 1];
 let upright = false, mode = '', painted = '', paintTabs = () => {};
 function slideTo(at, smooth) {
+  /* xc-translate: the translate property needs Chrome 104; older Android and Samsung Internet would stack all three panels */
+  const prop = window.CSS && CSS.supports('translate', '1px') ? 'translate' : 'transform';
   for (const [n, id] of [[decks[0].panel, 0], [mixEl, 2], [decks[1].panel, 1]]) {
-    n.style.transition = smooth ? 'translate .32s cubic-bezier(.22,.8,.24,1)' : 'none';
-    n.style.translate = at == null ? 'none' : (SPOT[id] - at) * 394 + 'px 0px';
+    n.style.transition = smooth ? prop + ' .32s cubic-bezier(.22,.8,.24,1)' : 'none';
+    const x = (SPOT[id] - at) * 394 + 'px';
+    n.style[prop] = at == null ? 'none' : prop === 'translate' ? x + ' 0px' : 'translateX(' + x + ')';
   }
 }
 function showTab(id) { deckTab = id; paintTabs(); slideTo(SPOT[id], true); lastSig = ''; }
@@ -962,16 +965,32 @@ const sw0 = () => !!(document.documentElement.requestFullscreen || document.docu
 /* ---------------- boot ---------------- */
 async function startEngine() {
   if (ctx.audioWorklet) {
-    try { await ctx.audioWorklet.addModule('engine.js?v=7'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
+    try { await ctx.audioWorklet.addModule('engine.js?v=8'); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet file failed', e); }
     /* sandboxed viewers can refuse the file; the same code from a blob still keeps audio off the screen thread */
     try { const u = URL.createObjectURL(new Blob(['(' + window.T3Engine + ')(globalThis)'], { type: 'text/javascript' })); await ctx.audioWorklet.addModule(u); engineMode = 'worklet'; return; } catch (e) { console.warn('worklet blob failed', e); }
   }
   engineMode = 'script';
 }
+/* xc-silent: iOS before 16.4 has no audioSession, so the ring/silent switch mutes Web Audio. A looping silent <audio> moves the page to the media channel. */
+let loud;
+function beatSilentSwitch() {
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios || navigator.audioSession) return;
+  if (!loud) {
+    const n = 4000, v = new DataView(new ArrayBuffer(44 + n * 2)), str = (at, s) => { for (let i = 0; i < s.length; i++) v.setUint8(at + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+    loud = new Audio(URL.createObjectURL(new Blob([v], { type: 'audio/wav' }))); loud.loop = true; loud.setAttribute('playsinline', ''); loud.setAttribute('x-webkit-airplay', 'deny');
+    document.addEventListener('touchend', () => { if (loud.paused && !document.hidden) beatSilentSwitch(); }, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) loud.pause(); });
+  }
+  const p = loud.play(); if (p) p.catch(() => {});
+}
 $('#go').addEventListener('click', async () => {
   const boot = $('#boot'); $('#go').disabled = true; boot.textContent = 'Starting…';
   try {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    beatSilentSwitch(); /* xc-call */
     const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC({ latencyHint: 'interactive' });
     ctx.resume(); stayAwake();
     await startEngine();
@@ -997,3 +1016,6 @@ addEventListener('pagehide', saveSession);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx) { ctx.resume(); stayAwake(); } });
 document.addEventListener('pointerdown', () => { if (ctx && ctx.state !== 'running') ctx.resume(); });
 document.addEventListener('gesturestart', e => e.preventDefault());
+
+/* cc-install: offline copy. Only the standalone page has a manifest; the backpack copy uses the backpack worker. */
+if ('serviceWorker' in navigator && document.querySelector('link[rel=manifest]')) navigator.serviceWorker.register('sw.js').catch(() => {});

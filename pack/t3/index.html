@@ -108,6 +108,8 @@ body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) ro
 canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
 .upright canvas.pcb{display:block}
 #unit:not(.upright) .tape{display:none}
+/* xc-mix: color-mix() needs iOS 16.2 / Chrome 111; without this a lit pad goes see-through with dark text */
+@supports not (color:color-mix(in srgb,red,blue)){.pad.lit,#unit .pad.lit{background:var(--pc,var(--c))}}
 </style>
 </head>
 <body>
@@ -123,9 +125,9 @@ canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
 <div id="help"></div>
 <div id="toast"></div>
 <input type="file" id="file" multiple style="display:none">
-<input type="file" id="folder" webkitdirectory style="display:none">
-<script src="engine.js?v=7"></script>
-<script src="skin.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<input type="file" id="folder" webkitdirectory multiple style="display:none">
+<script src="engine.js?v=8"></script>
+<script src="skin.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
