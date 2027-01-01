@@ -21,7 +21,7 @@ html,body{height:100%;overflow:hidden;background:#08090b;color:var(--ink);font:6
 .abs{position:absolute}
 button{font:inherit;color:var(--ink);background:linear-gradient(#2b2f37,#20232a);border:1px solid #414753;border-bottom-color:#111;border-radius:5px;letter-spacing:.04em;touch-action:none;cursor:pointer}
 button.on{background:var(--c,#ff7a1a);color:#111;border-color:var(--c,#ff7a1a);box-shadow:0 0 9px var(--c,#ff7a1a)}
-.deck{--c:var(--a);position:absolute;width:284px;height:438px}
+.deck{--c:var(--a);position:absolute;width:300px;height:438px}
 .deck.B{--c:var(--b)}
 .deck button{position:absolute}
 .jog{position:absolute;border-radius:50%;touch-action:none;background:repeating-conic-gradient(#4a505b 0 2deg,#22252c 2deg 6deg);box-shadow:0 6px 16px #000a,inset 0 0 0 2px #555c68}
@@ -46,10 +46,10 @@ button.on{background:var(--c,#ff7a1a);color:#111;border-color:var(--c,#ff7a1a);b
 .knob i{display:block;width:30px;height:30px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 40% 30%,#555b66,#1a1c21 70%);box-shadow:0 3px 5px #000a,inset 0 0 0 1px #5b616d;position:relative}
 .knob i:after{content:"";position:absolute;left:14px;top:2px;width:2px;height:10px;background:var(--mark,#fff);transform-origin:1px 13px;transform:rotate(var(--r,0deg))}
 .knob span{display:block;color:var(--dim);font-size:8px;letter-spacing:.06em;margin-top:1px;white-space:nowrap}
-#mixer{position:absolute;width:390px;height:250px}
-#screen{position:absolute;width:390px;height:184px;background:#000;border:2px solid #454b56;border-radius:8px;overflow:hidden}
+#mixer{position:absolute;width:350px;height:200px}
+#screen{position:absolute;width:350px;height:188px;background:#000;border:2px solid #454b56;border-radius:8px;overflow:hidden}
 #wave{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
-#screen .sbtn{position:absolute;right:3px;padding:3px 6px;font-size:9px;height:20px}
+#screen .sbtn{position:absolute;padding:3px 6px;font-size:9px;height:20px}
 #browse{position:fixed;inset:0;z-index:40;background:#07080a;display:none;flex-direction:column;overflow:hidden;touch-action:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #browse.open{display:flex}
 #browse header{display:flex;gap:6px;padding:6px;border-bottom:1px solid var(--edge);align-items:center}
@@ -66,9 +66,10 @@ button.on{background:var(--c,#ff7a1a);color:#111;border-color:var(--c,#ff7a1a);b
 .mini{position:absolute;font-size:8px;color:var(--dim);letter-spacing:.08em;text-align:center}
 .seg{font-size:9px}
 #decktabs{position:absolute;display:none}
-#xfbar{position:absolute;width:390px;height:42px}
+#xfbar{position:absolute;width:350px;height:40px}
 .deck button.mode{font-size:8.5px;line-height:1.1;padding:0 1px;letter-spacing:0}
 .deck button:not(.round)::after,.sbtn::after{content:"";position:absolute;inset:-3px}
+#screen .sbtn::after{bottom:-8px}
 #browse input{flex:1;min-width:0;font:500 16px inherit;background:#14161a;border:1px solid var(--edge);border-radius:5px;color:var(--ink);padding:4px 7px;-webkit-user-select:text;user-select:text;font-family:-apple-system,system-ui,sans-serif}
 #browse button.primary{border-color:var(--a);white-space:nowrap}
 #browse.busy .row button{opacity:.35;pointer-events:none}
@@ -89,19 +90,35 @@ body.rot #toast{top:50%;left:calc(100% - 34px);transform:translate(-50%,-50%) ro
 #glass{z-index:15}
 #unit{border-color:#cfeaff66;background:#0c0f13}
 #unit>.deck,#mixer,#xfbar,#screen,#decktabs{z-index:1}
-#unit button{background:linear-gradient(#ffffff2b,#0b1014b8 38%,#0b1014a6 70%,#ffffff1f);border-color:#dff1ff80;border-bottom-color:#ffffff40;box-shadow:inset 0 1px 0 #ffffff5c,inset 0 -3px 6px #ffffff14,0 3px 5px #000a;text-shadow:0 1px 2px #000,0 0 3px #000}
-#unit button.on{background:linear-gradient(#ffffff8a,var(--c,#ff7a1a) 45%,var(--c,#ff7a1a));color:#111;text-shadow:none;border-color:var(--c,#ff7a1a);box-shadow:inset 0 1px 0 #fff9,0 0 12px var(--c,#ff7a1a)}
+#unit button{background:linear-gradient(#444a54f2,#262a31f5 45%,#16191ef7);border:1px solid #6d7683;border-top-color:#a9b4c1;border-bottom-color:#08090b;color:#f4f6f8;font-weight:700;box-shadow:inset 0 1px 0 #ffffff26,0 0 0 1px #050607,0 3px 4px #000b;text-shadow:0 1px 2px #000}
+#unit button.on{background:linear-gradient(#ffffff8a,var(--c,#ff7a1a) 45%,var(--c,#ff7a1a));color:#0b0c0e;text-shadow:none;border-color:var(--c,#ff7a1a);box-shadow:inset 0 1px 0 #fff9,0 0 0 1px #050607,0 0 10px var(--c,#ff7a1a)}
 #unit button.down,#unit button:active{filter:brightness(1.35)}
 #unit button.music{background:linear-gradient(#ffb06a,#ff7a1a 45%,#f26a08);color:#111;text-shadow:none;border-color:#ffc08a;font-weight:800}
-#unit .pad{box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 12px -6px var(--pc,var(--c)),0 3px 5px #000a}
-#unit .pad.lit{background:linear-gradient(#ffffff70,color-mix(in srgb,var(--pc,var(--c)) 82%,transparent) 45%,var(--pc,var(--c)));text-shadow:none;color:#111}
-#unit .pad.down{background:var(--pc,var(--c))}
-#unit .playb:not(.on){border-color:var(--play)}
-.knob i{background:radial-gradient(circle at 34% 26%,#fff 0 6%,#dcefff99 14%,#9fb4c433 40%,#0a0f14b0 62%,#e8f6ff99 92%,#ffffff55);box-shadow:0 4px 7px #000b,inset 0 0 0 1px #e8f6ff99,inset 0 -4px 6px #ffffff30}
-.knob span,.mini{color:#e6eef5;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 6px #000}
-.fader .slot{background:#020304d9;box-shadow:inset 0 0 0 1px #cfeaff66,0 0 6px #000}
-.fader .cap{background:linear-gradient(#ffffffee,#b9d4e699 45%,#5d758688 55%,#eaf6ffdd);border:1px solid #ffffffaa}
-.jog{background:repeating-conic-gradient(#e6f4ff66 0 2deg,#0d141a55 2deg 6deg);box-shadow:0 8px 18px #000b,inset 0 0 0 2px #e8f6ffaa,inset 0 0 14px #cfeaff66}
+#unit button.lcd{background:#031018;color:#8fdcff;border-color:#3d6f88;font-family:ui-monospace,Menlo,monospace;box-shadow:inset 0 0 8px #0a4a6a,0 0 0 1px #050607}
+/* rubber performance pads, lit from under the bottom lip */
+#unit .pad{background:radial-gradient(ellipse 75% 70% at 50% 108%,var(--pc,var(--c)),transparent 100%),linear-gradient(#3a3e45,#23262b 40%,#17191d);border:2px solid #08090a;border-top-color:#585e68;border-bottom:3px solid var(--pc,var(--c))!important;border-radius:6px;color:#fff;font-size:11px;box-shadow:inset 0 0 0 1px #ffffff14,0 0 0 1px #000,0 3px 4px #000b}
+#unit .pad.lit{background:linear-gradient(#ffffff80,var(--pc,var(--c)) 45%,var(--pc,var(--c)));text-shadow:none;color:#0b0c0e}
+#unit .pad.down{background:var(--pc,var(--c));color:#0b0c0e;text-shadow:none}
+/* round CUE and PLAY: dished metal centre inside a lit ring */
+#unit button.round{background:radial-gradient(circle,#30343b 0,#1d2025 52%,#08090b 57%,#5b626c 62%,#121418 70%);border:3px solid;box-shadow:0 0 0 2px #060708,0 0 0 3px #7b8490,0 4px 7px #000c}
+#unit button.round.cueb{border-color:var(--cue);color:#ffc93d}
+#unit button.round.playb{border-color:var(--play);color:#62ee92}
+#unit button.round.cueb.on{box-shadow:0 0 0 2px #060708,0 0 0 3px #ffd87a,0 0 13px 3px var(--cue),inset 0 0 9px var(--cue);text-shadow:0 0 6px var(--cue)}
+#unit button.round.playb.on{box-shadow:0 0 0 2px #060708,0 0 0 3px #a6ffc4,0 0 13px 3px var(--play),inset 0 0 9px var(--play);text-shadow:0 0 6px var(--play)}
+/* knurled knobs with machined aluminium tops */
+.knob i{width:28px;height:28px;margin:2px auto 0;background:repeating-conic-gradient(#8b939d 0 5deg,#1b1d21 5deg 12deg);box-shadow:0 4px 6px #000d,0 0 0 1px #050607}
+.knob i:before{content:"";position:absolute;left:4px;top:4px;right:4px;bottom:4px;border-radius:50%;background:conic-gradient(#f4f6f8,#8f969f,#d9dee3,#7c838c,#f4f6f8,#8f969f,#d9dee3,#7c838c,#f4f6f8);box-shadow:inset 0 0 0 1px #ffffffaa,0 1px 2px #000}
+.knob i:after{background:var(--mark,#0a0b0d);left:12.5px;width:3px;transform-origin:1.5px 12px;top:2px;height:10px;border-radius:1.5px;box-shadow:0 0 0 1px #000a}
+.knob span{margin-top:1px}
+.knob span,.mini{color:#eef3f8;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000}
+.mini.readout{color:#8fdcff;background:#031018;border-radius:2px;box-shadow:0 0 0 1px #3d6f88}
+.fader .slot{background:#000;box-shadow:inset 0 0 0 1px #4a515b,0 1px 0 #ffffff30}
+.fader .cap{background:linear-gradient(#fafbfc,#aeb5be 30%,#7a818a 50%,#c9cfd6 70%,#6a7078);border:1px solid #101215;border-radius:3px;box-shadow:inset 0 1px 0 #fff,0 4px 6px #000c}
+.fader.v .cap{height:18px;margin-top:-9px}
+.fader.v .cap:after{top:7px;height:2px;background:#0a0b0d}
+.fader.h .cap:after{background:#0a0b0d}
+/* the platter: its knurled ring is painted by the skin, the middle stays clear onto the motor */
+.jog{background:radial-gradient(circle closest-side,#0000 58%,#cfe4f214 72%,#cfe4f224 84%,#0000 86%);box-shadow:0 7px 14px #000c,0 0 0 1px #000}
 #screen{border-color:#bfe3ff99;box-shadow:0 0 0 3px #0009,0 6px 14px #000c}
 #power #back{background:none;border:1px solid #666;color:#e8e6e1;font:700 13px Helvetica,Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:8px}
 /* upright: sliding panels */
@@ -110,7 +127,7 @@ canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
 .upright canvas.pcb{display:block}
 #unit:not(.upright) .tape{display:none}
 /* xc-mix: color-mix() needs iOS 16.2 / Chrome 111; without this a lit pad goes see-through with dark text */
-@supports not (color:color-mix(in srgb,red,blue)){.pad.lit,#unit .pad.lit{background:var(--pc,var(--c))}}
+@supports not (color:color-mix(in srgb,red,blue)){.pad.lit{background:var(--pc,var(--c))}}
 </style>
 </head>
 <body>
@@ -127,8 +144,9 @@ canvas.pcb{position:absolute;left:0;top:0;pointer-events:none;display:none}
 <div id="toast"></div>
 <input type="file" id="file" multiple style="display:none">
 <input type="file" id="folder" webkitdirectory multiple style="display:none">
-<script src="engine.js?v=8"></script>
-<script src="skin.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="engine.js?v=9"></script>
+<script src="skin.js?v=9"></script>
+<script src="display.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

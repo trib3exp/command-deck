@@ -1,4 +1,4 @@
-const V='t3-8',FILES=["./", "manifest.webmanifest", "icon.png", "app.js?v=8", "engine.js?v=8", "skin.js?v=8"];
+const V='t3-9',FILES=["./", "manifest.webmanifest", "icon.png", "app.js?v=9", "engine.js?v=9", "skin.js?v=9", "display.js?v=9"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('t3-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.startsWith(self.registration.scope))return;

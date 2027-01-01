@@ -81,6 +81,99 @@
     for (let k = 0; k < 6; k++) screw(g, x + Math.cos(k * 1.047 + .5) * r * .93, y + Math.sin(k * 1.047 + .5) * r * .93, r * .045);
   }
 
+  /* ---- faceplates: smoked brushed-metal plates over the board, one per section ---- */
+  function plate(g, x, y, w, h, o) {
+    o = o || {};
+    const path = () => { rr(g, x, y, w, h, 6); if (o.hole) { g.moveTo(o.hole[0] + o.hole[2], o.hole[1]); g.arc(o.hole[0], o.hole[1], o.hole[2], 0, Math.PI * 2, true); } };
+    g.save(); shadow(g, true); path(); g.globalAlpha = o.clear || 1; g.fillStyle = lin(g, x, y, x, y + h, ['rgba(52,59,69,.80)', 'rgba(28,33,40,.74)', 'rgba(16,19,24,.80)']); g.fill('evenodd'); g.globalAlpha = 1; shadow(g, false);
+    path(); g.clip('evenodd');
+    for (let j = y + .5; j < y + h; j += 1) { g.fillStyle = rnd() < .5 ? `rgba(255,255,255,${(rnd() * .05).toFixed(3)})` : `rgba(0,0,0,${(rnd() * .12).toFixed(3)})`; g.fillRect(x + rnd() * 5 - 2, j, w, .6); }
+    g.restore();
+    rr(g, x + .5, y + .5, w - 1, h - 1, 5.5); g.strokeStyle = lin(g, x, y, x, y + h, ['#ffffff70', '#ffffff1c', '#ffffff12', '#ffffff30']); g.lineWidth = 1; g.stroke();
+  }
+  function groove(g, x0, y0, x1, y1) {
+    g.lineWidth = 1; g.strokeStyle = '#000c'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    const v = x0 === x1; g.strokeStyle = '#ffffff2e'; g.beginPath(); g.moveTo(x0 + (v ? 1 : 0), y0 + (v ? 0 : 1)); g.lineTo(x1 + (v ? 1 : 0), y1 + (v ? 0 : 1)); g.stroke();
+  }
+  function silk(g, text, x, y, size, color, turn) {
+    g.save(); g.translate(x, y); g.rotate(turn || 0); g.font = `700 ${size || 6}px "Helvetica Neue",Helvetica,Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = color || '#c7d0da'; g.fillText(text, 0, .3); g.restore();
+  }
+  /* a fader's printed scale: ticks either side of the slot, longer at the ends and the middle */
+  function scale(g, x, y, len, vertical, gap, n) {
+    g.lineWidth = .8;
+    for (let i = 0; i <= n; i++) {
+      const major = i % (n / 2) === 0, l = major ? 8 : 4.5, t = y + len * i / n, u = x + len * i / n;
+      g.strokeStyle = major ? '#eef3f8cc' : '#aeb8c388'; g.beginPath();
+      for (const s of [-1, 1]) { if (vertical) { g.moveTo(x + s * gap, t); g.lineTo(x + s * (gap + l), t); } else { g.moveTo(u, y + s * gap); g.lineTo(u, y + s * (gap + l)); } }
+      g.stroke();
+    }
+  }
+  function deckPlates(g, x, y, b) {
+    g.save(); g.translate(x, y); seed = 41;
+    const col = b ? '#19c9c0' : '#ff7a1a';
+    /* parts that show through the clear window around the platter */
+    cap(g, 63, 42, 8); coil(g, 238, 42, 9); coil(g, 62, 209, 9); cap(g, 237, 209, 8);
+    chip(g, 60, 10, 26, 12, 'IC1'); chip(g, 214, 10, 26, 12, 'IC2');
+    plate(g, 1, 1, 43.5, 244); plate(g, 255.5, 1, 43.5, 246); plate(g, 46, 1, 208, 246, { hole: [150, 123, 104], clear: .5 });
+    plate(g, 1, 248, 298, 59); plate(g, 1, 308.5, 298, 75); plate(g, 1, 385, 298, 52);
+    /* recessed jog well */
+    g.lineWidth = 3; g.strokeStyle = lin(g, 150, 18, 150, 228, ['#000000', '#050608', '#8f99a6']); g.beginPath(); g.arc(150, 123, 104.5, 0, 7); g.stroke();
+    g.lineWidth = 1; g.strokeStyle = '#ffffff2a'; g.beginPath(); g.arc(150, 123, 107, 0, 7); g.stroke();
+    [[52.5, 7.5], [247.5, 7.5], [52.5, 240], [247.5, 240], [8, 430], [292, 430]].forEach(p => screw(g, p[0], p[1], 3.4));
+    g.fillStyle = col; g.fillRect(68, 8, 34, 2); g.fillRect(198, 8, 34, 2);
+    groove(g, 112, 242, 134, 242); groove(g, 166, 242, 188, 242); silk(g, 'LOOP', 150, 242, 6.5);
+    /* tempo scale */
+    scale(g, 277, 74, 140, true, 5, 20); silk(g, 'TEMPO', 262, 104, 5.5, '#c7d0da', -Math.PI / 2);
+    silk(g, '\u2212', 292, 70, 7); silk(g, '+', 292, 219, 7);
+    g.restore();
+  }
+  function mixerPlates(g, x, y) {
+    g.save(); g.translate(x, y); seed = 57;
+    [[0, 56], [58, 77], [137, 76], [215, 77], [294, 56]].forEach(p => plate(g, p[0], 0, p[1], 200));
+    for (const [fx, c, name] of [[117, '#ff7a1a', 'CH A'], [233, '#19c9c0', 'CH B']]) {
+      scale(g, fx, 8, 148, true, 5, 10);
+      const lx = fx < 175 ? 145.5 : 204.5; silk(g, name, lx, 9, 6.5, c); g.fillStyle = c; g.fillRect(lx - 7, 15, 14, 1.5);
+    }
+    rr(g, 147, 45, 56, 108, 3); g.fillStyle = '#030405'; g.fill(); g.strokeStyle = '#ffffff30'; g.lineWidth = 1; g.stroke();
+    groove(g, 143, 156.5, 207, 156.5); groove(g, 5, 162, 51, 162); groove(g, 299, 162, 345, 162);
+    [[143.5, 193], [206.5, 193]].forEach(p => screw(g, p[0], p[1], 3.2));
+    g.restore();
+  }
+  /* crossfader plate, with a window onto a codec chip either side */
+  function xfPlate(g, x, y) {
+    g.save(); g.translate(x, y); seed = 63;
+    for (const wx of [0, 312]) { rr(g, wx, 1, 38, 38, 5); g.strokeStyle = '#0a0c0f'; g.lineWidth = 3; g.stroke(); g.strokeStyle = '#ffffff45'; g.lineWidth = 1; g.stroke(); chip(g, wx + 7, 9, 24, 22, wx ? 'DAC B' : 'DAC A'); }
+    plate(g, 41, 0, 268, 38);
+    scale(g, 80, 20, 190, false, 6, 20);
+    g.restore();
+  }
+  /* knob seats and their printed dot scales (the top is left clear for the label of the knob above) */
+  function knobSeats(g, root, ref) {
+    root.querySelectorAll('.knob').forEach(n => {
+      const p = where(n, ref), cx = p.x + p.w / 2, cy = p.y + 16;
+      g.fillStyle = '#07090b'; g.beginPath(); g.arc(cx, cy, 15.4, 0, 7); g.fill(); g.strokeStyle = '#ffffff26'; g.lineWidth = 1; g.stroke();
+      g.fillStyle = '#c7d0da'; for (const a of [-135, -101, -68, 68, 101, 135]) { const t = (a - 90) * Math.PI / 180; g.beginPath(); g.arc(cx + Math.cos(t) * 17.4, cy + Math.sin(t) * 17.4, .9, 0, 7); g.fill(); }
+    });
+  }
+  /* the platter's machined outer ring, painted once into its own canvas under the jog display */
+  function jogRing(jog, q) {
+    let c = jog.querySelector(':scope > canvas.jring'); if (!c) { c = document.createElement('canvas'); c.className = 'jring'; jog.prepend(c); }
+    const S = jog.offsetWidth || 206, k = Math.min(q, 2.6); c.width = c.height = Math.round(S * k);
+    const g = c.getContext('2d'), R = S / 2; g.setTransform(k, 0, 0, k, 0, 0); g.translate(R, R);
+    const ring = (r0, r1, fill) => { g.beginPath(); g.arc(0, 0, r1, 0, 7); g.arc(0, 0, r0, 0, Math.PI * 2, true); g.fillStyle = fill; g.fill('evenodd'); };
+    const metal = lin(g, -R * .7, -R * .7, R * .7, R * .7, ['#f2f5f8', '#5d646d', '#c3cad2', '#3a3f46', '#aab2bb']);
+    ring(R - 3.5, R, metal);
+    ring(R - 14.5, R - 3.5, lin(g, -R * .7, -R * .7, R * .7, R * .7, ['#555c66', '#1d2025', '#3b4048', '#111317', '#30353c']));
+    const n = 48, m = R - 9; for (let i = 0; i < n; i++) {
+      const a = i * Math.PI * 2 / n, x = Math.cos(a) * m, y = Math.sin(a) * m;
+      g.fillStyle = lin(g, x - 3, y - 3, x + 3, y + 3, ['#000000', '#101216', '#7c8591']); g.beginPath(); g.arc(x, y, 3.3, 0, 7); g.fill();
+    }
+    ring(R - 16, R - 14.5, metal);
+    ring(R - 44, R - 16, '#05080b40');
+    g.strokeStyle = '#000a'; g.lineWidth = 1; for (const r of [R - 3.5, R - 16.5]) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+    g.strokeStyle = '#ffffff1c'; g.lineWidth = .6; for (let r = R - 20; r > R - 44; r -= 4) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+  }
+
   const where = (n, root) => { let x = 0, y = 0; for (let e = n; e && e !== root; e = e.offsetParent) { x += e.offsetLeft + e.clientLeft; y += e.offsetTop + e.clientTop; } return { x, y, w: n.offsetWidth, h: n.offsetHeight }; };
 
   function paint(unit, W, H, q) {
@@ -114,14 +207,12 @@
     /* parts in the gaps */
     boards.forEach(b => { for (let n = 0; n < b[2] * b[3] / 1500; n++) smd(g, b[0] + 14 + rnd() * (b[2] - 30), b[1] + 14 + rnd() * (b[3] - 30)); });
     if (land) {
-      chip(g, 116, 340, 66, 44, 'T3-DSP A', 'ARM 2231'); chip(g, 797, 340, 66, 44, 'T3-DSP B', 'ARM 2231');
-      chip(g, 452, 330, 70, 50, 'T3 MIX', '32-BIT'); chip(g, 312, 402, 46, 26, 'CODEC A'); chip(g, 612, 402, 46, 26, 'CODEC B');
-      [[24, 250], [268, 250], [705, 250], [946, 250], [398, 388], [572, 388], [315, 390], [655, 390]].forEach(p => cap(g, p[0], p[1], 9));
-      [[258, 430], [712, 430], [384, 428], [588, 428]].forEach(p => coil(g, p[0], p[1], 10));
-      ribbon(g, 270, 392, 302, 240, 26); ribbon(g, 700, 392, 668, 240, 26);
-      wire(g, [18, 436, 90, 410, 200, 470, 300, 434], '#c8322f', 3.6); wire(g, [26, 432, 100, 400, 210, 460, 306, 428], '#16181c', 3.6);
-      wire(g, [952, 436, 880, 410, 770, 470, 670, 434], '#e2b21f', 3.6); wire(g, [944, 432, 870, 400, 760, 460, 664, 428], '#2866c9', 3.6);
-      wire(g, [284, 16, 298, 90, 272, 160, 296, 210], '#2866c9', 3); wire(g, [686, 16, 672, 90, 698, 160, 674, 210], '#c8322f', 3);
+      chip(g, 121, 340, 66, 44, 'T3-DSP A', 'ARM 2231'); chip(g, 783, 340, 66, 44, 'T3-DSP B', 'ARM 2231');
+      chip(g, 450, 262, 70, 50, 'T3 MIX', '32-BIT');
+      [[24, 250], [282, 250], [688, 250], [946, 250]].forEach(p => cap(g, p[0], p[1], 9));
+      ribbon(g, 270, 392, 330, 240, 26); ribbon(g, 700, 392, 640, 240, 26);
+      wire(g, [18, 438, 90, 420, 200, 462, 334, 418], '#c8322f', 3.6); wire(g, [952, 438, 880, 420, 770, 462, 636, 418], '#e2b21f', 3.6);
+      wire(g, [300, 14, 312, 90, 300, 160, 316, 214], '#2866c9', 3); wire(g, [670, 14, 658, 90, 670, 160, 654, 214], '#c8322f', 3);
     } else {
       chip(g, 150, 500, 90, 56, 'T3-DSP', 'ARM 2231'); chip(g, 48, 600, 50, 30, 'CODEC'); chip(g, 300, 600, 50, 30, 'RAM');
       [[46, 250], [348, 250], [46, 646], [348, 646]].forEach(p => cap(g, p[0], p[1], 10));
@@ -129,18 +220,27 @@
       wire(g, [34, 690, 120, 660, 260, 712, 360, 686], '#e2b21f', 3.4);
     }
     shown.filter(n => n.classList.contains('jog')).forEach(n => { const p = where(n, unit); motor(g, p.x + p.w / 2, p.y + p.h / 2, p.w / 2 - 4); });
+    /* knock the board back so the controls lead */
+    g.fillStyle = '#04070a3a'; g.fillRect(0, 0, W, H);
+    if (land) {
+      unit.querySelectorAll('.deck').forEach(n => { const p = where(n, unit); deckPlates(g, p.x, p.y, n.classList.contains('B')); });
+      const m = unit.querySelector('#mixer'); if (m) { const p = where(m, unit); mixerPlates(g, p.x, p.y); knobSeats(g, m, unit); }
+    }
+    const xf = unit.querySelector('#xfbar'); if (xf) { const p = where(xf, unit); xfPlate(g, p.x, p.y); }
+    seed = 23;
     /* silkscreen */
-    g.fillStyle = '#cfe9dc99'; g.font = '700 7px ui-monospace,Menlo,monospace'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    if (land) { g.fillText('T3-DECK-L  REV C', 20, 443); g.fillText('T3-DECK-R  REV C', 880, 443); g.fillText('T3-MIXER  MAIN BOARD', 440, 437); }
-    else g.fillText('T3-MAIN  REV C', 160, 656);
-    for (let i = 0; i < W * H / 5200; i++) { const b = boards[rnd() * boards.length | 0]; g.fillText('RCQDU'[rnd() * 5 | 0] + (1 + rnd() * 320 | 0), b[0] + 10 + rnd() * (b[2] - 30), b[1] + 16 + rnd() * (b[3] - 24)); }
+    g.fillStyle = '#cfe9dc99'; g.font = '700 6px ui-monospace,Menlo,monospace'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    if (land) {
+      silk(g, 'TRIB3 / T3 \u201cPOCKET DECK\u201d \u2014 UNIT 001 \u2014 \u201cFOR PLAYING LOUD\u201d \u2014 \u201cELECTRICITY\u201d \u2192', 485, 441.4, 5.2, '#e4e2daCC');
+    } else g.fillText('T3-MAIN  REV C', 168, 664);
+    unit.querySelectorAll('.jog').forEach(n => jogRing(n, q));
 
     /* the clear case on top: rim, bevel, glare, case screws */
     const t = glass.getContext('2d'); t.setTransform(q, 0, 0, q, 0, 0);
     rr(t, 1.5, 1.5, W - 3, H - 3, 16); t.strokeStyle = lin(t, 0, 0, W, H, ['#ffffffcc', '#9fd8ff55', '#ffffff22', '#ffffff88']); t.lineWidth = 2.5; t.stroke();
     rr(t, 6, 6, W - 12, H - 12, 12); t.strokeStyle = '#ffffff22'; t.lineWidth = 1; t.stroke();
-    t.fillStyle = lin(t, 0, 0, W * .7, H, ['#ffffff1c', '#ffffff05', '#ffffff00', '#ffffff00']); t.fillRect(0, 0, W, H);
-    t.fillStyle = '#ffffff0b'; t.beginPath(); t.moveTo(W * .56, 0); t.lineTo(W * .66, 0); t.lineTo(W * .42, H); t.lineTo(W * .32, H); t.fill();
+    t.fillStyle = lin(t, 0, 0, W * .7, H, ['#ffffff12', '#ffffff04', '#ffffff00', '#ffffff00']); t.fillRect(0, 0, W, H);
+    t.fillStyle = '#ffffff07'; t.beginPath(); t.moveTo(W * .56, 0); t.lineTo(W * .66, 0); t.lineTo(W * .42, H); t.lineTo(W * .32, H); t.fill();
     seed = 99; (land ? [] : [[10, H - 10], [W - 10, H - 10]]).forEach(p => screw(t, p[0], p[1], 6));
     /* TRIB3 / T3 labelling: tape tags and quoted names */
     const HV = '"Helvetica Neue",Helvetica,Arial,sans-serif';
@@ -151,14 +251,13 @@
       t.fillStyle = fg || '#111'; t.fillText(text, 0, .5); t.restore();
     };
     const white = '#f1efe8e8', orange = '#ff6a13';
-    unit.querySelectorAll('.jog').forEach(n => {
-      if (!n.offsetParent || !land) return; const p = where(n, unit), deck = n.closest('.deck').classList.contains('B') ? 'B' : 'A';
-      tag('\u201cSPIN\u201d', p.x + 19, p.y + p.h - 9, -.06, white);
-      tag('T3 / ' + (deck === 'A' ? '001' : '002'), p.x + p.w - 21, p.y + p.h - 9, .05, deck === 'A' ? orange : white);
-      tag('\u201cDECK ' + deck + '\u201d', p.x + 22, p.y + 9, 0, null, '#f4f4f0', 7);
+    /* tape tags sit in the clear strips above and below each platter, never on a control */
+    unit.querySelectorAll('.deck').forEach(n => {
+      if (!land) return; const p = where(n, unit), B = n.classList.contains('B');
+      tag('\u201cDECK ' + (B ? 'B' : 'A') + '\u201d', p.x + 150, p.y + 10, 0, null, '#f4f4f0', 7.5);
+      tag('\u201cSPIN\u201d', p.x + 80, p.y + 236, -.05, white);
+      tag('T3 / ' + (B ? '002' : '001'), p.x + 220, p.y + 236, .05, B ? white : orange);
     });
-    const side = 'TRIB3\u2002/\u2002T3\u2002\u201cPOCKET DECK\u201d\u2002\u2014\u2002UNIT 001\u2002\u2014\u2002\u201cFOR PLAYING LOUD\u201d';
-    if (land) { tag(side, 290.5, 316, -Math.PI / 2, white, '#111', 6.5); tag('\u201cELECTRICITY\u201d \u2192', 679.5, 316, Math.PI / 2, orange, '#111', 6.5); }
   }
   /* one see-through board per sliding panel: traces, solder pads, the jog motor and its labels */
   function panels(unit, q) {
@@ -174,13 +273,15 @@
       });
       items.forEach(n => {
         const p = where(n, panel);
-        if (n.classList.contains('jog')) return motor(g, p.x + p.w / 2, p.y + p.h / 2, p.w / 2 - 4);
+        if (n.classList.contains('jog')) { motor(g, p.x + p.w / 2, p.y + p.h / 2, p.w / 2 - 4); return; }
         g.strokeStyle = '#d8dde055'; g.lineWidth = .8; g.strokeRect(p.x - 1.5, p.y - 1.5, p.w + 3, p.h + 3); via(g, p.x - 1.5, p.y - 1.5, 2); via(g, p.x + p.w + 1.5, p.y + p.h + 1.5, 2);
       });
+      g.fillStyle = '#04070a3a'; g.fillRect(0, 0, W, H);
+      if (panel.id === 'mixer') { mixerPlates(g, 0, 0); knobSeats(g, panel, panel); } else deckPlates(g, 0, 0, panel.classList.contains('B'));
       panel.querySelectorAll(':scope > .tape').forEach(n => n.remove());
       const jog = panel.querySelector('.jog'); if (!jog) return;
-      const p = where(jog, panel), b = panel.classList.contains('B');
-      [['\u201cSPIN\u201d', p.x + 19, p.y + p.h - 9, -3, '#f1efe8'], ['T3 / ' + (b ? '002' : '001'), p.x + p.w - 21, p.y + p.h - 9, 3, b ? '#f1efe8' : '#ff6a13'], ['\u201cDECK ' + (b ? 'B' : 'A') + '\u201d', p.x + 22, p.y + 9, 0, ''],
+      const b = panel.classList.contains('B');
+      [['\u201cSPIN\u201d', 80, 236, -3, '#f1efe8'], ['T3 / ' + (b ? '002' : '001'), 220, 236, 3, b ? '#f1efe8' : '#ff6a13'], ['\u201cDECK ' + (b ? 'B' : 'A') + '\u201d', 150, 10, 0, ''],
         /* the long side labels travel with the decks, so they never sit on the mixer's knobs */
         ['TRIB3\u2002/\u2002T3\u2002\u201cPOCKET DECK\u201d\u2002\u2014\u2002UNIT 001\u2002\u2014\u2002\u201cFOR PLAYING LOUD\u201d', -39, 217, -90, '#f1efe8'], ['\u201cELECTRICITY\u201d \u2192', 325, 217, 90, '#ff6a13']].forEach(([text, x, y, turn, bg]) => {
         const s = document.createElement('span'); s.className = 'tape'; s.textContent = text; panel.append(s);
